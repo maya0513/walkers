@@ -201,9 +201,12 @@ def main():
     os.environ.setdefault('XDG_CACHE_HOME', '/tmp/walkers-comparison-cache')
     Path(os.environ['XDG_CACHE_HOME']).mkdir(parents=True, exist_ok=True)
     ffmpeg, ffprobe = executable('ffmpeg'), executable('ffprobe')
-    blender = shutil.which('blender')
+    blender = os.environ.get('WALKERS_BLENDER_BIN') or shutil.which('blender')
     if not blender:
         raise RuntimeError('Blender is required')
+    blender_version=subprocess.check_output([blender,'--version'],text=True,timeout=15).splitlines()[0]
+    if not blender_version.startswith('Blender 5.2.2 '):
+        raise RuntimeError('Comparison rendering requires Blender 5.2.2: '+blender_version)
     args.output.mkdir(parents=True, exist_ok=True)
     args.cache.mkdir(parents=True, exist_ok=True)
     signature = hashlib.sha256(b''.join(p.read_bytes() for p in (args.before, args.before_metadata, args.after, args.after_metadata, Path(__file__), ROOT/'tools/render_previews.py'))+args.engine.encode()).hexdigest()
@@ -238,6 +241,7 @@ def main():
     before = json.loads(args.before_metadata.read_text())
     after = json.loads(args.after_metadata.read_text())
     inventory = {'schema': 2, 'source_fps': 60, 'encoded_fps': 60, 'render_engine': args.engine,
+                 'blender_executable':str(Path(blender).resolve()),'blender_version':blender_version,
                  'sampling': 'fresh Action samples, one terminal-free cycle, looped at true 60Hz; no GIF input',
                  'source_hashes': {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in [('before_blend', args.before), ('after_blend', args.after),
                         ('before_metadata', args.before_metadata), ('after_metadata', args.after_metadata)]},

@@ -29,7 +29,29 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def validation_inputs():
+    """Bind a successful check to the exact reusable assets and implementation."""
+    paths=[ROOT/name for name in ('project.godot','export_presets.cfg')]
+    for folder in ('addons','demo','tests','tools','source'):
+        paths.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and include(p)
+                     and p.suffix!='.import')
+    return {str(p.relative_to(ROOT)):digest(p) for p in sorted(set(paths))}
+
+
+def require_current_validation():
+    path=ROOT/'reports/validation_summary.json'
+    report=json.loads(path.read_text())
+    if report.get('status')!='pass':
+        raise RuntimeError('Release requires passing tools/run_checks.py')
+    current=validation_inputs()
+    recorded=report.get('validated_inputs',{})
+    changed=sorted(name for name in current.keys()|recorded.keys() if current.get(name)!=recorded.get(name))
+    if changed:
+        raise RuntimeError('Release inputs have not passed current validation; rerun tools/run_checks.py: '+', '.join(changed[:8]))
+
+
 def main():
+    require_current_validation()
     target = ROOT/"dist"
     target.mkdir(exist_ok=True)
     (target/".gdignore").touch()
@@ -52,6 +74,8 @@ def main():
                     output.write(path, "Walkers/"+str(path.relative_to(ROOT)))
         for name in ["project.godot", "export_presets.cfg", "LICENSE", "LICENSE-ASSETS.txt", "THIRD_PARTY.md", "README.ja.md"]:
             output.write(ROOT/name, "Walkers/"+name)
+        reference = ROOT/"reports/gait_reference_metrics.json"
+        output.write(reference, "Walkers/reports/gait_reference_metrics.json")
         output.writestr("Walkers/README.md", """# Walkers — 実行用Godotプロジェクト
 
 Godot 4.7.2でproject.godotを開き、初回インポート後にF5で実行します。
@@ -62,6 +86,7 @@ set_move_intent(world_direction, speed_mps)を呼ぶと移動します。
 床は衝突レイヤー1、キャラクターは2です。Exportではassets/*.jsonを含めます。
 
 人間向けの歩行・ジョギング解説はdocs/gait_reference.ja.mdに収録しています。
+参照した実測資料の統計・出典・版・ハッシュはreports/gait_reference_metrics.jsonです。
 Blenderソース、各視点の横長連続ポーズ画像、GIF、検証結果は
 Walkers-Godot4-Blender.zip（全成果物版）に収録しています。
 個別のレンダリング画像は再生成可能な作業用データとして配布版から省いています。

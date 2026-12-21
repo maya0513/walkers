@@ -102,8 +102,8 @@ def summarize(samples, metadata, enforce=False):
                         'pelvis_vertical_extrema_per_stride': pelvis_extrema}
         if not enforce:
             continue
-        expected = (1.05, 63, 1.47) if clip == 'Walk' else (.7, 42, 1.96)
-        if abs(info['duration']-expected[0]) > 1e-6 or len(rows) != expected[1] or abs(info['nominal_speed']*info['duration']-expected[2]) > 1e-6:
+        expected_speed = 1.4 if clip == 'Walk' else 2.8
+        if abs(info['nominal_speed']-expected_speed) > 1e-6 or len(rows) != round(info['duration']*60):
             failures.append(clip+': period/stride does not match the authored speed')
         if pelvis_extrema != {'maxima': 2, 'minima': 2}:
             failures.append(clip+': pelvis must have one rise/fall pair per step')

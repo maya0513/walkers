@@ -28,6 +28,8 @@ def options():
     parser.add_argument("--clips")
     parser.add_argument("--views")
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument('--metadata',type=Path,default=ROOT/'addons/walkers/assets/motions.json')
+    parser.add_argument('--cache-root',type=Path,default=ROOT/'previews/.frames')
     return parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
 
 
@@ -103,18 +105,20 @@ def place_camera(camera, view):
 
 def main():
     args = options()
-    metadata_path = ROOT/"addons/walkers/assets/motions.json"
+    metadata_path = args.metadata
     meta = json.loads(metadata_path.read_text())
     blend_path = Path(bpy.data.filepath)
     digest = hashlib.sha256(blend_path.read_bytes()+metadata_path.read_bytes()+Path(__file__).read_bytes()
                             +json.dumps({"eevee": args.eevee, "workbench": args.workbench}).encode()).hexdigest()
-    cache = ROOT/"previews/.frames"/("probe" if args.probe else "full")
+    cache = args.cache_root/("probe" if args.probe else "full")
     manifest_path = cache/"manifest.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     if manifest.get("asset_sha256") != digest:
         if cache.exists():
             shutil.rmtree(cache)
         manifest = {"version": 3, "asset_sha256": digest, "probe": args.probe,
+                    "input_blend_sha256":hashlib.sha256(blend_path.read_bytes()).hexdigest(),
+                    "input_metadata_sha256":hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
                     "render_size": [320, 400], "pose_divisions": 8 if args.probe else 32,
                     "gif_fps": 25, "clips": {}}
     cache.mkdir(parents=True, exist_ok=True)
