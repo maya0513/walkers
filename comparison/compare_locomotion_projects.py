@@ -1,4 +1,4 @@
-"""Read-only comparison of two delivered GLBs, evaluated by Blender 5.2.2.
+"""Read-only comparison of two delivered GLBs, evaluated by Blender 5.3.1.
 
 Measures actual imported bone poses, not authoring IK targets. Speeds and
 durations are reported separately; differing native speeds are never hidden
