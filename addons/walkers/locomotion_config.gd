@@ -28,9 +28,29 @@ extends Resource
 @export var motion_metadata: String = "res://addons/walkers/assets/motions.json"
 @export var walk_animation: StringName = &"Walk"
 @export var jog_animation: StringName = &"Jog"
-@export var walk_stride_length: float = 1.47
-@export var jog_stride_length: float = 1.96
+## Zero follows the authored clip's speed × duration; positive values override it.
+@export var walk_stride_length: float = 0.0
+@export var jog_stride_length: float = 0.0
 @export var extra_gaits: Array[LocomotionGait] = []
+
+@export_group("Stride warping")
+@export var stride_warp_enabled: bool = true
+@export_range(0.3, 1.0) var cadence_min_ratio: float = .65
+@export_range(1.0, 2.0) var cadence_max_ratio: float = 1.5
+@export_range(0.1, 1.0) var stride_min_scale: float = .35
+@export_range(1.0, 2.0) var stride_max_scale: float = 1.25
+@export_range(0.01, 0.3) var stride_half_life: float = .08
+@export_range(0.05, 0.35) var transition_stride_min: float = .08
+
+@export_group("Pose search")
+@export var pose_search_enabled: bool = true
+## Initial fraction to search in a start/stop clip. Braking time further limits stops.
+@export_range(0.0, 0.5) var pose_search_entry_fraction: float = .3
+
+@export_group("Foot trajectories")
+@export var inertial_foot_targets: bool = true
+@export_range(0.03, 0.3) var foot_inertia_duration: float = .12
+@export_range(0.08, 0.35) var foot_release_duration: float = .18
 
 func max_speed() -> float:
 	var result := jog_speed

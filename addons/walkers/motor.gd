@@ -18,6 +18,7 @@ var grounding: HumanoidGrounding
 var skeleton: Skeleton3D
 var presentation: Node
 var pose_recorder: SkeletonModifier3D
+var stride_posture: SkeletonModifier3D
 var movement_blocked: bool = false
 var step_active: bool = false
 var _step_visual_offset: float = 0.0
@@ -50,6 +51,10 @@ func _ready() -> void:
 	if config.use_library_sole_height:
 		config.sole_height = float(animator.metadata.sole_height)
 	skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
+	stride_posture = preload("res://addons/walkers/stride_posture.gd").new()
+	stride_posture.name = "StridePosture"
+	skeleton.add_child(stride_posture)
+	stride_posture.setup(animator, config)
 	grounding = HumanoidGrounding.new()
 	grounding.name = "GroundTargets"
 	skeleton.add_child(grounding)
@@ -106,6 +111,8 @@ func reset_at(position_on_floor: Vector3, yaw: float = 0.0) -> void:
 		grounding.reset_contacts()
 	if is_instance_valid(animator):
 		animator.reset_to_idle()
+	if is_instance_valid(stride_posture):
+		stride_posture.reset()
 	visual.position.y = 0.0
 	visual.rotation.y = facing_yaw + PI
 	skeleton.advance(0.0)
@@ -154,10 +161,14 @@ func _physics_process(delta: float) -> void:
 	animator.stride_scale = lerpf(1.0, config.downhill_stride_scale, downhill)
 	# A wall can block forward motion while allowing a useful sideways slide.
 	# Keep the gait and contact phase advancing whenever the body really moves.
-	var animation_intent := maxf(desired_speed, actual_speed) if actual_speed > .08 else desired_speed
+	# Begin accepting the stop while the capsule is braking. Actual speed
+	# still drives the gait clock, but must not turn a released input back on.
+	var animation_intent := desired_speed
 	if movement_blocked and actual_speed <= .08:
 		animation_intent = 0.0
+	animator.pose_query_globals = pose_recorder.final_pose
 	animator.tick(delta, actual_speed, animation_intent)
+	grounding.capture_authored_clearance()
 	skeleton.advance(delta)
 	# Flush the documented deferred skeleton update before capturing this tick.
 	# Otherwise final_pose still describes the previous physics frame.
