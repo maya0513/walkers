@@ -1,0 +1,91 @@
+{
+  "status": "pass_reviewed_runtime_unit_after_reset_fix",
+  "scope": "runtime authored-skin clearance, near-ground height mapping and planar lock release; independent Godot4.7.2 checks on an immutable v7 candidate copy. Not authoring motion, dynamics or final release acceptance.",
+  "tested_sources_sha256": {
+    "addons/walkers/grounding.gd": "79dc98b791b5e555cb3d53a0c5f6861d8d8d14ae7c5d26022a3547aa2e25464e",
+    "addons/walkers/foot_release.gd": "5d4165ed81989c3062f699113748b603d54653b45f6513575d0a692176cc6db7",
+    "addons/walkers/stride_warp.gd": "997c230b8c4c5aeba7c2af7d947619e7e1cab6049615f667922bafcbd2773eef",
+    "addons/walkers/motor.gd": "51dc8e953399bec8b4bbd920907aeaaaf0bb5a6c59def37e3715243941bf9d7a",
+    "addons/walkers/locomotion_config.gd": "18483f2d7193c965fa16af1c5aec40096a0a2d74efcd8757b90b4975052a4ac8"
+  },
+  "immutable_snapshot_unchanged": true,
+  "working_six_assets_unchanged": true,
+  "found_issue": {
+    "priority": "P2",
+    "description": "zero-delta reset enabled release history before recorder replaced its old world transform; legacy Idle releases differentiated a teleport",
+    "before_legacy_first_tick_ankle_jump_m": 1.20748853683472,
+    "before_release_offset_m": 13.8095703125,
+    "fix": "zero-delta evaluation does not enable release history; first positive tick establishes a new-world history",
+    "after_current_and_legacy_schemas": [
+      {
+        "schema": 0,
+        "maximum_ankle_displacement_m": 0.00490032183006406,
+        "maximum_release_offset_m": 0.0,
+        "maximum_release_speed_mps": 0.0
+      },
+      {
+        "schema": 1,
+        "maximum_ankle_displacement_m": 0.00490032183006406,
+        "maximum_release_offset_m": 0.0,
+        "maximum_release_speed_mps": 0.0
+      },
+      {
+        "schema": 2,
+        "maximum_ankle_displacement_m": 0.00490032183006406,
+        "maximum_release_offset_m": 0.0,
+        "maximum_release_speed_mps": 0.0
+      },
+      {
+        "schema": 3,
+        "maximum_ankle_displacement_m": 0.00490032183006406,
+        "maximum_release_offset_m": 0.0,
+        "maximum_release_speed_mps": 0.0
+      }
+    ]
+  },
+  "material_transition_oracle": {
+    "vertices": 2548,
+    "physics_hz": 60,
+    "render_fixed_fps": 120,
+    "status": "pass",
+    "cases": [
+      {
+        "name": "walk_jog_stop",
+        "geometric_material_slip_max_m": 0.000749827246181667,
+        "geometric_material_observations": 150,
+        "independent_skin_penetration_max_m": 0.0,
+        "low_speed_unpin_samples": 0,
+        "low_speed_unpin_prediction_error_m": 0.0
+      },
+      {
+        "name": "interrupt_start",
+        "geometric_material_slip_max_m": 0.00142288464121521,
+        "geometric_material_observations": 277,
+        "independent_skin_penetration_max_m": 0.0,
+        "low_speed_unpin_samples": 0,
+        "low_speed_unpin_prediction_error_m": 0.0
+      },
+      {
+        "name": "search_entries",
+        "geometric_material_slip_max_m": 0.00279665016569197,
+        "geometric_material_observations": 2031,
+        "independent_skin_penetration_max_m": 0.0,
+        "low_speed_unpin_samples": 0,
+        "low_speed_unpin_prediction_error_m": 0.0
+      },
+      {
+        "name": "slow_stop_resume",
+        "geometric_material_slip_max_m": 0.00268912338651717,
+        "geometric_material_observations": 2108,
+        "independent_skin_penetration_max_m": 0.0,
+        "low_speed_unpin_samples": 5,
+        "low_speed_unpin_prediction_error_m": 0.00731445755809546
+      }
+    ]
+  },
+  "math_contracts": {
+    "foot_inertia_and_release": "pass",
+    "swing_height": "pass"
+  },
+  "open_findings": []
+}

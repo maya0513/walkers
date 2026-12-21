@@ -1,7 +1,7 @@
 {
 	"extra_gait_speed": 4.20001029968262,
 	"failures": [],
-	"footfalls": 29,
+	"footfalls": 28,
 	"legacy_metadata": [
 		{
 			"continuous_offsets": false,
@@ -25,5 +25,5 @@
 			"speed_mps": 1.40001285076141
 		}
 	],
-	"unlocked_footfalls": 5
+	"unlocked_footfalls": 4
 }

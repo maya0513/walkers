@@ -1,0 +1,1335 @@
+{
+  "status": "runtime_followup_pass_source_motion_unaccepted",
+  "date": "2026-10-29",
+  "godot": "4.7.2",
+  "scope": "Runtime followup acceptance only, four flat transition cases and eighteen control/terrain cases. Not motion naturalness or release acceptance.",
+  "source_motion_candidate": "coupled_push_timing_v7",
+  "runtime_sources_sha256": {
+    "addons/walkers/stride_posture.gd": "46a96470a1baf2a50fccc6d0b6535ca4574808bf1075025c7eed7c494b62ab6e",
+    "addons/walkers/gait_profile.gd": "c49fb35e1fe865ceab5db41770b6210746e7b9ba82c4b96f34ae57a39edc9f4f",
+    "addons/walkers/locomotion_config.gd": "18483f2d7193c965fa16af1c5aec40096a0a2d74efcd8757b90b4975052a4ac8",
+    "addons/walkers/foot_orientation.gd": "e8622761c9163c58d2a23d9c1d4fa63f65e5eeebfa90e6fe6febd98c601cd019",
+    "addons/walkers/pose_search.gd": "7f0d653ade867a5ddab4d86e51d9671fe9c8265eae724c90b5a64a524d1c8171",
+    "addons/walkers/foot_inertializer.gd": "75315d8554e9411d5b407aaf36807803176f73a66503500569dc50ebfad08ae8",
+    "addons/walkers/animation_driver.gd": "c7d5f37be7a2cc9c8d057329d49b38a6b7e9fd393089f01f6a075b45086f0096",
+    "addons/walkers/humanoid_bone_map.tres": "f43ae0b201b752fa81e7c5323f84d670006c92122fcfc5b275e8e102a3c59393",
+    "addons/walkers/presentation.gd": "af56a7b7a5d32cbb44d5c4bd1fd6b193872d693344e682074bd6ce733f9a9f2c",
+    "addons/walkers/character.tscn": "d52f7f1db6705a21914626971e03c880c7c9dad8f49d47deaf88fa4a171dfdbe",
+    "addons/walkers/default_config.tres": "d2a8367b53ab1631669a78506731912ab7e151f028d5cb019fea0123331bf385",
+    "addons/walkers/stride_warp.gd": "997c230b8c4c5aeba7c2af7d947619e7e1cab6049615f667922bafcbd2773eef",
+    "addons/walkers/grounding.gd": "79dc98b791b5e555cb3d53a0c5f6861d8d8d14ae7c5d26022a3547aa2e25464e",
+    "addons/walkers/foot_release.gd": "5d4165ed81989c3062f699113748b603d54653b45f6513575d0a692176cc6db7",
+    "addons/walkers/motor.gd": "51dc8e953399bec8b4bbd920907aeaaaf0bb5a6c59def37e3715243941bf9d7a"
+  },
+  "production_assets_unchanged_since_staging": {
+    "source/character.blend": true,
+    "source/locomotion_solution.json": true,
+    "source/motion_samples.json": true,
+    "addons/walkers/assets/humanoid.glb": true,
+    "addons/walkers/assets/motions.json": true,
+    "addons/walkers/assets/sole_samples.json": true
+  },
+  "candidate_assets_sha256": {
+    "addons/walkers/assets/motions.json": "2012a1060b172ba462f25ce36702c6d03b078bfe5d3d5b080c6b810431901cf8",
+    "addons/walkers/assets/humanoid.glb": "b1a7a74046107271467042e1690d83887ac79215d1ecd5f5dc832f0b123d189f",
+    "addons/walkers/assets/sole_samples.json": "a164e1317805d0aa6274f663d20adbcb12fb6d8f5e3abc32e142881b4ee10a65"
+  },
+  "transition_tests": {
+    "30": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/pose_search_on_r30.json",
+      "evidence_sha256": "e9f9be38358fb9d8691fcb7460cb409cd35d114df57b310e26481a47d07f2de8",
+      "physics_hz": 60,
+      "render_fps": 30,
+      "failures": [],
+      "vertices": 2548,
+      "searches": 19,
+      "cases": [
+        {
+          "geometric_material_observations": 150,
+          "geometric_material_slip_max_m": 0.000749827246181667,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "walk_jog_stop",
+          "worst": {
+            "anchor": [
+              -0.0870404466986656,
+              0.001952791120857,
+              1.99591302871704
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.627602219581604,
+            "locked": true,
+            "marker": 2212,
+            "scale": 1.0,
+            "side": "Left",
+            "slip_m": 0.000749827246181667,
+            "start_state": "Move",
+            "start_time": 2.3,
+            "state": "Move",
+            "time": 2.33333333333333,
+            "world": [
+              -0.0870415270328522,
+              0.000965071376413107,
+              1.99516320228577
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 277,
+          "geometric_material_slip_max_m": 0.00142288464121521,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "interrupt_start",
+          "worst": {
+            "anchor": [
+              0.0686124935746193,
+              0.000111720059067011,
+              4.80465650558472
+            ],
+            "explicit_contact": false,
+            "ik_weight": 0.134497612714767,
+            "locked": true,
+            "marker": 1535,
+            "scale": 0.510055585973727,
+            "side": "Right",
+            "slip_m": 0.00142288464121521,
+            "start_state": "StopWalkL",
+            "start_time": 0.216666666666667,
+            "state": "StopWalkL",
+            "time": 0.233333333333333,
+            "world": [
+              0.0686151757836342,
+              0.000111556146293879,
+              4.80607938766479
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 2031,
+          "geometric_material_slip_max_m": 0.00279665016569197,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "search_entries",
+          "worst": {
+            "anchor": [
+              0.0660658106207848,
+              0.00198498694226146,
+              1.11682748794556
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.597511529922485,
+            "locked": true,
+            "marker": 953,
+            "scale": 0.999932135957551,
+            "side": "Right",
+            "slip_m": 0.00279665016569197,
+            "start_state": "Move",
+            "start_time": 3.56666666666666,
+            "state": "Move",
+            "time": 3.63333333333333,
+            "world": [
+              0.0660665035247803,
+              0.00172994239255786,
+              1.1140308380127
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 2108,
+          "geometric_material_slip_max_m": 0.00268912338651717,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.00731445755809546,
+          "low_speed_unpin_samples": 5,
+          "name": "slow_stop_resume",
+          "worst": {
+            "anchor": [
+              0.087034210562706,
+              0.0014960328117013,
+              3.92061471939087
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.17600429058075,
+            "locked": true,
+            "marker": 1883,
+            "scale": 0.439559987613133,
+            "side": "Right",
+            "slip_m": 0.00268912338651717,
+            "start_state": "Move",
+            "start_time": 2.73333333333333,
+            "state": "Move",
+            "time": 2.91666666666666,
+            "world": [
+              0.0870350524783134,
+              0.00194689398631454,
+              3.91792559623718
+            ]
+          }
+        }
+      ]
+    },
+    "60": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/pose_search_on_r60.json",
+      "evidence_sha256": "9d1455a3e43971f7b7c55007b6fabac8d574dc976cabe81e5e3f9a85e68445b4",
+      "physics_hz": 60,
+      "render_fps": 60,
+      "failures": [],
+      "vertices": 2548,
+      "searches": 19,
+      "cases": [
+        {
+          "geometric_material_observations": 150,
+          "geometric_material_slip_max_m": 0.000749827246181667,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "walk_jog_stop",
+          "worst": {
+            "anchor": [
+              -0.0870404466986656,
+              0.001952791120857,
+              1.99591302871704
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.627602219581604,
+            "locked": true,
+            "marker": 2212,
+            "scale": 1.0,
+            "side": "Left",
+            "slip_m": 0.000749827246181667,
+            "start_state": "Move",
+            "start_time": 2.3,
+            "state": "Move",
+            "time": 2.33333333333333,
+            "world": [
+              -0.0870415270328522,
+              0.000965071376413107,
+              1.99516320228577
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 277,
+          "geometric_material_slip_max_m": 0.00142288464121521,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "interrupt_start",
+          "worst": {
+            "anchor": [
+              0.0686124935746193,
+              0.000111720059067011,
+              4.80465650558472
+            ],
+            "explicit_contact": false,
+            "ik_weight": 0.134497612714767,
+            "locked": true,
+            "marker": 1535,
+            "scale": 0.510055585973727,
+            "side": "Right",
+            "slip_m": 0.00142288464121521,
+            "start_state": "StopWalkL",
+            "start_time": 0.216666666666667,
+            "state": "StopWalkL",
+            "time": 0.233333333333333,
+            "world": [
+              0.0686151757836342,
+              0.000111556146293879,
+              4.80607938766479
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 2031,
+          "geometric_material_slip_max_m": 0.00279665016569197,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "search_entries",
+          "worst": {
+            "anchor": [
+              0.0660658106207848,
+              0.00198498694226146,
+              1.11682748794556
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.597511529922485,
+            "locked": true,
+            "marker": 953,
+            "scale": 0.999932135957551,
+            "side": "Right",
+            "slip_m": 0.00279665016569197,
+            "start_state": "Move",
+            "start_time": 3.56666666666666,
+            "state": "Move",
+            "time": 3.63333333333333,
+            "world": [
+              0.0660665035247803,
+              0.00172994239255786,
+              1.1140308380127
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 2108,
+          "geometric_material_slip_max_m": 0.00268912338651717,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.00731445755809546,
+          "low_speed_unpin_samples": 5,
+          "name": "slow_stop_resume",
+          "worst": {
+            "anchor": [
+              0.087034210562706,
+              0.0014960328117013,
+              3.92061471939087
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.17600429058075,
+            "locked": true,
+            "marker": 1883,
+            "scale": 0.439559987613133,
+            "side": "Right",
+            "slip_m": 0.00268912338651717,
+            "start_state": "Move",
+            "start_time": 2.73333333333333,
+            "state": "Move",
+            "time": 2.91666666666666,
+            "world": [
+              0.0870350524783134,
+              0.00194689398631454,
+              3.91792559623718
+            ]
+          }
+        }
+      ]
+    },
+    "120": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/pose_search_on_r120.json",
+      "evidence_sha256": "042cdf397605313074d477661782ad2974cb9590a82bbc9f96dea3bb2d2d62c7",
+      "physics_hz": 60,
+      "render_fps": 120,
+      "failures": [],
+      "vertices": 2548,
+      "searches": 19,
+      "cases": [
+        {
+          "geometric_material_observations": 150,
+          "geometric_material_slip_max_m": 0.000749827246181667,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "walk_jog_stop",
+          "worst": {
+            "anchor": [
+              -0.0870404466986656,
+              0.001952791120857,
+              1.99591302871704
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.627602219581604,
+            "locked": true,
+            "marker": 2212,
+            "scale": 1.0,
+            "side": "Left",
+            "slip_m": 0.000749827246181667,
+            "start_state": "Move",
+            "start_time": 2.3,
+            "state": "Move",
+            "time": 2.33333333333333,
+            "world": [
+              -0.0870415270328522,
+              0.000965071376413107,
+              1.99516320228577
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 277,
+          "geometric_material_slip_max_m": 0.00142288464121521,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "interrupt_start",
+          "worst": {
+            "anchor": [
+              0.0686124935746193,
+              0.000111720059067011,
+              4.80465650558472
+            ],
+            "explicit_contact": false,
+            "ik_weight": 0.134497612714767,
+            "locked": true,
+            "marker": 1535,
+            "scale": 0.510055585973727,
+            "side": "Right",
+            "slip_m": 0.00142288464121521,
+            "start_state": "StopWalkL",
+            "start_time": 0.216666666666667,
+            "state": "StopWalkL",
+            "time": 0.233333333333333,
+            "world": [
+              0.0686151757836342,
+              0.000111556146293879,
+              4.80607938766479
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 2031,
+          "geometric_material_slip_max_m": 0.00279665016569197,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "name": "search_entries",
+          "worst": {
+            "anchor": [
+              0.0660658106207848,
+              0.00198498694226146,
+              1.11682748794556
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.597511529922485,
+            "locked": true,
+            "marker": 953,
+            "scale": 0.999932135957551,
+            "side": "Right",
+            "slip_m": 0.00279665016569197,
+            "start_state": "Move",
+            "start_time": 3.56666666666666,
+            "state": "Move",
+            "time": 3.63333333333333,
+            "world": [
+              0.0660665035247803,
+              0.00172994239255786,
+              1.1140308380127
+            ]
+          }
+        },
+        {
+          "geometric_material_observations": 2108,
+          "geometric_material_slip_max_m": 0.00268912338651717,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_prediction_error_m": 0.00731445755809546,
+          "low_speed_unpin_samples": 5,
+          "name": "slow_stop_resume",
+          "worst": {
+            "anchor": [
+              0.087034210562706,
+              0.0014960328117013,
+              3.92061471939087
+            ],
+            "explicit_contact": true,
+            "ik_weight": 0.17600429058075,
+            "locked": true,
+            "marker": 1883,
+            "scale": 0.439559987613133,
+            "side": "Right",
+            "slip_m": 0.00268912338651717,
+            "start_state": "Move",
+            "start_time": 2.73333333333333,
+            "state": "Move",
+            "time": 2.91666666666666,
+            "world": [
+              0.0870350524783134,
+              0.00194689398631454,
+              3.91792559623718
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "terrain_tests": {
+    "30": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/runtime_p60_r30.json",
+      "evidence_sha256": "760ab8fde5f559b52fd09d6b31392d2a407430768e9dda54939971eb95edaf62",
+      "physics_hz": 60,
+      "render_fps": 30,
+      "failures": [],
+      "case_count": 18,
+      "cases": [
+        {
+          "name": "idle",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "walk",
+          "mean_speed_after_settle": 1.39999892833127,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000258677318925038
+        },
+        {
+          "name": "jog",
+          "mean_speed_after_settle": 2.79999823457612,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000258964573731646
+        },
+        {
+          "name": "walk_jog_stop",
+          "mean_speed_after_settle": 1.52554064921174,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000252229277975857
+        },
+        {
+          "name": "reverse180",
+          "mean_speed_after_settle": 1.25929135372562,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00031825972837396
+        },
+        {
+          "name": "turn90",
+          "mean_speed_after_settle": 1.39999861938437,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00035034041502513
+        },
+        {
+          "name": "interrupt_start",
+          "mean_speed_after_settle": 0.330971650278835,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "wall",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "slope_up",
+          "mean_speed_after_settle": 1.30385173104473,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0280737318098545
+        },
+        {
+          "name": "slope_down",
+          "mean_speed_after_settle": 1.34590899944306,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0171796567738056
+        },
+        {
+          "name": "steps_up",
+          "mean_speed_after_settle": 1.39994148813563,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000301027641398832
+        },
+        {
+          "name": "steps_down",
+          "mean_speed_after_settle": 1.39979520718828,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0235541705042124
+        },
+        {
+          "name": "over_limit_step",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_left",
+          "mean_speed_after_settle": 0.991566551874761,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_right",
+          "mean_speed_after_settle": 0.991560093344074,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_corner_exit",
+          "mean_speed_after_settle": 1.27994949117713,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00123859033919871
+        },
+        {
+          "name": "stairs_side_release",
+          "mean_speed_after_settle": 0.0197196833241512,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_reverse",
+          "mean_speed_after_settle": 1.17325100484342,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000326603563735262
+        }
+      ]
+    },
+    "60": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/runtime_p60_r60.json",
+      "evidence_sha256": "60faf187c694f3beddc4785d7b8547d7ea42dae7cc8177b935e7f8d5c19fe7bb",
+      "physics_hz": 60,
+      "render_fps": 60,
+      "failures": [],
+      "case_count": 18,
+      "cases": [
+        {
+          "name": "idle",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "walk",
+          "mean_speed_after_settle": 1.39999892833127,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000258677318925038
+        },
+        {
+          "name": "jog",
+          "mean_speed_after_settle": 2.79999823457612,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000258964573731646
+        },
+        {
+          "name": "walk_jog_stop",
+          "mean_speed_after_settle": 1.52554064921174,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000252229277975857
+        },
+        {
+          "name": "reverse180",
+          "mean_speed_after_settle": 1.25929135372562,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00031825972837396
+        },
+        {
+          "name": "turn90",
+          "mean_speed_after_settle": 1.39999861938437,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00035034041502513
+        },
+        {
+          "name": "interrupt_start",
+          "mean_speed_after_settle": 0.330971650278835,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "wall",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "slope_up",
+          "mean_speed_after_settle": 1.30385173104473,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0280737318098545
+        },
+        {
+          "name": "slope_down",
+          "mean_speed_after_settle": 1.34590899944306,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0171796567738056
+        },
+        {
+          "name": "steps_up",
+          "mean_speed_after_settle": 1.39994148813563,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000301027641398832
+        },
+        {
+          "name": "steps_down",
+          "mean_speed_after_settle": 1.39979520718828,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0235541705042124
+        },
+        {
+          "name": "over_limit_step",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_left",
+          "mean_speed_after_settle": 0.991566551874761,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_right",
+          "mean_speed_after_settle": 0.991560093344074,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_corner_exit",
+          "mean_speed_after_settle": 1.27994949117713,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00123859033919871
+        },
+        {
+          "name": "stairs_side_release",
+          "mean_speed_after_settle": 0.0197196833241512,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_reverse",
+          "mean_speed_after_settle": 1.17325100484342,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000326603563735262
+        }
+      ]
+    },
+    "120": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/runtime_p60_r120.json",
+      "evidence_sha256": "1948bd17f9afbd647c20be7837f4ccc5343667919e1bf4cec89772be4473ba3a",
+      "physics_hz": 60,
+      "render_fps": 120,
+      "failures": [],
+      "case_count": 18,
+      "cases": [
+        {
+          "name": "idle",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "walk",
+          "mean_speed_after_settle": 1.39999892833127,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000258677318925038
+        },
+        {
+          "name": "jog",
+          "mean_speed_after_settle": 2.79999823457612,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000258964573731646
+        },
+        {
+          "name": "walk_jog_stop",
+          "mean_speed_after_settle": 1.52554064921174,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000252229277975857
+        },
+        {
+          "name": "reverse180",
+          "mean_speed_after_settle": 1.25929135372562,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00031825972837396
+        },
+        {
+          "name": "turn90",
+          "mean_speed_after_settle": 1.39999861938437,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00035034041502513
+        },
+        {
+          "name": "interrupt_start",
+          "mean_speed_after_settle": 0.330971650278835,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "wall",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "slope_up",
+          "mean_speed_after_settle": 1.30385173104473,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0280737318098545
+        },
+        {
+          "name": "slope_down",
+          "mean_speed_after_settle": 1.34590899944306,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0171796567738056
+        },
+        {
+          "name": "steps_up",
+          "mean_speed_after_settle": 1.39994148813563,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000301027641398832
+        },
+        {
+          "name": "steps_down",
+          "mean_speed_after_settle": 1.39979520718828,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0235541705042124
+        },
+        {
+          "name": "over_limit_step",
+          "mean_speed_after_settle": 0.0,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_left",
+          "mean_speed_after_settle": 0.991566551874761,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_right",
+          "mean_speed_after_settle": 0.991560093344074,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_corner_exit",
+          "mean_speed_after_settle": 1.27994949117713,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.00123859033919871
+        },
+        {
+          "name": "stairs_side_release",
+          "mean_speed_after_settle": 0.0197196833241512,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.0
+        },
+        {
+          "name": "stairs_side_reverse",
+          "mean_speed_after_settle": 1.17325100484342,
+          "sole_penetration_max_m": 0.0,
+          "support_drift_max_m": 0.000326603563735262
+        }
+      ]
+    }
+  },
+  "contracts": {
+    "controls": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/controls.json",
+      "evidence_sha256": "2248a84f8ec77ee7b49df643366daccd03b05fb4c6685d9c819a83ad63759f67",
+      "result": {
+        "failures": [],
+        "measured": {
+          "camera_obstruction_length_m": 0.566964566707611,
+          "idle_horizontal_displacement_m": 0.0,
+          "no_input_seconds": 22,
+          "turn_response_seconds": {
+            "180": 0.383333333333333,
+            "90": 0.183333333333333
+          }
+        }
+      }
+    },
+    "presentation": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/presentation.json",
+      "evidence_sha256": "8da9e0cb622291cc5b27304ca62814346e9eb2db021dc24968665904a34b3d7f",
+      "result": {
+        "display_modifier_evaluations": 0,
+        "failures": [],
+        "footsteps": 7,
+        "maximum_final_ik_snapshot_error_m": 3.8426509263445e-07,
+        "maximum_pose_error_m": 0.0,
+        "maximum_rotation_error_radians": 0.0,
+        "physics_frame_distance_m": 0.0233333110809326,
+        "physics_hz": 60,
+        "physics_modifier_evaluations": 152,
+        "physics_snapshot_captures": 152,
+        "physics_snapshot_isolation": true,
+        "render_fractions": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "reset_history_cleared": true
+      }
+    },
+    "extensibility": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/extensibility.json",
+      "evidence_sha256": "d6f8e760a60c22a77b74a898f479ea82bee783f6a251e52c85f8b61361f95bed",
+      "result": {
+        "extra_gait_speed": 4.20001029968262,
+        "failures": [],
+        "footfalls": 35,
+        "idle_teleport_resets": [
+          {
+            "ankle_displacement_m": 0.0042676106095314,
+            "metadata": "current",
+            "observed_ticks": 5,
+            "release_offset_m": 0.0,
+            "release_velocity_mps": 0.0,
+            "teleport_m": 24.0
+          },
+          {
+            "ankle_displacement_m": 0.0042676106095314,
+            "metadata": "legacy_1",
+            "observed_ticks": 5,
+            "release_offset_m": 0.0,
+            "release_velocity_mps": 0.0,
+            "teleport_m": 24.0
+          },
+          {
+            "ankle_displacement_m": 0.00426767021417618,
+            "metadata": "legacy_2",
+            "observed_ticks": 5,
+            "release_offset_m": 0.0,
+            "release_velocity_mps": 0.0,
+            "teleport_m": 24.0
+          },
+          {
+            "ankle_displacement_m": 0.00426770001649857,
+            "metadata": "legacy_3",
+            "observed_ticks": 5,
+            "release_offset_m": 0.0,
+            "release_velocity_mps": 0.0,
+            "teleport_m": 24.0
+          }
+        ],
+        "legacy_metadata": [
+          {
+            "continuous_offsets": false,
+            "deforming_materials": 0,
+            "footsteps": 5,
+            "schema": 1,
+            "speed_mps": 1.40001285076141
+          },
+          {
+            "continuous_offsets": false,
+            "deforming_materials": 0,
+            "footsteps": 5,
+            "schema": 2,
+            "speed_mps": 1.40001285076141
+          },
+          {
+            "continuous_offsets": true,
+            "deforming_materials": 0,
+            "footsteps": 5,
+            "schema": 3,
+            "speed_mps": 1.40001285076141
+          }
+        ],
+        "unlocked_footfalls": 5
+      }
+    },
+    "foot_inertia_contract": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/foot_inertia_contract.json",
+      "evidence_sha256": "e227c815b5f7e65ceb0e009ebf7338a36ac5eb8125c9589522abb9c37d5c1b99",
+      "result": {
+        "expected_clearance_speed_mps": 0.01,
+        "expected_initial_speed_mps": 1.0,
+        "expected_noncommuting_entry_angular_speed_radps": 0.0,
+        "failures": [],
+        "initial_clearance_speed_mps": 0.0166267156601063,
+        "initial_transition_speed_mps": 1.0073184967041,
+        "lock_release_entry_velocity_error_mps": 0.00412826845422387,
+        "maximum_rate_endpoint_error_m": 0.0,
+        "noncommuting_entry_angular_speed_radps": 0.0596974405198125,
+        "rate_endpoint_errors_m": {
+          "120": 0.0,
+          "30": 0.0,
+          "60": 0.0
+        },
+        "scope": "critical-damping composition, quaternion sign, C1 entry, rate and reset contracts",
+        "status": "pass"
+      }
+    },
+    "hull_envelope_validation": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/hull_envelope_validation.json",
+      "evidence_sha256": "9397cce36701d82d98ec26ad1c06363e43fc96cf94037b20cd2c05717cda207d",
+      "result": {
+        "complete_foot_vertices": [
+          1274,
+          1274
+        ],
+        "evaluated_foot_poses": 60,
+        "failures": [],
+        "input_sha256": {
+          "addons/walkers/assets/humanoid.glb": "b1a7a74046107271467042e1690d83887ac79215d1ecd5f5dc832f0b123d189f",
+          "addons/walkers/grounding.gd": "ce68b95fc3076a3f9729548c36594c23f7ff0bfae8df948b4b3f2fc23cca74df"
+        },
+        "maximum_directional_envelope_loss_m": 0.0,
+        "reduced_skin_markers": [
+          486,
+          483
+        ],
+        "scope": "70 directions over evaluated Walk/Jog poses; verifies rigid-group pruning. It is separate from the full mesh terrain penetration oracle.",
+        "support_directions_per_pose": 70,
+        "threshold_m": 0.0001
+      }
+    },
+    "articulation": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/articulation.json",
+      "evidence_sha256": "cad82cc2b2ba9fc02cd0a4b9aca6cab5d65b93238413f058c11e228d83444f2b",
+      "result": {
+        "contact_hysteresis": {
+          "onsets": [
+            "Left",
+            "Left"
+          ],
+          "weights": [
+            0,
+            0.8,
+            0.6,
+            0.8,
+            0.4,
+            0.8,
+            0,
+            0.8
+          ]
+        },
+        "explicit_contact_onsets": [
+          "Left",
+          "Left"
+        ],
+        "failures": [],
+        "physics_hz": 60,
+        "results": [
+          {
+            "footsteps": [
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right"
+            ],
+            "gait": "Walk",
+            "maximum_flat_pelvis_correction_m": 0.0,
+            "maximum_flat_support_knee_correction_degrees": 0.135020033286458,
+            "maximum_local_position_error_m": 2.45925605213415e-07,
+            "maximum_local_rotation_error_degrees": 0.0395646811852521,
+            "maximum_support_material_offset_m": 0.00049555191071704,
+            "maximum_support_weight_error": 2.97574740404372e-08,
+            "post_ik_frames": 180,
+            "steady_cycle_footsteps": [
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right"
+            ],
+            "toe_excursion_from_reference_degrees": {
+              "Left": 22.495006050289,
+              "Right": 35.8334195181238
+            },
+            "worst_support_knee": {
+              "ankle_correction_m": [
+                0.000528298318386078,
+                -2.98023223876953e-08,
+                -6.7003071308136e-05
+              ],
+              "final_flex_degrees": 6.36445393843521,
+              "phase": 0.764297653025243,
+              "side": "Right",
+              "source_flex_degrees": 6.49947397172167
+            }
+          },
+          {
+            "footsteps": [
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right"
+            ],
+            "gait": "Jog",
+            "maximum_flat_pelvis_correction_m": 0.0,
+            "maximum_flat_support_knee_correction_degrees": 0.234383064010865,
+            "maximum_local_position_error_m": 2.98046501256977e-07,
+            "maximum_local_rotation_error_degrees": 0.0395646811852521,
+            "maximum_support_material_offset_m": 0.000400490709580481,
+            "maximum_support_weight_error": 2.9428304015866e-08,
+            "post_ik_frames": 180,
+            "steady_cycle_footsteps": [
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right",
+              "Left",
+              "Right"
+            ],
+            "toe_excursion_from_reference_degrees": {
+              "Left": 38.3471135477961,
+              "Right": 38.3690282097481
+            },
+            "worst_support_knee": {
+              "ankle_correction_m": [
+                -8.76188278198242e-06,
+                7.15255737304688e-07,
+                0.000796854496002197
+              ],
+              "final_flex_degrees": 24.6522888562389,
+              "phase": 0.388282918914904,
+              "side": "Left",
+              "source_flex_degrees": 24.4179057922281
+            }
+          }
+        ]
+      }
+    },
+    "collision_layers": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/collision_layers.json",
+      "evidence_sha256": "6a4e2084250c466cc37304dc49a823db06b68a8839ce6c510bde0d96f87f59e2",
+      "result": {
+        "cases": [
+          {
+            "floor_layer": 2,
+            "footsteps": 7,
+            "grounded_frames": 178,
+            "motor_mask": 18,
+            "ray_hit_correct_floor": true,
+            "speed_mps": 1.39999854564667
+          },
+          {
+            "floor_layer": 8,
+            "footsteps": 8,
+            "grounded_frames": 180,
+            "motor_mask": 24,
+            "ray_hit_correct_floor": true,
+            "speed_mps": 1.39999854564667
+          },
+          {
+            "floor_layer": 128,
+            "footsteps": 8,
+            "grounded_frames": 180,
+            "motor_mask": 144,
+            "ray_hit_correct_floor": true,
+            "speed_mps": 1.39999854564667
+          }
+        ],
+        "failures": [],
+        "status": "pass"
+      }
+    },
+    "stride_warp_math": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/stride_warp_math.json",
+      "evidence_sha256": "32498666a211dcbbbcf640ac970c58799f8f031dbe2f8ff275bd3b7bed1d3153",
+      "result": {
+        "failures": [],
+        "maximum_band_join_second_difference": 3.46944695195361e-06,
+        "minimum_positive_height_step_m": 8.48528137423754e-05,
+        "samples": 15015,
+        "scope": "height monotonicity, contact preservation and C2 joins; not motion quality",
+        "status": "pass"
+      }
+    },
+    "stride_on": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/stride_on_r60.json",
+      "evidence_sha256": "bd08504bd864a1aac61a82b9964473548c39f3129ae05c62c9c5335fceb7f12e",
+      "tested_grounding_sha256": "ce68b95fc3076a3f9729548c36594c23f7ff0bfae8df948b4b3f2fc23cca74df",
+      "cases": [
+        {
+          "name": "slow_040",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 4.9670593332829e-10,
+            "mean_phase_rate_hz": 0.650000000000002,
+            "mean_spatial_scale": 0.439559987613136,
+            "sample_count": 360
+          }
+        },
+        {
+          "name": "slow_070",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 9.93411760838447e-10,
+            "mean_phase_rate_hz": 0.649999855543726,
+            "mean_spatial_scale": 0.769234824312645,
+            "sample_count": 240
+          }
+        },
+        {
+          "name": "slow_100",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 9.93411620325846e-10,
+            "mean_phase_rate_hz": 0.714285121787159,
+            "mean_spatial_scale": 1.0,
+            "sample_count": 180
+          }
+        },
+        {
+          "name": "walk",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 1.98682257798732e-09,
+            "mean_phase_rate_hz": 0.99999928683514,
+            "mean_spatial_scale": 1.00000000000001,
+            "sample_count": 120
+          }
+        },
+        {
+          "name": "jog",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 3.97364474657991e-09,
+            "mean_phase_rate_hz": 1.36363611212848,
+            "mean_spatial_scale": 0.999999999999997,
+            "sample_count": 90
+          }
+        }
+      ]
+    },
+    "stride_off": {
+      "evidence_path": ".cache/authoring_candidates/coupled_push_timing_v7/runtime_project/reports/stride_off_r60.json",
+      "evidence_sha256": "5f4f6c1e3bf597907ae74af001ef3036e5a4f983293df742642bbef35c0e796c",
+      "tested_grounding_sha256": "ce68b95fc3076a3f9729548c36594c23f7ff0bfae8df948b4b3f2fc23cca74df",
+      "cases": [
+        {
+          "name": "slow_040",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 4.96706698341343e-10,
+            "mean_phase_rate_hz": 0.285713991948537,
+            "mean_spatial_scale": 1.0,
+            "sample_count": 360
+          }
+        },
+        {
+          "name": "slow_070",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 9.93411887473261e-10,
+            "mean_phase_rate_hz": 0.500002524682456,
+            "mean_spatial_scale": 1.0,
+            "sample_count": 240
+          }
+        },
+        {
+          "name": "slow_100",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 9.93411620325846e-10,
+            "mean_phase_rate_hz": 0.714285121787161,
+            "mean_spatial_scale": 1.0,
+            "sample_count": 180
+          }
+        },
+        {
+          "name": "walk",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 1.98682257798732e-09,
+            "mean_phase_rate_hz": 0.99999928683515,
+            "mean_spatial_scale": 1.0,
+            "sample_count": 120
+          }
+        },
+        {
+          "name": "jog",
+          "measurement": {
+            "maximum_phase_vs_actor_distance_error_m": 3.97364474657991e-09,
+            "mean_phase_rate_hz": 1.36363611212847,
+            "mean_spatial_scale": 1.0,
+            "sample_count": 90
+          }
+        }
+      ]
+    }
+  },
+  "independent_review": {
+    "status": "pass_reviewed_runtime_unit_after_reset_fix",
+    "scope": "runtime authored-skin clearance, near-ground height mapping and planar lock release; independent Godot4.7.2 checks on an immutable v7 candidate copy. Not authoring motion, dynamics or final release acceptance.",
+    "tested_sources_sha256": {
+      "addons/walkers/grounding.gd": "79dc98b791b5e555cb3d53a0c5f6861d8d8d14ae7c5d26022a3547aa2e25464e",
+      "addons/walkers/foot_release.gd": "5d4165ed81989c3062f699113748b603d54653b45f6513575d0a692176cc6db7",
+      "addons/walkers/stride_warp.gd": "997c230b8c4c5aeba7c2af7d947619e7e1cab6049615f667922bafcbd2773eef",
+      "addons/walkers/motor.gd": "51dc8e953399bec8b4bbd920907aeaaaf0bb5a6c59def37e3715243941bf9d7a",
+      "addons/walkers/locomotion_config.gd": "18483f2d7193c965fa16af1c5aec40096a0a2d74efcd8757b90b4975052a4ac8"
+    },
+    "immutable_snapshot_unchanged": true,
+    "working_six_assets_unchanged": true,
+    "found_issue": {
+      "priority": "P2",
+      "description": "zero-delta reset enabled release history before recorder replaced its old world transform; legacy Idle releases differentiated a teleport",
+      "before_legacy_first_tick_ankle_jump_m": 1.20748853683472,
+      "before_release_offset_m": 13.8095703125,
+      "fix": "zero-delta evaluation does not enable release history; first positive tick establishes a new-world history",
+      "after_current_and_legacy_schemas": [
+        {
+          "schema": 0,
+          "maximum_ankle_displacement_m": 0.00490032183006406,
+          "maximum_release_offset_m": 0.0,
+          "maximum_release_speed_mps": 0.0
+        },
+        {
+          "schema": 1,
+          "maximum_ankle_displacement_m": 0.00490032183006406,
+          "maximum_release_offset_m": 0.0,
+          "maximum_release_speed_mps": 0.0
+        },
+        {
+          "schema": 2,
+          "maximum_ankle_displacement_m": 0.00490032183006406,
+          "maximum_release_offset_m": 0.0,
+          "maximum_release_speed_mps": 0.0
+        },
+        {
+          "schema": 3,
+          "maximum_ankle_displacement_m": 0.00490032183006406,
+          "maximum_release_offset_m": 0.0,
+          "maximum_release_speed_mps": 0.0
+        }
+      ]
+    },
+    "material_transition_oracle": {
+      "vertices": 2548,
+      "physics_hz": 60,
+      "render_fixed_fps": 120,
+      "status": "pass",
+      "cases": [
+        {
+          "name": "walk_jog_stop",
+          "geometric_material_slip_max_m": 0.000749827246181667,
+          "geometric_material_observations": 150,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "low_speed_unpin_prediction_error_m": 0.0
+        },
+        {
+          "name": "interrupt_start",
+          "geometric_material_slip_max_m": 0.00142288464121521,
+          "geometric_material_observations": 277,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "low_speed_unpin_prediction_error_m": 0.0
+        },
+        {
+          "name": "search_entries",
+          "geometric_material_slip_max_m": 0.00279665016569197,
+          "geometric_material_observations": 2031,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_samples": 0,
+          "low_speed_unpin_prediction_error_m": 0.0
+        },
+        {
+          "name": "slow_stop_resume",
+          "geometric_material_slip_max_m": 0.00268912338651717,
+          "geometric_material_observations": 2108,
+          "independent_skin_penetration_max_m": 0.0,
+          "low_speed_unpin_samples": 5,
+          "low_speed_unpin_prediction_error_m": 0.00731445755809546
+        }
+      ]
+    },
+    "math_contracts": {
+      "foot_inertia_and_release": "pass",
+      "swing_height": "pass"
+    },
+    "open_findings": []
+  },
+  "visual_evidence": {
+    "manifest": ".cache/modern_locomotion/release_media/manifest.json",
+    "scope": "same current runtime, v4 source versus v7 source; actual 60fps whole-body side capture; all encoded frames decoded, no claim of human real-time viewing"
+  },
+  "limitations": [
+    "Source animations still fail independent support/dynamics tests; no production asset adoption and no final ZIP update.",
+    "Search selects filtered start/stop entries, not dense global motion matching. Inertial transitions and lock release apply to feet; body uses crossfades.",
+    "Steering-specific stride reduction is not integrated into the distance clock. Flat transition slip bounds are not extended to every terrain/turn transient.",
+    "Physics is 60Hz; display rates 30/60/120 were compared. Numerical tests and decoded media do not establish natural motion."
+  ]
+}

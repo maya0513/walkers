@@ -1,0 +1,61 @@
+{
+  "status": "reviewed_experiments_not_accepted",
+  "date": "2026-10-28",
+  "reviewer": "joint_candidate_review",
+  "review_mode": "batched after implemented and tested work units",
+  "reviewed_scope": [
+    "C2 leg-coordinate swing math",
+    "fixed basis and exact per-span integration",
+    "temporal regression input integrity",
+    "candidate generation state and unchanged clip/rig protection"
+  ],
+  "resolved_findings": [
+    "variable knot topology caused discontinuous root feedback",
+    "uniform sampling misintegrated clustered-knot jerk objective",
+    "failed builds could retain old generation state",
+    "empty/NaN temporal input could pass",
+    "quadrature direct dependency omitted from build/cache hashes"
+  ],
+  "current_source_sha256": {
+    "tools/joint_swing.py": "9ec0fd9d2092c1c798455abfd76042ddc5e284cfd5a9155c0f4b9147e5c45a64",
+    "tools/motion_authoring.py": "c169f68e78618bf913f066cff571adae4445f04c135ab2f9f7adf62a60ce3524",
+    "tools/periodic_support.py": "ce04eb373ad14a94ef50d9e014623c24b20c02f02a43ad8f0620cd43cfb5457b",
+    "tools/build_character.py": "b77a658a4814461b8e1e2849626a01e88d5e9b41ecbe4b70393490de721108a7",
+    "tools/analyze_swing_timing.py": "a3bdc9f6341c0c78a8caeab6f3d449e170093a91926eeadb0e0402464feb4ac6",
+    "tools/validate_joint_swing.py": "8741e90a7a9635d02bb60d9e808d14e224a7bdae54915a110ec763a5d32ac17e",
+    "tools/validate_swing_timing_guard.py": "b6110697c2e601e8990d4c3fe61a6daca0bc62f2faf3129b3f8c3284f7755084",
+    "tools/compare_candidate_animations.py": "5b4997df7bf93bc9eebaa3c00694e7cb5d1be1c5ed58adc964008ced7fe97627",
+    "tools/swing_trajectory.py": "7f8f915acdc2c64aa3cc59ed6ce24b115558e753aa6c422c87d30bb05ab3e291",
+    "tools/run_checks.py": "89c8a5d72d9c9f5919a30aa237bceef517d40072160b51eee5e1e1e04068b0c9"
+  },
+  "evidence": {
+    "joint_math_contract": "reports/joint_swing_contract.json",
+    "temporal_input_contract": "reports/swing_timing_guard_contract.json",
+    "temporal_actual_pose_failures": "reports/swing_timing_comparison.json",
+    "candidate_scope": ".cache/authoring_candidates/contact_cartesian_checked/reports/scope_regression.json",
+    "unchanged_final_regeneration": ".cache/authoring_candidates/contact_cartesian_checked/reports/unchanged_regeneration.json",
+    "failed_generation_guard": "reports/candidate_build_failure_regression.json"
+  },
+  "working_six_files_unchanged": true,
+  "working_sha256": {
+    "source/character.blend": "95a2d2d8ab19888fe96896c7625ec6458b3c3fa7cbce697cb5c28ea695610fa8",
+    "source/locomotion_solution.json": "f102bb9c66945019fba44cca3252e8c55e9b0c9acab73ec8d00d8757dbaad3d4",
+    "source/motion_samples.json": "7524ac22e6afa4c6f2a36ae43720faba4fcc63445e6724079e0105e8c50ec9ee",
+    "addons/walkers/assets/humanoid.glb": "b7763fa125b2a11b5e571ccf796ccd74c6106344cdce60290935d34150e08807",
+    "addons/walkers/assets/motions.json": "2c4a7fe523c0b0d8b1fc44c9634b3f659b6e43bf434ddbcdf5a71060ff9be146",
+    "addons/walkers/assets/sole_samples.json": "a164e1317805d0aa6274f663d20adbcb12fb6d8f5e3abc32e142881b4ee10a65"
+  },
+  "motion_quality": "not achieved; every experimental candidate rejected",
+  "unresolved_quality": [
+    "landing leg shortening creates extreme knee speed",
+    "joint candidate had secondary terminal-swing knee flexion and poor dynamics",
+    "contact-rate hard constraints currently infeasible with authored contact geometry",
+    "torso/arms coordination remains unfinished"
+  ],
+  "not_verified_this_unit": [
+    "human real-time viewing",
+    "Godot final-pose acceptance of a new motion",
+    "30/60/120fps terrain regressions for adopted new motion",
+    "updated final media and ZIPs"
+  ]
+}

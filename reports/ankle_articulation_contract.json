@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "scope": "synthetic rest-calibrated sagittal ankle proxy; no gait acceptance",
+  "test_angles_degrees": [
+    -25.0,
+    0.0,
+    12.0,
+    40.0
+  ],
+  "measured_degrees": [
+    -25.0,
+    -0.0,
+    12.000000000000002,
+    39.99999999999999
+  ],
+  "global_motion_invariance": true,
+  "equal_foot_shank_rotation_is_zero": true,
+  "invalid_inputs_rejected": 3
+}
