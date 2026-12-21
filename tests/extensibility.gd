@@ -45,6 +45,12 @@ func _run() -> void:
 		await physics_frame
 	var speed := Vector2(actor.actual_velocity.x,actor.actual_velocity.z).length()
 	var failures: Array[String] = []
+	for point: Dictionary in actor.animator.gaits:
+		if point.animation in [&"Walk", &"Jog"]:
+			var authored: Dictionary = metadata.clips[String(point.animation)]
+			var expected := float(authored.nominal_speed) * float(authored.duration)
+			if absf(float(point.stride) - expected) > .00001:
+				failures.append(String(point.animation) + ": default distance phase ignores authored duration")
 	if absf(speed-4.2) > .1:
 		failures.append("extra gait speed")
 	if footfalls[0] < 2:
@@ -63,12 +69,16 @@ func _run() -> void:
 	actor.set_move_intent(Vector3.FORWARD,-1)
 	if actor.requested_speed != 0:
 		failures.append("negative speed")
+	var reset_results: Array[Dictionary] = []
+	reset_results.append(await _check_idle_reset(actor,failures,"current"))
 	var legacy_results: Array[Dictionary] = []
 	for schema in [1, 2, 3]:
 		var legacy := metadata.duplicate(true)
 		legacy.schema_version = schema
 		legacy.erase("support_material_space")
 		for clip: String in legacy.clips:
+			legacy.clips[clip].erase("contact_states")
+			legacy.clips[clip].erase("loads")
 			legacy.clips[clip].erase("support_materials")
 			if schema < 3:
 				legacy.clips[clip].erase("support_offsets")
@@ -87,8 +97,9 @@ func _run() -> void:
 			failures.append("legacy schema %d metadata compatibility" % schema)
 		legacy_results.append({"schema":schema, "speed_mps":legacy_speed, "footsteps":legacy_events,
 			"continuous_offsets":actor.animator.support_offsets.size() == 2, "deforming_materials":actor.animator.support_materials.size()})
+		reset_results.append(await _check_idle_reset(actor,failures,"legacy_%d" % schema))
 	var report := {"extra_gait_speed":speed,"footfalls":footfalls[0],"unlocked_footfalls":unlocked_footfalls,
-		"legacy_metadata":legacy_results,"failures":failures}
+		"legacy_metadata":legacy_results,"idle_teleport_resets":reset_results,"failures":failures}
 	file = FileAccess.open("res://reports/extensibility.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"\t"))
 	file.close()
@@ -96,4 +107,32 @@ func _run() -> void:
 	scene.queue_free()
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
+
+func _check_idle_reset(actor: HumanoidMotor, failures: Array[String], label: String) -> Dictionary:
+	actor.reset_at(Vector3(-12,.005,8))
+	for i in range(30):
+		actor.set_move_intent(Vector3.ZERO,0.)
+		await physics_frame
+		await process_frame
+	actor.reset_at(Vector3(12,.005,8))
+	var initial: Array[Vector3] = []
+	for side in ["Left","Right"]:
+		initial.append(actor.pose_recorder.final_world_transform*actor.pose_recorder.final_pose[actor.skeleton.find_bone(side+"Foot")].origin)
+	var displacement := 0.0
+	var release_offset := 0.0
+	var release_velocity := 0.0
+	for i in range(5):
+		actor.set_move_intent(Vector3.ZERO,0.)
+		await physics_frame
+		await process_frame
+		for foot in range(2):
+			var bone := actor.skeleton.find_bone("LeftFoot" if foot == 0 else "RightFoot")
+			var position: Vector3 = actor.pose_recorder.final_world_transform*actor.pose_recorder.final_pose[bone].origin
+			displacement = maxf(displacement,initial[foot].distance_to(position))
+			release_offset = maxf(release_offset,actor.grounding._foot_releases[foot].offset.length())
+			release_velocity = maxf(release_velocity,actor.grounding._foot_releases[foot].velocity.length())
+	if displacement > .01 or release_offset > .02 or release_velocity > .2:
+		failures.append(label+": reset retained pre-teleport foot velocity")
+	return {"metadata":label,"teleport_m":24.0,"observed_ticks":5,"ankle_displacement_m":displacement,
+		"release_offset_m":release_offset,"release_velocity_mps":release_velocity}
 
