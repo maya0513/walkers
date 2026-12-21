@@ -1,5 +1,7 @@
 # 素材・ツール・ライセンス
 
+captured-motion実装（旧Walkers 2）の来歴の正本です。全体の索引は[リポジトリのTHIRD_PARTY.md](../../THIRD_PARTY.md)、実装一覧は[README.ja.md](../../README.ja.md)を参照してください。対象バージョンはGodot 4.8 / Blender 5.3.1です。
+
 コードは[MIT](LICENSE)、モデルの形状・ウェイトはCC0、100STYLE由来の15動作はCC BY 4.0です。CC0のモデルへCC BYの動作を収録しているため、完成GLBを利用する場合もモーションの作者・配布元・ライセンス・加工表示を残してください。[そのまま使えるクレジット](addons/walkers2/assets/CREDITS.md)とライセンス全文を同梱しています。
 
 | 素材 / ツール | 作者・公式配布元 | 固定版 | 今回の使用・加工 | ライセンス |
