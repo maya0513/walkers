@@ -22,7 +22,7 @@
 - [完成アセット台帳](addons/walkers2/assets/asset_manifest.json)：上記情報、人体設定、完成GLB・接地JSONのハッシュ。
 - 配布ディレクトリの `SHA256SUMS.txt`：ZIP・GLB・Blenderなどの照合用。作業プロジェクトでは `dist/SHA256SUMS.txt` に生成します。
 
-原本のBVH、Quaterniusの使用ファイルと配布時の説明・ライセンス、MPFBのライセンスを `source/third_party/` に保存しています。MPFBアドオン本体は固定URLから制作キャッシュへ取得します。[再生成手順](docs/rebuild.md)を参照してください。データ取得方法と版・ハッシュの記録、資料・ギャラリーの配置は `maya0513/walkers` を参考にしています。独自歩容生成コードは取り込んでいません。
+原本のBVH、Quaterniusの使用ファイルと配布時の説明・ライセンス、MPFBのライセンスを `source/third_party/` に保存しています。MPFBアドオン本体は固定URLから制作キャッシュへ取得します。[再生成手順](docs/rebuild.md)を参照してください。データ取得方法と版・ハッシュの記録、資料・ギャラリーの配置は同リポジトリの `implementations/procedural/`（旧 `maya0513/walkers`）を参考にしています。独自歩容生成コードは取り込んでいません。
 
 ## ゲームのクレジット例
 

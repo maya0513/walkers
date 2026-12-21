@@ -6,9 +6,9 @@
 
 ## 確認した版と範囲
 
-- 参照：ワークスペースの`walkers2`。完成GLBのSHA-256は`fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d`。同梱アセット台帳と一致。
+- 参照：`implementations/captured-motion/`（旧ワークスペースの`walkers2`）。完成GLBのSHA-256は`fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d`。同梱アセット台帳と一致。
 - こちら：比較開始時の作業中GLB、SHA-256は`b7763fa125b2a11b5e571ccf796ccd74c6106344cdce60290935d34150e08807`。
-- 両GLBをBlender 5.2.2へ独立に読み込み、実際の骨姿勢を元の60Hzで評価。[再計測用スクリプト](../tools/compare_locomotion_projects.py)、[数値と定義](walkers2_comparison.json)。
+- 両GLBをBlender 5.2.2へ独立に読み込み、実際の骨姿勢を元の60Hzで評価。[再計測用スクリプト](compare_locomotion_projects.py)、[数値と定義](walkers2_comparison.json)。
 - walkers2の側面17姿勢、素材台帳、生成・対称化・床補正、制御、接地、カメラ、検証・配布コードと記録を確認。画像での観察と、連続再生を人が鑑賞したことは区別する。今回、人による実時間の鑑賞を実施したとは記録しない。
 - 実行用部分をこちらの無視対象キャッシュへコピーし、参照元を変更せず、Godot 4.7.2で既存`smoke.gd`の実InputMapによる前進・解除を実行。Idle→StartWalkL→Move→Idleへ戻ることを確認。[実行記録と範囲](walkers2_runtime_comparison.json)。全地形や実描画の品質を再合格にしたものではない。
 - GitHubコネクターは`maya0513/walkers2`へ404を返したため、リモートHEADの一致は未確認。比較対象は上記ハッシュのローカル版。
@@ -59,8 +59,8 @@
 ## 今回実装した退行防止
 
 1. `build_character.py`の出力先を候補ディレクトリへ分離。既定では`.cache/authoring_candidates/current/`へ生成し、作業中のGLB・Blenderデータを上書きしない。出力先にリポジトリ直下を指定した場合も拒否する。
-2. 完全な候補生成を実行し、作業中の6ファイルのハッシュが一つも変わらないことを検証。[記録](candidate_staging_validation.json)。
-3. 全15クリップの実際のGLBトラックと接地メタデータを比較するツールを追加。変更対象に指定していないクリップの変化を不合格にする。Quaternionの符号だけの差は同じ姿勢として扱う。ノード階層・レスト変換・スキンの基準行列も別に比較し、アニメーションのキーを変えずモデル全体の縮尺だけ変えた場合も検出する。[比較結果](candidate_animation_comparison.json)。
+2. 完全な候補生成を実行し、作業中の6ファイルのハッシュが一つも変わらないことを検証。[記録](../implementations/procedural/reports/candidate_staging_validation.json)。
+3. 全15クリップの実際のGLBトラックと接地メタデータを比較するツールを追加。変更対象に指定していないクリップの変化を不合格にする。Quaternionの符号だけの差は同じ姿勢として扱う。ノード階層・レスト変換・スキンの基準行列も別に比較し、アニメーションのキーを変えずモデル全体の縮尺だけ変えた場合も検出する。[比較結果](../implementations/procedural/reports/candidate_animation_comparison.json)。
 4. 接触判定の検査レビューで見つかった、接触フラグの張り付きとNaNのすり抜けを修正。荷重と接触状態の両方を実メッシュの接地と照合し、非有限値は失敗させる。ゼロ荷重の接触と本当の空中を分ける回帰テストも追加した。
 
 上記の工程検査が通っても、モーションの自然さや全シナリオが合格したことにはしません。候補の画像・実時間の動作・実行時の最終姿勢を確認し、作業単位の最後にまとめて独立レビューを行ってから反映します。
@@ -68,6 +68,8 @@
 作業末尾の独立レビューで、出力先のシンボリックリンク経由の上書きと、最上位ノードの縮尺変更の検出漏れが見つかりました。候補内の各出力先が解決後も候補内に収まる検査と、上記の全体リグ比較を追加しました。いずれも、動作を良く見せるための閾値変更ではなく、変更範囲を守るための修正です。
 
 ## 参照したwalkers2のファイル
+
+以下は当時の `walkers2`（現 `implementations/captured-motion/`）配下のパスです。
 
 `README.ja.md`、`THIRD_PARTY.md`、`docs/rebuild.md`、`docs/validation.md`、`reports/SOURCE_COMPARISON.md`、`reports/VISUAL_REVIEW.md`、`reports/CAMERA_STABILITY.md`、`reports/BUG_FIXES.md`、`addons/walkers2/character.gd`、`addons/walkers2/foot_targets.gd`、`demo/orbit_camera.gd`、`tests/pose_limits.json`、`tools/check.py`、`tools/package.py`、完成GLB・motion_data・アセット台帳、Walk/Jogの側面パノラマ。
 

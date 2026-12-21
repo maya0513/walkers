@@ -16,6 +16,8 @@ import bpy
 from mathutils import Matrix,Vector
 
 ROOT=Path(__file__).resolve().parents[1]
+PROCEDURAL=ROOT/'implementations/procedural'
+CAPTURED=ROOT/'implementations/captured-motion'
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -93,8 +95,8 @@ def inspect(root,reference):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--reference-root',type=Path,required=True)
-    p.add_argument('--output',type=Path,default=ROOT/'reports/walkers2_comparison.json')
+    p.add_argument('--reference-root',type=Path,default=CAPTURED)
+    p.add_argument('--output',type=Path,default=ROOT/'comparison/walkers2_comparison.json')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
     report={'status':'measured_comparison_not_acceptance','blender':bpy.app.version_string,
         'method':'independently import final GLBs; sample actual FK at native 60Hz; world Z up; Root horizontal translation removed only for in-place smoothness; terminal duplicate excluded',
@@ -102,7 +104,7 @@ def main():
                   'No root/ground-force model or foot-contact labels are used to declare naturalness. No reference poses or animation tracks are exported.',
                   'Local reference snapshot matches its own asset manifest; GitHub connector returned 404, so remote HEAD is unverified.'],
         'reference_attribution':'100STYLE — Ian Mason, Sebastian Starke, Taku Komura; CC BY 4.0; processed for Walkers2. Reference motions are comparison-only; Walkers CC0 assets are not replaced.'}
-    report['walkers']=inspect(ROOT,False)
+    report['walkers']=inspect(PROCEDURAL,False)
     report['walkers2']=inspect(args.reference_root,True)
     manifest=json.loads((args.reference_root/'addons/walkers2/assets/asset_manifest.json').read_text())
     if manifest['glb_sha256']!=report['walkers2']['glb_sha256']:raise RuntimeError('Reference GLB differs from reference manifest')

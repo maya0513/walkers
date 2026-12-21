@@ -48,4 +48,4 @@ GLBにはメッシュ・53ボーン・15動作とRoot Motionを収録してい�
 
 [再生成手順](docs/rebuild.md)、[素材とライセンス](THIRD_PARTY.md)を同梱しています。実行コードはMIT、モデルはCC0、100STYLE由来の動作はCC BY 4.0です。[必要なクレジット](addons/walkers2/assets/CREDITS.md)をゲーム等へ含めてください。
 
-`maya0513/walkers`の目指す操作体験・資料とギャラリーの構成・取得記録を参考にしました。同リポジトリの歩容生成・支持ソルバーは流用していません。
+同リポジトリの `implementations/procedural/`（旧 `maya0513/walkers`）の目指す操作体験・資料とギャラリーの構成・取得記録を参考にしました。その歩容生成・支持ソルバーは流用していません。
