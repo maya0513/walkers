@@ -4,7 +4,7 @@
 
 標準的な成人男性の実人体型マネキンで、歩行、ジョギング、発進・停止、踏み替え旋回を検証・再利用するGodotプロジェクトです。立位は肩や全身を揺らさない静止姿勢です。接地補正と、Blenderで編集できる15種類のモーションを収録しています。
 
-歩行・ジョギングの再構築は検証中です。[walkers2との比較と変更工程](../../comparison/WALKERS2_COMPARISON.ja.md)を記録しています。新しく生成する動作は候補フォルダへ保存し、検証前に組み込み済みアセットを置き換えません。
+2026-12-22に、barrier制約付きcoupled解法とsupport_events_42プロファイルで生成した候補（round3-ac）を新しい作業ベースとして採用しました。品質判定はまだ全部は通っていません（gait_support失敗4件、validate_blender失敗13件、pose_search遷移の接触滑り未解決。contact_mechanicsは通過）。[検証結果](reports/VALIDATION.md)と[walkers2との比較と変更工程](../../comparison/WALKERS2_COMPARISON.ja.md)を参照してください。新しく生成する動作は候補フォルダへ保存し、検証前に組み込み済みアセットを置き換えません。生成入力は`source/authoring/`に保管しています。
 
 姿勢検索、歩幅と歩調の補正、足先の慣性補間、接地IKの連携を改修しています。[実行時処理と検証範囲](docs/runtime_animation.ja.md)を参照してください。元モーションの荷重と全身運動の品質判定は継続中です。
 

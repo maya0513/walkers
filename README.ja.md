@@ -10,7 +10,7 @@ Godot 4 / Blender で再利用できる人型ロコモーションを、複数�
 
 | 実装 | 旧名 | 方式 | 状態 |
 |---|---|---|---|
-| [`implementations/procedural/`](implementations/procedural/README.ja.md) | `walkers` | 歩容の自前生成。姿勢検索、歩幅・歩調の補正、足先の慣性補間、接地IKの連携。モーションはBlenderで編集可能 | 歩行・ジョギングの再構築は検証中。モーション品質の検査はまだ全部は通っていない |
+| [`implementations/procedural/`](implementations/procedural/README.ja.md) | `walkers` | 歩容の自前生成。姿勢検索、歩幅・歩調の補正、足先の慣性補間、接地IKの連携。モーションはBlenderで編集可能 | 2026-12-22にround3-ac候補を作業ベースとして採用。gait失敗4件・blender失敗13件・遷移滑りが残り、品質検査はまだ全部は通っていない |
 | [`implementations/captured-motion/`](implementations/captured-motion/README.ja.md) | `walkers2` | 収録モーション（100STYLE）を灰色マネキンへリターゲットし、Godot標準のAnimationTree＋Root Motion＋TwoBoneIK3Dで動かす | アドオンとして配布できる完成度。一括検査は全件通過 |
 
 各実装は自己完結したGodotプロジェクトです。Godot **4.8** で各実装の

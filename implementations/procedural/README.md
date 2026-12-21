@@ -16,6 +16,7 @@ Godot 4 / Blender の再利用可能な人型ロコモーション。
 - Adult male mannequin; still upright idle; walking and jogging. The demo stays still until movement input. Orbit the camera with right drag; zoom with the wheel. Hold Shift to jog, press R to reset, and F1 for help.
 - Pose sheets show one full two-step cycle in a single horizontal row; GIFs are separated by camera view.
 - Code: MIT. Character and motion assets: CC0. See [`THIRD_PARTY.md`](THIRD_PARTY.md).
+- Status (2026-12-22): the round3-ac candidate (barrier-constrained coupled solving, support_events_42 profile) is adopted as the work base. Quality gates are not all passing yet: gait_support 4 failures, validate_blender 13 failures, pose_search transition slip open; contact_mechanics passes. See [`reports/VALIDATION.md`](reports/VALIDATION.md).
 
 ## Reference sources
 

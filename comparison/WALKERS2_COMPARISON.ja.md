@@ -74,3 +74,8 @@
 `README.ja.md`、`THIRD_PARTY.md`、`docs/rebuild.md`、`docs/validation.md`、`reports/SOURCE_COMPARISON.md`、`reports/VISUAL_REVIEW.md`、`reports/CAMERA_STABILITY.md`、`reports/BUG_FIXES.md`、`addons/walkers2/character.gd`、`addons/walkers2/foot_targets.gd`、`demo/orbit_camera.gd`、`tests/pose_limits.json`、`tools/check.py`、`tools/package.py`、完成GLB・motion_data・アセット台帳、Walk/Jogの側面パノラマ。
 
 収録動作の出典：The 100STYLE Dataset — Ian Mason, Sebastian Starke, Taku Komura。[公式](https://www.ianxmason.com/100style/) / [Zenodo](https://zenodo.org/records/8127870)、CC BY 4.0。ここではWalkers2で加工された版を比較対象として明記しています。ライセンス・切出し・補正の詳細は参照プロジェクトの`THIRD_PARTY.md`と台帳を参照してください。
+
+
+## 2026-12-22 追記：round3-ac候補の採用
+
+上記の比較開始時の作業中GLB（SHA-256 `b7763fa1...`）は、その後の反復で置き換わりました。2026-12-22に、barrier制約付きcoupled解法とsupport_events_42プロファイルで生成した候補round3-ac（GLB SHA-256 `2c3145fd...`）をprocedural実装の新しい作業ベースとして採用しています。gait_support失敗は27件から4件（Walk正常荷重範囲、Jog角運動量RMS）へ減り、contact_mechanicsは通過、validate_blenderは13件が残ります。品質合格とは扱いません。本文中の当時の計測条件・数値・「GitHubコネクターは404」という記述は、比較当時の記録としてそのまま残しています。
