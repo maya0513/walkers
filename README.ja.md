@@ -2,6 +2,10 @@
 
 標準的な成人男性の実人体型マネキンで、歩行、ジョギング、発進・停止、踏み替え旋回を検証・再利用するGodotプロジェクトです。立位は肩や全身を揺らさない静止姿勢です。接地補正と、Blenderで編集できる15種類のモーションを収録しています。
 
+歩行・ジョギングの再構築は検証中です。[walkers2との比較と変更工程](reports/WALKERS2_COMPARISON.ja.md)を記録しています。新しく生成する動作は候補フォルダへ保存し、検証前に組み込み済みアセットを置き換えません。
+
+姿勢検索、歩幅と歩調の補正、足先の慣性補間、接地IKの連携を改修しています。[実行時処理と検証範囲](docs/runtime_animation.ja.md)を参照してください。元モーションの荷重と全身運動の品質判定は継続中です。
+
 姿勢、足の運び、荷重、腕振りを人の動きとして説明した[「自然な歩行と、ゆったりしたジョギングを読む」](docs/gait_reference.ja.md)を付属しています。研究論文・運動指導資料15件と接地映像へのリンクを記載し、このモデルの数値設定とは区別しています。
 
 
@@ -49,7 +53,7 @@ Blenderの編集・再出力は **5.2.2 LTS**で検証しています。Godotの
 
 ## 別プロジェクトへの組み込み
 
-`addons/walkers`フォルダを、同じ `res://addons/walkers` の位置へコピーします。`character.tscn`をゲームの3Dシーンへ配置してください。オートロード、エディタープラグイン、デモ側の入力設定は不要です。地形は衝突レイヤー1、キャラクターはレイヤー2を使います。
+`addons/walkers`フォルダを、同じ `res://addons/walkers` の位置へコピーします。`character.tscn`をゲームの3Dシーンへ配置してください。オートロード、エディタープラグイン、デモ側の入力設定は不要です。初期設定は地形が衝突レイヤー1、キャラクターがレイヤー2です。組み込み先の地形に合わせてキャラクターの`collision_mask`を設定すると、接地・足部の障害物検出も同じ対象を使います。
 
 入力アダプターやAIから、毎フレームまたは移動意図を変えるタイミングで次を呼びます。
 
@@ -83,7 +87,7 @@ character.reset_at(Vector3(0, 0.02, 4), 0.0)
 
 `default_config.tres`を複製し、キャラクターの`config`へ割り当てます。シーンの準備時に複製されるため、複数キャラクターの実行中設定は共有されません。速度・加速度・減速・旋回速度・斜面・段差・足固定・骨盤補正量などを変更できます。構成や歩容の変更は起動前に行います。
 
-**ストライド長と最高速度は別の値です。** `walk_stride_length=1.47m`、`jog_stride_length=1.96m`は、同梱モーションの1周期の進行距離です。速度だけを変える場合、ストライド長を変更しません。実移動距離から再生速度を合わせます。
+**ストライド長と最高速度は別の値です。** `walk_stride_length=1.40m`、`jog_stride_length=2.053333m`は、同梱モーションの1周期の進行距離です。速度だけを変える場合、ストライド長を変更しません。実移動距離から再生速度を合わせます。
 
 ### 動作の構成
 
@@ -93,20 +97,22 @@ character.reset_at(Vector3(0, 0.02, 4), 0.0)
 
 骨盤の揺れや体幹・腕振りはベイク済みアニメーションに含まれます。平面移動と全身の旋回角はモーターが担当し、Root Motionの二重適用を防いでいます。
 
+全身重心・角運動量の検査には、[de Leva（1996）](https://pubmed.ncbi.nlm.nih.gov/8872282/)を参考にした男性の部分質量比を使います。胴体は一つの部分、頭・足などは関節位置から作る代理形状で、長軸に垂直な慣性を一つの係数で近似し、軸回りのねじり慣性は推定していません。床反力や足圧を実測した結果ではありません。モデルの範囲と検証方法は[モーション生成の技術メモ](docs/motion_generation.ja.md)へ記載しています。
+
 ## Blenderでの編集
 
-`source/character.blend`を開き、`Humanoid`を選択します。MPFBをインストールしなくても、メッシュ、ウェイト、骨、Action、IKを編集できます。
+`source/character.blend`を開き、`Humanoid`を選択します。MPFBをインストールしなくても、メッシュ、ウェイト、骨、Action、IKを編集できます。通常の再生・手編集・ベイク済みActionの書き出しには、以下の数値生成用パッケージは必要ありません。
 
 | Action | 内容 |
 |---|---|
 | `Idle` | 揺れを加えない直立、3.2秒の静止クリップ |
-| `Walk` | 歩行1周期、1.05秒、1.47m相当 |
-| `Jog` | ジョギング1周期、0.7秒、1.96m相当 |
+| `Walk` | 歩行1周期、1.00秒、1.40m相当、120歩/分、接地割合58% |
+| `Jog` | ジョギング1周期、44/60秒（約0.733秒）、約2.053m相当、約163.6歩/分、接地割合38% |
 | `StartWalkL/R`、`StartJogL/R` | 踏み出し脚別の発進 |
 | `StopWalkL/R`、`StopJogL/R` | 支持脚別の停止 |
 | `Turn90L/R`、`Turn180L/R` | 左右90度・180度の踏み替え旋回 |
 
-各Actionは0フレームから始まり、60fpsです。NLAトラックは書き出し用として収録し、通常編集ではミュートしています。Action Editorで対象Actionを選択し、再生範囲を0〜そのActionの終端へ合わせます（Walkは63、Jogは42、Idleは192）。変更前にActionを複製すると原本も残せます。ファイル内のText「START_HERE • Walkers」にも編集メモがあります。
+各Actionは0フレームから始まり、60fpsです。NLAトラックは書き出し用として収録し、通常編集ではミュートしています。Action Editorで対象Actionを選択し、再生範囲を0〜そのActionの終端へ合わせます（Walkは60、Jogは44、Idleは192）。終端は先頭と同じ姿勢の周期境界なので、重複のないループ再生はWalkが0〜59、Jogが0〜43です。変更前にActionを複製すると原本も残せます。ファイル内のText「START_HERE • Walkers」にも編集メモがあります。
 
 ### FK / 足IK
 
@@ -168,11 +174,55 @@ blender -b replacement.blend -noaudio --python tools/export_sole_samples.py -- \
 
 ## 再生成・検証
 
-必要なのはGodot、Blender、Python 3とPillowです。GIFの生成にFFmpegは使いません。60fps比較MP4の生成・検証にはFFmpegとffprobeも必要です。コマンドはプロジェクトのルートから実行します。
+Godot、Blender、Python 3とPillowを使います。GIFの生成にFFmpegは使いません。60fps比較MP4の生成・検証にはFFmpegとffprobeも必要です。コマンドはプロジェクトのルートから実行します。
+
+**原本から全身モーションを数値生成する場合**は、Blender 5.2.2同梱Pythonに対応するSciPy・Clarabelなどを、プロジェクト内の`.cache/authoring/`へ初回だけ導入します。Blender本体のPython環境は変更せず、同梱NumPyを使います。次は検証環境のLinuxの例です。`WALKERS_BLENDER_PYTHON`は使用するBlenderの同梱Python実行ファイルへ置き換えてください。
 
 ```sh
-# 同梱原本から再生成。既存の手編集 .blend は別名保存してください。
-blender -b --factory-startup -noaudio --python tools/build_character.py
+WALKERS_BLENDER_PYTHON=/opt/blender/5.2.2/5.2/python/bin/python3.13
+"$WALKERS_BLENDER_PYTHON" -m pip install --target .cache/authoring --no-deps \
+  -r tools/requirements-authoring.txt
+```
+
+この導入は生成ソルバーの実行用です。同梱`.blend`の通常再生・手編集、GLBのGodot実行には不要です。初回導入時だけ通信が必要で、導入済みパッケージと原本からの再生成はオフラインで行えます。`.cache/authoring/`と解のキャッシュはZIPへ含めません。
+
+独自モーションを作る`tools/periodic_support.py`・`tools/body_dynamics.py`と、実測データを独立集計する`tools/reference_gait.py`は別の処理です。生成側はCC BYの計測波形を読み込みません。参考データの統計を取り直すときだけ、次を実行します。原波形は`.cache/gait_reference/`へ保存し、Godot・Blenderの通常利用やモーション再生成には不要です。
+
+```sh
+python3 tools/reference_gait.py --fetch
+python3 tools/reference_gait.py --check
+```
+
+`--fetch`は公開元へ接続して必要な小ファイルを取得し、`--check`は取得済み原本から分布を再計算して`reports/gait_reference_metrics.json`と照合します。実測曲線のコピー・リターゲットや波形へのフィットは行いません。独立集計の出典・版・ライセンスは[素材とライセンス](THIRD_PARTY.md)に記載しています。
+
+```sh
+# 同梱原本から候補を生成。組み込み済みのGLB/.blendを上書きしません。
+WALKERS_CANDIDATE_DIR="$PWD/.cache/authoring_candidates/current"
+/opt/blender/5.2.2/blender -b --factory-startup -noaudio --python tools/build_character.py -- \
+  --output-root "$WALKERS_CANDIDATE_DIR"
+
+# 意図していないクリップの変化を検出（既定は全15動作を不変として比較）。
+# Walkを変更する作業なら、影響させる発進・停止も含めて --expect-changed へ指定します。
+python3 tools/compare_candidate_animations.py --candidate-root "$WALKERS_CANDIDATE_DIR"
+
+# 候補の支持・接地を評価。結果は候補側へ保存します。
+/opt/blender/5.2.2/blender -b "$WALKERS_CANDIDATE_DIR/source/character.blend" -noaudio \
+  --python-exit-code 1 --python tools/validate_gait_support.py -- \
+  --metadata "$WALKERS_CANDIDATE_DIR/addons/walkers/assets/motions.json" \
+  --output "$WALKERS_CANDIDATE_DIR/reports/gait_support.json"
+
+# 候補の画像。組み込み済みのギャラリーや画像キャッシュとは分けます。
+/opt/blender/5.2.2/blender -b "$WALKERS_CANDIDATE_DIR/source/character.blend" -noaudio \
+  --python tools/render_previews.py -- --probe --workbench --clips Walk,Jog --views side,front \
+  --metadata "$WALKERS_CANDIDATE_DIR/addons/walkers/assets/motions.json" \
+  --cache-root "$WALKERS_CANDIDATE_DIR/previews/.frames"
+```
+
+生成だけでは採用しません。対象外クリップの不変、支持・姿勢、画像と実時間の動作、実行時の接地補正後を確認し、作業単位の最後にまとめてレビューします。確認した候補を組み込み後にも一括検査し、成功記録と現在のアセット・コードのハッシュが一致する場合だけ配布できます。
+
+次は**組み込み済みアセット**の画像・検証・配布を更新するコマンドです。候補の確認コマンドとは区別してください。
+
+```sh
 
 # 同梱画像と同じWorkbench描画。個別PNGを一時生成します。
 # 材質と照明も評価する場合は --workbench の代わりに --eevee を指定します。
@@ -183,7 +233,7 @@ python3 tools/assemble_previews.py
 python3 tools/validate_assets.py
 
 # 一括検証：インポート、30/60/120fps、画像、ライセンス、結果の集約。
-python3 tools/run_checks.py
+WALKERS_BLENDER_BIN=/opt/blender/5.2.2/blender python3 tools/run_checks.py
 
 # Godotの画面から20秒分の実動作フレームを保存。
 godot --path . --resolution 960x600 --fixed-fps 25 -- --capture
@@ -208,7 +258,7 @@ python3 tools/render_motion_comparison.py \
 python3 tools/validate_motion_comparison.py
 ```
 
-素材原本を再取得する場合だけ`python3 tools/fetch_assets.py`を実行します。`source/third_party/manifest.json`に記録したコミットへ固定し、ファイル単位のSHA-256を保存します。通常の再生成と実行には通信しません。
+モデルと元アニメーションのCC0原本を再取得する場合だけ`python3 tools/fetch_assets.py`を実行します。`source/third_party/manifest.json`に記録したコミットへ固定し、ファイル単位のSHA-256を保存します。上記の数値生成用パッケージを導入済みなら、通常の再生成と実行には通信しません。
 
 ### 検証の読み方
 
@@ -218,11 +268,11 @@ python3 tools/validate_motion_comparison.py
 - ループ：GLBに格納された先頭・終端の位置差5mm以内、回転差1度以内。定数チャンネルの最適化は許容し、変化するチャンネルのサンプリング間隔を検証します。
 - 地形：壁、25度斜面の上下、15cm段差の上下、40cm段差の通行止め、階段両側面の擦り付け・離脱・入力解放・反転。接地補正用サンプルに加えて、GLBから独立に取得した足部メッシュ全検証頂点のスキニング結果も間引きフレームで検査します。
 - 接地支持点の検査では、前フレームの支持位置に対応する同じ皮膚点を骨ウェイトで前後の最終姿勢へ運び、その水平変位を全面接地区間で積算します。支持部位やアンカー位置の変化では計測をリセットしません。骨盤・膝・足首に補正限界を設けるため、斜面では平地と同じ足固定精度を保証する値ではありません。
-- 編集用モデル：Idleの全フレーム・全骨の姿勢不変を検査し、歩行・ジョギングの全フレームで体幹、上腕、足軌道幅、膝の向き、足首の動きを計測します。骨盤・頭の上下幅6cm以内、上下速度0.80m/s以内、隣接フレーム変位2cm以内、周期境界の速度差0.30m/s以内を演出上の上限とし、頭を同じ高さに完全固定しないことも検査します。
+- 編集用モデル：Idleの全フレーム・全骨の姿勢不変を検査し、歩行・ジョギングの全フレームで体幹、上腕、足軌道幅、膝の向き、足首の動きを計測します。頭・骨盤・全身重心の上下幅を区別し、支持脚の長さ・支持膝の曲がり・荷重と浮遊の時期を合わせて検査します。以前の頭部上下幅6cmという固定上限へ合わせるために骨盤を低く保つ処理は使いません。頭を空間に固定せず、周期境界と周期内部の位置・速度・加速度の連続性も確認します。
 - 接地の順序：Blenderの評価済みメッシュから足部全体と踵・前足部・つま先の固定領域を測り、2mmの接触許容で接触順序、踵上げ中の前足部支持、つま先関節と脚の回収を確認します。骨盤の三軸・背骨と胸郭の相対運動も検証します。力や足圧の計測ではありません。
 - 急旋回：階段側面から反転した後の左右の足の並びと、足固定状態に依存しない接地中の皮膚点のフレーム間変位を確認します。
 - 操作：通常起動で22秒間無入力の静止、Space無反応、移動中の右ドラッグ、ズームと俯仰角、フォーカス喪失、カメラ障害物回避、旋回中の入力変更を確認します。
-- 非周期モーションのGIFは、小さなreset表記を付けた320msの空白区間を挟んで反復します。周期GIFは一周期全体を等位相で直接描画し、32分割の静止画像を再利用しません。周期境界の姿勢は二重収録せず、最も近い25fpsの枚数へ丸めます（歩行1.05秒→26枚・1.04秒、ジョギング0.7秒→18枚・0.72秒）。位相間隔を均等に保ち、元周期と再生時間の比率をinventoryへ記録します。スローGIFは動作確認のため再生速度を下げています。
+- 非周期モーションのGIFは、小さなreset表記を付けた320msの空白区間を挟んで反復します。周期GIFは一周期全体を等位相で直接描画し、32分割の静止画像を再利用しません。周期境界の姿勢は二重収録せず、最も近い25fpsの枚数へ丸めます（歩行1.00秒→25枚・1.00秒、ジョギング44/60秒→18枚・0.72秒）。位相間隔を均等に保ち、元周期と再生時間の比率をinventoryへ記録します。スローGIFは動作確認のため再生速度を下げています。
 
 数値レポートとともに、正面・側面・斜めの姿勢、通常速度・スロー再生、発進直後の停止・反転・速度の切り替えを確認してください。
 

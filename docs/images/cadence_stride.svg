@@ -7,7 +7,7 @@
 <text x="36" y="36" font-size="23">同じ1.4m/sでも、テンポと一歩の長さで印象が変わる</text>
 <text x="36" y="65" font-size="15" fill="#666">速度 ＝ 一歩の長さ × 歩調 ÷ 60　　下の値は制作上の比較例です。</text>
 <text x="36" y="112" font-size="18">細かい足運びの例</text><text x="36" y="139" font-size="15">0.90秒 / 周期</text><text x="36" y="162" font-size="15">約133.3歩 / 分</text>
-<text x="36" y="231" font-size="18">今回の歩行</text><text x="36" y="258" font-size="15">1.05秒 / 周期</text><text x="36" y="281" font-size="15">約114.3歩 / 分</text>
+<text x="36" y="231" font-size="16">周期を長くした計算例</text><text x="36" y="258" font-size="15">1.05秒 / 周期</text><text x="36" y="281" font-size="15">約114.3歩 / 分</text>
 </g>
 <g stroke="#bbb" stroke-width="1"><path d="M235 160H1040M235 278H1040"/></g>
 <g><use href="#foot" x="245" y="160"/><use href="#foot" x="560" y="160"/><use href="#foot" x="875" y="160"/>
