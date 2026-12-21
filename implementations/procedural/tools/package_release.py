@@ -78,7 +78,7 @@ def main():
         output.write(reference, "Walkers/reports/gait_reference_metrics.json")
         output.writestr("Walkers/README.md", """# Walkers — 実行用Godotプロジェクト
 
-Godot 4.7.2でproject.godotを開き、初回インポート後にF5で実行します。
+Godot 4.8でproject.godotを開き、初回インポート後にF5で実行します。
 実行時にBlenderやネット接続は不要です。操作方法はREADME.ja.mdを参照してください。
 
 別プロジェクトではaddons/walkersを同じ場所へコピーし、character.tscnを配置します。

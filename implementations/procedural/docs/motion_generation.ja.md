@@ -80,7 +80,7 @@ SLSQPの再開時も、前の正規化尺度を引き継ぎます。改善して
 
 生成側では実足裏の接触高さを1mm以内に制限し、独立した2mm判定に対して余裕を持たせます。最適化の許容誤差や保存時の丸めで、2mmちょうどにある点が判定の外へ出る事態を避けるためです。支持期間を長く見せるために検証側の閾値を緩める方法は使いません。
 
-再書き出しでは、`motions.json`の`sole_envelope`に記録した包絡面設定を読みます。記録のない旧schema 3は、その版の設定として読み込みます。新版の設定を旧版へ一律に適用しません。`validate_contact_export.py --blend ... --metadata ... --blender /opt/blender/5.2.2/blender --output ...`は指定した保存済み原本を編集せずに再出力し、元の支持offsetとの差20µm以内を確認します。使用したBlenderの実バージョンとパスも記録します。
+再書き出しでは、`motions.json`の`sole_envelope`に記録した包絡面設定を読みます。記録のない旧schema 3は、その版の設定として読み込みます。新版の設定を旧版へ一律に適用しません。`validate_contact_export.py --blend ... --metadata ... --blender /opt/blender/5.3.1/blender --output ...`は指定した保存済み原本を編集せずに再出力し、元の支持offsetとの差20µm以内を確認します。使用したBlenderの実バージョンとパスも記録します。
 
 両脚支持では、必要な床反力の作用位置を実際の足裏範囲で支えられる荷重分配を求めます。必要位置が足裏範囲の外へ出た状態を、足裏の幾何中心へ力を置くことで合格させません。鉛直力が小さい瞬間は、力で割った作用点座標が発散しやすいため、**力とモーメントを実支持範囲で実現できるか**を有限の誤差で検査します。
 
@@ -125,7 +125,7 @@ de Leva, P.（1996）“Adjustments to Zatsiorsky-Seluyanov's segment inertia pa
 97点の位相検査だけでは、点の間にある膝速度のピークを取りこぼします。新しい候補では、区分五次多項式の導関数の実根と各区間の両端から極値を求め、速度と離地直後の伸び過ぎを検査します。`tools/analyze_swing_polynomials.py` は保存済み候補を同じ方法で独立に調べます。C2連続でもjerkは区間境界で変わるため、境界の左右両側を含めます。
 
 ```sh
-/opt/blender/5.2.2/5.2/python/bin/python3.13 tools/analyze_swing_polynomials.py CANDIDATE.json --output REPORT.json
+/opt/blender/5.3.1/5.3/python/bin/python3.13 tools/analyze_swing_polynomials.py CANDIDATE.json --output REPORT.json
 ```
 
 この検査の合格は、実メッシュの支持・滑り、全身の力学、通常速度での自然さの合格とは別です。最小jerk補間だけを入れ替える実験では、同じキーポーズでも最大膝速度が増えたため採用していません。

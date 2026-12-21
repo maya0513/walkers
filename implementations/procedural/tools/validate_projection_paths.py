@@ -7,11 +7,11 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--blend',type=Path,required=True);p.add_argument('--seed',type=Path,required=True)
-    p.add_argument('--warm-start',type=Path,required=True);p.add_argument('--blender',default='/opt/blender/5.2.2/blender')
+    p.add_argument('--warm-start',type=Path,required=True);p.add_argument('--blender',default='/opt/blender/5.3.1/blender')
     args=p.parse_args()
     env={**os.environ,'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1'}
     version=subprocess.check_output([args.blender,'--version'],text=True,env=env).splitlines()[0]
-    if not version.startswith('Blender 5.2.2 '):raise ValueError('Expected Blender5.2.2')
+    if not version.startswith('Blender 5.3.1'):raise ValueError('Expected Blender5.3.1')
     cache=ROOT/'.cache/authoring_candidates';cache.mkdir(parents=True,exist_ok=True)
     sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
     cases=[]

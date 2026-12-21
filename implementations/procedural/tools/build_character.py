@@ -1,4 +1,4 @@
-"""Blender 5.2: CC0 MakeHuman mesh + Quaternius motion, editable controls, GLB.
+"""Blender 5.3: CC0 MakeHuman mesh + Quaternius motion, editable controls, GLB.
 
 blender -b -noaudio --python tools/build_character.py
 All motion samples are in metres, 60 Hz. Blender forward is -Y, Godot +Z.

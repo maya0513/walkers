@@ -7,8 +7,8 @@ Godot 4 / Blender の再利用可能な人型ロコモーション。
 **[自然な歩行・ジョギングの読み物と参考文献 → docs/gait_reference.ja.md](docs/gait_reference.ja.md)**
 
 
-- Open `project.godot` in Godot **4.7.2**, then press **F5**.
-- Editable source: [`source/character.blend`](source/character.blend), Blender **5.2.2**.
+- Open `project.godot` in Godot **4.8**, then press **F5**.
+- Editable source: [`source/character.blend`](source/character.blend), Blender **5.3.1**.
 - [Before/after comparison at 60fps](previews/comparison/index.html).
 - Offline motion gallery: [`previews/index.html`](previews/index.html).
 - Adult male mannequin; still upright idle; walking and jogging. The demo stays still until movement input. Orbit the camera with right drag; zoom with the wheel. Hold Shift to jog, press R to reset, and F1 for help.

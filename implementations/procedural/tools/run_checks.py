@@ -84,10 +84,10 @@ def main():
     assert blender,"Blender executable not found"
     blender_version=subprocess.check_output([blender,'--version'],text=True).splitlines()[0]
     godot_version=subprocess.check_output([godot,'--version'],text=True).strip()
-    if blender_version!='Blender 5.2.2 LTS' and not blender_version.startswith('Blender 5.2.2 '):
-        raise RuntimeError('This release requires Blender 5.2.2; set WALKERS_BLENDER_BIN to its executable (found '+blender_version+')')
-    if not godot_version.startswith('4.7.2.'):
-        raise RuntimeError('This release requires Godot 4.7.2 (found '+godot_version+')')
+    if blender_version!='Blender 5.3.1' and not blender_version.startswith('Blender 5.3.1 '):
+        raise RuntimeError('This release requires Blender 5.3.1; set WALKERS_BLENDER_BIN to its executable (found '+blender_version+')')
+    if not godot_version.startswith('4.8.'):
+        raise RuntimeError('This release requires Godot 4.8 (found '+godot_version+')')
     with tempfile.TemporaryDirectory(prefix="walkers-checks-") as profile:
         env=os.environ.copy()
         for key,folder in [("XDG_CONFIG_HOME","config"),("XDG_CACHE_HOME","cache"),("XDG_DATA_HOME","data")]:
@@ -161,7 +161,7 @@ def main():
         run("pack_runtime",[godot,"--headless","--main-pack",str(pack),"--fixed-fps","60","--quit-after","120"],cwd=profile)
     if validation_inputs()!=inputs_before:
         raise RuntimeError('Project assets or implementation changed during validation; results cannot be published')
-    summary={"status":"pass","validated_inputs":inputs_before,"godot":"4.7.2","blender":"5.2.2","render_rates":[30,60,120],"physics_rate":60,
+    summary={"status":"pass","validated_inputs":inputs_before,"godot":"4.8","blender":"5.3.1","render_rates":[30,60,120],"physics_rate":60,
              "assets":json.loads((REPORTS/"asset_validation.json").read_text()),
              "previews":json.loads((REPORTS/"preview_validation.json").read_text()),
              "extensibility":json.loads((REPORTS/"extensibility.json").read_text()),"runtime":{}}
@@ -190,7 +190,7 @@ def main():
     (REPORTS/"validation_summary.json").write_text(json.dumps(summary,indent=2,ensure_ascii=False)+"\n")
     report_text="""# 検証結果
 
-Godot 4.7.2 / Blender 5.2.2。物理60Hz、描画30・60・120fpsで検証。
+Godot 4.8 / Blender 5.3.1。物理60Hz、描画30・60・120fpsで検証。
 
 ## 定速・接地
 

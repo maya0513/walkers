@@ -12,10 +12,10 @@
 ## 起動
 
 1. ZIPを展開します。
-2. Godot **4.7.2**で `project.godot` を開き、初回インポートを待ちます。
+2. Godot **4.8**で `project.godot` を開き、初回インポートを待ちます。
 3. **F5**で起動します。モデル・モーション・マテリアルは同梱済みです。実行時にBlender、ネット接続、プラグイン、素材ダウンロードは必要ありません。
 
-Blenderの編集・再出力は **5.2.2 LTS**で検証しています。Godotの新しいIK・周期同期APIを使うため、4.7系を対象にしています。
+Blenderの編集・再出力は **5.3.1**で検証しています。Godotの新しいIK・周期同期APIを使うため、4.8系を対象にしています。
 
 実行形式への書き出し用にLinux / WindowsのExport Presetも付属します。GodotのExport Templatesを導入すると書き出せます。実行用JSONを含め、Blenderソースや検証画像は除外する設定です。別プロジェクトで書き出す場合も、Exportの非リソースファイルに`addons/walkers/assets/*.json`を含めてください。
 
@@ -176,10 +176,10 @@ blender -b replacement.blend -noaudio --python tools/export_sole_samples.py -- \
 
 Godot、Blender、Python 3とPillowを使います。GIFの生成にFFmpegは使いません。60fps比較MP4の生成・検証にはFFmpegとffprobeも必要です。コマンドはプロジェクトのルートから実行します。
 
-**原本から全身モーションを数値生成する場合**は、Blender 5.2.2同梱Pythonに対応するSciPy・Clarabelなどを、プロジェクト内の`.cache/authoring/`へ初回だけ導入します。Blender本体のPython環境は変更せず、同梱NumPyを使います。次は検証環境のLinuxの例です。`WALKERS_BLENDER_PYTHON`は使用するBlenderの同梱Python実行ファイルへ置き換えてください。
+**原本から全身モーションを数値生成する場合**は、Blender 5.3.1同梱Pythonに対応するSciPy・Clarabelなどを、プロジェクト内の`.cache/authoring/`へ初回だけ導入します。Blender本体のPython環境は変更せず、同梱NumPyを使います。次は検証環境のLinuxの例です。`WALKERS_BLENDER_PYTHON`は使用するBlenderの同梱Python実行ファイルへ置き換えてください。
 
 ```sh
-WALKERS_BLENDER_PYTHON=/opt/blender/5.2.2/5.2/python/bin/python3.13
+WALKERS_BLENDER_PYTHON=/opt/blender/5.3.1/5.3/python/bin/python3.13
 "$WALKERS_BLENDER_PYTHON" -m pip install --target .cache/authoring --no-deps \
   -r tools/requirements-authoring.txt
 ```
@@ -198,7 +198,7 @@ python3 tools/reference_gait.py --check
 ```sh
 # 同梱原本から候補を生成。組み込み済みのGLB/.blendを上書きしません。
 WALKERS_CANDIDATE_DIR="$PWD/.cache/authoring_candidates/current"
-/opt/blender/5.2.2/blender -b --factory-startup -noaudio --python tools/build_character.py -- \
+/opt/blender/5.3.1/blender -b --factory-startup -noaudio --python tools/build_character.py -- \
   --output-root "$WALKERS_CANDIDATE_DIR"
 
 # 意図していないクリップの変化を検出（既定は全15動作を不変として比較）。
@@ -206,13 +206,13 @@ WALKERS_CANDIDATE_DIR="$PWD/.cache/authoring_candidates/current"
 python3 tools/compare_candidate_animations.py --candidate-root "$WALKERS_CANDIDATE_DIR"
 
 # 候補の支持・接地を評価。結果は候補側へ保存します。
-/opt/blender/5.2.2/blender -b "$WALKERS_CANDIDATE_DIR/source/character.blend" -noaudio \
+/opt/blender/5.3.1/blender -b "$WALKERS_CANDIDATE_DIR/source/character.blend" -noaudio \
   --python-exit-code 1 --python tools/validate_gait_support.py -- \
   --metadata "$WALKERS_CANDIDATE_DIR/addons/walkers/assets/motions.json" \
   --output "$WALKERS_CANDIDATE_DIR/reports/gait_support.json"
 
 # 候補の画像。組み込み済みのギャラリーや画像キャッシュとは分けます。
-/opt/blender/5.2.2/blender -b "$WALKERS_CANDIDATE_DIR/source/character.blend" -noaudio \
+/opt/blender/5.3.1/blender -b "$WALKERS_CANDIDATE_DIR/source/character.blend" -noaudio \
   --python tools/render_previews.py -- --probe --workbench --clips Walk,Jog --views side,front \
   --metadata "$WALKERS_CANDIDATE_DIR/addons/walkers/assets/motions.json" \
   --cache-root "$WALKERS_CANDIDATE_DIR/previews/.frames"
@@ -233,7 +233,7 @@ python3 tools/assemble_previews.py
 python3 tools/validate_assets.py
 
 # 一括検証：インポート、30/60/120fps、画像、ライセンス、結果の集約。
-WALKERS_BLENDER_BIN=/opt/blender/5.2.2/blender python3 tools/run_checks.py
+WALKERS_BLENDER_BIN=/opt/blender/5.3.1/blender python3 tools/run_checks.py
 
 # Godotの画面から20秒分の実動作フレームを保存。
 godot --path . --resolution 960x600 --fixed-fps 25 -- --capture

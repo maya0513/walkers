@@ -32,7 +32,7 @@ def main():
     args.output.write_text(json.dumps({'status':'running','scope':'evaluated contact export roundtrip'})+'\n')
     if not args.blender:raise RuntimeError('Blender executable not found')
     version=subprocess.check_output([args.blender,'--version'],text=True,timeout=15).splitlines()[0]
-    if not version.startswith('Blender 5.2.2 '):raise RuntimeError('Contact roundtrip requires Blender 5.2.2: '+version)
+    if not version.startswith('Blender 5.3.1'):raise RuntimeError('Contact roundtrip requires Blender 5.3.1: '+version)
     original = args.metadata
     with tempfile.TemporaryDirectory(prefix='walkers-contact-export-') as directory:
         output = Path(directory)/'motions.json'

@@ -17,7 +17,7 @@ def main():
     parser.add_argument('--output',type=Path,default=ROOT/'reports/contact_envelope_export_contract.json')
     args=parser.parse_args()
     version=subprocess.check_output([args.blender,'--version'],text=True,timeout=15).splitlines()[0]
-    if not version.startswith('Blender 5.2.2 '):raise ValueError('Expected Blender 5.2.2: '+version)
+    if not version.startswith('Blender 5.3.1'):raise ValueError('Expected Blender 5.3.1: '+version)
     checks=[]
     cases=[('unknown version',{'version':99,'softness_m':.00005,'clearance_m':.00035},'Unknown sole-envelope'),
            ('zero softness',{'version':1,'softness_m':0.,'clearance_m':.00035},'Invalid sole-envelope'),

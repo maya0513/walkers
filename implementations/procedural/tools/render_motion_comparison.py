@@ -205,8 +205,8 @@ def main():
     if not blender:
         raise RuntimeError('Blender is required')
     blender_version=subprocess.check_output([blender,'--version'],text=True,timeout=15).splitlines()[0]
-    if not blender_version.startswith('Blender 5.2.2 '):
-        raise RuntimeError('Comparison rendering requires Blender 5.2.2: '+blender_version)
+    if not blender_version.startswith('Blender 5.3.1'):
+        raise RuntimeError('Comparison rendering requires Blender 5.3.1: '+blender_version)
     args.output.mkdir(parents=True, exist_ok=True)
     args.cache.mkdir(parents=True, exist_ok=True)
     signature = hashlib.sha256(b''.join(p.read_bytes() for p in (args.before, args.before_metadata, args.after, args.after_metadata, Path(__file__), ROOT/'tools/render_previews.py'))+args.engine.encode()).hexdigest()
