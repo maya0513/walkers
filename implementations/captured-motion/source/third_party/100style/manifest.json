@@ -1,0 +1,39 @@
+{
+  "name": "100STYLE Dataset",
+  "authors": [
+    "Ian Mason",
+    "Sebastian Starke",
+    "Taku Komura"
+  ],
+  "source": "https://www.ianxmason.com/100style/",
+  "archive_record": "https://zenodo.org/records/8127870",
+  "license": "CC-BY-4.0",
+  "credit": "The 100STYLE Dataset \u2014 Ian Mason, Sebastian Starke, Taku Komura",
+  "files": [
+    {
+      "file": "Neutral_FW.bvh",
+      "url": "https://drive.usercontent.google.com/download?id=1-TqZdIJvpr-QVvAmYJREUZkuAgpAQSfd&export=download",
+      "sha256": "2f28800baa299547c42c257d1c926172542a1e69b46a3d3e6aa0aded0e9b40f6"
+    },
+    {
+      "file": "Neutral_FR.bvh",
+      "url": "https://drive.usercontent.google.com/download?id=1vkA3jzorKZ-8UsLGFxKur8imqhyFfnXR&export=download",
+      "sha256": "f46ca526027a3654c8939a0123413f6008906fb32125d5e885eafcaa830831cb"
+    },
+    {
+      "file": "Neutral_ID.bvh",
+      "url": "https://drive.usercontent.google.com/download?id=1Vnz5wnFmOztNzaSBHjSt9v6y0pl0FK8X&export=download",
+      "sha256": "71aead2e3246bdb47a5b839cb3e60e0574e9a1a046c071cc147e2922a35f259f"
+    },
+    {
+      "file": "Proud_FW.bvh",
+      "url": "https://drive.usercontent.google.com/download?id=1KVawIc51q7SZxtuMJDXFeIztNFEFqSn8&export=download",
+      "sha256": "dde403f6e8a64f1ff13689354d6b3e495c41c295fe364c620965ba98beeb7dca"
+    },
+    {
+      "file": "Neutral_TR1.bvh",
+      "url": "https://drive.usercontent.google.com/download?id=1AnK7HGtuQR4aSVkyWKnZObgapd41KE1N&export=download",
+      "sha256": "11e5f654daae97e3cc80432a7a89965749337b32571cad6ad71a1d1e6e8ff746"
+    }
+  ]
+}

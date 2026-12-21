@@ -1,0 +1,137 @@
+{
+  "fps": 60,
+  "source_to_target_scale": 0.9504842758178713,
+  "turn_exit_walk_phase": 0.45,
+  "method": "Blender Pose Copy/Paste Flipped; quaternion midpoint; mirrored half cycles and paired actions",
+  "reference_pose_offsets": {
+    "Idle": {
+      "foot_outward_yaw_degrees": 0.0,
+      "spine_pitch_degrees": 0.0,
+      "leg_abduction_degrees": 0.0
+    },
+    "Walk": {
+      "foot_outward_yaw_degrees": 12.0,
+      "spine_pitch_degrees": 0.0,
+      "leg_abduction_degrees": 1.0
+    },
+    "Jog": {
+      "foot_outward_yaw_degrees": 10.0,
+      "spine_pitch_degrees": -6.0,
+      "leg_abduction_degrees": 1.0
+    },
+    "StartWalkL": {
+      "foot_outward_yaw_degrees": 12.0,
+      "spine_pitch_degrees": 0.0,
+      "leg_abduction_degrees": 1.0
+    },
+    "StopWalkL": {
+      "foot_outward_yaw_degrees": 12.0,
+      "spine_pitch_degrees": 0.0,
+      "leg_abduction_degrees": 1.0
+    },
+    "StartJogL": {
+      "foot_outward_yaw_degrees": 10.0,
+      "spine_pitch_degrees": -6.0,
+      "leg_abduction_degrees": 1.0
+    },
+    "StopJogL": {
+      "foot_outward_yaw_degrees": 10.0,
+      "spine_pitch_degrees": -6.0,
+      "leg_abduction_degrees": 1.0
+    },
+    "Turn90L": {
+      "foot_outward_yaw_degrees": 22.0,
+      "spine_pitch_degrees": 0.0,
+      "leg_abduction_degrees": 3.0
+    },
+    "Turn180L": {
+      "foot_outward_yaw_degrees": 22.0,
+      "spine_pitch_degrees": 0.0,
+      "leg_abduction_degrees": 3.0
+    }
+  },
+  "turn_translation": "Captured stepping X/Z retained; native root motion drives collision movement",
+  "idle_reference_edit": "Native Godot TwoBoneIK3D during retargeting: ankles 0.10m forward under pelvis; pelvis raised 0.005m; flatten plantar marker pitch; Spine +2.5 degrees. Shared Idle and action endpoints.",
+  "start_stop_translation": "Captured forward Z retained; lateral root X removed for every sample",
+  "turn_entry_stance": "Native BVH ankle displacement aligned to Idle at frame zero. Turn90 forward displacement scaled 2x; orientation entry fades over lead swing 0-50% and following swing 50-95%. Turn180 retains source travel; stance-width offsets rotate with each captured foot heading, with common translation retained, and orientation entry fades over first 20%. Root endpoint aligned to supporting lead foot; last 16 source frames blend root/ankles together into Walk endpoint. Godot TwoBoneIK3D applies targets.",
+  "Turn180_upper_body": "Idle torso through frame 16, pose blend to captured torso over frames 16-32. Both turns use the existing Walk shoulder/arm/hand cycle at phase 0.45..1.45 with a 16-frame Idle entry; the captured arm flourish is excluded.",
+  "StopJog_upper_body": "Native pose blend to Idle from frame 8 to 24; excludes capture-calibration arm raise, preserves captured legs",
+  "turn_composition": "Turn90: Neutral_FW 6128..6224 (mirrored) lead-side forward step followed by the other foot; 8-frame blend into opposite-foot-forward Walk, without returning to Idle. Turn180: independent Neutral_FW 7588..7672 capture, curved root trajectory. Both turns retain source timing at 60 Hz; no quarter-turn repetition or duration compression. Foot reference yaw 22 degrees, hip abduction 3 degrees. Native IK aligns body yaw between foot directions, retaining captured foot targets.",
+  "clips": {
+    "Idle": {
+      "frames": 121,
+      "length": 2.0,
+      "loop": true
+    },
+    "Walk": {
+      "frames": 81,
+      "length": 1.3333333333333333,
+      "loop": true
+    },
+    "Jog": {
+      "frames": 47,
+      "length": 0.7666666666666667,
+      "loop": true
+    },
+    "StartWalkL": {
+      "frames": 83,
+      "length": 1.3666666666666667,
+      "loop": false
+    },
+    "StopWalkL": {
+      "frames": 67,
+      "length": 1.1,
+      "loop": false
+    },
+    "StartJogL": {
+      "frames": 73,
+      "length": 1.2,
+      "loop": false
+    },
+    "StopJogL": {
+      "frames": 73,
+      "length": 1.2,
+      "loop": false
+    },
+    "Turn90L": {
+      "frames": 97,
+      "length": 1.6,
+      "loop": false
+    },
+    "Turn180L": {
+      "frames": 85,
+      "length": 1.4,
+      "loop": false
+    },
+    "StartWalkR": {
+      "frames": 83,
+      "length": 1.3666666666666667,
+      "loop": false
+    },
+    "StopWalkR": {
+      "frames": 67,
+      "length": 1.1,
+      "loop": false
+    },
+    "StartJogR": {
+      "frames": 73,
+      "length": 1.2,
+      "loop": false
+    },
+    "StopJogR": {
+      "frames": 73,
+      "length": 1.2,
+      "loop": false
+    },
+    "Turn90R": {
+      "frames": 97,
+      "length": 1.6,
+      "loop": false
+    },
+    "Turn180R": {
+      "frames": 85,
+      "length": 1.4,
+      "loop": false
+    }
+  }
+}

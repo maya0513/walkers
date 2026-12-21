@@ -1,0 +1,100 @@
+{
+  "sources": [
+    {
+      "name": "mpfb",
+      "official_source": "https://github.com/makehumancommunity/mpfb2/tree/v2.0.18",
+      "release": "MPFB 2.0.18",
+      "download_url": "https://codeload.github.com/makehumancommunity/mpfb2/zip/d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+      "sha256": "b50c69cea33cce250ca49d838079904da7fb84a21943f3cb7fc5a9bb3e0165f8",
+      "license": "CC0-1.0 assets",
+      "files": [
+        {
+          "commit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+          "addon_cache": ".cache/mpfb/mpfb"
+        }
+      ]
+    },
+    {
+      "name": "quaternius",
+      "official_source": "https://quaternius.itch.io/universal-animation-library",
+      "release": "Standard v3.0 (2026-06-16)",
+      "download_url": "https://media.githubusercontent.com/media/MightyBubble/Ludots-Assets/fab331eff1cb9c552c60399ea10186ef675cd460/animations/Quaternius-Universal-Animation-Library-Standard.zip",
+      "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "archive_path": "Universal Animation Library[Standard]/License.txt",
+          "file": "License.txt",
+          "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+        },
+        {
+          "archive_path": "Universal Animation Library[Standard]/README.txt",
+          "file": "README.txt",
+          "sha256": "ccd02718886b5a57f10f0a8911a38cfe10c36880e1d6dfa3445923fba32d2a72"
+        },
+        {
+          "archive_path": "Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
+          "file": "UAL1_Standard.glb",
+          "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+        }
+      ]
+    },
+    {
+      "name": "Stairs Character",
+      "official_source": "https://github.com/Andicraft/stairs-character",
+      "commit": "5403d02f6b64b49a1d1bd7af11dd51a6edfc9e6c",
+      "license": "MIT",
+      "files": [
+        {
+          "file": "stairs_character.gd",
+          "sha256": "3d5b55124b62156608c3c1082672fb9a9c6ac5556f2ec33d4ff08e55fde41bc2",
+          "url": "https://raw.githubusercontent.com/Andicraft/stairs-character/5403d02f6b64b49a1d1bd7af11dd51a6edfc9e6c/addons/stairs-character/stairs_character.gd"
+        },
+        {
+          "file": "LICENSE",
+          "sha256": "db4c0050772ad9396d8b74d89e6bcdf45717295080d22e9f67ed2b81eb66a033",
+          "url": "https://raw.githubusercontent.com/Andicraft/stairs-character/5403d02f6b64b49a1d1bd7af11dd51a6edfc9e6c/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "100STYLE Dataset",
+      "authors": [
+        "Ian Mason",
+        "Sebastian Starke",
+        "Taku Komura"
+      ],
+      "source": "https://www.ianxmason.com/100style/",
+      "archive_record": "https://zenodo.org/records/8127870",
+      "license": "CC-BY-4.0",
+      "credit": "The 100STYLE Dataset — Ian Mason, Sebastian Starke, Taku Komura",
+      "files": [
+        {
+          "file": "Neutral_FW.bvh",
+          "url": "https://drive.usercontent.google.com/download?id=1-TqZdIJvpr-QVvAmYJREUZkuAgpAQSfd&export=download",
+          "sha256": "2f28800baa299547c42c257d1c926172542a1e69b46a3d3e6aa0aded0e9b40f6"
+        },
+        {
+          "file": "Neutral_FR.bvh",
+          "url": "https://drive.usercontent.google.com/download?id=1vkA3jzorKZ-8UsLGFxKur8imqhyFfnXR&export=download",
+          "sha256": "f46ca526027a3654c8939a0123413f6008906fb32125d5e885eafcaa830831cb"
+        },
+        {
+          "file": "Neutral_ID.bvh",
+          "url": "https://drive.usercontent.google.com/download?id=1Vnz5wnFmOztNzaSBHjSt9v6y0pl0FK8X&export=download",
+          "sha256": "71aead2e3246bdb47a5b839cb3e60e0574e9a1a046c071cc147e2922a35f259f"
+        },
+        {
+          "file": "Proud_FW.bvh",
+          "url": "https://drive.usercontent.google.com/download?id=1KVawIc51q7SZxtuMJDXFeIztNFEFqSn8&export=download",
+          "sha256": "dde403f6e8a64f1ff13689354d6b3e495c41c295fe364c620965ba98beeb7dca"
+        },
+        {
+          "file": "Neutral_TR1.bvh",
+          "url": "https://drive.usercontent.google.com/download?id=1AnK7HGtuQR4aSVkyWKnZObgapd41KE1N&export=download",
+          "sha256": "11e5f654daae97e3cc80432a7a89965749337b32571cad6ad71a1d1e6e8ff746"
+        }
+      ]
+    }
+  ]
+}
