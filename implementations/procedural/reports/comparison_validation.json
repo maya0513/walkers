@@ -1,10 +1,10 @@
 {
   "status": "pass",
   "source_hashes": {
-    "before_blend": "4b0ccee210cc774e2bdab3eb00c965d7d356a0c88da4753fd4108af04d444fac",
-    "after_blend": "4d1669adc251d1dacd0e3fdc8b3834f609ef2b23a4ff9c862318bfe571925aa2",
-    "before_metadata": "b3d0490ac45563226f70acc24f965fec365e06391968a500c6dba418d88c75fb",
-    "after_metadata": "249ce0fa7be003d785a06f457e475fb9f83730808ee02d838e0356ef7a8710e5"
+    "before_blend": "95a2d2d8ab19888fe96896c7625ec6458b3c3fa7cbce697cb5c28ea695610fa8",
+    "after_blend": "a7d7c7f7cc38b0c95fdcdf395b6bb53a2f87ddd6db89784a51e7565800d64b4d",
+    "before_metadata": "2c4a7fe523c0b0d8b1fc44c9634b3f659b6e43bf434ddbcdf5a71060ff9be146",
+    "after_metadata": "ead067b8f0c5a516660d3cae3830f0b1ad2031a1f568414de7ca455859812a66"
   },
   "camera_framing_checks": {
     "feet_front": {
@@ -12,35 +12,35 @@
       "orthographic_scale_m": 0.800000011920929,
       "projected_bounds": {
         "before": [
-          0.4381086835546988,
+          0.43810865375237684,
           0.5618913760499451,
-          0.15094492359541473,
-          0.6002947673157637
+          0.15096287949438575,
+          0.650600967547283
         ],
         "after": [
-          0.4381086835546988,
-          0.5618913760499451,
-          0.1509632967268929,
-          0.6084174497661374
+          0.43807229491960564,
+          0.5619277348827163,
+          0.15043616815751537,
+          0.8875173272562425
         ]
       },
       "margin_fraction": 0.06
     },
     "feet_side": {
       "target_z_m": 0.28,
-      "orthographic_scale_m": 0.800000011920929,
+      "orthographic_scale_m": 0.8557924628257751,
       "projected_bounds": {
         "before": [
-          0.16230594124934167,
-          0.8676195089873745,
-          0.15094571335694618,
-          0.6002956017807781
+          0.19488982829211826,
+          0.8315861083319432,
+          0.17371870998477135,
+          0.6407834827235203
         ],
         "after": [
-          0.1510760240096446,
-          0.8339066455676162,
-          0.1509640715872635,
-          0.608418224626508
+          0.20280377620132306,
+          0.9399999860703039,
+          0.17322622557819556,
+          0.8622543959509159
         ]
       },
       "margin_fraction": 0.06
@@ -50,29 +50,29 @@
       "orthographic_scale_m": 0.800000011920929,
       "projected_bounds": {
         "before": [
-          0.2673661743496928,
-          0.732340034360587,
-          0.1509475312985848,
-          0.6002974495247386
+          0.2790510389350199,
+          0.7313747371528336,
+          0.15096548719755581,
+          0.650603649756258
         ],
         "after": [
-          0.26089677570914066,
-          0.7217671242092978,
-          0.15096590443006297,
-          0.6084200127658246
+          0.2782230708267827,
+          0.8076528860978351,
+          0.15043855234327086,
+          0.8875201882791491
         ]
       },
       "margin_fraction": 0.06
     }
   },
   "expected_video_count": 24,
-  "total_decoded_frames": 13608,
+  "total_decoded_frames": 23112,
   "files": {
     "Walk_front_normal.mp4": {
-      "sha256": "15846e16e2b3c879b994b2a2620af9e2d41b2f4004d7438b047ce9e98268e4c1",
-      "decoded_frames": 378,
+      "sha256": "015c43c52e5787997150baf4d16c1386ff5505839d27118146b4729878d1d8bc",
+      "decoded_frames": 360,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 6.0,
       "view": "front",
       "camera": {
         "target_z_m": 0.94,
@@ -90,18 +90,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.016665999999999848,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_front_slow.mp4": {
-      "sha256": "88981023ba2b16dc66a560637f438d4a0d45592672564a9566b9e9bc5bad36af",
-      "decoded_frames": 756,
+      "sha256": "14928549f6fe373cc36f73c92f005d30171e3b5f48ccf60602df78167f81cfd8",
+      "decoded_frames": 720,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 12.0,
       "view": "front",
       "camera": {
         "target_z_m": 0.94,
@@ -119,18 +119,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_side_normal.mp4": {
-      "sha256": "09d4189fd806feb5c935566bc0f093a91711dac0916792675093023793ee2aa9",
-      "decoded_frames": 378,
+      "sha256": "337527208d80e0a1aacfef807d86a5e8037f94a490c018acba074b2135d573e8",
+      "decoded_frames": 360,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 6.0,
       "view": "side",
       "camera": {
         "target_z_m": 0.94,
@@ -148,18 +148,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.016665999999999848,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_side_slow.mp4": {
-      "sha256": "c91dffc96026a0a9cb8778d30bddeb34cf0ed23c8419487498aaac6da5d661b9",
-      "decoded_frames": 756,
+      "sha256": "d76d712ca8e7964fff7aa9640054627aa4624ecef706c0d07437ca1e37601f44",
+      "decoded_frames": 720,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 12.0,
       "view": "side",
       "camera": {
         "target_z_m": 0.94,
@@ -177,18 +177,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_three_quarter_normal.mp4": {
-      "sha256": "785494f9cdab03c670492ae90673c8497410ac877b8260226829840a209426f1",
-      "decoded_frames": 378,
+      "sha256": "d9097fe8b3c8c5c54ca8914c1acba5a3345b6822982762c2902d168cc790ea42",
+      "decoded_frames": 360,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 6.0,
       "view": "three_quarter",
       "camera": {
         "target_z_m": 0.94,
@@ -206,18 +206,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.016665999999999848,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_three_quarter_slow.mp4": {
-      "sha256": "88e6a9a72f7393072499a51b762f4c474fb5ddeace0d3864e55dd633f5720a81",
-      "decoded_frames": 756,
+      "sha256": "385d5a908aaf9e8dad7d2e4ceada0aae2e3e59c46f93a48f6421ec3e800528e4",
+      "decoded_frames": 720,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 12.0,
       "view": "three_quarter",
       "camera": {
         "target_z_m": 0.94,
@@ -235,18 +235,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_feet_front_normal.mp4": {
-      "sha256": "f2d4ed52ee38f69d6e8bb198388dac88a57f32b14d9debde66ddf6260abfd1f9",
-      "decoded_frames": 378,
+      "sha256": "9186e86326ae87710c323cdfbf89c58ad8a92b72a56fedc3cd23079e3b5d5cc2",
+      "decoded_frames": 360,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 6.0,
       "view": "feet_front",
       "camera": {
         "target_z_m": 0.28,
@@ -264,18 +264,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.016665999999999848,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_feet_front_slow.mp4": {
-      "sha256": "33a7a76b7e617255ce885ac105fcd02ed5c6d0ac2b17e15cef2af2eae6a3a8ee",
-      "decoded_frames": 756,
+      "sha256": "10aaebdf52a071e35d117057557f42fbd91222e89bd5a5835a2f238267c76fd5",
+      "decoded_frames": 720,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 12.0,
       "view": "feet_front",
       "camera": {
         "target_z_m": 0.28,
@@ -293,24 +293,24 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_feet_side_normal.mp4": {
-      "sha256": "052fbd180c7508035d51cb76bbc1c35fc5a6e4192f13690783a8a06108a67d89",
-      "decoded_frames": 378,
+      "sha256": "a5a05d05e8a451a4b3eabe8f5c87fd8ec7d775fcb719211eeda8e3a06f921768",
+      "decoded_frames": 360,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 6.0,
       "view": "feet_side",
       "camera": {
         "target_z_m": 0.28,
-        "orthographic_scale_m": 0.800000011920929,
-        "floor_y_px": 272,
-        "floor_projected_v": 0.149999737739563,
+        "orthographic_scale_m": 0.8557924628257751,
+        "floor_y_px": 265,
+        "floor_projected_v": 0.1728176325559616,
         "panel_pixels": [
           640,
           320
@@ -322,24 +322,24 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.016665999999999848,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_feet_side_slow.mp4": {
-      "sha256": "2e92941305e8bdd33f9332aa82c9142972d99a42ef3edb012c54e58fdd3147a1",
-      "decoded_frames": 756,
+      "sha256": "7b564a2596ddd678f0f50ab7836b5e50541e21c2e024e8372861b3269ad5b2c2",
+      "decoded_frames": 720,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 12.0,
       "view": "feet_side",
       "camera": {
         "target_z_m": 0.28,
-        "orthographic_scale_m": 0.800000011920929,
-        "floor_y_px": 272,
-        "floor_projected_v": 0.149999737739563,
+        "orthographic_scale_m": 0.8557924628257751,
+        "floor_y_px": 265,
+        "floor_projected_v": 0.1728176325559616,
         "panel_pixels": [
           640,
           320
@@ -351,18 +351,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_feet_three_quarter_normal.mp4": {
-      "sha256": "4befc3cc0dea7c53894d607d1c2912fd1620b8888123d902daa02f57806b1bd6",
-      "decoded_frames": 378,
+      "sha256": "b39a34a32fe4c4c42381e0a837b39a83e6ced8ae19e05765b4570e4726f53e5f",
+      "decoded_frames": 360,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 6.0,
       "view": "feet_three_quarter",
       "camera": {
         "target_z_m": 0.28,
@@ -380,18 +380,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.016665999999999848,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Walk_feet_three_quarter_slow.mp4": {
-      "sha256": "515b090b629e6126068eb1f61cbb967b7e3f250ebab73c120243bfcc84d0307c",
-      "decoded_frames": 756,
+      "sha256": "a8b101b532d773faa84d6efb750c9028dae11d195bdfbeaa57ef5b759b36f7af",
+      "decoded_frames": 720,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 12.0,
       "view": "feet_three_quarter",
       "camera": {
         "target_z_m": 0.28,
@@ -409,18 +409,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 1.05,
-        "after": 1.05
+        "before": 1.0,
+        "after": 1.0
       },
       "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Jog_front_normal.mp4": {
-      "sha256": "ba816bb1ffba35a3ae85aa596b1df6f7e7e04578f6386d2efcdcc09794e3ccda",
-      "decoded_frames": 378,
+      "sha256": "2dcd2a54b86de561c7dda50ef8ad3c251f7f5d93306a13fbe9f8b0a2001cbe0e",
+      "decoded_frames": 924,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 15.4,
       "view": "front",
       "camera": {
         "target_z_m": 0.94,
@@ -438,18 +438,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.016665999999999848,
+      "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Jog_front_slow.mp4": {
-      "sha256": "d8e7126c6c3bac8d09afc93d74c81c69eda8278fba1b93a84cfd29d7adb8e181",
-      "decoded_frames": 756,
+      "sha256": "c14c732fb1bce5cc96c629d8a4a776a774261007500c303268c2c120d5c1910d",
+      "decoded_frames": 1848,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 30.8,
       "view": "front",
       "camera": {
         "target_z_m": 0.94,
@@ -467,18 +467,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.01666599999999896,
-      "frame_interval_seconds_max": 0.0166670000000001,
+      "frame_interval_seconds_min": 0.016665999999997183,
+      "frame_interval_seconds_max": 0.016667000000001764,
       "full_decode": "pass"
     },
     "Jog_side_normal.mp4": {
-      "sha256": "420643a6cd9b25e70a50a03032e9f5b5e39db125b82d420fdbbbc47ec9187638",
-      "decoded_frames": 378,
+      "sha256": "58f3c6c0d773f689cc0d34439d9d4172305a62d19e9d5d67a64e9bc0dc41ce60",
+      "decoded_frames": 924,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 15.4,
       "view": "side",
       "camera": {
         "target_z_m": 0.94,
@@ -496,18 +496,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.016665999999999848,
+      "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Jog_side_slow.mp4": {
-      "sha256": "902ee8cbfd6a99d16eab7534fb6f74df3c2a2732de96ee7155c6dfe242a20e89",
-      "decoded_frames": 756,
+      "sha256": "0e71018e34c64936d633f425c4a9b63dba181600f798aae7492136a5ea3ce345",
+      "decoded_frames": 1848,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 30.8,
       "view": "side",
       "camera": {
         "target_z_m": 0.94,
@@ -525,18 +525,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.01666599999999896,
-      "frame_interval_seconds_max": 0.0166670000000001,
+      "frame_interval_seconds_min": 0.016665999999997183,
+      "frame_interval_seconds_max": 0.016667000000001764,
       "full_decode": "pass"
     },
     "Jog_three_quarter_normal.mp4": {
-      "sha256": "fc3a55d06fe14f2cb021faeb203e92c59964cbeaf4fa81b835884f26cacb8647",
-      "decoded_frames": 378,
+      "sha256": "2ea3aed1f4c8bc763e574492ba94de77dd3eebc45110942b36cf9aa600473cc8",
+      "decoded_frames": 924,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 15.4,
       "view": "three_quarter",
       "camera": {
         "target_z_m": 0.94,
@@ -554,18 +554,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.016665999999999848,
+      "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Jog_three_quarter_slow.mp4": {
-      "sha256": "c2db89774126c611edd7333093546c2e4cfbfd1f9cbd51a67afeed2a5d61d479",
-      "decoded_frames": 756,
+      "sha256": "653f64dc7d0262b96428ba9025aa78ec0c3c9192ac02ba29fc9197c564dfcd35",
+      "decoded_frames": 1848,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 30.8,
       "view": "three_quarter",
       "camera": {
         "target_z_m": 0.94,
@@ -583,18 +583,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.01666599999999896,
-      "frame_interval_seconds_max": 0.0166670000000001,
+      "frame_interval_seconds_min": 0.016665999999997183,
+      "frame_interval_seconds_max": 0.016667000000001764,
       "full_decode": "pass"
     },
     "Jog_feet_front_normal.mp4": {
-      "sha256": "4c2f76221150f24eca6033dc7a50f32bd86bbeef2739178a4df20b8643f7b76b",
-      "decoded_frames": 378,
+      "sha256": "7ba2dd0758d727223a32e5ded45dd6c12226d125dbb388034ce376d7547e4184",
+      "decoded_frames": 924,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 15.4,
       "view": "feet_front",
       "camera": {
         "target_z_m": 0.28,
@@ -612,18 +612,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.016665999999999848,
+      "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Jog_feet_front_slow.mp4": {
-      "sha256": "bb1dea99718f2b304ba588bd6d2c8bc1ea5e613058db5ea665b9cdf2196736be",
-      "decoded_frames": 756,
+      "sha256": "1a5cc9a81ce8ede75822102b3cbe3000298ad091ff740fd62cdb0073c68ebb17",
+      "decoded_frames": 1848,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 30.8,
       "view": "feet_front",
       "camera": {
         "target_z_m": 0.28,
@@ -641,24 +641,24 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.01666599999999896,
-      "frame_interval_seconds_max": 0.0166670000000001,
+      "frame_interval_seconds_min": 0.016665999999997183,
+      "frame_interval_seconds_max": 0.016667000000001764,
       "full_decode": "pass"
     },
     "Jog_feet_side_normal.mp4": {
-      "sha256": "0d8ea02956ad6d7ff4da16aaa7407f9e1c15ae5a43c2bf12d209996c914dac6f",
-      "decoded_frames": 378,
+      "sha256": "81e37e3160c15d07c40ddca2c98eb1b1869b020ccdbd3163eb796f63286522e8",
+      "decoded_frames": 924,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 15.4,
       "view": "feet_side",
       "camera": {
         "target_z_m": 0.28,
-        "orthographic_scale_m": 0.800000011920929,
-        "floor_y_px": 272,
-        "floor_projected_v": 0.149999737739563,
+        "orthographic_scale_m": 0.8557924628257751,
+        "floor_y_px": 265,
+        "floor_projected_v": 0.1728176325559616,
         "panel_pixels": [
           640,
           320
@@ -670,24 +670,24 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.016665999999999848,
+      "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Jog_feet_side_slow.mp4": {
-      "sha256": "404b8bee4b5cd395d61d61bdc67b952be321ae574d27318240fddcf9e56ab0ed",
-      "decoded_frames": 756,
+      "sha256": "cdf768671bfdcfbdca4e8ed1265d43aaede95f7fcfae8ada04a7653371536eff",
+      "decoded_frames": 1848,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 30.8,
       "view": "feet_side",
       "camera": {
         "target_z_m": 0.28,
-        "orthographic_scale_m": 0.800000011920929,
-        "floor_y_px": 272,
-        "floor_projected_v": 0.149999737739563,
+        "orthographic_scale_m": 0.8557924628257751,
+        "floor_y_px": 265,
+        "floor_projected_v": 0.1728176325559616,
         "panel_pixels": [
           640,
           320
@@ -699,18 +699,18 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.01666599999999896,
-      "frame_interval_seconds_max": 0.0166670000000001,
+      "frame_interval_seconds_min": 0.016665999999997183,
+      "frame_interval_seconds_max": 0.016667000000001764,
       "full_decode": "pass"
     },
     "Jog_feet_three_quarter_normal.mp4": {
-      "sha256": "7a7bedb46f56b61df10d3df9d89287e6fb174aac99fb540a1aa1d3d830b3f56c",
-      "decoded_frames": 378,
+      "sha256": "2d5c4992480e4dc91be93fb057a653d6846f7d7a54cbece95c2d8b9237643a43",
+      "decoded_frames": 924,
       "frame_rate": "60/1",
-      "duration_seconds": 6.3,
+      "duration_seconds": 15.4,
       "view": "feet_three_quarter",
       "camera": {
         "target_z_m": 0.28,
@@ -728,18 +728,18 @@
       },
       "speed": 1.0,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.016665999999999848,
+      "frame_interval_seconds_min": 0.01666599999999896,
       "frame_interval_seconds_max": 0.0166670000000001,
       "full_decode": "pass"
     },
     "Jog_feet_three_quarter_slow.mp4": {
-      "sha256": "cd68e110fe1a9cc16e061cb56154efbc20ada44158aab512080fc436b26b42ba",
-      "decoded_frames": 756,
+      "sha256": "8f58994e828272f1de276882f5e565fb536d700ce689d89ed1d0f5eea30efede",
+      "decoded_frames": 1848,
       "frame_rate": "60/1",
-      "duration_seconds": 12.6,
+      "duration_seconds": 30.8,
       "view": "feet_three_quarter",
       "camera": {
         "target_z_m": 0.28,
@@ -757,11 +757,11 @@
       },
       "speed": 0.5,
       "source_cycle_seconds": {
-        "before": 0.7,
+        "before": 0.7333333333333333,
         "after": 0.7
       },
-      "frame_interval_seconds_min": 0.01666599999999896,
-      "frame_interval_seconds_max": 0.0166670000000001,
+      "frame_interval_seconds_min": 0.016665999999997183,
+      "frame_interval_seconds_max": 0.016667000000001764,
       "full_decode": "pass"
     }
   },
