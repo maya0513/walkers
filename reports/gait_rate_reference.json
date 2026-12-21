@@ -1,0 +1,301 @@
+{
+  "status": "descriptive_reference_not_motion_input",
+  "reference": {
+    "article_id": 4543435,
+    "version": 5,
+    "api_url": "https://api.figshare.com/v2/articles/4543435/versions/5",
+    "metadata_sha256": "5310b0bccff588bdfb77ebc06b692bcc5d4cbcd43606c6dbb104036957360e9d",
+    "license": {
+      "value": 1,
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "title": "A public data set of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics"
+  },
+  "group": "original28participants,2.5m/s,paired-leg mean per participant",
+  "method": "101-point published averaged anatomical knee flexion; central differences only at points1..99 with both original neighbours; no artificial periodic wrap; raw20N-threshold median cycle duration per person",
+  "limitations": [
+    "Published kinematic data were low-pass filtered at10Hz; these derivatives are summaries, not unfiltered instantaneous maxima.",
+    "Anatomical/Cardan flexion and continuous character geometric3D knee angle differ.",
+    "Normalized average cycle and median period approximate time; per-stride timing variation is not reconstructed.",
+    "Descriptive values do not prescribe a universally correct running technique or directly accept an animation."
+  ],
+  "statistics": {
+    "maximum_knee_speed_deg_s": {
+      "n": 28,
+      "min": 518.5186139049165,
+      "p05": 558.5612965096293,
+      "median": 634.4007251480755,
+      "p95": 698.5025899919452,
+      "max": 723.0225827678673,
+      "mean": 628.2689627090652
+    },
+    "maximum_knee_acceleration_deg_s2": {
+      "n": 28,
+      "min": 8976.233416857402,
+      "p05": 9699.010042875374,
+      "median": 11891.015477365225,
+      "p95": 14413.739853696783,
+      "max": 15669.978527624138,
+      "mean": 12182.211278623367
+    },
+    "early_80ms_maximum_knee_speed_deg_s": {
+      "n": 28,
+      "min": 389.33912852063224,
+      "p05": 406.39125806346107,
+      "median": 493.85027822802925,
+      "p95": 582.4045460232087,
+      "max": 592.7362438047253,
+      "mean": 491.7049369536482
+    },
+    "early_80ms_maximum_knee_acceleration_deg_s2": {
+      "n": 28,
+      "min": 6035.047204224651,
+      "p05": 6545.645037930577,
+      "median": 8957.088914339902,
+      "p95": 12341.298107132228,
+      "max": 13311.153836881516,
+      "mean": 9139.565479599507
+    },
+    "averaged_cycle_endpoint_knee_mismatch_degrees": {
+      "n": 28,
+      "min": 0.003775000000000084,
+      "p05": 0.007664999999999633,
+      "median": 0.031400000000000095,
+      "p95": 0.06747500000000047,
+      "max": 0.07331999999999983,
+      "mean": 0.031039767857142835
+    }
+  },
+  "files": [
+    {
+      "file": "RBDSinfo.txt",
+      "sha256": "7f73e42d12592c5f6149f1adbb78bc3dd12d60d5e17ee5d5d6d44f0dd8349121"
+    },
+    {
+      "file": "RBDS001processed.txt",
+      "sha256": "aa63c23379e26b0419ec5309d789c0507ff39ebf00d476f9a4570cfd481117c5"
+    },
+    {
+      "file": "RBDS001runT25forces.txt",
+      "sha256": "aeba42cd0d3e73f890a525c6d3802acb4cefada05998864a678eb643e28bf88a"
+    },
+    {
+      "file": "RBDS002processed.txt",
+      "sha256": "cc870ec7f99290b06a645d2d89e66082533e85c1fdea4934992976290c8ffd60"
+    },
+    {
+      "file": "RBDS002runT25forces.txt",
+      "sha256": "c1bb191b000a61ecff9973cda90c18340fedbfd06430e9b0c65251727d6b6669"
+    },
+    {
+      "file": "RBDS003processed.txt",
+      "sha256": "3815d591dbd31bd830fdb32f99f0e51516493d4b465bbadcf8322db88a26cd03"
+    },
+    {
+      "file": "RBDS003runT25forces.txt",
+      "sha256": "07676a015cfa2b7c336ad4a13fe50027c8fa9769698ea916e85cdc0da61ac273"
+    },
+    {
+      "file": "RBDS004processed.txt",
+      "sha256": "bccd20cbdaeb6e3139732bdf69ecd7c943d0adc8175da5dd374a3338fcbb0fda"
+    },
+    {
+      "file": "RBDS004runT25forces.txt",
+      "sha256": "3084c336f1cd7c1584f5b258c22ce7822d0ebc7157d446098105bfdf349e4137"
+    },
+    {
+      "file": "RBDS005processed.txt",
+      "sha256": "1dce073c7a7c885804a632845c7aec6c1f494e0b684dfb1a97543271eb1f34e8"
+    },
+    {
+      "file": "RBDS005runT25forces.txt",
+      "sha256": "c60bed3e38d6c33cab256a727f7df6a0cf91726479f0350758a8820cd51975fe"
+    },
+    {
+      "file": "RBDS006processed.txt",
+      "sha256": "0756d44ea4467ae90dd7f45bc09d761fbb7165f29620b643fcf2e52d58df9c3e"
+    },
+    {
+      "file": "RBDS006runT25forces.txt",
+      "sha256": "365aa98c44892a2386eb1ed7c4f8300d096e259e056cb64ed1c9f245bed65610"
+    },
+    {
+      "file": "RBDS007processed.txt",
+      "sha256": "3303bf9abdde98dd5433021dc4c1ed567a67b14a0f24337f12208fffaa72148b"
+    },
+    {
+      "file": "RBDS007runT25forces.txt",
+      "sha256": "f308acee02b3c7da80fa022f860a14d92d0e9dccfcd68f1c0a48b9ba3dafb3f9"
+    },
+    {
+      "file": "RBDS008processed.txt",
+      "sha256": "042d3a00e6e887c43e55f13252adbb05f8a254b35dd6a8314ee470141cc1292f"
+    },
+    {
+      "file": "RBDS008runT25forces.txt",
+      "sha256": "ef498da45e95f2907436966254791fafd70b60c3b254c4aaa46b14f15da6f32e"
+    },
+    {
+      "file": "RBDS009processed.txt",
+      "sha256": "90203cc6409ca2cefb92d0079cc40e205f44d28529408466f86f902b92ac6725"
+    },
+    {
+      "file": "RBDS009runT25forces.txt",
+      "sha256": "4d456f3af31ba6c2d79d83a340ff28f5fd303f1621408827e406064be219c314"
+    },
+    {
+      "file": "RBDS010processed.txt",
+      "sha256": "8d1c72884c71471f426c8da069a56403de2e4fad24367146b0d2ea6246b15710"
+    },
+    {
+      "file": "RBDS010runT25forces.txt",
+      "sha256": "693d938bb5aa12a0a635adb916cdfc1febd0a6361279a73052c8f9877cb12ceb"
+    },
+    {
+      "file": "RBDS011processed.txt",
+      "sha256": "6bcaa9e2f1dc47af54125d1e8875890b6a9cd0bf8150ff8fb089cb9ba663fb41"
+    },
+    {
+      "file": "RBDS011runT25forces.txt",
+      "sha256": "e499f79186b631c19d5f32f3e7f25bdffd0a28748ecf06604195decc23728959"
+    },
+    {
+      "file": "RBDS012processed.txt",
+      "sha256": "232f279554f71e38ac295fa84050a682c60f5ea9f9db69e17c2d33279e752ff2"
+    },
+    {
+      "file": "RBDS012runT25forces.txt",
+      "sha256": "6917016c97655941ab7593ce774b8510a12addad6baa21b7b478be867d34ef28"
+    },
+    {
+      "file": "RBDS013processed.txt",
+      "sha256": "7cc904f585fca324faac81681e68d3e29707315267bb6c08b002a975984ee668"
+    },
+    {
+      "file": "RBDS013runT25forces.txt",
+      "sha256": "81c9c7deeff3d7d14de81db290207d06922c53869539af3c6c470f130a33a9e5"
+    },
+    {
+      "file": "RBDS014processed.txt",
+      "sha256": "bdd28e1317254a0fbdfe8b80976352d7d5e9d2bcba14998772aa6241e0da1cd5"
+    },
+    {
+      "file": "RBDS014runT25forces.txt",
+      "sha256": "017b0293c7c3ce341d95ea31a8646da0e2ea65eed75e939252d09540fdba2a3b"
+    },
+    {
+      "file": "RBDS015processed.txt",
+      "sha256": "0ba39fee32c23f67be9f5c01f267a8adf47adeb79f3a73f4d9c690090e6d2867"
+    },
+    {
+      "file": "RBDS015runT25forces.txt",
+      "sha256": "ff1a624cd298f0241ba0070753bd38398fee050d30c85a4a34291ad930da22de"
+    },
+    {
+      "file": "RBDS016processed.txt",
+      "sha256": "4eb24820b8f967e672f2f8bba17ff9f0dac905a5386034aef5ce1f18f3dc5a38"
+    },
+    {
+      "file": "RBDS016runT25forces.txt",
+      "sha256": "77d1ea5142482428925ec14aa6d31eeb8213661dd3f303ab7905e8dc16f3033a"
+    },
+    {
+      "file": "RBDS017processed.txt",
+      "sha256": "dc3e779d50c18806657e991217376061ac6243ca5ceb77a86c7bef5b4e28741a"
+    },
+    {
+      "file": "RBDS017runT25forces.txt",
+      "sha256": "b9b08737fb4dee9e91c4af97254fb187b40104d3480f142b9154e30e121ad95e"
+    },
+    {
+      "file": "RBDS018processed.txt",
+      "sha256": "f2c1a4985aaf1d0eb529f5e0e94832feb60b11e1f34a6ac76ec277b903cc0fa5"
+    },
+    {
+      "file": "RBDS018runT25forces.txt",
+      "sha256": "135067bc06a82bc899d53793641f38e2367fe45d74f3a072e006c262039f52da"
+    },
+    {
+      "file": "RBDS019processed.txt",
+      "sha256": "4019266c775ef840c5484a463f4447dbbc2c35d920574c67f23f609adcd93796"
+    },
+    {
+      "file": "RBDS019runT25forces.txt",
+      "sha256": "7d672ec7509699a473572751cc02bf5cc753ad2a7066e8a7a517ce1db0ecf4d0"
+    },
+    {
+      "file": "RBDS020processed.txt",
+      "sha256": "d714afcabee254ad7e416ba07eab075a7b922194bb284842bf6b5cae67bdca25"
+    },
+    {
+      "file": "RBDS020runT25forces.txt",
+      "sha256": "ea530b56ed14ff3c18314db37ceed53b57ecd3ebbfddd5a030365add6962cbf4"
+    },
+    {
+      "file": "RBDS021processed.txt",
+      "sha256": "187054d27a6d60a7b18934d0738489f79cece8f419c4525dffedcb962611456e"
+    },
+    {
+      "file": "RBDS021runT25forces.txt",
+      "sha256": "3143bbc30a633214df9ef4db6bb4d8bd81b5e63f41edead7b4049d2e8b83d383"
+    },
+    {
+      "file": "RBDS022processed.txt",
+      "sha256": "b2e62139a486c3e8a200cf9e87f4ab00636dfe7341ff048843d715e6c5ec25ad"
+    },
+    {
+      "file": "RBDS022runT25forces.txt",
+      "sha256": "89d8be4c94f4200e9b2a336d477f6c1cf7a34e95c6ed5ded455c4654c6c7becb"
+    },
+    {
+      "file": "RBDS023processed.txt",
+      "sha256": "7940dd98c21fcb11e9b16934e8bc72449504ed8107c56f38328f0646433202c7"
+    },
+    {
+      "file": "RBDS023runT25forces.txt",
+      "sha256": "1ad0f94d84e7f6342d2a4689685e707bdd1a3c4f5b9cebd9ae33e6e671ef0413"
+    },
+    {
+      "file": "RBDS024processed.txt",
+      "sha256": "4f14e01385db309125083cae17660a8e6947f28159f16236aa56aa13be1b7f0f"
+    },
+    {
+      "file": "RBDS024runT25forces.txt",
+      "sha256": "8ed89c376468cc4eddf3c7d240dc92d3db0f67e9d47c7932fe0511bcadeb3770"
+    },
+    {
+      "file": "RBDS025processed.txt",
+      "sha256": "9a5acf04e573aa768875cf97a7e7766e5bef4a26dd5a7cd1d380c308e1e4ca3c"
+    },
+    {
+      "file": "RBDS025runT25forces.txt",
+      "sha256": "85cf190e3ef88de1bc4b1edb3250401e4c38fb2021cc8bf8e43f643e7b7fcf32"
+    },
+    {
+      "file": "RBDS026processed.txt",
+      "sha256": "50f80d6a786368aaa4a927ebecd4f88fa510f46be2de536af3096c33ee5cc56b"
+    },
+    {
+      "file": "RBDS026runT25forces.txt",
+      "sha256": "82de9ba72e09bbaa24a4246d1bf5566137f7e2329931aed20e4a040d397cc330"
+    },
+    {
+      "file": "RBDS027processed.txt",
+      "sha256": "8758ccf4bf71dccae1be883deff9a619bc6a18c3c8ab3ca191a70a1497da58c6"
+    },
+    {
+      "file": "RBDS027runT25forces.txt",
+      "sha256": "80a44086e4ca5579dbfe9700c9842d843395b2dd09c7d38e382411b87cdb905b"
+    },
+    {
+      "file": "RBDS028processed.txt",
+      "sha256": "39ef19ecc0f4d452bf9dcde53b10f05cd04af421561900afbc10dafbfc8f24a8"
+    },
+    {
+      "file": "RBDS028runT25forces.txt",
+      "sha256": "f49f735094e1c54f3f5ff39d4d46c74ba0cc284cf89b808fddb8240410420bf0"
+    }
+  ],
+  "analysis_source_sha256": "332cc7768f749afdf31bef41ee3aff1c318d09772298dbda7e1124cfaa803231"
+}

@@ -1,0 +1,1317 @@
+{
+  "status": "descriptive_reference_not_motion_input",
+  "source_articles": [
+    {
+      "article_id": 4543435,
+      "version": 5,
+      "api_url": "https://api.figshare.com/v2/articles/4543435/versions/5",
+      "metadata_sha256": "5310b0bccff588bdfb77ebc06b692bcc5d4cbcd43606c6dbb104036957360e9d",
+      "license": {
+        "value": 1,
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "title": "A public data set of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics"
+    },
+    {
+      "article_id": 5722711,
+      "version": 6,
+      "api_url": "https://api.figshare.com/v2/articles/5722711/versions/6",
+      "metadata_sha256": "9d9fb6cd104d114e1e02847d3208fcc9f4f11bf8f345b04e92d5988406c5cab3",
+      "license": {
+        "value": 1,
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "title": "A public data set of overground and treadmill walking kinematics and kinetics of healthy individuals"
+    }
+  ],
+  "method": "published 101-point averaged anatomical ankle angles, sign reversed to plantarflexion positive; last normalized sample above20N; departure window last-10..last+10 percent; paired leg means per participant",
+  "limitations": [
+    "Published anatomical Cardan angles differ from the character rest-calibrated deformation proxy.",
+    "Last threshold sample is not exact continuous toe-off; averaged-cycle timing differs from individual steps.",
+    "Cohort includes different strike patterns; pooled statistics do not prescribe this character or a correct technique."
+  ],
+  "groups": {
+    "running_2.5_mps": {
+      "participants": 28,
+      "statistics": {
+        "last_above_20N_normalized_sample_pct": {
+          "n": 28,
+          "min": 33.0,
+          "p05": 34.025,
+          "median": 40.5,
+          "p95": 42.5,
+          "max": 44.0,
+          "mean": 39.517857142857146
+        },
+        "plantarflexion_at_last_support_degrees": {
+          "n": 28,
+          "min": 4.72486,
+          "p05": 6.836875250000001,
+          "median": 14.207650000000001,
+          "p95": 19.8363925,
+          "max": 21.375,
+          "mean": 14.306000357142857
+        },
+        "maximum_supported_plantarflexion_degrees": {
+          "n": 28,
+          "min": 4.72486,
+          "p05": 6.836875250000001,
+          "median": 14.207650000000001,
+          "p95": 19.8363925,
+          "max": 21.375,
+          "mean": 14.306000357142857
+        },
+        "maximum_perideparture_plantarflexion_degrees": {
+          "n": 28,
+          "min": 7.866325,
+          "p05": 12.180301,
+          "median": 20.018075,
+          "p95": 25.5323325,
+          "max": 29.628149999999998,
+          "mean": 19.751480892857142
+        },
+        "perideparture_maximum_relative_to_last_support_pct": {
+          "n": 28,
+          "min": 2.5,
+          "p05": 3.0,
+          "median": 5.0,
+          "p95": 7.5,
+          "max": 7.5,
+          "mean": 5.25
+        }
+      }
+    },
+    "walking_nearest_1.4_mps": {
+      "participants": 24,
+      "statistics": {
+        "last_above_20N_normalized_sample_pct": {
+          "n": 24,
+          "min": 59.0,
+          "p05": 59.0,
+          "median": 60.25,
+          "p95": 61.5,
+          "max": 63.0,
+          "mean": 60.4375
+        },
+        "plantarflexion_at_last_support_degrees": {
+          "n": 24,
+          "min": -0.5785363571428572,
+          "p05": 3.0447626305555557,
+          "median": 8.094913387096774,
+          "p95": 14.793822959677419,
+          "max": 17.74464479166667,
+          "mean": 9.11636997359015
+        },
+        "maximum_supported_plantarflexion_degrees": {
+          "n": 24,
+          "min": 1.3095564285714283,
+          "p05": 3.1218842416666672,
+          "median": 8.094913387096774,
+          "p95": 14.793822959677419,
+          "max": 17.74464479166667,
+          "mean": 9.378532169012434
+        },
+        "maximum_perideparture_plantarflexion_degrees": {
+          "n": 24,
+          "min": 6.9469650000000005,
+          "p05": 7.218023075,
+          "median": 14.07191433048433,
+          "p95": 22.84935615053763,
+          "max": 28.555,
+          "mean": 15.184410763576926
+        },
+        "perideparture_maximum_relative_to_last_support_pct": {
+          "n": 24,
+          "min": 2.5,
+          "p05": 3.0,
+          "median": 3.75,
+          "p95": 5.424999999999999,
+          "max": 5.5,
+          "mean": 3.9166666666666665
+        }
+      }
+    }
+  },
+  "source_files": [
+    {
+      "name": "RBDSinfo.txt",
+      "file_id": 39452932,
+      "bytes": 142235,
+      "sha256": "7f73e42d12592c5f6149f1adbb78bc3dd12d60d5e17ee5d5d6d44f0dd8349121",
+      "download_url": "https://ndownloader.figshare.com/files/39452932"
+    },
+    {
+      "name": "RBDS001processed.txt",
+      "file_id": 7825024,
+      "bytes": 130438,
+      "sha256": "aa63c23379e26b0419ec5309d789c0507ff39ebf00d476f9a4570cfd481117c5",
+      "download_url": "https://ndownloader.figshare.com/files/7825024"
+    },
+    {
+      "name": "RBDS002processed.txt",
+      "file_id": 7825027,
+      "bytes": 130005,
+      "sha256": "cc870ec7f99290b06a645d2d89e66082533e85c1fdea4934992976290c8ffd60",
+      "download_url": "https://ndownloader.figshare.com/files/7825027"
+    },
+    {
+      "name": "RBDS003processed.txt",
+      "file_id": 7825030,
+      "bytes": 130231,
+      "sha256": "3815d591dbd31bd830fdb32f99f0e51516493d4b465bbadcf8322db88a26cd03",
+      "download_url": "https://ndownloader.figshare.com/files/7825030"
+    },
+    {
+      "name": "RBDS004processed.txt",
+      "file_id": 7824949,
+      "bytes": 131097,
+      "sha256": "bccd20cbdaeb6e3139732bdf69ecd7c943d0adc8175da5dd374a3338fcbb0fda",
+      "download_url": "https://ndownloader.figshare.com/files/7824949"
+    },
+    {
+      "name": "RBDS005processed.txt",
+      "file_id": 7824952,
+      "bytes": 130837,
+      "sha256": "1dce073c7a7c885804a632845c7aec6c1f494e0b684dfb1a97543271eb1f34e8",
+      "download_url": "https://ndownloader.figshare.com/files/7824952"
+    },
+    {
+      "name": "RBDS006processed.txt",
+      "file_id": 7824955,
+      "bytes": 130114,
+      "sha256": "0756d44ea4467ae90dd7f45bc09d761fbb7165f29620b643fcf2e52d58df9c3e",
+      "download_url": "https://ndownloader.figshare.com/files/7824955"
+    },
+    {
+      "name": "RBDS007processed.txt",
+      "file_id": 7824958,
+      "bytes": 130474,
+      "sha256": "3303bf9abdde98dd5433021dc4c1ed567a67b14a0f24337f12208fffaa72148b",
+      "download_url": "https://ndownloader.figshare.com/files/7824958"
+    },
+    {
+      "name": "RBDS008processed.txt",
+      "file_id": 7824961,
+      "bytes": 130303,
+      "sha256": "042d3a00e6e887c43e55f13252adbb05f8a254b35dd6a8314ee470141cc1292f",
+      "download_url": "https://ndownloader.figshare.com/files/7824961"
+    },
+    {
+      "name": "RBDS009processed.txt",
+      "file_id": 7824964,
+      "bytes": 129758,
+      "sha256": "90203cc6409ca2cefb92d0079cc40e205f44d28529408466f86f902b92ac6725",
+      "download_url": "https://ndownloader.figshare.com/files/7824964"
+    },
+    {
+      "name": "RBDS010processed.txt",
+      "file_id": 7824967,
+      "bytes": 129978,
+      "sha256": "8d1c72884c71471f426c8da069a56403de2e4fad24367146b0d2ea6246b15710",
+      "download_url": "https://ndownloader.figshare.com/files/7824967"
+    },
+    {
+      "name": "RBDS011processed.txt",
+      "file_id": 7824970,
+      "bytes": 129854,
+      "sha256": "6bcaa9e2f1dc47af54125d1e8875890b6a9cd0bf8150ff8fb089cb9ba663fb41",
+      "download_url": "https://ndownloader.figshare.com/files/7824970"
+    },
+    {
+      "name": "RBDS012processed.txt",
+      "file_id": 7824973,
+      "bytes": 130160,
+      "sha256": "232f279554f71e38ac295fa84050a682c60f5ea9f9db69e17c2d33279e752ff2",
+      "download_url": "https://ndownloader.figshare.com/files/7824973"
+    },
+    {
+      "name": "RBDS013processed.txt",
+      "file_id": 7824976,
+      "bytes": 129578,
+      "sha256": "7cc904f585fca324faac81681e68d3e29707315267bb6c08b002a975984ee668",
+      "download_url": "https://ndownloader.figshare.com/files/7824976"
+    },
+    {
+      "name": "RBDS014processed.txt",
+      "file_id": 7824979,
+      "bytes": 130233,
+      "sha256": "bdd28e1317254a0fbdfe8b80976352d7d5e9d2bcba14998772aa6241e0da1cd5",
+      "download_url": "https://ndownloader.figshare.com/files/7824979"
+    },
+    {
+      "name": "RBDS015processed.txt",
+      "file_id": 7824982,
+      "bytes": 131105,
+      "sha256": "0ba39fee32c23f67be9f5c01f267a8adf47adeb79f3a73f4d9c690090e6d2867",
+      "download_url": "https://ndownloader.figshare.com/files/7824982"
+    },
+    {
+      "name": "RBDS016processed.txt",
+      "file_id": 7824985,
+      "bytes": 130306,
+      "sha256": "4eb24820b8f967e672f2f8bba17ff9f0dac905a5386034aef5ce1f18f3dc5a38",
+      "download_url": "https://ndownloader.figshare.com/files/7824985"
+    },
+    {
+      "name": "RBDS017processed.txt",
+      "file_id": 7824988,
+      "bytes": 130072,
+      "sha256": "dc3e779d50c18806657e991217376061ac6243ca5ceb77a86c7bef5b4e28741a",
+      "download_url": "https://ndownloader.figshare.com/files/7824988"
+    },
+    {
+      "name": "RBDS018processed.txt",
+      "file_id": 7824991,
+      "bytes": 129093,
+      "sha256": "f2c1a4985aaf1d0eb529f5e0e94832feb60b11e1f34a6ac76ec277b903cc0fa5",
+      "download_url": "https://ndownloader.figshare.com/files/7824991"
+    },
+    {
+      "name": "RBDS019processed.txt",
+      "file_id": 7824994,
+      "bytes": 129324,
+      "sha256": "4019266c775ef840c5484a463f4447dbbc2c35d920574c67f23f609adcd93796",
+      "download_url": "https://ndownloader.figshare.com/files/7824994"
+    },
+    {
+      "name": "RBDS020processed.txt",
+      "file_id": 7824997,
+      "bytes": 129567,
+      "sha256": "d714afcabee254ad7e416ba07eab075a7b922194bb284842bf6b5cae67bdca25",
+      "download_url": "https://ndownloader.figshare.com/files/7824997"
+    },
+    {
+      "name": "RBDS021processed.txt",
+      "file_id": 7825000,
+      "bytes": 129282,
+      "sha256": "187054d27a6d60a7b18934d0738489f79cece8f419c4525dffedcb962611456e",
+      "download_url": "https://ndownloader.figshare.com/files/7825000"
+    },
+    {
+      "name": "RBDS022processed.txt",
+      "file_id": 7825003,
+      "bytes": 129871,
+      "sha256": "b2e62139a486c3e8a200cf9e87f4ab00636dfe7341ff048843d715e6c5ec25ad",
+      "download_url": "https://ndownloader.figshare.com/files/7825003"
+    },
+    {
+      "name": "RBDS023processed.txt",
+      "file_id": 7825006,
+      "bytes": 130109,
+      "sha256": "7940dd98c21fcb11e9b16934e8bc72449504ed8107c56f38328f0646433202c7",
+      "download_url": "https://ndownloader.figshare.com/files/7825006"
+    },
+    {
+      "name": "RBDS024processed.txt",
+      "file_id": 7825009,
+      "bytes": 130227,
+      "sha256": "4f14e01385db309125083cae17660a8e6947f28159f16236aa56aa13be1b7f0f",
+      "download_url": "https://ndownloader.figshare.com/files/7825009"
+    },
+    {
+      "name": "RBDS025processed.txt",
+      "file_id": 7825012,
+      "bytes": 129502,
+      "sha256": "9a5acf04e573aa768875cf97a7e7766e5bef4a26dd5a7cd1d380c308e1e4ca3c",
+      "download_url": "https://ndownloader.figshare.com/files/7825012"
+    },
+    {
+      "name": "RBDS026processed.txt",
+      "file_id": 7825015,
+      "bytes": 129848,
+      "sha256": "50f80d6a786368aaa4a927ebecd4f88fa510f46be2de536af3096c33ee5cc56b",
+      "download_url": "https://ndownloader.figshare.com/files/7825015"
+    },
+    {
+      "name": "RBDS027processed.txt",
+      "file_id": 7825018,
+      "bytes": 129545,
+      "sha256": "8758ccf4bf71dccae1be883deff9a619bc6a18c3c8ab3ca191a70a1497da58c6",
+      "download_url": "https://ndownloader.figshare.com/files/7825018"
+    },
+    {
+      "name": "RBDS028processed.txt",
+      "file_id": 7825021,
+      "bytes": 129516,
+      "sha256": "39ef19ecc0f4d452bf9dcde53b10f05cd04af421561900afbc10dafbfc8f24a8",
+      "download_url": "https://ndownloader.figshare.com/files/7825021"
+    },
+    {
+      "name": "RBDS001runT25forces.txt",
+      "file_id": 7802551,
+      "bytes": 408864,
+      "sha256": "aeba42cd0d3e73f890a525c6d3802acb4cefada05998864a678eb643e28bf88a",
+      "download_url": "https://ndownloader.figshare.com/files/7802551"
+    },
+    {
+      "name": "RBDS001runT35forces.txt",
+      "file_id": 7802557,
+      "bytes": 401971,
+      "sha256": "5e4001c7533e956eaf3333312e2c2abe46d00ad46a1592ea6ba594e589a09fd2",
+      "download_url": "https://ndownloader.figshare.com/files/7802557"
+    },
+    {
+      "name": "RBDS002runT25forces.txt",
+      "file_id": 7802560,
+      "bytes": 426375,
+      "sha256": "c1bb191b000a61ecff9973cda90c18340fedbfd06430e9b0c65251727d6b6669",
+      "download_url": "https://ndownloader.figshare.com/files/7802560"
+    },
+    {
+      "name": "RBDS002runT35forces.txt",
+      "file_id": 7802563,
+      "bytes": 402481,
+      "sha256": "3b31132701738c72085c20d43220fa989f61f4c1ce25a337b0771e084cb293ad",
+      "download_url": "https://ndownloader.figshare.com/files/7802563"
+    },
+    {
+      "name": "RBDS003runT25forces.txt",
+      "file_id": 7802569,
+      "bytes": 395754,
+      "sha256": "07676a015cfa2b7c336ad4a13fe50027c8fa9769698ea916e85cdc0da61ac273",
+      "download_url": "https://ndownloader.figshare.com/files/7802569"
+    },
+    {
+      "name": "RBDS003runT35forces.txt",
+      "file_id": 7802572,
+      "bytes": 387192,
+      "sha256": "75f7c384a4ce9a761fa1b05328713053cacd8fbc1af1c311cbbc59217331c475",
+      "download_url": "https://ndownloader.figshare.com/files/7802572"
+    },
+    {
+      "name": "RBDS004runT25forces.txt",
+      "file_id": 7802578,
+      "bytes": 408315,
+      "sha256": "3084c336f1cd7c1584f5b258c22ce7822d0ebc7157d446098105bfdf349e4137",
+      "download_url": "https://ndownloader.figshare.com/files/7802578"
+    },
+    {
+      "name": "RBDS004runT35forces.txt",
+      "file_id": 7802581,
+      "bytes": 391055,
+      "sha256": "680e4e676a25e7d8f73d20706dab16078bb837a326cd99594decffc2b2aece9f",
+      "download_url": "https://ndownloader.figshare.com/files/7802581"
+    },
+    {
+      "name": "RBDS005runT25forces.txt",
+      "file_id": 7802587,
+      "bytes": 417399,
+      "sha256": "c60bed3e38d6c33cab256a727f7df6a0cf91726479f0350758a8820cd51975fe",
+      "download_url": "https://ndownloader.figshare.com/files/7802587"
+    },
+    {
+      "name": "RBDS005runT35forces.txt",
+      "file_id": 7802590,
+      "bytes": 402292,
+      "sha256": "83ad6c4eec6c5f8cd6fa185ba86cdbbf8496d4c6b7dd67b20152064f47ca81f8",
+      "download_url": "https://ndownloader.figshare.com/files/7802590"
+    },
+    {
+      "name": "RBDS006runT25forces.txt",
+      "file_id": 7802596,
+      "bytes": 425878,
+      "sha256": "365aa98c44892a2386eb1ed7c4f8300d096e259e056cb64ed1c9f245bed65610",
+      "download_url": "https://ndownloader.figshare.com/files/7802596"
+    },
+    {
+      "name": "RBDS006runT35forces.txt",
+      "file_id": 7802599,
+      "bytes": 410890,
+      "sha256": "19285d2db74d8c5b588ddf70d91ed21a4ac2de2ff8192ce1ac50ef50633238a1",
+      "download_url": "https://ndownloader.figshare.com/files/7802599"
+    },
+    {
+      "name": "RBDS007runT25forces.txt",
+      "file_id": 7802605,
+      "bytes": 401684,
+      "sha256": "f308acee02b3c7da80fa022f860a14d92d0e9dccfcd68f1c0a48b9ba3dafb3f9",
+      "download_url": "https://ndownloader.figshare.com/files/7802605"
+    },
+    {
+      "name": "RBDS007runT35forces.txt",
+      "file_id": 7802608,
+      "bytes": 391732,
+      "sha256": "5e4e75818624031b6b6808a63981e2270244385d13549fa4d64a5ab5f7ca269c",
+      "download_url": "https://ndownloader.figshare.com/files/7802608"
+    },
+    {
+      "name": "RBDS008runT25forces.txt",
+      "file_id": 7802614,
+      "bytes": 424153,
+      "sha256": "ef498da45e95f2907436966254791fafd70b60c3b254c4aaa46b14f15da6f32e",
+      "download_url": "https://ndownloader.figshare.com/files/7802614"
+    },
+    {
+      "name": "RBDS008runT35forces.txt",
+      "file_id": 7802617,
+      "bytes": 405771,
+      "sha256": "eef0af93c90b64f8788c434dee705577add30483418100c836757043c4cbdcb7",
+      "download_url": "https://ndownloader.figshare.com/files/7802617"
+    },
+    {
+      "name": "RBDS009runT25forces.txt",
+      "file_id": 7802623,
+      "bytes": 390364,
+      "sha256": "4d456f3af31ba6c2d79d83a340ff28f5fd303f1621408827e406064be219c314",
+      "download_url": "https://ndownloader.figshare.com/files/7802623"
+    },
+    {
+      "name": "RBDS009runT35forces.txt",
+      "file_id": 7802626,
+      "bytes": 386646,
+      "sha256": "5c348775e1a984c1aa3b8fa08f0f5528c613c3de0f38daf72fd793cc64b7e04e",
+      "download_url": "https://ndownloader.figshare.com/files/7802626"
+    },
+    {
+      "name": "RBDS010runT25forces.txt",
+      "file_id": 7802632,
+      "bytes": 410185,
+      "sha256": "693d938bb5aa12a0a635adb916cdfc1febd0a6361279a73052c8f9877cb12ceb",
+      "download_url": "https://ndownloader.figshare.com/files/7802632"
+    },
+    {
+      "name": "RBDS010runT35forces.txt",
+      "file_id": 7802635,
+      "bytes": 393220,
+      "sha256": "6d6dd53a4944428ae4c90402dde3973bdfdb68685b6b9f824f8f34338f8215c1",
+      "download_url": "https://ndownloader.figshare.com/files/7802635"
+    },
+    {
+      "name": "RBDS011runT25forces.txt",
+      "file_id": 7802641,
+      "bytes": 407799,
+      "sha256": "e499f79186b631c19d5f32f3e7f25bdffd0a28748ecf06604195decc23728959",
+      "download_url": "https://ndownloader.figshare.com/files/7802641"
+    },
+    {
+      "name": "RBDS011runT35forces.txt",
+      "file_id": 7802644,
+      "bytes": 391863,
+      "sha256": "f0cbe19b8987bd7877ae6def84c1c64d4abb6047c02d85b8e1172c3e95c6da21",
+      "download_url": "https://ndownloader.figshare.com/files/7802644"
+    },
+    {
+      "name": "RBDS012runT25forces.txt",
+      "file_id": 7802650,
+      "bytes": 403800,
+      "sha256": "6917016c97655941ab7593ce774b8510a12addad6baa21b7b478be867d34ef28",
+      "download_url": "https://ndownloader.figshare.com/files/7802650"
+    },
+    {
+      "name": "RBDS012runT35forces.txt",
+      "file_id": 7802653,
+      "bytes": 399105,
+      "sha256": "590955177be2d3e89133b39ed9581f5697f1cbfe8eb8da1d54c2cf068c125fb2",
+      "download_url": "https://ndownloader.figshare.com/files/7802653"
+    },
+    {
+      "name": "RBDS013runT25forces.txt",
+      "file_id": 7802659,
+      "bytes": 384675,
+      "sha256": "81c9c7deeff3d7d14de81db290207d06922c53869539af3c6c470f130a33a9e5",
+      "download_url": "https://ndownloader.figshare.com/files/7802659"
+    },
+    {
+      "name": "RBDS013runT35forces.txt",
+      "file_id": 7802662,
+      "bytes": 371231,
+      "sha256": "f1cc3c971f8833a488d2429ec1ebc67c2537a3f9ec7961026edbb368db671359",
+      "download_url": "https://ndownloader.figshare.com/files/7802662"
+    },
+    {
+      "name": "RBDS014runT25forces.txt",
+      "file_id": 7802668,
+      "bytes": 420552,
+      "sha256": "017b0293c7c3ce341d95ea31a8646da0e2ea65eed75e939252d09540fdba2a3b",
+      "download_url": "https://ndownloader.figshare.com/files/7802668"
+    },
+    {
+      "name": "RBDS014runT35forces.txt",
+      "file_id": 7802671,
+      "bytes": 401141,
+      "sha256": "24dd89fa7b4775cc15828c2ba3623d82b25f2e608d2efd45b98cf23cc15ece36",
+      "download_url": "https://ndownloader.figshare.com/files/7802671"
+    },
+    {
+      "name": "RBDS015runT25forces.txt",
+      "file_id": 7802677,
+      "bytes": 411777,
+      "sha256": "ff1a624cd298f0241ba0070753bd38398fee050d30c85a4a34291ad930da22de",
+      "download_url": "https://ndownloader.figshare.com/files/7802677"
+    },
+    {
+      "name": "RBDS015runT35forces.txt",
+      "file_id": 7802680,
+      "bytes": 400281,
+      "sha256": "f8349b73197537fcd4f0cd8c36027a57f325c9a477f68faf052f04c1c2b4fd15",
+      "download_url": "https://ndownloader.figshare.com/files/7802680"
+    },
+    {
+      "name": "RBDS016runT25forces.txt",
+      "file_id": 7802686,
+      "bytes": 414073,
+      "sha256": "77d1ea5142482428925ec14aa6d31eeb8213661dd3f303ab7905e8dc16f3033a",
+      "download_url": "https://ndownloader.figshare.com/files/7802686"
+    },
+    {
+      "name": "RBDS016runT35forces.txt",
+      "file_id": 7802689,
+      "bytes": 394281,
+      "sha256": "80a2ae5cc7efc93c02ea5685e2be28d2b41dc7a3892d1c3fbb8d1793dc44c83d",
+      "download_url": "https://ndownloader.figshare.com/files/7802689"
+    },
+    {
+      "name": "RBDS017runT25forces.txt",
+      "file_id": 7802695,
+      "bytes": 397739,
+      "sha256": "b9b08737fb4dee9e91c4af97254fb187b40104d3480f142b9154e30e121ad95e",
+      "download_url": "https://ndownloader.figshare.com/files/7802695"
+    },
+    {
+      "name": "RBDS017runT35forces.txt",
+      "file_id": 7802698,
+      "bytes": 387796,
+      "sha256": "92a71e90f352b8b3bbfbe72c983209967be53b7f1799d5ebf5f96debdb2e4bd4",
+      "download_url": "https://ndownloader.figshare.com/files/7802698"
+    },
+    {
+      "name": "RBDS018runT25forces.txt",
+      "file_id": 7802704,
+      "bytes": 413604,
+      "sha256": "135067bc06a82bc899d53793641f38e2367fe45d74f3a072e006c262039f52da",
+      "download_url": "https://ndownloader.figshare.com/files/7802704"
+    },
+    {
+      "name": "RBDS018runT35forces.txt",
+      "file_id": 7802707,
+      "bytes": 393496,
+      "sha256": "8313a22ffaa5bd7d559fe239014892a2eac75795d76b05f58726d64753cd6891",
+      "download_url": "https://ndownloader.figshare.com/files/7802707"
+    },
+    {
+      "name": "RBDS019runT25forces.txt",
+      "file_id": 7802713,
+      "bytes": 391354,
+      "sha256": "7d672ec7509699a473572751cc02bf5cc753ad2a7066e8a7a517ce1db0ecf4d0",
+      "download_url": "https://ndownloader.figshare.com/files/7802713"
+    },
+    {
+      "name": "RBDS019runT35forces.txt",
+      "file_id": 7802716,
+      "bytes": 381948,
+      "sha256": "d3136d7ca51cf4a53d61a07a09e357dd025575f252107c2d988a7398c4d2b069",
+      "download_url": "https://ndownloader.figshare.com/files/7802716"
+    },
+    {
+      "name": "RBDS020runT25forces.txt",
+      "file_id": 7802722,
+      "bytes": 413378,
+      "sha256": "ea530b56ed14ff3c18314db37ceed53b57ecd3ebbfddd5a030365add6962cbf4",
+      "download_url": "https://ndownloader.figshare.com/files/7802722"
+    },
+    {
+      "name": "RBDS020runT35forces.txt",
+      "file_id": 7802725,
+      "bytes": 398575,
+      "sha256": "f03d8a144a1ec24b8fc4149e4b085a838105dbe46993278884b65b156b49dbbd",
+      "download_url": "https://ndownloader.figshare.com/files/7802725"
+    },
+    {
+      "name": "RBDS021runT25forces.txt",
+      "file_id": 7802731,
+      "bytes": 408048,
+      "sha256": "3143bbc30a633214df9ef4db6bb4d8bd81b5e63f41edead7b4049d2e8b83d383",
+      "download_url": "https://ndownloader.figshare.com/files/7802731"
+    },
+    {
+      "name": "RBDS021runT35forces.txt",
+      "file_id": 7802734,
+      "bytes": 397491,
+      "sha256": "55965f16bfd1b316c2b63f290c6ef5fe068edec9821b1d699864619aa7654daf",
+      "download_url": "https://ndownloader.figshare.com/files/7802734"
+    },
+    {
+      "name": "RBDS022runT25forces.txt",
+      "file_id": 7802740,
+      "bytes": 421674,
+      "sha256": "89d8be4c94f4200e9b2a336d477f6c1cf7a34e95c6ed5ded455c4654c6c7becb",
+      "download_url": "https://ndownloader.figshare.com/files/7802740"
+    },
+    {
+      "name": "RBDS022runT35forces.txt",
+      "file_id": 7802743,
+      "bytes": 408442,
+      "sha256": "37a2e9d8650c359eb277a877b720a112c5e72f209a486a40189e04c757c39af2",
+      "download_url": "https://ndownloader.figshare.com/files/7802743"
+    },
+    {
+      "name": "RBDS023runT25forces.txt",
+      "file_id": 7802497,
+      "bytes": 404338,
+      "sha256": "1ad0f94d84e7f6342d2a4689685e707bdd1a3c4f5b9cebd9ae33e6e671ef0413",
+      "download_url": "https://ndownloader.figshare.com/files/7802497"
+    },
+    {
+      "name": "RBDS023runT35forces.txt",
+      "file_id": 7802500,
+      "bytes": 395089,
+      "sha256": "aa8f2d2c4ca18f8510299cc8af9cf5c168fc04cfef9b8068f2a17f363bff97c4",
+      "download_url": "https://ndownloader.figshare.com/files/7802500"
+    },
+    {
+      "name": "RBDS024runT25forces.txt",
+      "file_id": 7802506,
+      "bytes": 399431,
+      "sha256": "8ed89c376468cc4eddf3c7d240dc92d3db0f67e9d47c7932fe0511bcadeb3770",
+      "download_url": "https://ndownloader.figshare.com/files/7802506"
+    },
+    {
+      "name": "RBDS024runT35forces.txt",
+      "file_id": 7802509,
+      "bytes": 389587,
+      "sha256": "edcfdd97de2cbb4af9965fdb87a6d776b6b8d51910f61d955bc8188526a154b7",
+      "download_url": "https://ndownloader.figshare.com/files/7802509"
+    },
+    {
+      "name": "RBDS025runT25forces.txt",
+      "file_id": 7802515,
+      "bytes": 408133,
+      "sha256": "85cf190e3ef88de1bc4b1edb3250401e4c38fb2021cc8bf8e43f643e7b7fcf32",
+      "download_url": "https://ndownloader.figshare.com/files/7802515"
+    },
+    {
+      "name": "RBDS025runT35forces.txt",
+      "file_id": 7802518,
+      "bytes": 394954,
+      "sha256": "470a3c41806530f540091ab1823b046ba429d3b98e85badc54a4f97f7bf528e3",
+      "download_url": "https://ndownloader.figshare.com/files/7802518"
+    },
+    {
+      "name": "RBDS026runT25forces.txt",
+      "file_id": 7802524,
+      "bytes": 413806,
+      "sha256": "82de9ba72e09bbaa24a4246d1bf5566137f7e2329931aed20e4a040d397cc330",
+      "download_url": "https://ndownloader.figshare.com/files/7802524"
+    },
+    {
+      "name": "RBDS026runT35forces.txt",
+      "file_id": 7802527,
+      "bytes": 390346,
+      "sha256": "094153148d76c8c6bd7dc0d726cc8c926a4b5251042b1568ca0a10815e9220dc",
+      "download_url": "https://ndownloader.figshare.com/files/7802527"
+    },
+    {
+      "name": "RBDS027runT25forces.txt",
+      "file_id": 7802533,
+      "bytes": 405400,
+      "sha256": "80a44086e4ca5579dbfe9700c9842d843395b2dd09c7d38e382411b87cdb905b",
+      "download_url": "https://ndownloader.figshare.com/files/7802533"
+    },
+    {
+      "name": "RBDS027runT35forces.txt",
+      "file_id": 7802536,
+      "bytes": 394361,
+      "sha256": "eeb5890467a34da5e77be8749275ddb5f2eb76913841569a9b88c49b6e646d64",
+      "download_url": "https://ndownloader.figshare.com/files/7802536"
+    },
+    {
+      "name": "RBDS028runT25forces.txt",
+      "file_id": 7802542,
+      "bytes": 411306,
+      "sha256": "f49f735094e1c54f3f5ff39d4d46c74ba0cc284cf89b808fddb8240410420bf0",
+      "download_url": "https://ndownloader.figshare.com/files/7802542"
+    },
+    {
+      "name": "RBDS028runT35forces.txt",
+      "file_id": 7802545,
+      "bytes": 399903,
+      "sha256": "e14020b328e27f2f036df2699b4d225e16804ff7281e22dc12a213e84056454c",
+      "download_url": "https://ndownloader.figshare.com/files/7802545"
+    },
+    {
+      "name": "WBDSinfo.csv",
+      "file_id": 68504641,
+      "bytes": 640894,
+      "sha256": "1bd39bd02dae423c415bc8a8092bde47ea3af7b1b30046984534a278197808e3"
+    },
+    {
+      "name": "51subjs/WBDS01walkT06ang.txt",
+      "bytes": 38432,
+      "sha256": "36cc403e7611a4332612400cdbf7075da762c0fb239703fa39131991b8fc5d54",
+      "crc32": 4129240957,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS01walkT06knt.txt",
+      "bytes": 41410,
+      "sha256": "f9d2b0aa07f22ddfeb40ce9395072aa5ad7322ba53428310263d8b5bd02176df",
+      "crc32": 2515908145,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS01walkT06grf.txt",
+      "bytes": 764664,
+      "sha256": "e4bd9d0015b3dc2630d95a63e3e4d4f593243b491b4812f56ff21fee85dc3edb",
+      "crc32": 3673728189,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS02walkT06ang.txt",
+      "bytes": 38818,
+      "sha256": "ffd84eb192d0a85c8092314f8d609c21d693309536f941cb557b5299d1af75aa",
+      "crc32": 979571415,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS02walkT06knt.txt",
+      "bytes": 39970,
+      "sha256": "b87f03e8fb94e6105db3466d5f9aef1b4617756b18ab2309c1b75f7308644c5e",
+      "crc32": 3537166598,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS02walkT06grf.txt",
+      "bytes": 716981,
+      "sha256": "72e7545a895a1ab9afe399b99e8f26e8cd7885afb0731dffd631f5e750b30555",
+      "crc32": 2157361369,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS03walkT08ang.txt",
+      "bytes": 26262,
+      "sha256": "22e88a5c517ce49d9b0de4dfbb8e4ffa76ea5934094159a3d51cb484070bf917",
+      "crc32": 665243580,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS03walkT08knt.txt",
+      "bytes": 28398,
+      "sha256": "8df70419f70781d6d141fe9b6bd791198946680fdc0d12c4313a95b27ac87ebf",
+      "crc32": 2271355688,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS03walkT08grf.txt",
+      "bytes": 773719,
+      "sha256": "79306ccc64257eb35b2671f33d57162090ffc93ec322a98aa4bf3c9114de15b2",
+      "crc32": 4075554455,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS04walkT06ang.txt",
+      "bytes": 37983,
+      "sha256": "e165a9a38ddc0c75821c94f2d034a821af683b2f305f9d662ae03c9c19efbe8e",
+      "crc32": 3069381482,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS04walkT06knt.txt",
+      "bytes": 40140,
+      "sha256": "f7f8614ce4e9724fccc870ab0a03ade378b1bf6bffb94e7419e0151faf61a8c0",
+      "crc32": 145049089,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS04walkT06grf.txt",
+      "bytes": 724066,
+      "sha256": "61c17aeb45c2c36a67ff7f78c4ea4248199d452616f26f56704ff050f11410c7",
+      "crc32": 2751305976,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS05walkT06ang.txt",
+      "bytes": 38436,
+      "sha256": "b0f108913a9a402bc6caa3f53c8f4f9a274f8fb399191d31da96c0a9fd87d676",
+      "crc32": 504018890,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS05walkT06knt.txt",
+      "bytes": 41432,
+      "sha256": "dbc0d1b63eb5f0446cb630ec0d8209e426b2d5cb58dcb62ea3e314b6a6a1398e",
+      "crc32": 1684688320,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS05walkT06grf.txt",
+      "bytes": 761509,
+      "sha256": "76e28c1d1f33ea57deb287d41fe880aa0d90b63e4064665a7e8484289922bbf4",
+      "crc32": 3303496699,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS06walkT06ang.txt",
+      "bytes": 38660,
+      "sha256": "31d9decaa09c01ff3947f24cc202dbc33beeb61c53c42e7f5c2c3ba8da49605b",
+      "crc32": 3986536310,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS06walkT06knt.txt",
+      "bytes": 41008,
+      "sha256": "134675ef5e95e229ff6439871b4c5443f70d3388c70c18dc4503f2462af33590",
+      "crc32": 742848926,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS06walkT06grf.txt",
+      "bytes": 760014,
+      "sha256": "11e94bab09d4733e9883f55aaeb9973ffab82a47d3f9434574aab8bfb7cf092c",
+      "crc32": 1711284057,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS07walkT07ang.txt",
+      "bytes": 26206,
+      "sha256": "019aae458ca68ee49098802ccc9bd0f19e4bc6f3f011d46758b7ee5fc19ffc17",
+      "crc32": 3280608504,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS07walkT07knt.txt",
+      "bytes": 28507,
+      "sha256": "2db61e7b03f53c594ab3027f23bc5398f2618c9ad722a0c7ea89a9af3878be38",
+      "crc32": 648198408,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS07walkT07grf.txt",
+      "bytes": 781621,
+      "sha256": "03557103fc3a75e01da613791c774b409f7e13e6fbc37c6968a5379defdc0139",
+      "crc32": 1930097208,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS08walkT05ang.txt",
+      "bytes": 37586,
+      "sha256": "18c29d23512c8a615b9f801bff42f9d38353bee348880f18ece4053fe1b0df27",
+      "crc32": 186491626,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS08walkT05knt.txt",
+      "bytes": 40929,
+      "sha256": "64f4c771e5cace296464edc27ee67603db7da8aa2b27904a128f54c049e903ac",
+      "crc32": 522729979,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS08walkT05grf.txt",
+      "bytes": 767190,
+      "sha256": "dcea64dd237347f92582242a4bc73e4993fe46236313892c5e2073afd7bd7b04",
+      "crc32": 2107889845,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS09walkT06ang.txt",
+      "bytes": 38419,
+      "sha256": "634aefe03d28278f77cbaaf8289a3d8ac52a71d74d96be3ea3855a3d340c3106",
+      "crc32": 2484283220,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS09walkT06knt.txt",
+      "bytes": 41166,
+      "sha256": "c91341f3ca77a2b8f64fae7b1e78644b1fdd7080d29c908272e251078500900b",
+      "crc32": 3297333258,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS09walkT06grf.txt",
+      "bytes": 715873,
+      "sha256": "fbfcb7dd7fa4178451e4cf616b2949b0f3a428cea800a6c612c631aa3865ff10",
+      "crc32": 307909733,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS10walkT05ang.txt",
+      "bytes": 38605,
+      "sha256": "b4f1e201097bdac49e7b466a06d156a37dea82e2959ef1f39232973e12ffa38e",
+      "crc32": 675614641,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS10walkT05knt.txt",
+      "bytes": 40905,
+      "sha256": "aa14192da9b9ec992d4974f3adebcb6b790b31059148c1e7f69cbe67fd233c63",
+      "crc32": 50027561,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS10walkT05grf.txt",
+      "bytes": 747018,
+      "sha256": "c25283c3ed75535dc154c51140867aed3559b86452079a4b169ba95b02614b78",
+      "crc32": 2077506707,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS11walkT05ang.txt",
+      "bytes": 38026,
+      "sha256": "82849e144fd04b79e6fa8f4e8106a3433d37191bf0c0e12765c710ab0f96441f",
+      "crc32": 2589476886,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS11walkT05knt.txt",
+      "bytes": 41409,
+      "sha256": "4ad386059b20148a3bcade3eb23046b7e68520d1b7c720a228498f77881cbf4c",
+      "crc32": 2177648039,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS11walkT05grf.txt",
+      "bytes": 758697,
+      "sha256": "742269aacaf098388ae0dc41c600ecc5aaf8c9425a085659f3a4502974a92603",
+      "crc32": 143792648,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS12walkT07ang.txt",
+      "bytes": 26332,
+      "sha256": "12694ebd30b49fbc1731756d58289b037d2b2363e4e9d0573b036daea88bcf64",
+      "crc32": 2973826972,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS12walkT07knt.txt",
+      "bytes": 28361,
+      "sha256": "65ac15edff610abc37cbcceaae00dd7ef6ac5215fc97e7afed1a81f8e0b7bfca",
+      "crc32": 3486236010,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS12walkT07grf.txt",
+      "bytes": 742718,
+      "sha256": "3e31e0906d0e1c25acfecc813eec23d32a61cca7a210db2e8a5334a5d624da21",
+      "crc32": 2781086552,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS13walkT07ang.txt",
+      "bytes": 26003,
+      "sha256": "c7d1f27766da9b1354962501297568218dc848c6a6f91e13ece25008909d7236",
+      "crc32": 1424541490,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS13walkT07knt.txt",
+      "bytes": 28125,
+      "sha256": "33f7bde6f6087f4605bca08d5864b479758e28169b39643412116a7082528229",
+      "crc32": 3431154702,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS13walkT07grf.txt",
+      "bytes": 773187,
+      "sha256": "2ff6449f099715bfa18d11085a6f5ff63f308ccfb9017529a2713250617a2f47",
+      "crc32": 3608257402,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS14walkT07ang.txt",
+      "bytes": 26207,
+      "sha256": "e1eb14ce130910fcfe9aa74155030f711d2e0d1198d0f040060b97e0f2e62a65",
+      "crc32": 2067613137,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS14walkT07knt.txt",
+      "bytes": 28251,
+      "sha256": "19285be418810c12c5997d54a51b01a6408950d180eefee396891be4ac06e0eb",
+      "crc32": 248261200,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS14walkT07grf.txt",
+      "bytes": 717136,
+      "sha256": "ebb8bfac0c870548d9eae0a1f2cc124432090dc1c810683d42ac2cf38e597748",
+      "crc32": 1025214074,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS15walkT04ang.txt",
+      "bytes": 37587,
+      "sha256": "18af45d96c888e63bf714039ad1128843047353e1693396031a3d14ae37a7414",
+      "crc32": 702151902,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS15walkT04knt.txt",
+      "bytes": 40018,
+      "sha256": "4f64dae2a19935dfe0f08eddded3b1f0a0e0e748c7ee7ddba66ad86d9ca4c0dc",
+      "crc32": 2834521105,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS15walkT04grf.txt",
+      "bytes": 774917,
+      "sha256": "23261db04bb82ec31da0a59154626f20b6ff1002c35572678f03612d193ecf4b",
+      "crc32": 2071165900,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS16walkT07ang.txt",
+      "bytes": 26319,
+      "sha256": "dd1a3999a6ca8c8c7a266b132e0f7bba0edb6a98eaf2033ba908a9fe9fd3b58b",
+      "crc32": 2880055046,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS16walkT07knt.txt",
+      "bytes": 28547,
+      "sha256": "81bdcf303ea13302df4dc7ecb0eb9a9da0c82e9d55cb9366da10e4f99b6cb400",
+      "crc32": 698282292,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS16walkT07grf.txt",
+      "bytes": 795760,
+      "sha256": "9943b1d646d117124f6a38353eafd910306154cfc074ee4ad83c00cdf8ac0de8",
+      "crc32": 3582081620,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS17walkT05ang.txt",
+      "bytes": 37527,
+      "sha256": "ee48a6fc6c0141c604694c11bff706e810728cdfa7d3db7c86807eb097c6dfd5",
+      "crc32": 403573472,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS17walkT05knt.txt",
+      "bytes": 41077,
+      "sha256": "c3a2abef3d5bd67da310edb9bdafe45dacfdf20ffaecf00eb5411baa121e518d",
+      "crc32": 2405536176,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS17walkT05grf.txt",
+      "bytes": 716627,
+      "sha256": "979c47b03f3afe6ee5aa37c1a311cfd7748501805ebdd3b322f994f58779c1ff",
+      "crc32": 1442514183,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS18walkT06ang.txt",
+      "bytes": 38067,
+      "sha256": "f186367eea4a0746d5a2e5c188a64d6685e71c6cb1778a6e8ecc13e5db5ab8bc",
+      "crc32": 988349472,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS18walkT06knt.txt",
+      "bytes": 40741,
+      "sha256": "646ff6dd65519507216cc4ad3945234500abfd9692efd429409005c7428425c2",
+      "crc32": 632902591,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS18walkT06grf.txt",
+      "bytes": 698688,
+      "sha256": "a8e88de19575570a2b913e7a19272964e461028e52a7c7541be0f081d4a49e56",
+      "crc32": 2734939785,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS19walkT06ang.txt",
+      "bytes": 37950,
+      "sha256": "4d3585da31ba25bb8faa5d499953c55be4a34e1e06c60b51a48045724c12d48a",
+      "crc32": 2053443457,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS19walkT06knt.txt",
+      "bytes": 40016,
+      "sha256": "b1c4cc52e96a9c45a57efea73096099a6016dc1a723f4cf1a6cb4370200ca412",
+      "crc32": 1502843735,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS19walkT06grf.txt",
+      "bytes": 715294,
+      "sha256": "07dfa59ece17591512185d222329f2bd607b99f64e882a2b7c0295db3cd7fb10",
+      "crc32": 1624098879,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS20walkT06ang.txt",
+      "bytes": 38154,
+      "sha256": "a94eb7306ac4c923b5a2cd1f1b58063d7bf84f6220914d509eb79cb88e92e147",
+      "crc32": 390663966,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS20walkT06knt.txt",
+      "bytes": 41638,
+      "sha256": "793f994f4a9ef68788a22bb830b624199d0c11ff9918a8e4c5a805891163e1e0",
+      "crc32": 2032939048,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS20walkT06grf.txt",
+      "bytes": 711277,
+      "sha256": "50af3295aab1a9f1923d9330181ef761b13f607dfc14784bd3bb7e365d63a687",
+      "crc32": 3612959274,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS21walkT05ang.txt",
+      "bytes": 38222,
+      "sha256": "2a0e82e30f6ff4fa1ac819ffa130383c9cca912f1e653466fca0c9b3e302aca9",
+      "crc32": 3891309311,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS21walkT05knt.txt",
+      "bytes": 41246,
+      "sha256": "0676815ee44262977384adbfad04357779756be3eef6db21e166f873bcb2ef9c",
+      "crc32": 2875188278,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS21walkT05grf.txt",
+      "bytes": 752690,
+      "sha256": "b2497687c35accb09d5d8a61d06b50f99307af9be462a2727c5cb800dcc8ccc6",
+      "crc32": 4203390455,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS22walkT05ang.txt",
+      "bytes": 37817,
+      "sha256": "a2b488db7ff95b283d6be0ea9cd8cda2fc9cccf7af0ae94a3c59d6367192061f",
+      "crc32": 598222899,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS22walkT05knt.txt",
+      "bytes": 41272,
+      "sha256": "2a5a4bf1bd10987daf624827012f213daba4635515add0dd76175499013139f4",
+      "crc32": 2455468527,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS22walkT05grf.txt",
+      "bytes": 744285,
+      "sha256": "167c4cbc1101a89503728a473106d844d316417a5699321819107923402b7967",
+      "crc32": 2259215180,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS23walkT04ang.txt",
+      "bytes": 38695,
+      "sha256": "8220a30a7d34df9ce80d187dcf842212a52c0d06b286076041e092c5738d66fb",
+      "crc32": 867005989,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS23walkT04knt.txt",
+      "bytes": 40352,
+      "sha256": "00d2e697b1eaa3a659569160b8b86ee3c5c98ae1596926842b6b8645ed3398b7",
+      "crc32": 2918768419,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS23walkT04grf.txt",
+      "bytes": 704373,
+      "sha256": "bfb42e47d96cdc9950232180e9a5b216478fff0aeeffb073cffc3f470a4c777b",
+      "crc32": 834261617,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS24walkT08ang.txt",
+      "bytes": 25890,
+      "sha256": "a545d1b05d526d806116bcc0bc3ee99032c6a465b2f902c9416ab626ae315f8c",
+      "crc32": 1662639185,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS24walkT08knt.txt",
+      "bytes": 28554,
+      "sha256": "7ff9ac58131e7844636759c73fe18caf12402d4f5fee03a82dceaa543e063cda",
+      "crc32": 277540902,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    },
+    {
+      "name": "51subjs/WBDS24walkT08grf.txt",
+      "bytes": 715833,
+      "sha256": "3c6ce223fd036f05b1d7e8be7cdf3f8fe1e314cc594ac7226ddb5f352abc74e1",
+      "crc32": 494898853,
+      "archive_file_id": 68194516,
+      "archive_md5": "75d2be58331b3a0610b478572929651f"
+    }
+  ],
+  "analysis_source_sha256": "067c1565cd16ff7acd130f178e435c1a18b27f680fc8a5674210445731a29762"
+}

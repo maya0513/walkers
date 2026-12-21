@@ -1,0 +1,431 @@
+{
+  "status": "measured_comparison_not_acceptance",
+  "blender": "5.2.2 LTS",
+  "method": "independently import final GLBs; sample actual FK at native 60Hz; world Z up; Root horizontal translation removed only for in-place smoothness; terminal duplicate excluded",
+  "limits": [
+    "Different native speeds, step lengths, models and source phases; this is not a controlled same-speed biomechanical experiment.",
+    "No root/ground-force model or foot-contact labels are used to declare naturalness. No reference poses or animation tracks are exported.",
+    "Local reference snapshot matches its own asset manifest; GitHub connector returned 404, so remote HEAD is unverified."
+  ],
+  "reference_attribution": "100STYLE — Ian Mason, Sebastian Starke, Taku Komura; CC BY 4.0; processed for Walkers2. Reference motions are comparison-only; Walkers CC0 assets are not replaced.",
+  "walkers": {
+    "asset": "/home/maya0513/workspace/walkers/addons/walkers/assets/humanoid.glb",
+    "glb_sha256": "b7763fa125b2a11b5e571ccf796ccd74c6106344cdce60290935d34150e08807",
+    "metadata_sha256": "2c4a7fe523c0b0d8b1fc44c9634b3f659b6e43bf434ddbcdf5a71060ff9be146",
+    "bone_count": 52,
+    "clips": {
+      "Idle": {
+        "duration_seconds": 3.2,
+        "native_speed_mps": 0,
+        "cadence_steps_per_minute": null,
+        "step_length_m": 0.0,
+        "samples": 192,
+        "pose_ranges": {
+          "trunk_lean_degrees": {
+            "min": 0.8693066170021135,
+            "max": 0.8693066170021135,
+            "range": 0.0
+          },
+          "left_knee_degrees": {
+            "min": 8.374048417735644,
+            "max": 8.374048417735644,
+            "range": 0.0
+          },
+          "right_knee_degrees": {
+            "min": 8.373978408296653,
+            "max": 8.373978408296653,
+            "range": 0.0
+          },
+          "left_elbow_degrees": {
+            "min": 4.881423074799985,
+            "max": 4.881423074799985,
+            "range": 0.0
+          },
+          "right_elbow_degrees": {
+            "min": 4.881423074799985,
+            "max": 4.881423074799985,
+            "range": 0.0
+          },
+          "head_height_m": {
+            "min": 1.626582384109497,
+            "max": 1.626582384109497,
+            "range": 0.0
+          },
+          "hips_height_m": {
+            "min": 0.9536813497543335,
+            "max": 0.9536813497543335,
+            "range": 0.0
+          }
+        },
+        "cyclic_in_place_smoothness": {},
+        "cyclic_joint_timing": {}
+      },
+      "Walk": {
+        "duration_seconds": 1.0,
+        "native_speed_mps": 1.4,
+        "cadence_steps_per_minute": 120.0,
+        "step_length_m": 0.7,
+        "samples": 60,
+        "pose_ranges": {
+          "trunk_lean_degrees": {
+            "min": 1.4639330143856388,
+            "max": 1.7799326768316308,
+            "range": 0.315999662445992
+          },
+          "left_knee_degrees": {
+            "min": 8.149988330881607,
+            "max": 66.01635330949033,
+            "range": 57.86636497860872
+          },
+          "right_knee_degrees": {
+            "min": 8.150325571471877,
+            "max": 66.01495312071049,
+            "range": 57.86462754923861
+          },
+          "left_elbow_degrees": {
+            "min": 9.543407539493092,
+            "max": 17.02527615727416,
+            "range": 7.481868617781068
+          },
+          "right_elbow_degrees": {
+            "min": 9.543407539493092,
+            "max": 17.025264204443115,
+            "range": 7.481856664950023
+          },
+          "head_height_m": {
+            "min": 1.5593875646591187,
+            "max": 1.6235923767089844,
+            "range": 0.06420481204986572
+          },
+          "hips_height_m": {
+            "min": 0.8870185017585754,
+            "max": 0.9512290358543396,
+            "range": 0.06421053409576416
+          }
+        },
+        "cyclic_in_place_smoothness": {
+          "Hips": {
+            "max_adjacent_velocity_change_mps": 0.25354028499431613,
+            "rms_adjacent_velocity_change_mps": 0.09877610958618943,
+            "maximum_change_phase": 0.95
+          },
+          "LeftFoot": {
+            "max_adjacent_velocity_change_mps": 1.6185114021154625,
+            "rms_adjacent_velocity_change_mps": 0.4543293265457324,
+            "maximum_change_phase": 0.9666666666666667
+          },
+          "LeftLowerLeg": {
+            "max_adjacent_velocity_change_mps": 2.265567479554418,
+            "rms_adjacent_velocity_change_mps": 0.5566742341263651,
+            "maximum_change_phase": 0.9666666666666667
+          },
+          "LeftHand": {
+            "max_adjacent_velocity_change_mps": 0.2935450227374505,
+            "rms_adjacent_velocity_change_mps": 0.1183778623505097,
+            "maximum_change_phase": 0.95
+          }
+        },
+        "cyclic_joint_timing": {
+          "left_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 817.3556752386381,
+            "maximum_speed_phase": 0.9666666666666667,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          },
+          "right_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 815.766119464047,
+            "maximum_speed_phase": 0.4666666666666667,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          }
+        }
+      },
+      "Jog": {
+        "duration_seconds": 0.7333333333333333,
+        "native_speed_mps": 2.8,
+        "cadence_steps_per_minute": 163.63636363636365,
+        "step_length_m": 1.0266666666666666,
+        "samples": 44,
+        "pose_ranges": {
+          "trunk_lean_degrees": {
+            "min": 3.8676125467662916,
+            "max": 3.919265852364513,
+            "range": 0.051653305598221344
+          },
+          "left_knee_degrees": {
+            "min": 3.875300778450787,
+            "max": 90.02920839336915,
+            "range": 86.15390761491835
+          },
+          "right_knee_degrees": {
+            "min": 3.875300778450787,
+            "max": 90.02007643044884,
+            "range": 86.14477565199805
+          },
+          "left_elbow_degrees": {
+            "min": 73.0894308365779,
+            "max": 100.27893860153794,
+            "range": 27.18950776496004
+          },
+          "right_elbow_degrees": {
+            "min": 73.08945132714541,
+            "max": 100.2789727524838,
+            "range": 27.189521425338384
+          },
+          "head_height_m": {
+            "min": 1.5286011695861816,
+            "max": 1.5690776109695435,
+            "range": 0.040476441383361816
+          },
+          "hips_height_m": {
+            "min": 0.859024167060852,
+            "max": 0.8994887471199036,
+            "range": 0.040464580059051514
+          }
+        },
+        "cyclic_in_place_smoothness": {
+          "Hips": {
+            "max_adjacent_velocity_change_mps": 0.33421944440641743,
+            "rms_adjacent_velocity_change_mps": 0.16656067207590916,
+            "maximum_change_phase": 0.022727272727272728
+          },
+          "LeftFoot": {
+            "max_adjacent_velocity_change_mps": 3.55362209490479,
+            "rms_adjacent_velocity_change_mps": 0.952912781148758,
+            "maximum_change_phase": 0.9545454545454546
+          },
+          "LeftLowerLeg": {
+            "max_adjacent_velocity_change_mps": 1.9219272168324035,
+            "rms_adjacent_velocity_change_mps": 0.6020967128125266,
+            "maximum_change_phase": 0.9318181818181818
+          },
+          "LeftHand": {
+            "max_adjacent_velocity_change_mps": 0.6160219619881006,
+            "rms_adjacent_velocity_change_mps": 0.33865385856143254,
+            "maximum_change_phase": 0.9090909090909091
+          }
+        },
+        "cyclic_joint_timing": {
+          "left_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 1047.5906885269262,
+            "maximum_speed_phase": 0.9318181818181818,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          },
+          "right_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 1042.2850402683428,
+            "maximum_speed_phase": 0.4318181818181818,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          }
+        }
+      }
+    }
+  },
+  "walkers2": {
+    "asset": "/home/maya0513/workspace/walkers2/addons/walkers2/assets/gray_humanoid.glb",
+    "glb_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+    "metadata_sha256": "2317296777b7d09e716e50241dc45c250422da450f85625a979b2b66f34702a2",
+    "bone_count": 53,
+    "clips": {
+      "Idle": {
+        "duration_seconds": 2.0,
+        "native_speed_mps": 0.0,
+        "cadence_steps_per_minute": null,
+        "step_length_m": 0.0,
+        "samples": 120,
+        "pose_ranges": {
+          "trunk_lean_degrees": {
+            "min": 0.05233915597547922,
+            "max": 0.05233915597547922,
+            "range": 0.0
+          },
+          "left_knee_degrees": {
+            "min": 11.275240423363906,
+            "max": 11.275240423363906,
+            "range": 0.0
+          },
+          "right_knee_degrees": {
+            "min": 11.275258352610479,
+            "max": 11.275258352610479,
+            "range": 0.0
+          },
+          "left_elbow_degrees": {
+            "min": 3.9519064726343576,
+            "max": 3.9519064726343576,
+            "range": 0.0
+          },
+          "right_elbow_degrees": {
+            "min": 3.9518074348913923,
+            "max": 3.9518074348913923,
+            "range": 0.0
+          },
+          "head_height_m": {
+            "min": 1.6501520872116089,
+            "max": 1.6501520872116089,
+            "range": 0.0
+          },
+          "hips_height_m": {
+            "min": 0.9772740602493286,
+            "max": 0.9772740602493286,
+            "range": 0.0
+          }
+        },
+        "cyclic_in_place_smoothness": {},
+        "cyclic_joint_timing": {}
+      },
+      "Walk": {
+        "duration_seconds": 1.33333337306976,
+        "native_speed_mps": 0.911787065512327,
+        "cadence_steps_per_minute": 89.99999731779127,
+        "step_length_m": 0.6078580617904646,
+        "samples": 80,
+        "pose_ranges": {
+          "trunk_lean_degrees": {
+            "min": 0.18974563001050287,
+            "max": 3.1028027547843484,
+            "range": 2.9130571247738457
+          },
+          "left_knee_degrees": {
+            "min": 9.031199700802789,
+            "max": 71.97515377538203,
+            "range": 62.94395407457924
+          },
+          "right_knee_degrees": {
+            "min": 9.031221898917591,
+            "max": 71.97535868105713,
+            "range": 62.94413678213954
+          },
+          "left_elbow_degrees": {
+            "min": 0.5128186070124909,
+            "max": 17.318584970802018,
+            "range": 16.805766363789527
+          },
+          "right_elbow_degrees": {
+            "min": 0.5124369168317636,
+            "max": 17.318562772687216,
+            "range": 16.806125855855452
+          },
+          "head_height_m": {
+            "min": 1.6227822303771973,
+            "max": 1.6473075151443481,
+            "range": 0.02452528476715088
+          },
+          "hips_height_m": {
+            "min": 0.9499260187149048,
+            "max": 0.9727710485458374,
+            "range": 0.022845029830932617
+          }
+        },
+        "cyclic_in_place_smoothness": {
+          "Hips": {
+            "max_adjacent_velocity_change_mps": 0.09756348972808258,
+            "rms_adjacent_velocity_change_mps": 0.037396278109459655,
+            "maximum_change_phase": 0.5
+          },
+          "LeftFoot": {
+            "max_adjacent_velocity_change_mps": 1.9740191331187862,
+            "rms_adjacent_velocity_change_mps": 0.37099950383801406,
+            "maximum_change_phase": 0.6625
+          },
+          "LeftLowerLeg": {
+            "max_adjacent_velocity_change_mps": 0.9963611253283364,
+            "rms_adjacent_velocity_change_mps": 0.20655206722388186,
+            "maximum_change_phase": 0.6625
+          },
+          "LeftHand": {
+            "max_adjacent_velocity_change_mps": 0.5739649102913909,
+            "rms_adjacent_velocity_change_mps": 0.12789590264232753,
+            "maximum_change_phase": 0.9625
+          }
+        },
+        "cyclic_joint_timing": {
+          "left_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 368.1713300100434,
+            "maximum_speed_phase": 0.9125,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          },
+          "right_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 368.1735839724024,
+            "maximum_speed_phase": 0.4125,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          }
+        }
+      },
+      "Jog": {
+        "duration_seconds": 0.766666650772095,
+        "native_speed_mps": 1.77907102582913,
+        "cadence_steps_per_minute": 156.5217423754514,
+        "step_length_m": 0.6819772124290472,
+        "samples": 46,
+        "pose_ranges": {
+          "trunk_lean_degrees": {
+            "min": 3.7544717438254995,
+            "max": 7.064108634933701,
+            "range": 3.3096368911082017
+          },
+          "left_knee_degrees": {
+            "min": 18.391935538491182,
+            "max": 76.69046366135954,
+            "range": 58.29852812286836
+          },
+          "right_knee_degrees": {
+            "min": 18.391935538491182,
+            "max": 76.69062075571046,
+            "range": 58.29868521721927
+          },
+          "left_elbow_degrees": {
+            "min": 95.48821659693432,
+            "max": 113.58612785958209,
+            "range": 18.09791126264777
+          },
+          "right_elbow_degrees": {
+            "min": 95.48816878561013,
+            "max": 113.58605955769039,
+            "range": 18.097890772080262
+          },
+          "head_height_m": {
+            "min": 1.591679573059082,
+            "max": 1.6616177558898926,
+            "range": 0.06993818283081055
+          },
+          "hips_height_m": {
+            "min": 0.9176252484321594,
+            "max": 0.9854434132575989,
+            "range": 0.06781816482543945
+          }
+        },
+        "cyclic_in_place_smoothness": {
+          "Hips": {
+            "max_adjacent_velocity_change_mps": 0.38474543400193323,
+            "rms_adjacent_velocity_change_mps": 0.14540291353116103,
+            "maximum_change_phase": 0.5
+          },
+          "LeftFoot": {
+            "max_adjacent_velocity_change_mps": 3.6010645151815766,
+            "rms_adjacent_velocity_change_mps": 0.8819284543513097,
+            "maximum_change_phase": 0.08695652173913043
+          },
+          "LeftLowerLeg": {
+            "max_adjacent_velocity_change_mps": 1.720899494929774,
+            "rms_adjacent_velocity_change_mps": 0.46673219618908796,
+            "maximum_change_phase": 0.08695652173913043
+          },
+          "LeftHand": {
+            "max_adjacent_velocity_change_mps": 1.3612385710782926,
+            "rms_adjacent_velocity_change_mps": 0.41544262454112396,
+            "maximum_change_phase": 0.6086956521739131
+          }
+        },
+        "cyclic_joint_timing": {
+          "left_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 437.84143110347236,
+            "maximum_speed_phase": 0.8478260869565217,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          },
+          "right_knee": {
+            "maximum_adjacent_angular_speed_degrees_per_second": 437.8424556318691,
+            "maximum_speed_phase": 0.34782608695652173,
+            "method": "native-frame geometric knee-angle differences, duplicate endpoint excluded; not anatomical angular velocity or an acceptance verdict"
+          }
+        }
+      }
+    }
+  }
+}
