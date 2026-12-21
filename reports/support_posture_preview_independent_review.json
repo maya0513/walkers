@@ -1,0 +1,140 @@
+{
+  "status": "candidate_not_accepted_two_implementation_P2_fixed",
+  "scope": "Saved v9 preview and two numerical-authoring additions, independently reviewed read-only. No new model adopted; no real-time human playback claim.",
+  "motion_findings": [
+    {
+      "priority": "P1",
+      "status": "remaining_goal_failure_not_accepted",
+      "summary": "Knee recovery remains low and early; support posture repair does not fix recovery-to-extension rhythm.",
+      "independent_saved_FK": {
+        "Left": {
+          "maximum_flexion_degrees": 78.57532292878577,
+          "frame": 22,
+          "contact_relative_cycle_peak_phase": 0.55
+        },
+        "Right": {
+          "maximum_flexion_degrees": 78.57195857864284,
+          "frame": 2,
+          "contact_relative_cycle_peak_phase": 0.55
+        }
+      },
+      "dense_saved_polynomial": {
+        "Left": {
+          "raw_knee_peak_degrees": 78.65655677041887,
+          "swing_fraction_at_peak": 0.29885,
+          "cycle_phase_at_peak": 0.5442525
+        },
+        "Right": {
+          "raw_knee_peak_degrees": 78.65346185445397,
+          "swing_fraction_at_peak": 0.2988,
+          "cycle_phase_at_peak": 0.5442199999999999
+        }
+      },
+      "cause": "The optimizer changed authored knee keys at swing u=.27/.48 from55/90deg to77.70/62.63deg. Existing guide regularization/bounds and late_extension only beyondu=.5 permit an earlier maximum and early extension.",
+      "consequence": "Hip peak is~.825cycle, while knee peaks~.55; their separation.275cycle exceeds descriptive cohort gap~.135. The 24-control projection preserves this existing rhythm exactly.",
+      "reference_caveat": "2.5m/s human cohort versus2.8m/s character; Cardan anatomical versus geometric3D angles. Contextual timing evidence, not identical measurements or medical norms."
+    },
+    {
+      "priority": "P1",
+      "status": "remaining_goal_failure_not_accepted",
+      "summary": "Whole-body mechanics still fail despite passing new support-posture criteria.",
+      "independent_dynamics": {
+        "flight_ballistic_residual_body_weights_rms": 0.33919631636274206,
+        "flight_angular_momentum_rate_body_weight_heights_rms": 0.1521168326570442,
+        "force_residual_body_weights_rms": 0.1695981778263994,
+        "contact_wrench_feasibility_error_body_weight_heights_rms": 0.07766533255456438,
+        "maximum_friction_excess_body_weights": 0.09661751706761754
+      }
+    }
+  ],
+  "implementation_findings": [
+    {
+      "priority": "P2",
+      "status": "fixed_independently_verified",
+      "file": "tools/project_coupled_controls.py",
+      "summary": "Output could alias and overwrite seed/warm input.",
+      "before": "projection_alias.json",
+      "after": "projection_paths_fixed.json",
+      "independent_fix_verification": {
+        "status": "pass",
+        "six_aliases_rejected": [
+          "direct_seed",
+          "direct_warm",
+          "symlink_seed",
+          "symlink_warm",
+          "hardlink_seed",
+          "hardlink_warm"
+        ],
+        "all_inputs_unchanged": true,
+        "unrelated_hardlink_target_unchanged": true,
+        "scale_retained": 113588.55526016321,
+        "maximum_curve_error": 4.6629367034256575e-15
+      }
+    },
+    {
+      "priority": "P2",
+      "status": "fixed_independently_verified",
+      "file": "tools/coupled_optimizer.py",
+      "summary": "Passing unchanged controls through feasibility discarded retained SLSQP conditioning and caused92.3x restart gradient amplification.",
+      "before": "restart_roundtrip_before_fix.json",
+      "after": "restart_roundtrip.json",
+      "independent_fix_verification": {
+        "status": "pass_fixed",
+        "scope": "SLSQP warm -> unchanged feasibility re-evaluation -> projection/SLSQP restart",
+        "original_slsqp_scale": 113588.55526016321,
+        "feasibility_output_scale": 113588.55526016321,
+        "max_parameter_difference": 1.3141594479293417e-09,
+        "original_raw_objective_cost": 1191.904725883247,
+        "feasibility_cost": 5.00110848020974e-07,
+        "output_status": "unvalidated_candidate",
+        "restarted_scale": 113588.55526016321,
+        "restarted_raw_cost": 1230.5867957359287,
+        "gradient_amplification": 1.0,
+        "feasibility_scale_applied_to_current_solve": false
+      }
+    }
+  ],
+  "support_posture_verified": {
+    "head_passage_left_deg": 35.78111393878809,
+    "head_passage_right_deg": 35.842616275603284,
+    "mean_pelvis_drop_m": 0.03498998731374736,
+    "stricter_10um_authoring_boundary": {
+      "0.0": -0.000999999999995449,
+      "5e-06": -0.0004999999999921734,
+      "1e-05": 0.0,
+      "1.1e-05": 0.00010000000000287557
+    },
+    "independent_35mm_threshold_unchanged": true
+  },
+  "visual_review": {
+    "opened": [
+      "review_media/jog_before_after.png",
+      "review_media/jog_front.png"
+    ],
+    "observations": [
+      "Side comparison visibly reduces mid-support crouch.",
+      "Low early heel recovery and an already extending swing leg remain evident in the selected phases.",
+      "Frontal strip does not establish full-cycle collision or body-coordination quality."
+    ],
+    "real_time_video_viewed": false
+  },
+  "independent_gait_support_status": "fail",
+  "production_six_assets_unchanged": {
+    "source/character.blend": true,
+    "source/locomotion_solution.json": true,
+    "source/motion_samples.json": true,
+    "addons/walkers/assets/humanoid.glb": true,
+    "addons/walkers/assets/motions.json": true,
+    "addons/walkers/assets/sole_samples.json": true
+  },
+  "current_reviewed_code_sha256": {
+    "support_posture.py": "a9eb6eb5d3f580250cf62555bbe0b721a3ededd8ae00a78598a8716c4edfc077",
+    "project_coupled_controls.py": "73c95b24cd21ee99caca792099587088981ab681124b8bef1310f0c09e6a696a",
+    "coupled_optimizer.py": "d61b858f3ae9262cb65975b8d775f8ba187f73705fa52a956f53f5043129d6a7"
+  },
+  "limitations": [
+    "The subsequent24-control/contact NLP is a separate unfinished experiment and was not accepted/reviewed as complete.",
+    "Material-contact transition tests do not certify full-body naturalness or physical validity.",
+    "The saved pose-scope report has unchanged Walk/Idle/Turn and five changed Jog-family poses; no contrary evidence found."
+  ]
+}

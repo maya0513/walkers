@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "scope": "normal-sharing convex geometry, not measured pressure or motion acceptance",
+  "weights": [
+    [
+      0.6666666666666666,
+      0.33333333333333337
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "wrench_deficit": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.01,
+      0.0
+    ]
+  ],
+  "checks": [
+    "sharing interval from lifted foot polygons",
+    "single support and flight masks",
+    "finite zero-force moment deficit",
+    "outside support remains invalid"
+  ]
+}

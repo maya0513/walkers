@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "scope": "authored support posture constraints; not a medical gait criterion or motion acceptance",
+  "source_sha256": "03fa6515b116df6d4d430ea89efd9c1aedc0d05cd2b5f8b093deb36b5d3d1317",
+  "old_deep_passage_rejected": true,
+  "remote_flexion_allowed": true,
+  "swing_flexion_ignored": true,
+  "persistent_pelvis_drop_rejected": true,
+  "lowest_vertex_switch_first_derivative_error": 0.0,
+  "later_load_compression_allowed_without_weakening_head_passage": true,
+  "lowest_vertex_switch_analytic_error_m": 1.3877787807814457e-17,
+  "lowest_vertex_switch_second_derivative_convergence_ratio": 0.5000269998830372,
+  "invalid_inputs_rejected": 3
+}

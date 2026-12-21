@@ -1,0 +1,72 @@
+{
+  "status": "pass_no_new_P1_P2",
+  "scope": "Read-only v9 posture-constraint implementation/initial-guess/provenance/independent-validator review; no new motion, dynamics or naturalness acceptance.",
+  "findings": [],
+  "verified": [
+    "smooth support representative is invariant to the stabilizing min subtraction; existing analytic tanh/derivative contracts independently rerun",
+    "posture inequalities use support-only samples and both head and hip forward distance; average pelvis bound is independent of support mask",
+    "only centroidal_jog profile records/enables posture settings; baseline and support_events profile settings exclude them",
+    "rootY retains its nonconstant phase after mean removal",
+    "new module included in optimizer, replay, builder and semantic source guards",
+    "new module SHA and posture-only setting mutations are rejected by actual replay entrypoint",
+    "gait validator measures actual saved Idle Action and flags all four v8 deep-passage observations and mean-height violation",
+    "all six production asset hashes unchanged"
+  ],
+  "contracts_reexecuted": [
+    "validate_support_posture",
+    "validate_centroidal_seed",
+    "validate_coupled_semantics",
+    "validate_gait_validator_contract"
+  ],
+  "negative_v8": {
+    "evaluated_idle_pelvis_height_m": 0.9536813497543335,
+    "mean_pelvis_drop_m": 0.051562272012233734,
+    "new_failures": [
+      "Jog: Left: head_support_point_passage knee flexion exceeds passage limit",
+      "Jog: Left: hip_support_point_passage knee flexion exceeds passage limit",
+      "Jog: Right: head_support_point_passage knee flexion exceeds passage limit",
+      "Jog: Right: hip_support_point_passage knee flexion exceeds passage limit",
+      "Jog: pelvis remains below the authored mean-height limit"
+    ]
+  },
+  "provenance_probe": {
+    "status": "pass",
+    "checks": [
+      {
+        "mutation": "posture_settings",
+        "rejected": "Coupled authoring settings differ; do not silently re-author an older numerical solution"
+      },
+      {
+        "mutation": "posture_code",
+        "rejected": "Coupled replay code changed; reevaluate the numerical controls before baking: support_posture.py"
+      }
+    ],
+    "posture_profile_isolation": true,
+    "scope": "new provenance and configuration contract only"
+  },
+  "production_assets_unchanged": {
+    "source/character.blend": true,
+    "source/locomotion_solution.json": true,
+    "source/motion_samples.json": true,
+    "addons/walkers/assets/humanoid.glb": true,
+    "addons/walkers/assets/motions.json": true,
+    "addons/walkers/assets/sole_samples.json": true
+  },
+  "limitations": [
+    "The 35/38-degree and35mm values are production choices, not clinical norms.",
+    "A smooth skin proxy is not the actual pressure centre; independent saved-mesh checks remain necessary.",
+    "A geometry-restored candidate and passed helper math do not establish physical validity or naturalness.",
+    "No v9 real-time playback or baked mesh was evaluated in this unit."
+  ],
+  "source_sha256": {
+    "support_posture.py": "cc9833234687e6172dc5b41365eed711eb0ae2fe7cd5c1bd10a186b4efd04879",
+    "validate_support_posture.py": "c4c01911f68b3d731926f46d49df49de4ff5bb05c44d5e5e842fe738c1e89742",
+    "coupled_optimizer.py": "f2e5bdc6c331315452a721416141ffe6afef36d0298b24dd17b531b54649e372",
+    "coupled_solution.py": "b11132f7ff0983bc5bfca27736a23e3ea171d600bdfe48c28dedab09e8d071ca",
+    "build_character.py": "a22829ee4d7e8c04f07e958c37b79d5325092a40cbd5b2f935312ebee44bd999",
+    "motion_authoring.py": "09ad412bc6a5b0c70ec0564983bc1b52d8f2f1a8bed16b9d31042227fa4b3167",
+    "seed_centroidal_controls.py": "c3771a24bcc5d1905b02289e6d560953c245c7ea0b2872331e7e5413585dd511",
+    "validate_gait_support.py": "77813f45efc816e0e27ec727772e26a098586c3a1588707dd26e4dccad2f5292",
+    "validate_coupled_semantics.py": "1717a5928df4739e75ae0be149c5d477c905f61d1c1c44956aac9d2d1b76f71a"
+  }
+}

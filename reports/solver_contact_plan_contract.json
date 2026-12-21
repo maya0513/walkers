@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "contact declaration and inverse-force export; no gait acceptance",
+  "declared_Jog_contact_samples_per_foot": [
+    15,
+    15
+  ],
+  "invalid_contact_plans_rejected": 5,
+  "zero_load_declared_contact_preserved": true,
+  "declared_air_has_no_fallback_force": true,
+  "unsupported_body_residual_not_hidden": true,
+  "baseline_semantics_preserved": true,
+  "source_sha256": {
+    "coupled_solution.py": "0fb2b069c453feac7f1840b264dd702e14139b3b729e71978b88abb70cacd843",
+    "build_character.py": "765829fd39162643a943f8ccd0119b31d8395296deee9a5bc4761070d1716a4b",
+    "body_dynamics.py": "6c4a1f235cb1a87cafb5feca3a072fa78c4f5bfd7c62e5de4ca66aa3628ad27a"
+  }
+}

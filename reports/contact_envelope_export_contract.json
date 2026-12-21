@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "scope": "export envelope format/error isolation; positive legacy/new roundtrips are separate",
+  "blender_executable": "/opt/blender/5.2.2/blender",
+  "blender_version": "Blender 5.2.2 LTS",
+  "checks": [
+    "unknown version rejected before replacing the output",
+    "zero softness rejected before replacing the output",
+    "negative clearance rejected before replacing the output",
+    "nonfinite softness rejected before replacing the output"
+  ],
+  "exporter_sha256": "9933132bd4961b4ccd5a87050026b6b47fe3e4bccd41e70e5ba6f17016e4a567"
+}

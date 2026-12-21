@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "scope": "standalone temporal gate input integrity, not naturalness",
+  "tested_source_sha256": "a3bdc9f6341c0c78a8caeab6f3d449e170093a91926eeadb0e0402464feb4ac6",
+  "valid_synthetic_input": "accepted",
+  "negative_cases": {
+    "empty clips": "rejected",
+    "missing Jog": "rejected",
+    "invalid duration 0.0": "rejected",
+    "invalid duration -1.0": "rejected",
+    "invalid duration nan": "rejected",
+    "invalid duration inf": "rejected",
+    "NaN joint": "rejected",
+    "overflowing bone length": "rejected",
+    "duplicate phase": "rejected",
+    "inconsistent time": "rejected",
+    "numeric contact flag": "rejected",
+    "insufficient samples": "rejected",
+    "collapsed leg": "rejected",
+    "CLI nonzero and previous pass overwritten": "rejected"
+  }
+}

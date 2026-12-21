@@ -1,0 +1,20 @@
+{
+	"complete_foot_vertices": [
+		1274,
+		1274
+	],
+	"evaluated_foot_poses": 60,
+	"failures": [],
+	"input_sha256": {
+		"addons/walkers/assets/humanoid.glb": "0bfbcfb9bf0da478d92ba3a783bb5fe4ccaa30b82a6634c5c58e610db6c22015",
+		"addons/walkers/grounding.gd": "187918d96755489188727db72a754f117ce122c0bdeef1d22f00708aaa6812bc"
+	},
+	"maximum_directional_envelope_loss_m": 0.0,
+	"reduced_skin_markers": [
+		486,
+		483
+	],
+	"scope": "70 directions over evaluated Walk/Jog poses; verifies rigid-group pruning. It is separate from the full mesh terrain penetration oracle.",
+	"support_directions_per_pose": 70,
+	"threshold_m": 0.0001
+}

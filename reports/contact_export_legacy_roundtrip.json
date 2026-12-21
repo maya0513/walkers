@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "source_blend_sha256": "95a2d2d8ab19888fe96896c7625ec6458b3c3fa7cbce697cb5c28ea695610fa8",
+  "blender_executable": "/opt/blender/5.2.2/blender",
+  "blender_version": "Blender 5.2.2 LTS",
+  "motion_metadata_sha256": "2c4a7fe523c0b0d8b1fc44c9634b3f659b6e43bf434ddbcdf5a71060ff9be146",
+  "clips": 15,
+  "sole_envelope": "legacy_schema3",
+  "per_clip_maximum_offset_difference_m": {
+    "Idle": 2.0512789335751838e-07,
+    "Walk": 1.429385683508015e-06,
+    "Jog": 1.6072814532220588e-06,
+    "StartWalkL": 2.8059152618917604e-06,
+    "StopWalkL": 1.8106300115878387e-06,
+    "StartWalkR": 2.6011017544664168e-06,
+    "StopWalkR": 2.18762102215758e-06,
+    "StartJogL": 7.743676990860704e-07,
+    "StopJogL": 7.602239625639494e-07,
+    "StartJogR": 8.55000789803398e-07,
+    "StopJogR": 8.11038134714849e-07,
+    "Turn90L": 4.439352032208902e-07,
+    "Turn90R": 5.895853025730344e-07,
+    "Turn180L": 1.8273612166694495e-06,
+    "Turn180R": 8.784420944295162e-07
+  },
+  "foot_samples": 1302,
+  "maximum_offset_difference_m": 2.8059152618917604e-06,
+  "maximum_weight_sum_error": 9.208189766241048e-13,
+  "method": "Regenerate bindings from Blender evaluated skinned mesh and compare with delivered analytic-author metadata; no Action or mesh edits.",
+  "failures": []
+}
