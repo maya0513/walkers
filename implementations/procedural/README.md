@@ -1,4 +1,6 @@
-# Walkers
+# Procedural implementation (formerly Walkers)
+
+Part of the [Walkers implementation comparison](../../README.md). This is the self-generated-gait implementation; the captured-motion implementation and the comparison notes live alongside it.
 
 Godot 4 / Blender の再利用可能な人型ロコモーション。
 
@@ -14,4 +16,8 @@ Godot 4 / Blender の再利用可能な人型ロコモーション。
 - Adult male mannequin; still upright idle; walking and jogging. The demo stays still until movement input. Orbit the camera with right drag; zoom with the wheel. Hold Shift to jog, press R to reset, and F1 for help.
 - Pose sheets show one full two-step cycle in a single horizontal row; GIFs are separated by camera view.
 - Code: MIT. Character and motion assets: CC0. See [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+## Reference sources
+
+The locomotion code and motion generation are original to this project. The body base material is MakeHuman / MPFB core assets (CC0), Quaternius Universal Animation Library originals are kept as reference material (CC0), and Fukuchi et al.'s public gait dataset (CC BY 4.0) is used only for independent comparison statistics. No captured-motion data from the sibling implementation is imported. Full record: [`THIRD_PARTY.md`](THIRD_PARTY.md) and the [repository index](../../THIRD_PARTY.md).
 

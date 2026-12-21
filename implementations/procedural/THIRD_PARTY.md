@@ -1,5 +1,7 @@
 # 素材とライセンス
 
+procedural実装（旧Walkers）の来歴の正本です。全体の索引は[リポジトリのTHIRD_PARTY.md](../../THIRD_PARTY.md)、実装一覧は[README.ja.md](../../README.ja.md)を参照してください。対象バージョンはGodot 4.8 / Blender 5.3.1です。
+
 ## MakeHuman / MPFB — CC0 1.0 Universal
 
 - 制作者：MakeHuman Community / MakeHuman Team。
