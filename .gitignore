@@ -1,0 +1,8 @@
+**/.godot/
+**/.cache/
+**/dist/
+**/__pycache__/
+*.blend1
+*.log
+**/reports/captures/
+**/previews/.frames/
