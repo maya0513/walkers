@@ -76,6 +76,48 @@ def slsqp_cost_scale(initial_cost,previous_scale=None):
     return max(1.,initial_cost,previous_scale if previous_scale is not None else 0.)
 
 
+BARRIER_ANGLE_SCALE=math.radians(2.)
+DEFAULT_BARRIER_PREFIXES=('posture_','loading_','support_knee','knee_at_30pct',
+    'actual_trunk_','recovery_')
+CONTACT_BARRIER_PREFIXES=('contact_wrench','flight_momentum','flight_force','friction',
+    'positive_support','maximum_support','foot_loading')
+
+def barrier_residuals(blocks,prefixes,weight):
+    """Heavy one-sided penalties for selected constraint margins.
+
+    Margins are >=0 when satisfied (constraint_blocks convention). Angle
+    margins are normalised by 2 degrees; pelvis-drop and loading margins
+    already carry their own dimensional scales in support_posture /
+    support_loading. Satisfied blocks contribute exactly zero, so this
+    never rewards trading a satisfied posture limit for mechanics.
+    """
+    if not math.isfinite(weight) or weight<0:
+        raise ValueError('Invalid barrier weight')
+    values=[]
+    for name,block in blocks.items():
+        if not any(name==prefix or name.startswith(prefix) for prefix in prefixes):
+            continue
+        angle=(name in ('support_knee','knee_at_30pct')
+               or (name.startswith('posture_') and name.endswith('_knee'))
+               or name.startswith(('actual_trunk_','recovery_')))
+        if angle:scale=BARRIER_ANGLE_SCALE
+        elif name in ('posture_mean_pelvis_drop','loading_central_support_load'):
+            # Margins are in 10 mm / 1 BW; normalise to 2.5 mm / .25 BW so
+            # a millimetre-scale pelvis violation is not negligible next
+            # to degree-scale knee violations.
+            scale=.25
+        else:scale=1.
+        values.append((weight*np.minimum(np.asarray(block,dtype=float)/scale,0.)).ravel())
+    return values
+
+
+def select_blocks(blocks,prefixes):
+    """Constraint blocks whose names match a prefix; empty means all."""
+    if not prefixes:return blocks
+    return {name:values for name,values in blocks.items()
+            if any(name==prefix or name.startswith(prefix) for prefix in prefixes)}
+
+
 def endpoint_coordinates(delta, upper, lower, minimum_knee_degrees):
     """C2 continuation for *infeasible solver trials*, never accepted IK.
 
@@ -107,18 +149,37 @@ def warm_parameters(warm,expected_count):
 
 
 class CoupledCycle:
-    def __init__(self,author,name,control_count=12):
+    def __init__(self,author,name,control_count=12,*,barrier_weight=0.,
+                 barrier_prefixes=DEFAULT_BARRIER_PREFIXES,residual_weights=None,
+                 posture_overrides=None,loading_overrides=None,body_mirror_override=None):
         from motion_authoring import DURATIONS,DUTIES,SWING_GUIDES,profile_settings
         self.author,self.name=author,name
         self.duration,self.duty=DURATIONS[name],DUTIES[name]
-        self.posture_limits=profile_settings().get('support_posture',{}).get(name)
+        posture=profile_settings().get('support_posture',{}).get(name)
+        self.posture_limits=dict(posture) if posture is not None else None
+        if posture_overrides:
+            if self.posture_limits is None:self.posture_limits={}
+            self.posture_limits.update(posture_overrides)
+        self.knee30_cap_degrees=(self.posture_limits.pop('knee_at_30pct_cap_degrees',None)
+                                 if self.posture_limits is not None else None)
         self.recovery_limits=profile_settings().get('swing_recovery',{}).get(name)
         self.smoothness=profile_settings().get('trajectory_smoothness',{}).get(name)
         self.departure_limits=profile_settings().get('departure_recovery',{}).get(name)
         self.swing_interpolation=profile_settings().get('swing_interpolation',{}).get(name,'legacy_C2')
         self.recovery_rate_limits=profile_settings().get('recovery_rates',{}).get(name)
-        self.loading_limits=profile_settings().get('support_loading',{}).get(name)
-        self.body_mirror=profile_settings().get('body_symmetry',{}).get(name,False)
+        loading=profile_settings().get('support_loading',{}).get(name)
+        self.loading_limits=dict(loading) if loading is not None else None
+        if loading_overrides:
+            if self.loading_limits is None:self.loading_limits={}
+            self.loading_limits.update(loading_overrides)
+        self.barrier_weight=float(barrier_weight)
+        self.barrier_prefixes=tuple(barrier_prefixes)
+        self.residual_weights=dict(residual_weights or {})
+        for key,value in self.residual_weights.items():
+            if not math.isfinite(value) or value<=0:
+                raise ValueError('Invalid residual weight: '+key)
+        self.body_mirror=(profile_settings().get('body_symmetry',{}).get(name,False)
+                          if body_mirror_override is None else body_mirror_override)
         self.contact_sharing=profile_settings().get('contact_sharing',{}).get(name,'inverse_pressure_region')
         self.trunk_limits=profile_settings().get('actual_trunk_pose',{}).get(name)
         self.load_shape=profile_settings().get('load_shape',{}).get(name)
@@ -305,15 +366,16 @@ class CoupledCycle:
         late=(self.dense_u>self.late_extension_start)&(self.dense_u<.94)
         angular_speed=np.stack([e['curves'][side](self.dense_u,1)[:,1]/(self.width*self.duration) for side in ('Left','Right')])
         angular_acceleration=np.stack([e['curves'][side](self.dense_u,2)[:,1]/(self.width*self.duration)**2 for side in ('Left','Right')])
+        weights=self.residual_weights
         residual=[
-            (force[self.flight]/GRAVITY/.035).ravel(),
-            (e['momentum_rate'][self.flight]/(GRAVITY*.04)).ravel(),
-            (e['wrench_deficit'][~self.flight]/.008).ravel(),
+            (force[self.flight]/GRAVITY/.035*weights.get('flight',1.)).ravel(),
+            (e['momentum_rate'][self.flight]/(GRAVITY*.04)*weights.get('flight',1.)).ravel(),
+            (e['wrench_deficit'][~self.flight]/.008*weights.get('wrench',1.)).ravel(),
             (np.maximum(min_force-normal[~self.flight],0)/.05).ravel(),
             (np.maximum(normal[~self.flight]-max_force,0)/.05).ravel(),
             (np.maximum(np.linalg.norm(force[~self.flight,:2],axis=1)/GRAVITY-.8*normal[~self.flight],0)/.05).ravel(),
             (np.maximum(e['knees']-max_knee,0)*self.contact/.08).ravel(),
-            ((e['knees']-guide)*self.contact/.25).ravel(),
+            ((e['knees']-guide)*self.contact/.25*weights.get('knee_guide',1.)).ravel(),
             (np.maximum(minimum_air-dense[:,:,1],0)/.04).ravel(),
             (np.maximum(dense[:,:,1]-np.radians(115),0)/.08).ravel(),
             (np.maximum(abs(angular_speed)-max_speed,0)/np.radians(150)).ravel(),
@@ -333,18 +395,22 @@ class CoupledCycle:
         if self.smoothness is not None:
             weights=self.smoothness
             root_acceleration=derivative(e['root'],self.dt,2)
+            smooth_weight=self.residual_weights.get('smoothness',1.)
             residual.extend([
-                (root_acceleration/10.*weights['root_acceleration_weight']).ravel(),
-                (derivative(root_acceleration,self.dt)/200.*weights['root_jerk_weight']).ravel(),
-                (derivative(e['torso'],self.dt,2)/40.*weights['torso_acceleration_weight']).ravel(),
-                (derivative(self.basis@e['arm_controls'],self.dt,2)/200.*weights['arm_acceleration_weight']).ravel(),
-                ((e['guide']-self.guide_keys)/np.radians(15.)*weights['guide_weight']).ravel(),
+                (root_acceleration/10.*weights['root_acceleration_weight']*smooth_weight).ravel(),
+                (derivative(root_acceleration,self.dt)/200.*weights['root_jerk_weight']*smooth_weight).ravel(),
+                (derivative(e['torso'],self.dt,2)/40.*weights['torso_acceleration_weight']*smooth_weight).ravel(),
+                (derivative(self.basis@e['arm_controls'],self.dt,2)/200.*weights['arm_acceleration_weight']*smooth_weight).ravel(),
+                ((e['guide']-self.guide_keys)/np.radians(15.)*weights['guide_weight']*smooth_weight).ravel(),
             ])
         if self.loading_limits is not None:
-            residual.extend([np.minimum(values,0.).ravel()*2. for values in loading_margins(
+            residual.extend([np.minimum(values,0.).ravel()*2.*weights.get('loading',1.) for values in loading_margins(
                 e['com'],e['force'],self.phases,self.duty,self.duration,**self.loading_limits).values()])
         if self.load_shape is not None:
-            residual.append((normal-self.nominal_loads.sum(axis=1))/self.load_shape['scale_BW']*self.load_shape['weight'])
+            residual.append((normal-self.nominal_loads.sum(axis=1))/self.load_shape['scale_BW']*self.load_shape['weight']*weights.get('load_shape',1.))
+        if self.barrier_weight:
+            residual.extend(barrier_residuals(
+                self.constraint_blocks(e,'contact'),self.barrier_prefixes,self.barrier_weight))
         self.calls+=1
         values=np.concatenate(residual)
         if not np.isfinite(values).all():raise ValueError('Nonfinite whole-body residual')
@@ -431,6 +497,13 @@ class CoupledCycle:
             posture=support_posture_margins(e['state']['positions'],e['state']['skin'],e['knees'],self.contact,
                 self.author.idle['Hips'].translation.z,**self.posture_limits)
             blocks.update({'posture_'+name:values for name,values in posture.items()})
+        if self.knee30_cap_degrees is not None:
+            # Knee flexion 30% of a cycle after landing (contact-relative
+            # t=.30), interpolated between collocation frames per side.
+            blocks['knee_at_30pct']=np.array([
+                np.radians(self.knee30_cap_degrees)-np.interp(
+                    .30,self.t[np.argsort(self.t[:,j]),j],
+                    e['knees'][np.argsort(self.t[:,j]),j]) for j in range(2)])
         if self.recovery_limits is not None:
             recovery=recovery_order_margins(raw,self.dense_u,**self.recovery_limits)
             blocks.update({'recovery_'+name:values for name,values in recovery.items()})
@@ -465,7 +538,31 @@ class CoupledCycle:
 
     def metrics(self,e):
         maximum_speed=float(np.degrees(abs(derivative(e['knees'],self.dt))).max())
-        return {'flight_acceleration_residual_bw_rms':float(np.sqrt(np.mean(np.sum((e['force'][self.flight]/GRAVITY)**2,axis=1)))) if self.flight.any() else None,
+        wrench=np.linalg.norm(e['wrench_deficit'][~self.flight],axis=1)
+        blocks=self.constraint_blocks(e,'contact')
+        selected=('posture_','loading_','support_knee','knee_at_30pct','actual_trunk_',
+                  'recovery_','contact_wrench','flight_momentum','flight_force')
+        margins={name:float(values.min()) for name,values in blocks.items()
+                 if len(values) and any(name.startswith(prefix) for prefix in selected)}
+        knee30=[float(np.degrees(np.interp(.30,self.t[np.argsort(self.t[:,j]),j],
+                    e['knees'][np.argsort(self.t[:,j]),j]))) for j in range(2)]
+        extra={'wrench_deficit_bw_m_rms':float(np.sqrt(np.mean(wrench**2))) if len(wrench) else None,
+            'wrench_deficit_bw_m_max':float(wrench.max()) if len(wrench) else None,
+            # Validator normalises by character height (1.78 m metadata);
+            # internal deficit covers non-flight samples only, unlike the
+            # validator wrench which also sees flight samples.
+            'wrench_deficit_per_height_rms':float(np.sqrt(np.mean(wrench**2))/1.78) if len(wrench) else None,
+            'pelvis_drop_mm':float(-1000.*(np.mean(e['root'][:,2])-self.author.idle['Hips'].translation.z)),
+            'knee_at_30pct_degrees':max(knee30),
+            'selected_constraint_margin_minima':margins}
+        if self.duty<.5:
+            velocity=derivative(e['com'],self.dt)[:,2]
+            normal=e['force'][:,2]/GRAVITY
+            loading=(self.t>=.12*self.duty)&(self.t<=.45*self.duty)
+            central=(self.t>=.25*self.duty)&(self.t<=.70*self.duty)
+            extra['maximum_loading_upward_velocity_mps']=float(velocity[loading.any(axis=1)].max())
+            extra['minimum_central_normal_load_bw']=float(normal[central.any(axis=1)].min())
+        return {**extra,'flight_acceleration_residual_bw_rms':float(np.sqrt(np.mean(np.sum((e['force'][self.flight]/GRAVITY)**2,axis=1)))) if self.flight.any() else None,
             'flight_angular_momentum_rate_bw_m_rms':float(np.sqrt(np.mean(np.sum((e['momentum_rate'][self.flight]/GRAVITY)**2,axis=1)))) if self.flight.any() else None,
             'support_knee_max_degrees':float(np.degrees(e['knees'][self.contact]).max()),
             'air_knee_min_degrees':float(np.degrees(e['knees'][~self.contact]).min()),
@@ -495,9 +592,55 @@ def main():
     p.add_argument('--control-count',type=int,default=12)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--warm-start',type=Path,help='Parameter initial guess only; same seed/layout required; current objective is reevaluated')
-    p.add_argument('--solver',choices=('least_squares','slsqp','feasibility'),default='least_squares')
-    p.add_argument('--hard-constraints',choices=('geometry','contact'),default='geometry')
+    p.add_argument('--solver',choices=('least_squares','barrier','slsqp','feasibility'),default='least_squares',
+        help='barrier: least_squares residual plus heavy one-sided penalties on selected constraint blocks')
+    p.add_argument('--hard-constraints',choices=('geometry','contact'),default=None)
+    p.add_argument('--barrier-weight',type=float,default=0.,
+        help='One-sided penalty weight for --barrier-blocks (barrier solver defaults to 10)')
+    p.add_argument('--barrier-blocks',default=','.join(DEFAULT_BARRIER_PREFIXES),
+        help='Comma-separated constraint-block name prefixes penalised by the barrier')
+    p.add_argument('--barrier-contact',action='store_true',
+        help='Also penalise contact/flight mechanics blocks (wrench, flight momentum/force, friction, support load)')
+    p.add_argument('--wrench-weight',type=float,default=1.)
+    p.add_argument('--flight-weight',type=float,default=1.)
+    p.add_argument('--knee-guide-weight',type=float,default=1.)
+    p.add_argument('--loading-weight',type=float,default=1.)
+    p.add_argument('--load-shape-weight',type=float,default=1.)
+    p.add_argument('--smoothness-weight',type=float,default=1.)
+    p.add_argument('--pelvis-drop-mm',type=float,help='Override authored mean pelvis-drop limit')
+    p.add_argument('--passage-cap-degrees',type=float,help='Override authored head-passage knee cap')
+    p.add_argument('--knee30-cap-degrees',type=float,help='Override authored knee-at-30%%-cycle cap')
+    p.add_argument('--loading-central-min',type=float,help='Override authored minimum central support load (BW)')
+    p.add_argument('--loading-velocity-tolerance',type=float,help='Override authored loading velocity tolerance (m/s)')
+    p.add_argument('--hard-blocks',default='',
+        help='Comma-separated constraint-block prefixes treated as hard in slsqp/feasibility (default: all blocks)')
+    p.add_argument('--no-body-symmetry',action='store_true',
+        help='Disable profile half-cycle body symmetry for this solve (recorded in formulation)')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+    if args.hard_constraints is None:
+        args.hard_constraints='contact' if args.solver=='barrier' else 'geometry'
+    if args.solver=='barrier' and not args.barrier_weight:
+        args.barrier_weight=10.
+    if args.barrier_weight<0 or not math.isfinite(args.barrier_weight):
+        raise ValueError('Invalid barrier weight')
+    barrier_prefixes=tuple(part for part in args.barrier_blocks.split(',') if part)
+    hard_prefixes=tuple(part for part in args.hard_blocks.split(',') if part)
+    if args.barrier_contact:
+        barrier_prefixes+=CONTACT_BARRIER_PREFIXES
+    residual_weights={'wrench':args.wrench_weight,'flight':args.flight_weight,
+        'knee_guide':args.knee_guide_weight,'loading':args.loading_weight,
+        'load_shape':args.load_shape_weight,'smoothness':args.smoothness_weight}
+    posture_overrides={}
+    if args.pelvis_drop_mm is not None:posture_overrides['maximum_mean_drop']=args.pelvis_drop_mm/1000.
+    if args.passage_cap_degrees is not None:posture_overrides['passage_cap_degrees']=args.passage_cap_degrees
+    if args.knee30_cap_degrees is not None:posture_overrides['knee_at_30pct_cap_degrees']=args.knee30_cap_degrees
+    loading_overrides={}
+    if args.loading_central_min is not None:loading_overrides['minimum_central_load']=args.loading_central_min
+    if args.loading_velocity_tolerance is not None:loading_overrides['velocity_tolerance']=args.loading_velocity_tolerance
+    formulation={'solver':args.solver,'barrier_weight':args.barrier_weight,
+        'barrier_prefixes':list(barrier_prefixes),'residual_weights':residual_weights,
+        'posture_overrides':posture_overrides,'loading_overrides':loading_overrides,
+        'body_symmetry_disabled':args.no_body_symmetry,'hard_prefixes':list(hard_prefixes)}
     args.output=args.output.parent.resolve()/args.output.name
     if not (args.output.is_relative_to(ROOT/'.cache/authoring_candidates') or args.output.is_relative_to(Path('/tmp'))):
         raise ValueError('Numerical candidates must be written below .cache/authoring_candidates or /tmp')
@@ -517,7 +660,10 @@ def main():
     names=set(build.NAMES.values());rest={b.name:b.matrix_local.copy() for b in rig.data.bones if b.name in names}
     build.DESC={b.name:[c.name for c in b.children_recursive if c.name in rest] for b in rig.data.bones}
     author=Author(rest,body,build.solve_leg,build.aim,build.world_rotate,seed_solutions=seeds)
-    cycle=CoupledCycle(author,args.clip,args.control_count)
+    cycle=CoupledCycle(author,args.clip,args.control_count,barrier_weight=args.barrier_weight,
+        barrier_prefixes=barrier_prefixes,residual_weights=residual_weights,
+        posture_overrides=posture_overrides,loading_overrides=loading_overrides,
+        body_mirror_override=False if args.no_body_symmetry else None)
     initial=cycle.initial
     warm_source=None
     previous_objective_scale=None
@@ -540,7 +686,7 @@ def main():
     high=np.r_[np.tile([1.,1.5,1.2],k),np.tile(np.radians([12,8,14])/.1,k),np.tile(np.radians([18,25])/.1,k),
         np.full(k,np.radians(5)/.1),np.tile(np.radians([18,30])/.1,cycle.guide_count),
         np.full(4,np.radians(45)/.1),.5]
-    if args.solver!='least_squares':
+    if args.solver in ('slsqp','feasibility'):
         torso_bounds=np.tile(np.radians([4,4,8] if args.clip=='Walk' else [6,5,10])/.1,k)
         low[3*k:6*k]=-torso_bounds;high[3*k:6*k]=torso_bounds
         initial=np.clip(initial,10+low,10+high)
@@ -569,7 +715,8 @@ def main():
         'thread_config':{n:os.environ.get(n) for n in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS')},
         'acceptance_scope':'unvalidated numerical candidate; no working asset is replaced'}
     common['optimization_parameter_space']=parameter_space
-    common.update(solver=args.solver,hard_constraints=args.hard_constraints if args.solver!='least_squares' else None,
+    common.update(solver=args.solver,formulation=formulation,
+        hard_constraints=args.hard_constraints if args.solver!='least_squares' else None,
         input_geometry=geometry_fingerprint(author),slsqp_objective_scale=previous_objective_scale,
         objective_scale_from_warm_start=previous_objective_scale,
         slsqp_scale_applied_to_current_solve=args.solver=='slsqp')
@@ -593,7 +740,8 @@ def main():
             write_candidate(args.output,{**common,'status':'optimizer_checkpoint','iterations':iterations,
                 'cost':float(intermediate_result.cost),'elapsed_seconds':elapsed,'parameters':expand_parameters(intermediate_result.x).tolist()},inputs)
             if args.solver=='feasibility':
-                margins=cycle.constraint_blocks(evaluate_parameters(intermediate_result.x),args.hard_constraints)
+                margins=select_blocks(cycle.constraint_blocks(
+                    evaluate_parameters(intermediate_result.x),args.hard_constraints),hard_prefixes)
                 minimum=min(float(v.min()) for v in margins.values() if len(v))
                 print('COUPLED_FEASIBILITY_MARGIN',minimum,flush=True)
                 print('COUPLED_LIMITING_BLOCKS',json.dumps(sorted(
@@ -601,22 +749,24 @@ def main():
                 if minimum>=-1e-6:
                     feasibility_stopped=True
                     raise StopIteration
-    if args.solver=='least_squares':
+    if args.solver in ('least_squares','barrier'):
         fit=least_squares(residual_parameters,initial,bounds=(10+low,10+high),jac='2-point',diff_step=1e-5,
             max_nfev=args.max_nfev,ftol=1e-7,xtol=1e-8,gtol=1e-6,verbose=1,callback=progress)
     elif args.solver=='feasibility':
         # Establish an admissible trajectory before minimising dynamics. The
         # feasible set is unchanged by these dimensional residual scales.
         angle_blocks={'swing_knee_lower','swing_knee_upper','actual_air_knee','support_knee','terminal_rebound',
-            'accepting_knee','foot_pitch_low','foot_pitch_high','toe_range_low','toe_range_high',
+            'accepting_knee','foot_pitch_low','foot_pitch_high','toe_range_low','toe_range_high','knee_at_30pct',
             'actual_trunk_min','actual_trunk_max','actual_trunk_range','actual_trunk_3d_tilt'}
         def restore(x):
-            state=evaluate_parameters(x);blocks=cycle.constraint_blocks(state,args.hard_constraints)
+            state=evaluate_parameters(x)
+            blocks=select_blocks(cycle.constraint_blocks(state,args.hard_constraints),hard_prefixes)
             values=[]
             for name,block in blocks.items():
                 scales={'late_extension':np.radians(100.),'contact_wrench':.015,'flight_momentum':.025,
                     'friction':.01,'flight_force':.07,'foot_loading':.03,'positive_support':.1,'maximum_support':.1}
-                posture_angle=(name.startswith('posture_') and name.endswith('_knee')) or name.startswith('recovery_')
+                posture_angle=((name.startswith('posture_') and name.endswith('_knee'))
+                    or name.startswith(('recovery_','actual_trunk_')))
                 scale=np.radians(5.) if name in angle_blocks or posture_angle else scales.get(name,1.)
                 values.append(np.minimum(block/scale,0.).ravel())
             values.append((np.asarray(x)-initial)*.0001)
@@ -633,7 +783,7 @@ def main():
             key=np.asarray(x).tobytes()
             if key not in cache:
                 state=evaluate_parameters(x);residual=cycle.residual_state(state)
-                blocks=cycle.constraint_blocks(state,args.hard_constraints)
+                blocks=select_blocks(cycle.constraint_blocks(state,args.hard_constraints),hard_prefixes)
                 cache[key]=(float(.5*np.dot(residual,residual)),np.concatenate([v.ravel() for v in blocks.values()]))
                 if len(cache)>512:cache.popitem(last=False)
             return cache[key]
@@ -646,7 +796,10 @@ def main():
             options={'maxiter':args.max_nfev,'ftol':1e-9,'finite_diff_rel_step':1e-5,'disp':True},callback=callback)
         fit.cost=float(fit.fun)*objective_scale
     final=evaluate_parameters(fit.x);after=cycle.metrics(final)
-    margins={name:float(values.min()) for name,values in cycle.constraint_blocks(final,args.hard_constraints).items() if len(values)}
+    all_blocks=cycle.constraint_blocks(final,args.hard_constraints)
+    margins={name:float(values.min()) for name,values in all_blocks.items() if len(values)}
+    selected_margins={name:float(values.min()) for name,values in
+        select_blocks(all_blocks,hard_prefixes).items() if len(values)}
     if source_hashes()!=initial_sources or {str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}!=input_digests:
         raise RuntimeError('Numerical model, seed or Blender source changed during optimization; candidate rejected')
     result={**common,'status':'unvalidated_candidate','method':'simultaneous_full_body_contact_root_swing_pelvis_torso_arms',
@@ -660,7 +813,9 @@ def main():
         'before':before,'after':after,
         'optimizer_success':bool(fit.success),'optimizer_message':str(fit.message),'nfev':int(fit.nfev),'calls':cycle.calls,
         'termination_reason':'feasibility_tolerance_met' if feasibility_stopped else str(fit.message),
-        'constraint_minimum_margins':margins,'constraints_satisfied':min(margins.values())>=-1e-6,
+        'constraint_minimum_margins':margins,
+        'selected_constraint_minimum_margins':selected_margins,
+        'constraints_satisfied':min(selected_margins.values())>=-1e-6,
         # Geometry restoration/fresh evaluation keeps the conditioning lineage
         # for a later SLSQP resume. Its own residual/cost remains unscaled.
         'slsqp_objective_scale':objective_scale if args.solver=='slsqp' else previous_objective_scale,

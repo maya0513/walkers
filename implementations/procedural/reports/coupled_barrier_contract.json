@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "scope": "barrier penalty math and profile isolation; not whole-body motion acceptance",
+  "source_sha256": {
+    "coupled_optimizer.py": "c567ef4a3f9dae7d1279a45b1f5f455dea170bf5d7e984e46f37b065d2d04158",
+    "motion_authoring.py": "41d7ca5b830f3d8d9dd4e2812e89a664ca96cf69e14506b19aafc59b0e38fef4",
+    "validate_coupled_barrier.py": "b43718aa657422c06309a430090fe805a7b79340d837696c9aef1f0a5ac3b4dd"
+  },
+  "baseline_settings_restored": true
+}

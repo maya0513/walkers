@@ -137,6 +137,7 @@ def main():
         run('contact_wrench_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_contact_wrench.py'])
         run('joint_swing_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_joint_swing.py'])
         run('coupled_endpoint_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_coupled_endpoint.py'])
+        run('coupled_barrier_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_coupled_barrier.py'])
         run('solver_restart_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_solver_restart.py'])
         run('push_timing_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_push_timing.py'])
         run('centroidal_seed_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_centroidal_seed.py'])

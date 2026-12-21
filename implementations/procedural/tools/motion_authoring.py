@@ -55,7 +55,7 @@ def configure_profile(name):
     prevents a second selection from inheriting the previous experiment.
     Neither profile changes the Godot runtime or its public input interface.
     """
-    if name not in ('baseline','support_events',*CENTROIDAL_PROFILES):raise ValueError('Unknown authoring profile: '+name)
+    if name not in ('baseline','support_events','support_events_42',*CENTROIDAL_PROFILES):raise ValueError('Unknown authoring profile: '+name)
     global ACTIVE_PROFILE,BILATERAL_GUIDE_WEIGHT
     ACTIVE_PROFILE=name
     DURATIONS.update(Walk=1.,Jog=44/60)
@@ -67,7 +67,7 @@ def configure_profile(name):
     BILATERAL_GUIDE_WEIGHT=1e8
     STANCE_KNEE_GUIDES.update(Walk=[(0,8),(.08,16),(.24,7),(.39,8),(.50,15),(.58,25)],
                              Jog=[(0,21),(.14,41),(.24,35),(.30,26),(.38,26)])
-    if name=='support_events':
+    if name in ('support_events','support_events_42'):
         # Coordinate support duration and accepting-knee guides. All values
         # are authored settings, not measured trajectories.
         DUTIES['Jog']=.35
@@ -76,6 +76,14 @@ def configure_profile(name):
         BILATERAL_GUIDE_WEIGHT=1e4
         STANCE_KNEE_GUIDES.update(Walk=[(0,14),(.08,18),(.24,8),(.39,10),(.50,18),(.58,25)],
                                  Jog=[(0,27),(.12,40),(.22,34),(.29,24),(.35,24)])
+        if name=='support_events_42':
+            # 42-frame jog cycle with lower accepting-knee guides. The
+            # posture/loading limits in profile_settings() are authored
+            # production limits for the coupled solve, with margin inside
+            # the independent validator limits; they do not change the
+            # seed trajectory itself.
+            DURATIONS['Jog']=42/60
+            STANCE_KNEE_GUIDES['Jog']=[(0,22),(.12,32),(.22,26),(.29,19),(.35,21)]
     elif name in CENTROIDAL_PROFILES:
         # Isolated authoring candidate: shorten the support travel before
         # fitting a contact-conditioned COM trajectory. Baseline is unchanged.
@@ -101,6 +109,37 @@ def profile_settings():
             'landing_angles':LANDING_ANGLES.copy(),'landing_rates':LANDING_RATES.copy(),
             'landing_settle':LANDING_SETTLE.copy(),'swing_roll_knots':list(SWING_ROLL_KNOTS),
             'swing_guides':{k:list(v) for k,v in SWING_GUIDES.items()}}
+    if ACTIVE_PROFILE=='support_events_42':
+        settings['support_posture']={
+            'Walk':{'passage_cap_degrees':17.,'remote_cap_degrees':40.,
+                    'distance_width':.08,'maximum_mean_drop':.035,
+                    'hip_passage_cap_degrees':20.},
+            'Jog':{'passage_cap_degrees':35.,'remote_cap_degrees':45.,
+                   'distance_width':.08,'maximum_mean_drop':.035,
+                   'hip_passage_cap_degrees':40.,
+                   'knee_at_30pct_cap_degrees':34.}}
+        settings['support_loading']={'Jog':{'velocity_tolerance':.03,
+            'minimum_central_load':.75,'minimum_compression':.005}}
+        # Whole-body guards for the coupled solve: without them the
+        # mechanics residual trades trunk inclination and swing recovery
+        # away (measured spans >11 degrees, recovery knee ~62 degrees).
+        # Values match the balanced_recovery authored limits, inside the
+        # independent validator limits.
+        settings['swing_recovery']={'Jog':{'minimum_middle_knee_degrees':85.,
+            'middle_fraction':.5,'early_fraction_end':.4,
+            'minimum_middle_lead_degrees':5.,'late_extension_start':.58}}
+        smoothness={'root_acceleration_weight':.2,'root_jerk_weight':.5,
+            'torso_acceleration_weight':.25,'arm_acceleration_weight':.2,
+            'guide_weight':.3,'knee_acceleration_weight':.25}
+        settings['trajectory_smoothness']={'Walk':dict(smoothness),'Jog':dict(smoothness)}
+        settings['actual_trunk_pose']={'Walk':{'minimum_degrees':-1.,'maximum_degrees':5.,
+            'maximum_range_degrees':4.,'maximum_3d_tilt_degrees':6.},
+            'Jog':{'minimum_degrees':0.,'maximum_degrees':7.,
+            'maximum_range_degrees':4.5,'maximum_3d_tilt_degrees':9.}}
+        settings['body_symmetry']={'Walk':True,'Jog':True}
+        settings['contact_sharing']={'Walk':'phase_weighted'}
+        settings['load_shape']={'Walk':{'weight':.5,'scale_BW':.2},
+                                'Jog':{'weight':1.,'scale_BW':.2}}
     if ACTIVE_PROFILE in CENTROIDAL_PROFILES:
         settings['support_posture']={'Jog':{'passage_cap_degrees':35.,'remote_cap_degrees':45.,
             'distance_width':.08,'maximum_mean_drop':.035}}

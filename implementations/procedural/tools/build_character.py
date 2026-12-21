@@ -317,7 +317,7 @@ def main():
     parser.add_argument('--output-root',type=Path,default=ROOT/'.cache/authoring_candidates/current')
     parser.add_argument('--swing-space',choices=('cartesian','joint'),default='cartesian',help='Candidate experiment: interpolate reachable leg coordinates instead of Cartesian ankle keys')
     parser.add_argument('--contact-rate-constraints',action='store_true',help='Experimental root/contact boundary constraints; candidate may be infeasible, never relaxed automatically')
-    parser.add_argument('--authoring-profile',choices=('baseline','support_events','centroidal_jog','recovery_jog','rocker_recovery','coherent_recovery','loaded_recovery','balanced_recovery'),default='baseline')
+    parser.add_argument('--authoring-profile',choices=('baseline','support_events','support_events_42','centroidal_jog','recovery_jog','rocker_recovery','coherent_recovery','loaded_recovery','balanced_recovery'),default='baseline')
     parser.add_argument('--seed-solutions',type=Path,help='Explicit unmodified Walk/Jog seed solution document')
     parser.add_argument('--coupled-solution',type=Path,action='append',default=[],help='Completed unvalidated whole-body numerical candidate; may be repeated for Walk and Jog')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
