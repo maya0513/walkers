@@ -1,0 +1,1494 @@
+{
+	"asset_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+	"checks": {
+		"jog_resume_stop_45": {
+			"details": "StartJogR",
+			"pass": true
+		},
+		"jog_resume_stop_8": {
+			"details": "Move",
+			"pass": true
+		},
+		"jog_steering_-30.0_support_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0447347536683083,
+				"minimum_ankle_sample": {
+					"clip_time": 0.69565224647522,
+					"contact": 0.858890871817717,
+					"locked": true,
+					"side": "Right",
+					"state": "Move"
+				},
+				"outward_min": 7.67327494417038,
+				"samples": 21
+			},
+			"pass": true
+		},
+		"jog_steering_30.0_support_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0447349175810814,
+				"minimum_ankle_sample": {
+					"clip_time": 0.69565224647522,
+					"contact": 0.858890871817717,
+					"locked": true,
+					"side": "Right",
+					"state": "Move"
+				},
+				"outward_min": 7.67322130098685,
+				"samples": 21
+			},
+			"pass": true
+		},
+		"jog_stop_phase_0_forward_only": {
+			"details": {
+				"forward_m": 0.413318634033203,
+				"lateral_m": 0.0000000141473321946251
+			},
+			"pass": true
+		},
+		"jog_stop_phase_0_settles": {
+			"details": {
+				"peak_speed": 1.35409343242645,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"jog_stop_phase_1_forward_only": {
+			"details": {
+				"forward_m": 0.413318634033203,
+				"lateral_m": 0.0000000141473037729156
+			},
+			"pass": true
+		},
+		"jog_stop_phase_1_settles": {
+			"details": {
+				"peak_speed": 1.35406482219696,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"jog_stop_phase_2_forward_only": {
+			"details": {
+				"forward_m": 0.413319110870361,
+				"lateral_m": 0.0000000141473179837703
+			},
+			"pass": true
+		},
+		"jog_stop_phase_2_settles": {
+			"details": {
+				"peak_speed": 1.35409343242645,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"jog_stop_phase_3_forward_only": {
+			"details": {
+				"forward_m": 0.413319110870361,
+				"lateral_m": 0.0000000141472895620609
+			},
+			"pass": true
+		},
+		"jog_stop_phase_3_settles": {
+			"details": {
+				"peak_speed": 1.35409343242645,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"jog_stop_phase_4_forward_only": {
+			"details": {
+				"forward_m": 0.413318634033203,
+				"lateral_m": 0.0000000141473464054798
+			},
+			"pass": true
+		},
+		"jog_stop_phase_4_settles": {
+			"details": {
+				"peak_speed": 1.35409343242645,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"jog_stop_phase_5_forward_only": {
+			"details": {
+				"forward_m": 0.413318634033203,
+				"lateral_m": 0.0000000141473606163345
+			},
+			"pass": true
+		},
+		"jog_stop_phase_5_settles": {
+			"details": {
+				"peak_speed": 1.35406482219696,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"jog_stop_phase_6_forward_only": {
+			"details": {
+				"forward_m": 0.413318634033203,
+				"lateral_m": 0.0000000141473464054798
+			},
+			"pass": true
+		},
+		"jog_stop_phase_6_settles": {
+			"details": {
+				"peak_speed": 1.35409343242645,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"jog_stop_phase_7_forward_only": {
+			"details": {
+				"forward_m": 0.413319110870361,
+				"lateral_m": 0.0000000141473179837703
+			},
+			"pass": true
+		},
+		"jog_stop_phase_7_settles": {
+			"details": {
+				"peak_speed": 1.35409343242645,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"released_jog_start_brakes_as_jog": {
+			"details": "StopJogL",
+			"pass": true
+		},
+		"released_start_settles": {
+			"details": "Idle",
+			"pass": true
+		},
+		"repeated_tap_pose_0.1": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000306248989545566,
+				"joint_error_m": 0.00126945972442627,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"repeated_tap_pose_0.25": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000306248989545566,
+				"joint_error_m": 0.00126945972442627,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"repeated_tap_pose_1.0": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000306248989545566,
+				"joint_error_m": 0.00126945972442627,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"response_false_false_-180.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.59999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.36666666666667
+			},
+			"pass": true
+		},
+		"response_false_false_-90.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.80000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.53333333333333
+			},
+			"pass": true
+		},
+		"response_false_false_180.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.59999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.36666666666667
+			},
+			"pass": true
+		},
+		"response_false_false_90.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.80000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.53333333333333
+			},
+			"pass": true
+		},
+		"response_false_true_-180.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.59999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.36666666666667
+			},
+			"pass": true
+		},
+		"response_false_true_-90.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.80000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.53333333333333
+			},
+			"pass": true
+		},
+		"response_false_true_180.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.59999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.36666666666667
+			},
+			"pass": true
+		},
+		"response_false_true_90.0": {
+			"details": {
+				"first_turn_motion_s": 0.05,
+				"limit_s": 1.80000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.53333333333333
+			},
+			"pass": true
+		},
+		"response_true_false_-180.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 1.99999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.76666666666667
+			},
+			"pass": true
+		},
+		"response_true_false_-90.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 2.20000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.93333333333333
+			},
+			"pass": true
+		},
+		"response_true_false_180.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 1.99999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.76666666666667
+			},
+			"pass": true
+		},
+		"response_true_false_90.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 2.20000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.93333333333333
+			},
+			"pass": true
+		},
+		"response_true_true_-180.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 1.99999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.76666666666667
+			},
+			"pass": true
+		},
+		"response_true_true_-90.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 2.20000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.93333333333333
+			},
+			"pass": true
+		},
+		"response_true_true_180.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 1.99999997615814,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.76666666666667
+			},
+			"pass": true
+		},
+		"response_true_true_90.0": {
+			"details": {
+				"first_turn_motion_s": 0.416666666666667,
+				"limit_s": 2.20000002384186,
+				"maximum_turn_rate": 1.0,
+				"seconds_to_heading": 1.93333333333333
+			},
+			"pass": true
+		},
+		"tap_pose_false_-90.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000104756861674105,
+				"joint_error_m": 0.00000107215896605339,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_-90.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000000372529029846191,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_-90.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000600685012841495,
+				"joint_error_m": 0.00126945972442627,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_-90.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000107050095721206,
+				"joint_error_m": 0.00000110067037439876,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_-90.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000111758708953857,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_-90.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000186264514923096,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_-90.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000111758708953857,
+				"joint_error_m": 0.00000030036559905966,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_0.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000312269344249216,
+				"joint_error_m": 0.00000314852059091209,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_0.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000153597650154325,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_0.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000186264514923096,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_0.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000312269344249216,
+				"joint_error_m": 0.00000314852059091209,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_0.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000149011611938477,
+				"joint_error_m": 0.000000307669296262247,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_0.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000149011611938477,
+				"joint_error_m": 0.000000307669296262247,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_0.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000000745058059692383,
+				"joint_error_m": 0.00000030036559905966,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_180.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.000000492429251153226,
+				"joint_error_m": 0.000000496023460527795,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_180.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000153597650154325,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_180.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000223517417907715,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_180.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000050796626283045,
+				"joint_error_m": 0.000000513603936269647,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_180.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000372529029846191,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_180.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.000000044703483581543,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_180.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000596046447753906,
+				"joint_error_m": 0.000000304290324493195,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_90.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000101231978533178,
+				"joint_error_m": 0.00000101231978533178,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_90.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000000745058059692383,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_90.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000149011611938477,
+				"joint_error_m": 0.00126951932907104,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_90.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000101934858776076,
+				"joint_error_m": 0.00000103491356640006,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_90.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000298023223876953,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_90.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000186264514923096,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_false_90.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000111758708953857,
+				"joint_error_m": 0.00000030036559905966,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_-90.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000104756861674105,
+				"joint_error_m": 0.00000107215896605339,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_-90.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000000372529029846191,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_-90.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000600685012841495,
+				"joint_error_m": 0.00126945972442627,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_-90.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000107050095721206,
+				"joint_error_m": 0.00000110067037439876,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_-90.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000111758708953857,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_-90.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000186264514923096,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_-90.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000111758708953857,
+				"joint_error_m": 0.00000030036559905966,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_0.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000312816382574965,
+				"joint_error_m": 0.00000313216060021659,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_0.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000153597650154325,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_0.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000000745058059692383,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_0.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000311445182887837,
+				"joint_error_m": 0.00000311844860334531,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_0.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000149011611938477,
+				"joint_error_m": 0.000000307669296262247,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_0.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000149011611938477,
+				"joint_error_m": 0.000000307669296262247,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_0.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000000745058059692383,
+				"joint_error_m": 0.00000030036559905966,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_180.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.000000492429251153226,
+				"joint_error_m": 0.000000496023460527795,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_180.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000153597650154325,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_180.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000223517417907715,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_180.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000050796626283045,
+				"joint_error_m": 0.000000513603936269647,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_180.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000372529029846191,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_180.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.000000044703483581543,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_180.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000596046447753906,
+				"joint_error_m": 0.000000304290324493195,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_90.0_1": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000101231978533178,
+				"joint_error_m": 0.00000101231978533178,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_90.0_12": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000000745058059692383,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_90.0_20": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000149011611938477,
+				"joint_error_m": 0.00126951932907104,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_90.0_3": {
+			"details": {
+				"foot_horizontal_error_m": 0.00000101934858776076,
+				"joint_error_m": 0.00000103491356640006,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_90.0_35": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000298023223876953,
+				"joint_error_m": 0.00126957893371582,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_90.0_45": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000186264514923096,
+				"joint_error_m": 0.00253909826278687,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"tap_pose_true_90.0_6": {
+			"details": {
+				"foot_horizontal_error_m": 0.0000000111758708953857,
+				"joint_error_m": 0.00000030036559905966,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"turn_-112.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0462683662772179,
+				"minimum_ankle_sample": {
+					"clip_time": 0.766666650772095,
+					"contact": 0.691128015959411,
+					"locked": true,
+					"side": "Left",
+					"state": "Turn90R"
+				},
+				"outward_min": 1.33844217554199,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_-112.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-112.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 3.06264828609726,
+				"travel_m": 0.669159233570099
+			},
+			"pass": true
+		},
+		"turn_-113.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.065591499209404,
+				"minimum_ankle_sample": {
+					"clip_time": 0.416666656732559,
+					"contact": 1.0,
+					"locked": true,
+					"side": "Left",
+					"state": "Turn180R"
+				},
+				"outward_min": 1.33841094814468,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_-113.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-113.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 3.27691302790785,
+				"travel_m": 0.579002797603607
+			},
+			"pass": true
+		},
+		"turn_-135.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0707006976008415,
+				"minimum_ankle_sample": {
+					"clip_time": 1.26666665077209,
+					"contact": 0.0,
+					"locked": false,
+					"side": "Left",
+					"state": "Turn180R"
+				},
+				"outward_min": 1.33841970755578,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_-135.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0197823410294464,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-135.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 3.91490050771123,
+				"travel_m": 0.617746949195862
+			},
+			"pass": true
+		},
+		"turn_-179.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0307440869510174,
+				"minimum_ankle_sample": {
+					"clip_time": 1.36666667461395,
+					"contact": 0.846836979993035,
+					"locked": true,
+					"side": "Right",
+					"state": "Turn180R"
+				},
+				"outward_min": 1.33841371781607,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_-179.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-179.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 5.19086180693965,
+				"travel_m": 0.671425223350525
+			},
+			"pass": true
+		},
+		"turn_-180.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0293643530458212,
+				"minimum_ankle_sample": {
+					"clip_time": 1.36666667461395,
+					"contact": 0.846836979993035,
+					"locked": true,
+					"side": "Left",
+					"state": "Turn180L"
+				},
+				"outward_min": 1.3384114295772,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_-180.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-180.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 5.21985595996635,
+				"travel_m": 0.672235012054443
+			},
+			"pass": true
+		},
+		"turn_-36.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0434470400214195,
+				"minimum_ankle_sample": {
+					"clip_time": 0.699999988079071,
+					"contact": 0.780942009300738,
+					"locked": true,
+					"side": "Left",
+					"state": "Turn90R"
+				},
+				"outward_min": 1.33842403549198,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_-36.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-36.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 0.984422358469244,
+				"travel_m": 0.719864666461945
+			},
+			"pass": true
+		},
+		"turn_-45.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0471340604126453,
+				"minimum_ankle_sample": {
+					"clip_time": 0.699999988079071,
+					"contact": 0.780942009300738,
+					"locked": true,
+					"side": "Left",
+					"state": "Turn90R"
+				},
+				"outward_min": 1.33842424256729,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_-45.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0197823410294464,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-45.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 1.23052858841679,
+				"travel_m": 0.716587424278259
+			},
+			"pass": true
+		},
+		"turn_-90.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0520848035812378,
+				"minimum_ankle_sample": {
+					"clip_time": 0.75,
+					"contact": 0.72106702007566,
+					"locked": true,
+					"side": "Left",
+					"state": "Turn90R"
+				},
+				"outward_min": 1.33843414349389,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_-90.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_-90.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 2.46105717683358,
+				"travel_m": 0.688503682613373
+			},
+			"pass": true
+		},
+		"turn_112.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0462685599923134,
+				"minimum_ankle_sample": {
+					"clip_time": 0.766666650772095,
+					"contact": 0.691128015959411,
+					"locked": true,
+					"side": "Right",
+					"state": "Turn90L"
+				},
+				"outward_min": 1.33842939880795,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_112.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_112.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 3.06264487100267,
+				"travel_m": 0.669159114360809
+			},
+			"pass": true
+		},
+		"turn_113.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0655916035175323,
+				"minimum_ankle_sample": {
+					"clip_time": 0.416666656732559,
+					"contact": 1.0,
+					"locked": true,
+					"side": "Right",
+					"state": "Turn180L"
+				},
+				"outward_min": 1.33841156936482,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_113.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_113.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 3.27691302790785,
+				"travel_m": 0.579002737998962
+			},
+			"pass": true
+		},
+		"turn_135.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0707008242607117,
+				"minimum_ankle_sample": {
+					"clip_time": 1.26666665077209,
+					"contact": 0.0,
+					"locked": false,
+					"side": "Right",
+					"state": "Turn180L"
+				},
+				"outward_min": 1.33840693081577,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_135.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0197823410294464,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_135.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 3.91490050771123,
+				"travel_m": 0.617746949195862
+			},
+			"pass": true
+		},
+		"turn_179.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0307441428303719,
+				"minimum_ankle_sample": {
+					"clip_time": 1.36666667461395,
+					"contact": 0.846836979993035,
+					"locked": true,
+					"side": "Left",
+					"state": "Turn180L"
+				},
+				"outward_min": 1.33841593225058,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_179.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_179.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 5.19086180693965,
+				"travel_m": 0.671425223350525
+			},
+			"pass": true
+		},
+		"turn_180.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0293643120676279,
+				"minimum_ankle_sample": {
+					"clip_time": 1.36666667461395,
+					"contact": 0.846836979993035,
+					"locked": true,
+					"side": "Right",
+					"state": "Turn180R"
+				},
+				"outward_min": 1.33841724849599,
+				"samples": 172
+			},
+			"pass": true
+		},
+		"turn_180.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_180.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 5.21985595996635,
+				"travel_m": 0.672235012054443
+			},
+			"pass": true
+		},
+		"turn_36.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.043447133153677,
+				"minimum_ankle_sample": {
+					"clip_time": 0.699999988079071,
+					"contact": 0.780942009300738,
+					"locked": true,
+					"side": "Right",
+					"state": "Turn90L"
+				},
+				"outward_min": 1.33843351966917,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_36.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_36.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 0.984422358469244,
+				"travel_m": 0.719864726066589
+			},
+			"pass": true
+		},
+		"turn_45.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0471341945230961,
+				"minimum_ankle_sample": {
+					"clip_time": 0.699999988079071,
+					"contact": 0.780942009300738,
+					"locked": true,
+					"side": "Right",
+					"state": "Turn90L"
+				},
+				"outward_min": 1.33842645830438,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_45.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0197823410294464,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_45.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 1.2305268808695,
+				"travel_m": 0.716587424278259
+			},
+			"pass": true
+		},
+		"turn_90.0_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0520850121974945,
+				"minimum_ankle_sample": {
+					"clip_time": 0.75,
+					"contact": 0.72106702007566,
+					"locked": true,
+					"side": "Right",
+					"state": "Turn90L"
+				},
+				"outward_min": 1.33843123404067,
+				"samples": 196
+			},
+			"pass": true
+		},
+		"turn_90.0_finishes_with_step": {
+			"details": {
+				"heading_error_degrees": 0.0,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"turn_90.0_monotonic_stepping_turn": {
+			"details": {
+				"backward_degrees": 0.0,
+				"idle_rotation_degrees": 0.0,
+				"peak_step_degrees": 2.46105376173899,
+				"travel_m": 0.688503623008728
+			},
+			"pass": true
+		},
+		"turn_playback_rate_0.5": {
+			"details": "Move",
+			"pass": true
+		},
+		"turn_playback_rate_1.5": {
+			"details": "Move",
+			"pass": true
+		},
+		"turn_walk_join_-180.0": {
+			"details": {
+				"maximum_ankle_step_per_60hz_frame_m": 0.0613389424979687,
+				"peak": {
+					"clip_time": 1.20000004768372,
+					"frame": 73,
+					"side": "Right",
+					"state": "Turn180L",
+					"velocity": "(0.011481, 0.000297, -0.642591)"
+				},
+				"walking_frames": 12
+			},
+			"pass": true
+		},
+		"turn_walk_join_-90.0": {
+			"details": {
+				"maximum_ankle_step_per_60hz_frame_m": 0.0583535991609097,
+				"peak": {
+					"clip_time": 1.39999997615814,
+					"frame": 85,
+					"side": "Left",
+					"state": "Turn90R",
+					"velocity": "(-0.75322, 0.000331, -0.035994)"
+				},
+				"walking_frames": 12
+			},
+			"pass": true
+		},
+		"turn_walk_join_180.0": {
+			"details": {
+				"maximum_ankle_step_per_60hz_frame_m": 0.0639179572463036,
+				"peak": {
+					"clip_time": 1.0,
+					"frame": 91,
+					"side": "Right",
+					"state": "Move",
+					"velocity": "(0.0, 0.003315, -0.569862)"
+				},
+				"walking_frames": 12
+			},
+			"pass": true
+		},
+		"turn_walk_join_90.0": {
+			"details": {
+				"maximum_ankle_step_per_60hz_frame_m": 0.0583535917103291,
+				"peak": {
+					"clip_time": 1.39999997615814,
+					"frame": 85,
+					"side": "Right",
+					"state": "Turn90L",
+					"velocity": "(0.75322, 0.000331, -0.035994)"
+				},
+				"walking_frames": 12
+			},
+			"pass": true
+		},
+		"walk_resume_stop_45": {
+			"details": "StartWalkR",
+			"pass": true
+		},
+		"walk_resume_stop_8": {
+			"details": "Move",
+			"pass": true
+		},
+		"walk_steering_-30.0_support_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0768379122018814,
+				"minimum_ankle_sample": {
+					"clip_time": 0.949999928474426,
+					"contact": 0.828241357448193,
+					"locked": true,
+					"side": "Right",
+					"state": "Move"
+				},
+				"outward_min": 0.628397341632216,
+				"samples": 54
+			},
+			"pass": true
+		},
+		"walk_steering_30.0_support_feet_open": {
+			"details": {
+				"ankle_lateral_min": 0.0194481983780861,
+				"minimum_ankle_sample": {
+					"clip_time": 0.449999958276749,
+					"contact": 0.828241009384619,
+					"locked": true,
+					"side": "Left",
+					"state": "Move"
+				},
+				"outward_min": 0.628381949756204,
+				"samples": 54
+			},
+			"pass": true
+		},
+		"walk_stop_phase_0_forward_only": {
+			"details": {
+				"forward_m": 0.369990825653076,
+				"lateral_m": 0.0000000126642660802645
+			},
+			"pass": true
+		},
+		"walk_stop_phase_0_settles": {
+			"details": {
+				"peak_speed": 1.21570575237274,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"walk_stop_phase_1_forward_only": {
+			"details": {
+				"forward_m": 0.369990348815918,
+				"lateral_m": 0.0000000126642945019739
+			},
+			"pass": true
+		},
+		"walk_stop_phase_1_settles": {
+			"details": {
+				"peak_speed": 1.21570575237274,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"walk_stop_phase_2_forward_only": {
+			"details": {
+				"forward_m": 0.369990587234497,
+				"lateral_m": 0.0000000126643087128286
+			},
+			"pass": true
+		},
+		"walk_stop_phase_2_settles": {
+			"details": {
+				"peak_speed": 1.21570575237274,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"walk_stop_phase_3_forward_only": {
+			"details": {
+				"forward_m": 0.369990587234497,
+				"lateral_m": 0.0000000126643087128286
+			},
+			"pass": true
+		},
+		"walk_stop_phase_3_settles": {
+			"details": {
+				"peak_speed": 1.21572005748749,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"walk_stop_phase_4_forward_only": {
+			"details": {
+				"forward_m": 0.369990825653076,
+				"lateral_m": 0.0000000126643016074013
+			},
+			"pass": true
+		},
+		"walk_stop_phase_4_settles": {
+			"details": {
+				"peak_speed": 1.21570575237274,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"walk_stop_phase_5_forward_only": {
+			"details": {
+				"forward_m": 0.369990587234497,
+				"lateral_m": 0.0000000126643655562475
+			},
+			"pass": true
+		},
+		"walk_stop_phase_5_settles": {
+			"details": {
+				"peak_speed": 1.21570575237274,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"walk_stop_phase_6_forward_only": {
+			"details": {
+				"forward_m": 0.369990348815918,
+				"lateral_m": 0.000000012664315818256
+			},
+			"pass": true
+		},
+		"walk_stop_phase_6_settles": {
+			"details": {
+				"peak_speed": 1.21570575237274,
+				"state": "Idle"
+			},
+			"pass": true
+		},
+		"walk_stop_phase_7_forward_only": {
+			"details": {
+				"forward_m": 0.369990348815918,
+				"lateral_m": 0.0000000126643016074013
+			},
+			"pass": true
+		},
+		"walk_stop_phase_7_settles": {
+			"details": {
+				"peak_speed": 1.21570575237274,
+				"state": "Idle"
+			},
+			"pass": true
+		}
+	},
+	"controller_sha256": "b99bb04005610d1a10221efac074efcd6b6d60e1919821428968d171df5f7a75",
+	"failures": [],
+	"grounding_sha256": "6021139f6de89fa24bb3050e064f85469684e064dfc2c85b20f3c5ec3419f031",
+	"method": "Headless Jolt / 60Hz; eight release phases per gait, angle boundaries, post-native-IK foot directions, stop interruption, measured turn response time, all-joint resting poses after 1-45 frame taps and repeated/analogue input.",
+	"status": "pass"
+}

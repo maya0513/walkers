@@ -1,0 +1,233 @@
+{
+	"asset_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+	"checks": {
+		"Turn180L_ik_ankle_second_difference": {
+			"pass": true,
+			"value": 0.0258730258792639
+		},
+		"Turn180L_ik_coverage": {
+			"pass": true,
+			"value": 86
+		},
+		"Turn180L_ik_exit_to_walk": {
+			"pass": true,
+			"value": 0.00712036620825529
+		},
+		"Turn180L_ik_hand_chest_speed": {
+			"pass": true,
+			"value": 1.07059523463249
+		},
+		"Turn180L_ik_knee_second_difference": {
+			"pass": true,
+			"value": 0.0254730489104986
+		},
+		"Turn180L_ik_knee_step": {
+			"pass": true,
+			"value": 0.0429784916341305
+		},
+		"Turn180L_ik_settles": {
+			"pass": true,
+			"value": "Idle"
+		},
+		"Turn180L_raw_ankle_second_difference": {
+			"pass": true,
+			"value": 0.00977097172290087
+		},
+		"Turn180L_raw_coverage": {
+			"pass": true,
+			"value": 86
+		},
+		"Turn180L_raw_exit_to_walk": {
+			"pass": true,
+			"value": 0.0
+		},
+		"Turn180L_raw_hand_chest_speed": {
+			"pass": true,
+			"value": 1.07059445232153
+		},
+		"Turn180L_raw_knee_second_difference": {
+			"pass": true,
+			"value": 0.0231152214109898
+		},
+		"Turn180L_raw_knee_step": {
+			"pass": true,
+			"value": 0.0370184071362019
+		},
+		"Turn180L_raw_settles": {
+			"pass": true,
+			"value": "Idle"
+		},
+		"Turn180R_ik_ankle_second_difference": {
+			"pass": true,
+			"value": 0.0258731301873922
+		},
+		"Turn180R_ik_coverage": {
+			"pass": true,
+			"value": 86
+		},
+		"Turn180R_ik_exit_to_walk": {
+			"pass": true,
+			"value": 0.00712045514956117
+		},
+		"Turn180R_ik_hand_chest_speed": {
+			"pass": true,
+			"value": 1.07058361172676
+		},
+		"Turn180R_ik_knee_second_difference": {
+			"pass": true,
+			"value": 0.0254726577550173
+		},
+		"Turn180R_ik_knee_step": {
+			"pass": true,
+			"value": 0.0429782755672932
+		},
+		"Turn180R_ik_settles": {
+			"pass": true,
+			"value": "Idle"
+		},
+		"Turn180R_raw_ankle_second_difference": {
+			"pass": true,
+			"value": 0.00977123435586691
+		},
+		"Turn180R_raw_coverage": {
+			"pass": true,
+			"value": 86
+		},
+		"Turn180R_raw_exit_to_walk": {
+			"pass": true,
+			"value": 0.0
+		},
+		"Turn180R_raw_hand_chest_speed": {
+			"pass": true,
+			"value": 1.07058327645063
+		},
+		"Turn180R_raw_knee_second_difference": {
+			"pass": true,
+			"value": 0.0231153462082148
+		},
+		"Turn180R_raw_knee_step": {
+			"pass": true,
+			"value": 0.0370183438062668
+		},
+		"Turn180R_raw_settles": {
+			"pass": true,
+			"value": "Idle"
+		},
+		"Turn90L_ik_ankle_second_difference": {
+			"pass": true,
+			"value": 0.00970143172889948
+		},
+		"Turn90L_ik_coverage": {
+			"pass": true,
+			"value": 98
+		},
+		"Turn90L_ik_exit_to_walk": {
+			"pass": true,
+			"value": 0.00727515388280153
+		},
+		"Turn90L_ik_hand_chest_speed": {
+			"pass": true,
+			"value": 1.08391609042883
+		},
+		"Turn90L_ik_knee_second_difference": {
+			"pass": true,
+			"value": 0.032238781452179
+		},
+		"Turn90L_ik_knee_step": {
+			"pass": true,
+			"value": 0.0451442562043667
+		},
+		"Turn90L_ik_settles": {
+			"pass": true,
+			"value": "Idle"
+		},
+		"Turn90L_raw_ankle_second_difference": {
+			"pass": true,
+			"value": 0.0100198090076447
+		},
+		"Turn90L_raw_coverage": {
+			"pass": true,
+			"value": 98
+		},
+		"Turn90L_raw_exit_to_walk": {
+			"pass": true,
+			"value": 0.0
+		},
+		"Turn90L_raw_hand_chest_speed": {
+			"pass": true,
+			"value": 1.08391407877207
+		},
+		"Turn90L_raw_knee_second_difference": {
+			"pass": true,
+			"value": 0.0411619991064072
+		},
+		"Turn90L_raw_knee_step": {
+			"pass": true,
+			"value": 0.0512028932571411
+		},
+		"Turn90L_raw_settles": {
+			"pass": true,
+			"value": "Idle"
+		},
+		"Turn90R_ik_ankle_second_difference": {
+			"pass": true,
+			"value": 0.00970184616744518
+		},
+		"Turn90R_ik_coverage": {
+			"pass": true,
+			"value": 98
+		},
+		"Turn90R_ik_exit_to_walk": {
+			"pass": true,
+			"value": 0.00727521907538176
+		},
+		"Turn90R_ik_hand_chest_speed": {
+			"pass": true,
+			"value": 1.0839119553566
+		},
+		"Turn90R_ik_knee_second_difference": {
+			"pass": true,
+			"value": 0.0322445742785931
+		},
+		"Turn90R_ik_knee_step": {
+			"pass": true,
+			"value": 0.0451446697115898
+		},
+		"Turn90R_ik_settles": {
+			"pass": true,
+			"value": "Idle"
+		},
+		"Turn90R_raw_ankle_second_difference": {
+			"pass": true,
+			"value": 0.00970184523612261
+		},
+		"Turn90R_raw_coverage": {
+			"pass": true,
+			"value": 98
+		},
+		"Turn90R_raw_exit_to_walk": {
+			"pass": true,
+			"value": 0.0
+		},
+		"Turn90R_raw_hand_chest_speed": {
+			"pass": true,
+			"value": 1.08391039073467
+		},
+		"Turn90R_raw_knee_second_difference": {
+			"pass": true,
+			"value": 0.0411621853709221
+		},
+		"Turn90R_raw_knee_step": {
+			"pass": true,
+			"value": 0.0512029267847538
+		},
+		"Turn90R_raw_settles": {
+			"pass": true,
+			"value": "Idle"
+		}
+	},
+	"failures": [],
+	"grounding_sha256": "6021139f6de89fa24bb3050e064f85469684e064dfc2c85b20f3c5ec3419f031",
+	"method": "60 Hz final skeleton_updated poses: knee/ankle world continuity and hands relative to Chest. Four turns, IK on/off, walking exit and settling. Thresholds detect discontinuities; they do not establish aesthetics.",
+	"status": "pass"
+}

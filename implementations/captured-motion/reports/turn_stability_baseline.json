@@ -1,0 +1,34 @@
+{
+  "purpose": "Measurements from the previous delivered asset, before fixing the turn pole, contact release and arm cycle",
+  "asset_sha256": "e8205b8a156bce2be48e3ad415e7626c549456cb2e9da97a68a4cab46f5c58aa",
+  "static": {
+    "Turn90L": {
+      "knee_step_m": 0.20193044397668053,
+      "knee_second_difference_m": 0.20324908428482408,
+      "hand_chest_speed_m_s": 0.760179711795399
+    },
+    "Turn180L": {
+      "knee_step_m": 0.033055759818710125,
+      "knee_second_difference_m": 0.023281736012103784,
+      "hand_chest_speed_m_s": 2.166620325356367
+    }
+  },
+  "runtime": {
+    "180_ik": {
+      "knee_second_difference_m": 0.028878637368201586,
+      "ankle_second_difference_m": 0.03597495593141174
+    },
+    "180_raw": {
+      "knee_second_difference_m": 0.023282048048421013,
+      "ankle_second_difference_m": 0.026239054329279064
+    },
+    "90_ik": {
+      "knee_second_difference_m": 0.1890982246272035,
+      "ankle_second_difference_m": 0.027593012923944164
+    },
+    "90_raw": {
+      "knee_second_difference_m": 0.20324771006079795,
+      "ankle_second_difference_m": 0.030402544532928524
+    }
+  }
+}

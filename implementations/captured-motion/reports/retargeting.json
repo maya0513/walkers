@@ -1,0 +1,117 @@
+{
+	"bone_count": 53,
+	"clips": {
+		"Idle": {
+			"flat_floor_body_offset_m": 0.0285516408681869,
+			"frames": 121,
+			"length": 2.0,
+			"loop": true,
+			"raw_sole_minima_m": {
+				"Left": -0.022551640868187,
+				"Right": -0.0226061046123505
+			},
+			"source": "mocap_idle",
+			"source_clip": "Idle"
+		},
+		"Jog": {
+			"flat_floor_body_offset_m": 0.0249254321157932,
+			"frames": 47,
+			"length": 0.766666650772095,
+			"loop": true,
+			"raw_sole_minima_m": {
+				"Left": -0.0265755951404572,
+				"Right": -0.0189254321157932
+			},
+			"source": "mocap_jog",
+			"source_clip": "Jog"
+		},
+		"StartJogL": {
+			"flat_floor_body_offset_m": 0.0156615683287382,
+			"frames": 73,
+			"length": 1.20000004768372,
+			"loop": false,
+			"raw_sole_minima_m": {
+				"Left": -0.0207966566085815,
+				"Right": -0.00966156832873821
+			},
+			"source": "mocap_startjogl",
+			"source_clip": "StartJogL"
+		},
+		"StartWalkL": {
+			"flat_floor_body_offset_m": 0.0411212546229362,
+			"frames": 83,
+			"length": 1.36666667461395,
+			"loop": false,
+			"raw_sole_minima_m": {
+				"Left": -0.0351212546229362,
+				"Right": -0.0416521057486534
+			},
+			"source": "mocap_startwalkl",
+			"source_clip": "StartWalkL"
+		},
+		"StopJogL": {
+			"flat_floor_body_offset_m": 0.0311239389181137,
+			"frames": 73,
+			"length": 1.20000004768372,
+			"loop": false,
+			"raw_sole_minima_m": {
+				"Left": -0.0251239389181137,
+				"Right": -0.0307138785719872
+			},
+			"source": "mocap_stopjogl",
+			"source_clip": "StopJogL"
+		},
+		"StopWalkL": {
+			"flat_floor_body_offset_m": 0.0266842608749866,
+			"frames": 67,
+			"length": 1.10000002384186,
+			"loop": false,
+			"raw_sole_minima_m": {
+				"Left": -0.0206842608749866,
+				"Right": -0.0397155582904816
+			},
+			"source": "mocap_stopwalkl",
+			"source_clip": "StopWalkL"
+		},
+		"Turn180L": {
+			"flat_floor_body_offset_m": 0.0288530894964933,
+			"frames": 85,
+			"length": 1.39999997615814,
+			"loop": false,
+			"raw_sole_minima_m": {
+				"Left": -0.0389296263456345,
+				"Right": -0.0228530894964933
+			},
+			"source": "mocap_turn180l",
+			"source_clip": "Turn180L"
+		},
+		"Turn90L": {
+			"flat_floor_body_offset_m": 0.038210610806942,
+			"frames": 97,
+			"length": 1.60000002384186,
+			"loop": false,
+			"raw_sole_minima_m": {
+				"Left": -0.0329776555299759,
+				"Right": -0.032210610806942
+			},
+			"source": "mocap_turn90l",
+			"source_clip": "Turn90L"
+		},
+		"Walk": {
+			"flat_floor_body_offset_m": 0.0408552986979485,
+			"frames": 81,
+			"length": 1.33333337306976,
+			"loop": true,
+			"raw_sole_minima_m": {
+				"Left": -0.0348552986979485,
+				"Right": -0.0370101928710938
+			},
+			"source": "mocap_walk",
+			"source_clip": "Walk"
+		}
+	},
+	"fps": 60,
+	"height_m": 1.78,
+	"motion_scale": 0.950484275817871,
+	"retargeter": "Godot 4.7.2 scene importer / SkeletonProfileHumanoid"
+}

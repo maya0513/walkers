@@ -1,0 +1,26 @@
+{
+  "clips": [
+    "Idle",
+    "Jog",
+    "StartJogL",
+    "StartJogR",
+    "StartWalkL",
+    "StartWalkR",
+    "StopJogL",
+    "StopJogR",
+    "StopWalkL",
+    "StopWalkR",
+    "Turn180L",
+    "Turn180R",
+    "Turn90L",
+    "Turn90R",
+    "Walk"
+  ],
+  "engine": "4.7.2-stable (official)",
+  "jog_distance_m": 5.62963962554932,
+  "only_copied_directory": "addons/walkers2",
+  "returns_to_idle": true,
+  "root_motion_track": "Humanoid/Skeleton3D:Root",
+  "status": "pass",
+  "walk_distance_m": 3.27122211456299
+}

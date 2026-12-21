@@ -1,0 +1,132 @@
+{
+  "status": "pass",
+  "blender": "5.2.2 LTS",
+  "actions": [
+    "Idle",
+    "Jog",
+    "StartJogL",
+    "StartJogR",
+    "StartWalkL",
+    "StartWalkR",
+    "StopJogL",
+    "StopJogR",
+    "StopWalkL",
+    "StopWalkR",
+    "Turn180L",
+    "Turn180R",
+    "Turn90L",
+    "Turn90R",
+    "Walk"
+  ],
+  "fps": 60,
+  "bones": 53,
+  "rest_height_m": 1.7799999565786493,
+  "mesh_symmetry_max_m": 7.862745405873284e-07,
+  "weight_symmetry_max": 0.0,
+  "max_weight_influences": 4,
+  "material_rgba": [
+    0.47999995946884155,
+    0.47999995946884155,
+    0.47999995946884155,
+    1.0
+  ],
+  "image_textures": 0,
+  "symmetry": {
+    "Idle": {
+      "position_max_m": 1.1677225350418726e-06,
+      "rotation_max_degrees": 0.00019666467917512384,
+      "samples": 241,
+      "pass": true
+    },
+    "Walk": {
+      "position_max_m": 1.8836417528947235e-06,
+      "rotation_max_degrees": 0.00022835853013368295,
+      "samples": 161,
+      "pass": true
+    },
+    "Jog": {
+      "position_max_m": 1.5032504189621407e-06,
+      "rotation_max_degrees": 0.00025168987888149843,
+      "samples": 93,
+      "pass": true
+    },
+    "StartWalkL": {
+      "position_max_m": 2.094991449170951e-06,
+      "rotation_max_degrees": 0.0002404733462512114,
+      "samples": 165,
+      "pass": true
+    },
+    "StopWalkL": {
+      "position_max_m": 1.8602594356047795e-06,
+      "rotation_max_degrees": 0.00025765855333145245,
+      "samples": 133,
+      "pass": true
+    },
+    "StartJogL": {
+      "position_max_m": 2.4608383460938112e-06,
+      "rotation_max_degrees": 0.00028497117563630234,
+      "samples": 145,
+      "pass": true
+    },
+    "StopJogL": {
+      "position_max_m": 1.7221683035555646e-06,
+      "rotation_max_degrees": 0.00025098618906652543,
+      "samples": 145,
+      "pass": true
+    },
+    "Turn90L": {
+      "position_max_m": 2.09350708696233e-06,
+      "rotation_max_degrees": 0.0002658089886387839,
+      "samples": 193,
+      "pass": true
+    },
+    "Turn180L": {
+      "position_max_m": 2.004136936062227e-06,
+      "rotation_max_degrees": 0.0002557177393674202,
+      "samples": 169,
+      "pass": true
+    }
+  },
+  "posture": {
+    "Idle": {
+      "trunk_mean_degrees": 0.05233915627441309,
+      "trunk_max_degrees": 0.05233915627441309,
+      "knee_flexion_range_degrees": [
+        11.275240423363906,
+        11.275258352610479
+      ],
+      "elbow_flexion_range_degrees": [
+        3.9518074348913923,
+        3.9519064726343576
+      ]
+    },
+    "Walk": {
+      "trunk_mean_degrees": 1.4053560597796293,
+      "trunk_max_degrees": 3.0848956968260013,
+      "knee_flexion_range_degrees": [
+        9.031439611197385,
+        71.96014101958635
+      ],
+      "elbow_flexion_range_degrees": [
+        0.5124369168317636,
+        17.31717453673841
+      ]
+    },
+    "Jog": {
+      "trunk_mean_degrees": 5.736335191973354,
+      "trunk_max_degrees": 7.060442225934235,
+      "knee_flexion_range_degrees": [
+        18.907614820827146,
+        76.66695415023635
+      ],
+      "elbow_flexion_range_degrees": [
+        96.44968866601867,
+        113.55985212184505
+      ]
+    }
+  },
+  "glb_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+  "bone_length_max_relative_change": 1.9337957274712103e-05,
+  "pose_scale_max_deviation": 1.2516975402832031e-06,
+  "comparison": "Root travel removed; joint heads and world-rest-relative deformation rotations reflected across X. All bones at 120 Hz."
+}

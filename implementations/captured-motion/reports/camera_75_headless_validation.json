@@ -1,0 +1,88 @@
+{
+	"asset_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+	"camera_sha256": "69ed2691067ea01f69a98162e34a861fc8372aa548bd76482a1ce90a69045744",
+	"checks": {
+		"camera_tracks_smoothed_body": {
+			"details": 0.0,
+			"pass": true
+		},
+		"camera_wall_blocks_boom": {
+			"details": 1.77890205383301,
+			"pass": true
+		},
+		"camera_wall_exit_no_zoom_jump": {
+			"details": 0.100000619888306,
+			"pass": true
+		},
+		"camera_wall_exit_recovers": {
+			"details": 4.79998779296875,
+			"pass": true
+		},
+		"flat_tracking_no_tick_judder": {
+			"details": {
+				"max_frame_second_difference_m": 0.000000961096020546393,
+				"rms_m": 0.000000239623735749356,
+				"samples": 150
+			},
+			"pass": true
+		},
+		"jog_tracking_no_tick_judder": {
+			"details": {
+				"max_frame_second_difference_m": 0.00000238716415879026,
+				"rms_m": 0.000000896126372377378,
+				"samples": 112
+			},
+			"pass": true
+		},
+		"orbit_stays_inside_collision_limit": {
+			"details": 0.0,
+			"pass": true
+		},
+		"physics_interpolation_enabled": {
+			"details": null,
+			"pass": true
+		},
+		"reset_actor_interpolation": {
+			"details": "(0.0, 0.010563, 0.0)",
+			"pass": true
+		},
+		"reset_camera_interpolation": {
+			"details": 0.00174474727828056,
+			"pass": true
+		},
+		"reset_camera_target_immediate": {
+			"details": 0.0,
+			"pass": true
+		},
+		"stairs_actually_climbed": {
+			"details": {
+				"final_height_m": 1.60338795185089,
+				"step_m": 0.204495906829834
+			},
+			"pass": true
+		},
+		"stairs_camera_vertical_step_bounded": {
+			"details": 0.0218465328216553,
+			"pass": true
+		},
+		"zoom_maximum": {
+			"details": null,
+			"pass": true
+		},
+		"zoom_minimum": {
+			"details": null,
+			"pass": true
+		}
+	},
+	"controller_sha256": "b99bb04005610d1a10221efac074efcd6b6d60e1919821428968d171df5f7a75",
+	"display": "headless",
+	"failures": [],
+	"fps": 75,
+	"grounding_sha256": "6021139f6de89fa24bb3050e064f85469684e064dfc2c85b20f3c5ec3419f031",
+	"physics_hz": 60,
+	"project_sha256": "35d8b738d97ca5c80ee98fa57d1e7e5794e48fa8d85396c391e202ed7085eab5",
+	"renderer": "gl_compatibility",
+	"scope": "Native interpolated transforms; camera-relative body reference, collision, terrain and reset. Frame second differences measure tick judder, not total animation motion or GPU stalls.",
+	"status": "pass",
+	"test_sha256": "190a336bcb6df3d6dc69fa76bf980ffb3d9db3f7419dd553b15955abfb57bbcd"
+}

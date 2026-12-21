@@ -1,0 +1,723 @@
+{
+	"contact_method": "Independent skinning of delivered plantar vertices during skeleton_updated; all grounded frames (including idle, starts, stops and turns) for penetration; support weights >= 0.5 (including contact transitions) for slip; marker switches and missing ground end slip intervals.",
+	"controller_sha256": "b99bb04005610d1a10221efac074efcd6b6d60e1919821428968d171df5f7a75",
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"glb_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+	"grounding_sha256": "6021139f6de89fa24bb3050e064f85469684e064dfc2c85b20f3c5ec3419f031",
+	"motion_data_sha256": "2317296777b7d09e716e50241dc45c250422da450f85625a979b2b66f34702a2",
+	"physics": "Jolt Physics",
+	"scenarios": {
+		"15_clips": {
+			"details": [
+				"Idle",
+				"Jog",
+				"StartJogL",
+				"StartJogR",
+				"StartWalkL",
+				"StartWalkR",
+				"StopJogL",
+				"StopJogR",
+				"StopWalkL",
+				"StopWalkR",
+				"Turn180L",
+				"Turn180R",
+				"Turn90L",
+				"Turn90R",
+				"Walk"
+			],
+			"pass": true
+		},
+		"45cm_obstacle_blocked": {
+			"details": "(4.2, 0.002277, 2.240925)",
+			"pass": true
+		},
+		"53_bones": {
+			"details": null,
+			"pass": true
+		},
+		"arrow_binding": {
+			"details": null,
+			"pass": true
+		},
+		"cancel_turn_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.000253500271355733,
+			"skin_vertices": 131704,
+			"slip_peak": {
+				"anchor": [
+					8.85764598846436,
+					0.0261286869645119,
+					-3.84494709968567
+				],
+				"anchor_toe": true,
+				"clip": "Turn90R",
+				"facing_yaw": -0.00752069847658277,
+				"hip_drop": -0.00647906491897679,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.0500000007450581,
+				"point": [
+					8.85767936706543,
+					0.0253541842103004,
+					-3.84519839286804
+				],
+				"side": "Right",
+				"speed": 0.157219454646111,
+				"start": [
+					8.85764598846436,
+					0.0254549905657768,
+					-3.84494709968567
+				],
+				"target_point": [
+					8.85767936706543,
+					0.0253541022539139,
+					-3.8451988697052
+				],
+				"weight": 0.666666686534882
+			},
+			"support_samples": 294
+		},
+		"cancel_turn_contact_coverage": {
+			"details": 294,
+			"pass": true
+		},
+		"cancel_turn_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"cancel_turn_contact_slip": {
+			"details": 0.000253500271355733,
+			"pass": true
+		},
+		"cancel_turn_stops": {
+			"details": null,
+			"pass": true
+		},
+		"diagonal_no_speed_boost": {
+			"details": null,
+			"pass": true
+		},
+		"excluded_actions_removed": {
+			"details": null,
+			"pass": true
+		},
+		"gravity_off_ledge": {
+			"details": "(7.175002, 0.003388, -6.0)",
+			"pass": true
+		},
+		"idle_aligned_with_collision": {
+			"details": "(0.0, 0.977274, -0.0)",
+			"pass": true
+		},
+		"independent_config": {
+			"details": null,
+			"pass": true
+		},
+		"independent_shape": {
+			"details": null,
+			"pass": true
+		},
+		"invalid_input_rejected": {
+			"details": null,
+			"pass": true
+		},
+		"jog_captured_speed": {
+			"details": "(0.0, -0.000001, 1.779084)",
+			"pass": true
+		},
+		"jog_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.00000134869912926661,
+			"skin_vertices": 259368,
+			"slip_peak": {
+				"anchor": [
+					9.1466817855835,
+					0.0285261422395706,
+					-9.65942096710205
+				],
+				"anchor_toe": true,
+				"clip": "StartJogL",
+				"facing_yaw": 0.0,
+				"hip_drop": -0.000105848819302281,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.699999988079073,
+				"point": [
+					9.14668273925781,
+					0.0244295075535774,
+					-9.65942001342773
+				],
+				"side": "Left",
+				"speed": 1.18904101848602,
+				"start": [
+					9.1466817855835,
+					0.0255949180573225,
+					-9.65942096710205
+				],
+				"target_point": [
+					9.1466817855835,
+					0.0244296118617058,
+					-9.65942096710205
+				],
+				"weight": 0.963023093438381
+			},
+			"support_samples": 162
+		},
+		"jog_contact_coverage": {
+			"details": 162,
+			"pass": true
+		},
+		"jog_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"jog_contact_slip": {
+			"details": 0.00000134869912926661,
+			"pass": true
+		},
+		"jog_to_walk": {
+			"details": null,
+			"pass": true
+		},
+		"native_playback_speed": {
+			"details": null,
+			"pass": true
+		},
+		"native_root_motion_track": {
+			"details": null,
+			"pass": true
+		},
+		"redirect_turn_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.0110066505149007,
+			"skin_vertices": 332088,
+			"slip_peak": {
+				"anchor": [
+					8.87212562561035,
+					0.0288500040769577,
+					-3.81710696220398
+				],
+				"anchor_toe": true,
+				"clip": "Turn90L",
+				"facing_yaw": 0.771895349025726,
+				"hip_drop": -0.0224002416104663,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.933333337306977,
+				"point": [
+					8.88270664215088,
+					0.0315492004156113,
+					-3.81408596038818
+				],
+				"side": "Right",
+				"speed": 0.784663736820221,
+				"start": [
+					8.8721227645874,
+					0.0269066505134106,
+					-3.81710720062256
+				],
+				"target_point": [
+					8.88270664215088,
+					0.0315491110086441,
+					-3.81408619880676
+				],
+				"weight": 0.532729232323376
+			},
+			"support_samples": 496
+		},
+		"redirect_turn_contact_coverage": {
+			"details": 496,
+			"pass": true
+		},
+		"redirect_turn_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"redirect_turn_contact_slip": {
+			"details": 0.0110066505149007,
+			"pass": true
+		},
+		"redirect_turn_stops": {
+			"details": null,
+			"pass": true
+		},
+		"reverse_180_facing": {
+			"details": -3.14159274101257,
+			"pass": true
+		},
+		"runtime_import_60fps": {
+			"details": 81,
+			"pass": true
+		},
+		"short_tap_returns_idle": {
+			"details": "Idle",
+			"pass": true
+		},
+		"slope_down_20deg": {
+			"details": "(-4.0, 0.003388, -2.484907)",
+			"pass": true
+		},
+		"slope_down_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.000286396185401827,
+			"skin_vertices": 395920,
+			"slip_peak": {
+				"anchor": [
+					-3.92556548118591,
+					1.74729871749878,
+					-9.00712585449219
+				],
+				"anchor_toe": true,
+				"clip": "StartWalkL",
+				"facing_yaw": 0.0,
+				"hip_drop": -0.0145429344883458,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.216666668653488,
+				"point": [
+					-3.92530131340027,
+					1.73564767837524,
+					-9.00723648071289
+				],
+				"side": "Left",
+				"speed": 0.380918383598328,
+				"start": [
+					-3.92556548118591,
+					1.73817372322083,
+					-9.00712585449219
+				],
+				"target_point": [
+					-3.92556548118591,
+					1.73561310768127,
+					-9.00712585449219
+				],
+				"weight": 0.873589000942381
+			},
+			"support_samples": 443
+		},
+		"slope_down_contact_coverage": {
+			"details": 443,
+			"pass": true
+		},
+		"slope_down_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"slope_down_contact_slip": {
+			"details": 0.000286396185401827,
+			"pass": true
+		},
+		"slope_up_20deg": {
+			"details": "(-4.0, 1.713388, -8.800149)",
+			"pass": true
+		},
+		"slope_up_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.000286580732790753,
+			"skin_vertices": 370872,
+			"slip_peak": {
+				"anchor": [
+					-4.07443428039551,
+					0.0372986942529678,
+					-2.79287385940552
+				],
+				"anchor_toe": true,
+				"clip": "StartWalkL",
+				"facing_yaw": 3.14159274101257,
+				"hip_drop": -0.0145430142058845,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.216666668653488,
+				"point": [
+					-4.07469892501831,
+					0.0256476178765297,
+					-2.79276275634766
+				],
+				"side": "Left",
+				"speed": 0.380932658910751,
+				"start": [
+					-4.07443475723267,
+					0.028173740953207,
+					-2.79287385940552
+				],
+				"target_point": [
+					-4.07443428039551,
+					0.0256130695343018,
+					-2.79287385940552
+				],
+				"weight": 0.873589000942381
+			},
+			"support_samples": 416
+		},
+		"slope_up_contact_coverage": {
+			"details": 416,
+			"pass": true
+		},
+		"slope_up_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"slope_up_contact_slip": {
+			"details": 0.000286580732790753,
+			"pass": true
+		},
+		"small_step_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.000286769354715943,
+			"skin_vertices": 113928,
+			"slip_peak": {
+				"anchor": [
+					-0.0744345337152481,
+					0.0372986048460007,
+					-3.79287338256836
+				],
+				"anchor_toe": true,
+				"clip": "StartWalkL",
+				"facing_yaw": 3.14159274101257,
+				"hip_drop": -0.0145429494528443,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.216666668653488,
+				"point": [
+					-0.0746988132596016,
+					0.0256476439535618,
+					-3.79276204109192
+				],
+				"side": "Left",
+				"speed": 0.380932658910751,
+				"start": [
+					-0.0744345411658287,
+					0.0281737372279167,
+					-3.79287338256836
+				],
+				"target_point": [
+					-0.0744345262646675,
+					0.0256129950284958,
+					-3.79287338256836
+				],
+				"weight": 0.873589000942381
+			},
+			"support_samples": 130
+		},
+		"small_step_contact_coverage": {
+			"details": 130,
+			"pass": true
+		},
+		"small_step_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"small_step_contact_slip": {
+			"details": 0.000286769354715943,
+			"pass": true
+		},
+		"stairs_down_20cm": {
+			"details": "(3.8, 0.003388, -1.893621)",
+			"pass": true
+		},
+		"stairs_down_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.000286765920463949,
+			"skin_vertices": 239976,
+			"slip_peak": {
+				"anchor": [
+					3.87443447113037,
+					1.6372983455658,
+					-6.00712633132935
+				],
+				"anchor_toe": true,
+				"clip": "StartWalkL",
+				"facing_yaw": 0.0,
+				"hip_drop": -0.014543184668094,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.216666668653488,
+				"point": [
+					3.87469863891602,
+					1.62564778327942,
+					-6.00723743438721
+				],
+				"side": "Left",
+				"speed": 0.380946964025497,
+				"start": [
+					3.87443447113037,
+					1.62817335128784,
+					-6.00712585449219
+				],
+				"target_point": [
+					3.87443447113037,
+					1.62561297416687,
+					-6.00712633132935
+				],
+				"weight": 0.873589000942381
+			},
+			"support_samples": 269
+		},
+		"stairs_down_contact_coverage": {
+			"details": 269,
+			"pass": true
+		},
+		"stairs_down_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"stairs_down_contact_slip": {
+			"details": 0.000286765920463949,
+			"pass": true
+		},
+		"stairs_side_blocked": {
+			"details": "(5.292, 0.001317, -4.5)",
+			"pass": true
+		},
+		"stairs_up_20cm": {
+			"details": "(3.8, 1.603388, -5.814996)",
+			"pass": true
+		},
+		"stairs_up_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.000287171307718381,
+			"skin_vertices": 231088,
+			"slip_peak": {
+				"anchor": [
+					3.7255654335022,
+					0.037298671901226,
+					-2.09287357330322
+				],
+				"anchor_toe": true,
+				"clip": "StartWalkL",
+				"facing_yaw": 3.14159274101257,
+				"hip_drop": -0.014543045281103,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.216666668653488,
+				"point": [
+					3.72530102729797,
+					0.0256477482616901,
+					-2.09276151657104
+				],
+				"side": "Left",
+				"speed": 0.380932629108429,
+				"start": [
+					3.7255654335022,
+					0.028173916041851,
+					-2.09287357330322
+				],
+				"target_point": [
+					3.7255654335022,
+					0.0256129130721092,
+					-2.09287333488464
+				],
+				"weight": 0.873589000942381
+			},
+			"support_samples": 259
+		},
+		"stairs_up_contact_coverage": {
+			"details": 259,
+			"pass": true
+		},
+		"stairs_up_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"stairs_up_contact_slip": {
+			"details": 0.000287171307718381,
+			"pass": true
+		},
+		"start_stop_repeat_0": {
+			"details": null,
+			"pass": true
+		},
+		"start_stop_repeat_1": {
+			"details": null,
+			"pass": true
+		},
+		"start_stop_repeat_2": {
+			"details": null,
+			"pass": true
+		},
+		"startup_help_hidden": {
+			"details": null,
+			"pass": true
+		},
+		"startup_idle": {
+			"details": null,
+			"pass": true
+		},
+		"startup_wasd_moves_without_mode_selection": {
+			"details": "(-0.496397, 0.003388, -1.359887)",
+			"pass": true
+		},
+		"step_15cm": {
+			"details": "(-0.0, 0.153388, -5.338108)",
+			"pass": true
+		},
+		"stop_returns_idle": {
+			"details": "Idle",
+			"pass": true
+		},
+		"switch_turn_stop_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.0314700566232204,
+			"skin_vertices": 573680,
+			"slip_peak": {
+				"anchor": [
+					8.88168334960938,
+					0.0281371623277664,
+					-3.14511680603027
+				],
+				"anchor_toe": true,
+				"clip": "Turn90R",
+				"facing_yaw": -3.93642497062683,
+				"hip_drop": -0.0391045066844357,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.933333337306977,
+				"point": [
+					8.90168857574463,
+					0.0315489247441292,
+					-3.16941118240356
+				],
+				"side": "Left",
+				"speed": 0.784619987010956,
+				"start": [
+					8.88168430328369,
+					0.0274634324014187,
+					-3.14511728286743
+				],
+				"target_point": [
+					8.90168952941895,
+					0.0315490439534187,
+					-3.16941165924072
+				],
+				"weight": 0.532729232323376
+			},
+			"support_samples": 766
+		},
+		"switch_turn_stop_contact_coverage": {
+			"details": 766,
+			"pass": true
+		},
+		"switch_turn_stop_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"switch_turn_stop_contact_slip": {
+			"details": 0.0314700566232204,
+			"pass": true
+		},
+		"turn_90_facing": {
+			"details": -4.71238899230957,
+			"pass": true
+		},
+		"walk_captured_speed": {
+			"details": "(0.0, 0.000002, 0.911794)",
+			"pass": true
+		},
+		"walk_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.000285148620605469,
+			"skin_vertices": 259368,
+			"slip_peak": {
+				"anchor": [
+					9.07443523406982,
+					0.0372987240552902,
+					-8.0071268081665
+				],
+				"anchor_toe": true,
+				"clip": "StartWalkL",
+				"facing_yaw": 0.0,
+				"hip_drop": -0.0145431869581128,
+				"locked": true,
+				"marker": "toe",
+				"phase": 0.216666668653488,
+				"point": [
+					9.07469844818115,
+					0.0256469827145338,
+					-8.00723648071289
+				],
+				"side": "Left",
+				"speed": 0.380918353796005,
+				"start": [
+					9.07443523406982,
+					0.0281737726181746,
+					-8.0071268081665
+				],
+				"target_point": [
+					9.07443523406982,
+					0.0256130248308182,
+					-8.0071268081665
+				],
+				"weight": 0.873589000942381
+			},
+			"support_samples": 291
+		},
+		"walk_contact_coverage": {
+			"details": 291,
+			"pass": true
+		},
+		"walk_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"walk_contact_slip": {
+			"details": 0.000285148620605469,
+			"pass": true
+		},
+		"walk_stop_contact": {
+			"max_penetration_m": 0.0,
+			"max_support_slip_m": 0.00018699374049902,
+			"skin_vertices": 113120,
+			"slip_peak": {
+				"anchor": [
+					8.8720874786377,
+					0.0392227247357368,
+					-3.33368158340454
+				],
+				"anchor_toe": true,
+				"clip": "StopWalkR",
+				"facing_yaw": 0.0,
+				"hip_drop": -0.00000000618451471196483,
+				"locked": true,
+				"marker": "heel",
+				"phase": 0.850000023841859,
+				"point": [
+					8.86569881439209,
+					0.0295440964400768,
+					-3.52773308753967
+				],
+				"side": "Right",
+				"speed": 0.131312608718872,
+				"start": [
+					8.86588573455811,
+					0.0295481272041798,
+					-3.52773833274841
+				],
+				"target_point": [
+					8.86569881439209,
+					0.0295440517365932,
+					-3.52773332595825
+				],
+				"weight": 0.923478000533906
+			},
+			"support_samples": 209
+		},
+		"walk_stop_contact_coverage": {
+			"details": 209,
+			"pass": true
+		},
+		"walk_stop_contact_penetration": {
+			"details": 0.0,
+			"pass": true
+		},
+		"walk_stop_contact_slip": {
+			"details": 0.00018699374049902,
+			"pass": true
+		},
+		"wall_blocks_root_motion": {
+			"details": "(-0.0, -0.002818, -11.5975)",
+			"pass": true
+		}
+	},
+	"status": "pass"
+}
