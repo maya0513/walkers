@@ -29,6 +29,15 @@ def main():
     parser.add_argument('--mesh', default='Humanoid_CC0')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
     metadata = json.loads(args.metadata.read_text())
+    # Unversioned schema-3 deliveries used this historical envelope. New
+    # builders record the exact shared authoring values in their metadata;
+    # editing an older character must not silently reinterpret its support.
+    envelope = metadata.get('sole_envelope', {'version':1,'softness_m':.00035,'clearance_m':.0007})
+    if not isinstance(envelope,dict) or envelope.get('version')!=1:
+        raise ValueError('Unknown sole-envelope metadata version')
+    softness,clearance=(float(envelope[key]) for key in ('softness_m','clearance_m'))
+    if not math.isfinite(softness) or not math.isfinite(clearance) or not 0<softness<.01 or not 0<=clearance<.01:
+        raise ValueError('Invalid sole-envelope distances')
     body = bpy.data.objects[args.mesh]
     rig = next(mod.object for mod in body.modifiers if mod.type == 'ARMATURE')
     identity = body.matrix_local
@@ -80,11 +89,11 @@ def main():
                 for side in ['Left', 'Right']:
                     indices = patches[side]
                     points = np.asarray([list(mesh.vertices[i].co) for i in indices], dtype=float)
-                    lo = float(points[:, 2].min()); softness = .00035
+                    lo = float(points[:, 2].min())
                     pressure = np.exp(-(points[:, 2]-lo)/softness)
                     total = float(pressure.sum()); pressure /= total
                     point = Vector((points*pressure[:, None]).sum(axis=0))
-                    point.z = lo-softness*math.log(total)-.0007
+                    point.z = lo-softness*math.log(total)-clearance
                     foot = pose[side+'Foot'].matrix
                     offset = rest[side+'Foot'].to_3x3() @ (foot.to_3x3().inverted() @ (point-foot.translation))
                     frame_offsets.append([offset.x, offset.z, -offset.y])

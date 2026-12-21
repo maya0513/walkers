@@ -1,6 +1,13 @@
 """Spatial sole envelope shared by the builder and replacement-model exporter."""
 import math
 
+# Keep the smooth envelope inside the independent 2 mm skin-contact test,
+# including the worst case of all 1111 sole vertices sharing one height.
+# The envelope is below the skin by at most clearance + softness * log(N).
+SOLE_SOFTNESS = .00005
+SOLE_CLEARANCE = .00035
+MAX_AUTHORED_CONTACT_GAP = .001
+
 
 def samples(vertices, weights, region_height=.13, cell_size=.02):
     result = {}

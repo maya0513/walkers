@@ -1,0 +1,5 @@
+# Blender 5.2.2 bundles NumPy 2.3.4. Install into .cache/authoring, not Blender.
+scipy==1.18.1
+clarabel==0.11.1
+cffi==2.1.1
+pycparser==3.11
