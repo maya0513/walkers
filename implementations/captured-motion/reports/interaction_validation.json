@@ -240,7 +240,7 @@
 		}
 	},
 	"controller_sha256": "b99bb04005610d1a10221efac074efcd6b6d60e1919821428968d171df5f7a75",
-	"engine": "4.7.2-stable (official)",
+	"engine": "4.8-stable (official)",
 	"failures": [],
 	"input_sha256": "bcde2062d0814e5c6acd561b2cafeb76792aa70027e05c3aa651ce8fc8e3fe8c",
 	"method": "Headless real InputMap replay at 60 Hz; empty floor, no visual judgement.",

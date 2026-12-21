@@ -14,7 +14,7 @@
 				"ankle_lateral_min": 0.0447347536683083,
 				"minimum_ankle_sample": {
 					"clip_time": 0.69565224647522,
-					"contact": 0.858890871817717,
+					"contact": 0.858890871817905,
 					"locked": true,
 					"side": "Right",
 					"state": "Move"
@@ -29,7 +29,7 @@
 				"ankle_lateral_min": 0.0447349175810814,
 				"minimum_ankle_sample": {
 					"clip_time": 0.69565224647522,
-					"contact": 0.858890871817717,
+					"contact": 0.858890871817905,
 					"locked": true,
 					"side": "Right",
 					"state": "Move"
@@ -873,7 +873,7 @@
 				"ankle_lateral_min": 0.0307440869510174,
 				"minimum_ankle_sample": {
 					"clip_time": 1.36666667461395,
-					"contact": 0.846836979993035,
+					"contact": 0.846836979993037,
 					"locked": true,
 					"side": "Right",
 					"state": "Turn180R"
@@ -904,7 +904,7 @@
 				"ankle_lateral_min": 0.0293643530458212,
 				"minimum_ankle_sample": {
 					"clip_time": 1.36666667461395,
-					"contact": 0.846836979993035,
+					"contact": 0.846836979993037,
 					"locked": true,
 					"side": "Left",
 					"state": "Turn180L"
@@ -997,7 +997,7 @@
 				"ankle_lateral_min": 0.0520848035812378,
 				"minimum_ankle_sample": {
 					"clip_time": 0.75,
-					"contact": 0.72106702007566,
+					"contact": 0.721067020075662,
 					"locked": true,
 					"side": "Left",
 					"state": "Turn90R"
@@ -1121,7 +1121,7 @@
 				"ankle_lateral_min": 0.0307441428303719,
 				"minimum_ankle_sample": {
 					"clip_time": 1.36666667461395,
-					"contact": 0.846836979993035,
+					"contact": 0.846836979993037,
 					"locked": true,
 					"side": "Left",
 					"state": "Turn180L"
@@ -1152,7 +1152,7 @@
 				"ankle_lateral_min": 0.0293643120676279,
 				"minimum_ankle_sample": {
 					"clip_time": 1.36666667461395,
-					"contact": 0.846836979993035,
+					"contact": 0.846836979993037,
 					"locked": true,
 					"side": "Right",
 					"state": "Turn180R"
@@ -1245,7 +1245,7 @@
 				"ankle_lateral_min": 0.0520850121974945,
 				"minimum_ankle_sample": {
 					"clip_time": 0.75,
-					"contact": 0.72106702007566,
+					"contact": 0.721067020075662,
 					"locked": true,
 					"side": "Right",
 					"state": "Turn90L"

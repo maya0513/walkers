@@ -57,7 +57,7 @@
 		"stairs_actually_climbed": {
 			"details": {
 				"final_height_m": 1.60338795185089,
-				"step_m": 0.204793095588684
+				"step_m": 0.204793334007263
 			},
 			"pass": true
 		},
@@ -80,7 +80,7 @@
 	"fps": 30,
 	"grounding_sha256": "6021139f6de89fa24bb3050e064f85469684e064dfc2c85b20f3c5ec3419f031",
 	"physics_hz": 60,
-	"project_sha256": "35d8b738d97ca5c80ee98fa57d1e7e5794e48fa8d85396c391e202ed7085eab5",
+	"project_sha256": "ce8870373568a65741626284753612fcfce5fa25f7801c31b429767035066edc",
 	"renderer": "gl_compatibility",
 	"scope": "Native interpolated transforms; camera-relative body reference, collision, terrain and reset. Frame second differences measure tick judder, not total animation motion or GPU stalls.",
 	"status": "pass",

@@ -11,7 +11,7 @@
 		},
 		"Turn180L_ik_exit_to_walk": {
 			"pass": true,
-			"value": 0.00712036620825529
+			"value": 0.00712037179619074
 		},
 		"Turn180L_ik_hand_chest_speed": {
 			"pass": true,
@@ -23,7 +23,7 @@
 		},
 		"Turn180L_ik_knee_step": {
 			"pass": true,
-			"value": 0.0429784916341305
+			"value": 0.0429785512387753
 		},
 		"Turn180L_ik_settles": {
 			"pass": true,
@@ -115,7 +115,7 @@
 		},
 		"Turn90L_ik_ankle_second_difference": {
 			"pass": true,
-			"value": 0.00970143172889948
+			"value": 0.00970153976231813
 		},
 		"Turn90L_ik_coverage": {
 			"pass": true,
@@ -143,7 +143,7 @@
 		},
 		"Turn90L_raw_ankle_second_difference": {
 			"pass": true,
-			"value": 0.0100198090076447
+			"value": 0.0100198080763221
 		},
 		"Turn90L_raw_coverage": {
 			"pass": true,

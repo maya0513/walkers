@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "blender": "5.2.2 LTS",
+  "blender": "5.3.1",
   "actions": [
     "Idle",
     "Jog",
