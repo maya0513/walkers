@@ -151,6 +151,7 @@ def main():
         run('swing_polynomial_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_swing_polynomials.py'])
         run('candidate_output_paths_contract',[blender,'--background','source/character.blend','-noaudio','--python-exit-code','1','--python','tools/validate_candidate_paths.py'])
         run('swing_foot_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_swing_foot.py'])
+        run('continuity_contract',[blender,'--background','-noaudio','--python-exit-code','1','--python','tools/validate_continuity_contract.py'])
         run("contact_export",[sys.executable,"tools/validate_contact_export.py","--blender",blender])
         run("contact_export_paths_contract",[sys.executable,"tools/validate_contact_export_paths.py"])
         run("contact_envelope_export_contract",[sys.executable,"tools/validate_contact_envelope_export.py","--blender",blender])

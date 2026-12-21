@@ -30,7 +30,13 @@ PUSH_RATES = {name:PUSH_ANGLES[name]/PUSH_PHASE_WIDTHS[name] for name in PUSH_AN
 LANDING_ANGLES = {"Walk": -16., "Jog": 8.}
 LANDING_RATES = {"Walk": 180., "Jog": -180.}
 LANDING_SETTLE = {"Walk": .10, "Jog": .065}
-SWING_ROLL_KNOTS = (0.,.12,.45,.80,.97,1.)
+# The final roll segment must not be much shorter than the others: at .97
+# its quintic fifth derivative (per cycle phase) is ~10^3x the neighbouring
+# segments, so the C2 touchdown join is unresolvable by one-sided stencils
+# (float32 quaternion noise floors before truncation decays) and the baked
+# foot-roll rate snaps in the last frames. .90 keeps the same key angles and
+# endpoint rates with a segment length comparable to the .80 key spacing.
+SWING_ROLL_KNOTS = (0.,.12,.45,.80,.90,1.)
 SWING_GUIDES = {
     # Independent authored joint poses: (swing fraction, thigh, knee flexion).
     "Walk": [(0.24,-4,57),(.48,25,63),(.73,35,35),(.90,27,12)],
@@ -243,6 +249,101 @@ class SoleRocker:
         return height, point, material_velocity, weights
 
 
+def foot_roll_angles(name,t):
+    """Foot roll/toe-bend angles (radians) at foot-local cycle phase t.
+
+    Every piecewise join is C2 by construction (matched value, rate and
+    zero acceleration); segment lengths keep higher derivatives resolvable.
+    """
+    jog=name=="Jog"; duty=DUTIES[name]
+    touchdown=math.radians(LANDING_ANGLES[name])
+    landing_rate=math.radians(LANDING_RATES[name])
+    push=math.radians(PUSH_ANGLES[name])
+    push_rate=math.radians(PUSH_RATES[name])
+    leave=duty-PUSH_PHASE_WIDTHS[name]
+    settle=LANDING_SETTLE[name]
+    if t<=duty:
+        loading=quintic(t/settle,touchdown,0.,v0=landing_rate*settle)
+        extension=0.
+        if t>leave:
+            extension=(push_rotation(name,(t-leave)/(duty-leave)) if ACTIVE_PROFILE in ROCKER_PROFILES
+                else quintic((t-leave)/(duty-leave),0,push,v1=push_rate*(duty-leave)))
+        return loading+extension, .85*extension
+    u=(t-duty)/(1-duty)
+    # Prepare landing close to the end of swing. Applying its accepting
+    # angular velocity across the entire last half of swing causes a huge
+    # plantar-flexion overshoot, which raises the clearance bound and
+    # folds the knee long before contact.
+    angles=[push,math.radians(60 if jog else 55),0.,0.,math.radians(12 if jog else -22),touchdown]
+    rates=[push_rate*(1-duty),0.,0.,0.,0.,landing_rate*(1-duty)]
+    for i,(start,end) in enumerate(zip(SWING_ROLL_KNOTS[:-1],SWING_ROLL_KNOTS[1:])):
+        if u<=end or i==len(SWING_ROLL_KNOTS)-2:
+            span=end-start
+            roll=quintic((u-start)/span,angles[i],angles[i+1],v0=rates[i]*span,v1=rates[i+1]*span)
+            break
+    # The toe joint releases after leaving the floor rather than remaining
+    # world-horizontal throughout swing and landing.
+    bend=quintic(u/.35,.85*push,0,v0=.85*push_rate*(1-duty)*.35) if u<.35 else 0.
+    return roll,bend
+
+
+def minimum_acceleration_swing(times,values,endpoint_jets):
+    """Quintic swing through guide values with fixed contact C2 jets.
+
+    Interior knot velocities/accelerations are the free variables of the
+    variational problem min integral |x(u)|^2 du (second derivative), instead
+    of derivatives borrowed from a cubic spline through the same keys. The
+    cubic-derivative quintic is C2 but its acceleration overshoots between
+    keys; the minimiser keeps the authored guide positions and both endpoint
+    jets exact, joins C2 (in fact jerk-continuous), and cannot have larger
+    integrated squared acceleration than any other such quintic. It does not
+    move the guides: if the keys demand a fast reversal, that remains visible.
+    """
+    from scipy.interpolate import BPoly
+    times=np.asarray(times,dtype=float);values=np.asarray(values,dtype=float)
+    jets=np.asarray(endpoint_jets,dtype=float)
+    if (times.ndim!=1 or len(times)<3 or np.any(np.diff(times)<=0)
+            or values.ndim!=2 or values.shape[0]!=len(times)
+            or jets.shape!=(2,3,values.shape[1])
+            or not np.isfinite(times).all() or not np.isfinite(values).all()
+            or not np.isfinite(jets).all()
+            or not np.allclose(jets[:,0],values[[0,-1]],rtol=0.,atol=1e-12)):
+        raise ValueError("Invalid swing guide values or contact jets")
+    # Quintic Hermite basis on s in [0,1] for [x0,h*v0,h^2*a0,x1,h*v1,h^2*a1].
+    basis=[np.array([1,0,0,-10,15,-6.]),np.array([0,1,0,-6,8,-3.]),
+           np.array([0,0,.5,-1.5,1.5,-.5]),np.array([0,0,0,10,-15,6.]),
+           np.array([0,0,0,-4,7,-3.]),np.array([0,0,0,.5,-1,.5])]
+    nodes,weights=np.polynomial.legendre.leggauss(4)
+    nodes,weights=(nodes+1)/2,weights/2
+    count=len(times);unknowns=2*(count-2)
+    hessian=np.zeros((unknowns,unknowns));rhs=np.zeros((unknowns,values.shape[1]))
+    def slot(knot,kind):  # kind 1=velocity, 2=acceleration; interior only
+        return 2*(knot-1)+(kind-1)
+    for i in range(count-1):
+        h=times[i+1]-times[i];scale=np.array([1,h,h*h,1,h,h*h])
+        gram=np.zeros((6,6))
+        for node,weight in zip(nodes,weights):
+            second=np.array([sum(c[k]*k*(k-1)*node**(k-2) for k in range(2,6))
+                             for c in basis])*scale/h**2
+            gram+=weight*h*np.outer(second,second)
+        columns=[(i,0),(i,1),(i,2),(i+1,0),(i+1,1),(i+1,2)]
+        for a,(knot_a,kind_a) in enumerate(columns):
+            if kind_a==0 or knot_a in (0,count-1):continue
+            for b,(knot_b,kind_b) in enumerate(columns):
+                if kind_b and knot_b not in (0,count-1):
+                    hessian[slot(knot_a,kind_a),slot(knot_b,kind_b)]+=gram[a,b]
+                elif kind_b==0:
+                    rhs[slot(knot_a,kind_a)]-=gram[a,b]*values[knot_b]
+                else:
+                    rhs[slot(knot_a,kind_a)]-=gram[a,b]*jets[0 if knot_b==0 else 1,kind_b]
+    solution=np.linalg.solve(hessian,rhs)
+    derivatives=[[values[i],
+                  jets[0,1] if i==0 else jets[1,1] if i==count-1 else solution[slot(i,1)],
+                  jets[0,2] if i==0 else jets[1,2] if i==count-1 else solution[slot(i,2)]]
+                 for i in range(count)]
+    return BPoly.from_derivatives(times,derivatives)
+
+
 class Author:
     def __init__(self, rest, body, solve_leg, aim, rotate, *, seed_solutions=None, swing_space='cartesian',contact_rate_constraints=False):
         self.rest,self.solve_leg,self.aim,self.rotate=rest,solve_leg,aim,rotate
@@ -314,36 +415,7 @@ class Author:
         return {n:m.copy() for n,m in self.idle.items()}
 
     def foot_angles(self,name,t):
-        jog=name=="Jog"; duty=DUTIES[name]
-        touchdown=math.radians(LANDING_ANGLES[name])
-        landing_rate=math.radians(LANDING_RATES[name])
-        push=math.radians(PUSH_ANGLES[name])
-        push_rate=math.radians(PUSH_RATES[name])
-        leave=duty-PUSH_PHASE_WIDTHS[name]
-        settle=LANDING_SETTLE[name]
-        if t<=duty:
-            loading=quintic(t/settle,touchdown,0.,v0=landing_rate*settle)
-            extension=0.
-            if t>leave:
-                extension=(push_rotation(name,(t-leave)/(duty-leave)) if ACTIVE_PROFILE in ROCKER_PROFILES
-                    else quintic((t-leave)/(duty-leave),0,push,v1=push_rate*(duty-leave)))
-            return loading+extension, .85*extension
-        u=(t-duty)/(1-duty)
-        # Prepare landing close to the end of swing. Applying its accepting
-        # angular velocity across the entire last half of swing causes a huge
-        # plantar-flexion overshoot, which raises the clearance bound and
-        # folds the knee long before contact.
-        angles=[push,math.radians(60 if jog else 55),0.,0.,math.radians(12 if jog else -22),touchdown]
-        rates=[push_rate*(1-duty),0.,0.,0.,0.,landing_rate*(1-duty)]
-        for i,(start,end) in enumerate(zip(SWING_ROLL_KNOTS[:-1],SWING_ROLL_KNOTS[1:])):
-            if u<=end or i==len(SWING_ROLL_KNOTS)-2:
-                span=end-start
-                roll=quintic((u-start)/span,angles[i],angles[i+1],v0=rates[i]*span,v1=rates[i+1]*span)
-                break
-        # The toe joint releases after leaving the floor rather than remaining
-        # world-horizontal throughout swing and landing.
-        bend=quintic(u/.35,.85*push,0,v0=.85*push_rate*(1-duty)*.35) if u<.35 else 0.
-        return roll,bend
+        return foot_roll_angles(name,t)
 
     def _travel_rate(self,name,side,t):
         eps=1e-5
@@ -476,10 +548,8 @@ class Author:
                 position=h+np.array([0,-l1*np.sin(theta)-l2*np.sin(theta-bend),-l1*np.cos(theta)-l2*np.cos(theta-bend)])
                 position[0]=start[0];values.append(position)
             values.append(end);values=np.asarray(values)
-            guide=CubicSpline(times,values,bc_type=((1,v0),(1,v1)))
-            derivatives=[[v,guide(t,1),guide(t,2)] for t,v in zip(times,values)]
-            derivatives[0]=[start,v0,a0];derivatives[-1]=[end,v1,a1]
-            self.swing_curves[name,side]=BPoly.from_derivatives(times,derivatives)
+            self.swing_curves[name,side]=minimum_acceleration_swing(
+                times,values,[[start,v0,a0],[end,v1,a1]])
             if space=='joint':
                 from joint_swing import JointSwing,leg_coordinates,endpoint_jet
                 def hip_curve(u,offset=offset):
