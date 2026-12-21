@@ -45,7 +45,7 @@ def norm(values):
 def check(rig, body):
     sys.path.insert(0, str(ROOT/'tools'))
     import build_character as build
-    from motion_authoring import Author, DUTIES, DURATIONS, SWING_APICES, REAR_TIME
+    from motion_authoring import Author, DUTIES, DURATIONS, SWING_GUIDES, LANDING_SETTLE, SWING_ROLL_KNOTS
     names = set(build.NAMES.values())
     rest = {bone.name: bone.matrix_local.copy() for bone in rig.data.bones if bone.name in names}
     build.DESC = {bone.name: [child.name for child in bone.children_recursive if child.name in rest] for bone in rig.data.bones}
@@ -54,15 +54,14 @@ def check(rig, body):
     for clip in ['Walk', 'Jog']:
         duty, duration = DUTIES[clip], DURATIONS[clip]
         jog = clip == 'Jog'
-        joins = {'cycle': 0., 'contact_rise_end': .035,
-                 'heel_settle': .09 if jog else .15,
-                 'push_start': duty-(.14 if jog else .22),
-                 'contact_fall_start': duty-.045, 'toe_off': duty,
+        joins = {'cycle': 0., 'contact_rise_end': .025,
+                 'heel_settle': LANDING_SETTLE[clip],
+                 'push_start': duty-(.18 if jog else .23),
+                 'contact_fall_start': duty-.025, 'toe_off': duty,
                  'swing_roll_middle': duty+.45*(1-duty),
                  'toe_release': duty+.35*(1-duty),
-                 'swing_retraction': duty+.8*(1-duty),
-                 'swing_apex': duty+SWING_APICES[clip]*(1-duty)}
-        if not jog: joins["rear_return"] = duty+REAR_TIME*(1-duty)
+                 **{'swing_roll_key_'+str(k):duty+u*(1-duty) for k,u in enumerate(SWING_ROLL_KNOTS[1:-1])},
+                 **{'swing_joint_key_'+str(k):duty+row[0]*(1-duty) for k,row in enumerate(SWING_GUIDES[clip])}}
         observations = {}
         for side in ['Left', 'Right']:
             def function(t):

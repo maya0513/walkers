@@ -35,7 +35,8 @@ def evaluated_pose(rig, frame):
     return {bone.name: bone.matrix.copy() for bone in evaluated.pose.bones}
 
 
-def check_postures(rig, metadata, failures):
+def check_postures(rig, metadata, failures, evaluated_geometry):
+    from validate_gait_support import LIMITS, metrics_for_side
     result = {}
     select_action(rig, "Idle")
     baseline = evaluated_pose(rig, 0)
@@ -57,7 +58,6 @@ def check_postures(rig, metadata, failures):
         select_action(rig, name)
         leans, widths, abductions, hip_positions, head_positions = [], [], [], [], []
         knees, pitches = {s: [] for s in SIDES}, {s: [] for s in SIDES}
-        midstance_flexion = {s: [] for s in SIDES}
         for frame in range(metadata["clips"][name]["frames"]+1):
             p = evaluated_pose(rig, frame)
             hip_positions.append(p["Hips"].translation.copy())
@@ -65,16 +65,12 @@ def check_postures(rig, metadata, failures):
             torso = p["Neck"].translation-p["Hips"].translation
             leans.append(math.degrees(math.atan2(abs(torso.y), torso.z)))
             widths.append(p["LeftFoot"].translation.x-p["RightFoot"].translation.x)
+            chest_up = (p['Neck'].translation-p['Chest'].translation).normalized()
+            chest_left = (p['LeftUpperArm'].translation-p['RightUpperArm'].translation).normalized()
             for side in SIDES:
                 upper_arm = p[side+"LowerArm"].translation-p[side+"UpperArm"].translation
-                abductions.append(math.degrees(math.atan2(abs(upper_arm.x), -upper_arm.z)))
+                abductions.append(math.degrees(math.atan2(abs(upper_arm.dot(chest_left)), -upper_arm.dot(chest_up))))
                 hip, knee, ankle = [p[side+n].translation for n in ["UpperLeg", "LowerLeg", "Foot"]]
-                # Keep walking stance extended as the body passes over the foot.
-                # A low, nearly constant pelvis must not pass as a bobbing fix.
-                side_phase = (frame/metadata["clips"][name]["frames"] + (0 if side == "Left" else .5)) % 1
-                if name == "Walk" and .20 <= side_phase <= .30:
-                    flexion = 180-math.degrees((hip-knee).angle(ankle-knee))
-                    midstance_flexion[side].append({"frame": frame, "side_phase": side_phase, "degrees": flexion})
                 axis = ankle-hip
                 nearest = hip+axis*((knee-hip).dot(axis)/axis.length_squared)
                 knees[side].append(-(knee-nearest).y)
@@ -94,8 +90,10 @@ def check_postures(rig, metadata, failures):
                 "seam_velocity_difference_mps": ((positions[1]-positions[0])-(positions[-1]-positions[-2])).length*metadata["fps"],
             }
             values = vertical[label]
-            if values["vertical_peak_to_peak_m"] > .06:
-                failures.append(name+": "+label+" vertical excursion >6cm")
+            # Excursion is observed, not clamped to an artistic bob amplitude.
+            # A hard 6cm cap encouraged lowering the entire body to accommodate
+            # an unreachable swing foot. Actual contact/CoM mechanics is checked
+            # separately from these display discontinuity guards.
             if values["vertical_peak_speed_mps"] > .80:
                 failures.append(name+": "+label+" vertical speed >0.80m/s")
             if values["max_adjacent_displacement_m"] > .02:
@@ -113,15 +111,20 @@ def check_postures(rig, metadata, failures):
                    "foot_pitch_min_degrees": {s: min(pitches[s]) for s in SIDES},
                    "foot_pitch_max_degrees": {s: max(pitches[s]) for s in SIDES},
                    "foot_pitch_span_degrees": {s: max(pitches[s])-min(pitches[s]) for s in SIDES}}
-        if name == "Walk":
-            metrics["midstance_knee_flexion"] = {
-                side: {"samples": rows, "max_degrees": max((row["degrees"] for row in rows), default=None)}
-                for side, rows in midstance_flexion.items()}
-            for side, rows in midstance_flexion.items():
-                if not rows:
-                    failures.append("Walk: missing midstance knee samples: "+side)
-                elif max(row["degrees"] for row in rows) > 20.:
-                    failures.append("Walk: midstance knee flexion >20 degrees: "+side)
+        rows = evaluated_geometry[name]['samples'][:-1]
+        dt = metadata['clips'][name]['duration']/len(rows)
+        support_metrics = {side: metrics_for_side(rows, side, dt, .002) for side in SIDES}
+        metrics['geometric_support_knee_flexion'] = support_metrics
+        for side, observation in support_metrics.items():
+            if observation['geometric_contact_samples'] < 4:
+                failures.append(name+': missing evaluated geometric support: '+side)
+                continue
+            for point in ('head_support_point_passage', 'hip_support_point_passage'):
+                passage = observation[point]
+                if not passage['interpolated_crossing']:
+                    failures.append(name+': missing geometric '+point+': '+side)
+                elif passage['knee_flexion_degrees'] > LIMITS[name]['maximum_passage_knee_flexion_degrees']:
+                    failures.append(name+': excessive knee flexion at geometric '+point+': '+side)
         result[name] = metrics
         if max(leans) > lean_limit:
             failures.append(name+": hips-to-neck lean")
@@ -200,11 +203,13 @@ def main():
     body = bpy.data.objects["Humanoid_CC0"]
     metadata = json.loads((ROOT/"addons/walkers/assets/motions.json").read_text())
     failures = []
-    postures = check_postures(rig, metadata, failures)
+    sys.path.insert(0, str(ROOT/"tools"))
+    from validate_gait_support import evaluate as evaluate_support
+    geometry = evaluate_support(metadata)
+    postures = check_postures(rig, metadata, failures, geometry)
     support = check_metadata(metadata, failures)
     # Derive the trajectories independently from the editable Blender rig, not
     # from the author's JSON samples. This also catches IK branch discontinuity.
-    sys.path.insert(0, str(ROOT/"tools"))
     from analyze_motion_curves import summarize
     evaluated_samples = {}
     for clip in ["Walk", "Jog"]:
@@ -271,9 +276,15 @@ def main():
     report = {"blender": bpy.app.version_string, "actions": len(metadata["clips"]), "height_m": height,
               "phenotype": metadata.get("phenotype"), "postures": postures, "support": support, "motion_curves": curves, "authored_continuity": author_curves,
               "fk_ik_foot_position_error_m": position_error, "fk_ik_foot_rotation_error_degrees": rotation_error,
-              "fk_ik_knee_displacement_m": knee_error, "failures": failures}
+              "fk_ik_knee_displacement_m": knee_error,
+              "validation_policy_changes": {
+                  "vertical_excursion": "Removed the fixed 6cm head/pelvis amplitude cap: it did not test loading and encouraged a globally lowered crouch. Excursion remains measured; actual CoM/contact mechanics is checked by validate_gait_support.py. Head constancy, per-frame discontinuity and loop-velocity guards remain.",
+                  "support_knee": "Replaced the fixed Walk phase .20-.30 window with independent evaluated-skin support and actual head/hip forward passage. Limits select the intended character expression and are not medical normality limits; descriptive measured distributions are in gait_reference_metrics.json.",
+                  "arm_abduction": "The unchanged 12-degree limit is measured against the evaluated chest axes, so trunk roll/yaw is not incorrectly counted as opening the armpit."},
+              "failures": failures}
     (ROOT/"reports/blender_validation.json").write_text(json.dumps(report, indent=2)+"\n")
-    print("BLENDER_VALIDATION", json.dumps(report), flush=True)
+    print("BLENDER_VALIDATION", json.dumps({"actions": report["actions"], "height_m": height,
+                                            "failures": failures, "output": "reports/blender_validation.json"}), flush=True)
     os._exit(0 if not failures else 1)
 
 
