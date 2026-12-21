@@ -8,8 +8,8 @@
 | 100STYLE Dataset | [Ian Mason, Sebastian Starke, Taku Komura](https://www.ianxmason.com/100style/) / [Zenodo](https://zenodo.org/records/8127870) | 2026-10-23時点の固定スナップショット、5個のBVHをSHA-256で固定 | 最終版はNeutral_ID/FW/FRの9区間を使用。標準リターゲット、鏡像・半周期平均・端点接続・前進Root・足高補正、90度と独立した180度収録の選定・元周期の保持、校正腕上げの除外・Walkの腕周期を旋回へ接続して計15動作へ60fpsベイク。TR1とProud_FWは選定記録のみ | **CC BY 4.0** |
 | Universal Animation Library Standard | [Quaternius](https://quaternius.itch.io/universal-animation-library) | Standard v3.0、ミラー固定コミット `fab331eff1cb9c552c60399ea10186ef675cd460` | Idleの0.4秒から**指だけの静的リラックス姿勢**。歩行・ジョグは使用しない | **CC0** |
 | Stairs Character | [Andrea Jörgensen / Andicraft](https://github.com/Andicraft/stairs-character) | `5403d02f6b64b49a1d1bd7af11dd51a6edfc9e6c` | 原ファイルは無改変。継承側にJoltのスイープ開始位置・最低先読み補正 | **MIT**、[同梱全文](addons/walkers2/third_party/stairs_character/LICENSE) |
-| Blender | [Blender Foundation](https://www.blender.org/) | 5.2.2 LTS | BVH/glTF標準入出力、Mirror、Armature Symmetrize、Copy/Paste Pose Flipped、標準Quaternion補間、編集用Action保存 | GPL、制作時のみ |
-| Godot | [Godot Engine](https://godotengine.org/) | 4.7.2 stable | 標準Humanoidリターゲット、AnimationTree、Root Motion、TwoBoneIK3D、CopyTransformModifier3D、内蔵Jolt、SpringArm3D | MIT / 同梱依存のライセンスはGodot配布物を参照 |
+| Blender | [Blender Foundation](https://www.blender.org/) | 5.3.1 | BVH/glTF標準入出力、Mirror、Armature Symmetrize、Copy/Paste Pose Flipped、標準Quaternion補間、編集用Action保存 | GPL、制作時のみ |
+| Godot | [Godot Engine](https://godotengine.org/) | 4.8 stable | 標準Humanoidリターゲット、AnimationTree、Root Motion、TwoBoneIK3D、CopyTransformModifier3D、内蔵Jolt、SpringArm3D | MIT / 同梱依存のライセンスはGodot配布物を参照 |
 | FFmpeg | [FFmpeg](https://ffmpeg.org/) | 8.1.2（確認画像の制作環境） | GIFと確認動画の符号化。ゲーム実行には不要 | 制作ツール。バイナリーは本配布物へ含めない |
 
 購入素材は使用していません。KayKit、旧14動作の完成データ、旧動画・画像・ZIPは今回の配布物へ含めていません。

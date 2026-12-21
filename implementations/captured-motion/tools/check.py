@@ -8,7 +8,7 @@ mode=p.add_mutually_exclusive_group()
 mode.add_argument('--static',action='store_true',help='Parse code and evaluate delivered assets without running gameplay')
 mode.add_argument('--code-only',action='store_true',help='Parse Python/GDScript only; Blender is unnecessary')
 mode.add_argument('--full',action='store_true',help='Also replay InputMap, terrain physics, portable copy and PCK startup (default)')
-p.add_argument('--blender',default='/opt/blender/5.2.2/blender')
+p.add_argument('--blender',default='/opt/blender/5.3.1/blender')
 p.add_argument('--godot',default='/usr/local/bin/godot')
 a=p.parse_args();env=os.environ.copy()
 for key,folder in {'BLENDER_USER_RESOURCES':'.cache/blender','XDG_CACHE_HOME':'.cache/xdg/cache','XDG_DATA_HOME':'.cache/xdg/data','XDG_CONFIG_HOME':'.cache/xdg/config'}.items():

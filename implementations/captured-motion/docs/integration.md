@@ -1,10 +1,10 @@
 # Godotへの導入と外部API
 
-Godot 4.7.2、内蔵Jolt、物理60Hzを使用します。`addons/walkers2/`だけをコピーし、`gray_humanoid.tscn`を配置します。エディタープラグインやオートロードの設定は不要です。地面は衝突レイヤー1、キャラクターは2を初期値とします。
+Godot 4.8、内蔵Jolt、物理60Hzを使用します。`addons/walkers2/`だけをコピーし、`gray_humanoid.tscn`を配置します。エディタープラグインやオートロードの設定は不要です。地面は衝突レイヤー1、キャラクターは2を初期値とします。
 
 持ち込み先でも **Physics → Common → Physics Interpolation** (`physics/common/physics_interpolation`) を有効にしてください。身体・アニメーション・接地は物理更新で動かします。デモのカメラも物理更新に揃え、入力→身体→追従→SpringArm→距離の復帰の順に処理します。通常の追従位置は `actor.visual.global_position` を使うと階段の表示補正が反映されます。骨盤や頭ボーンの上下動をカメラに加える必要はありません。
 
-`teleport()` は補間履歴もリセットします。その後で向きも変えた場合は、変更後に `actor.reset_physics_interpolation()` を呼びます。独自カメラにも対応するリセットを実装してください。標準の使用方法は [Godot公式・Physics Interpolation](https://docs.godotengine.org/en/4.7/tutorials/physics/interpolation/using_physics_interpolation.html)を参照してください。
+`teleport()` は補間履歴もリセットします。その後で向きも変えた場合は、変更後に `actor.reset_physics_interpolation()` を呼びます。独自カメラにも対応するリセットを実装してください。標準の使用方法は [Godot公式・Physics Interpolation](https://docs.godotengine.org/en/4.8/tutorials/physics/interpolation/using_physics_interpolation.html)を参照してください。
 
 GLBの `.import` も一緒にコピーしてください。60fpsと、アニメーションのキー最適化・圧縮を無効にする設定を含み、ベイク済みの左右対称な曲線を維持します。
 

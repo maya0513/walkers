@@ -1,6 +1,6 @@
 # Walkers2 キャラクター部品
 
-Godot 4.7.2 / 内蔵Jolt / 物理60Hz。フォルダー全体（GLBの `.import` を含む）を `addons/walkers2/` へコピーし、`gray_humanoid.tscn` を配置します。
+Godot 4.8 / 内蔵Jolt / 物理60Hz。フォルダー全体（GLBの `.import` を含む）を `addons/walkers2/` へコピーし、`gray_humanoid.tscn` を配置します。
 
 ゲーム側から `set_move_input(direction_world, jogging)` を渡します。入力とカメラは含みません。通常利用にBlender・MPFB・ネット接続は不要です。
 

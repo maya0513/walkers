@@ -15,7 +15,7 @@ shutil.copyfile(root/'tests/portable.gd',project/'portable.gd')
 (project/'project.godot').write_text('''config_version=5
 [application]
 config/name="Walkers2 portable check"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 [physics]
 common/physics_interpolation=true
 3d/physics_engine="Jolt Physics"

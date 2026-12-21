@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,os,subprocess,sys,shutil
 R=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('--fetch',action='store_true');p.add_argument('--skip-tests',action='store_true')
-p.add_argument('--blender',default='/opt/blender/5.2.2/blender');p.add_argument('--godot',default='/usr/local/bin/godot');a=p.parse_args()
+p.add_argument('--blender',default='/opt/blender/5.3.1/blender');p.add_argument('--godot',default='/usr/local/bin/godot');a=p.parse_args()
 env=os.environ.copy()
 for key,folder in {'BLENDER_USER_RESOURCES':'.cache/blender','XDG_CACHE_HOME':'.cache/xdg/cache','XDG_DATA_HOME':'.cache/xdg/data','XDG_CONFIG_HOME':'.cache/xdg/config'}.items():
  q=R/folder;q.mkdir(parents=True,exist_ok=True);env[key]=str(q)
@@ -12,8 +12,8 @@ def run(args):
  print('RUN',*args,flush=True);subprocess.run(list(map(str,args)),cwd=R,env=env,check=True)
 def blender(script):run([a.blender,'--background','--factory-startup','-noaudio','--python',script])
 def godot(*opts):run([a.godot,'--headless','--path','.', '--log-file','.cache/rebuild_engine.log',*opts])
-assert '5.2.2' in subprocess.check_output([a.blender,'--version'],env=env,text=True).splitlines()[0]
-assert subprocess.check_output([a.godot,'--version'],env=env,text=True).startswith('4.7.2.')
+assert '5.3.1' in subprocess.check_output([a.blender,'--version'],env=env,text=True).splitlines()[0]
+assert subprocess.check_output([a.godot,'--version'],env=env,text=True).startswith('4.8.')
 if a.fetch:run([sys.executable,'tools/fetch_assets.py'])
 blender('tools/build_body.py')
 blender('tools/prepare_mocap.py')

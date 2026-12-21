@@ -1,10 +1,10 @@
 # 制作・再生成
 
-通常のゲーム利用では以下の制作ツールは不要です。固定版はGodot 4.7.2、Blender 5.2.2 LTS、MPFB 2.0.18です。MPFBコア素材のCC0と、制作ソフトのGPLを区別します。
+通常のゲーム利用では以下の制作ツールは不要です。固定版はGodot 4.8、Blender 5.3.1、MPFB 2.0.18です。MPFBコア素材のCC0と、制作ソフトのGPLを区別します。
 
 ```sh
 /usr/bin/python3 tools/rebuild.py --fetch \
-  --blender /opt/blender/5.2.2/blender --godot /usr/local/bin/godot
+  --blender /opt/blender/5.3.1/blender --godot /usr/local/bin/godot
 ```
 
 原本がある場合は `--fetch` を省略できます。ダウンロードした原本はSHA-256で照合し、不一致なら処理を止めます。版、作者、URL、ライセンスは `source/third_party/manifest.json` に記録します。作業キャッシュと旧版は配布物に含めません。
@@ -29,7 +29,7 @@
 ```sh
 # 最終GLBの独立した左右対称性・寸法・材質・ウェイト確認
 BLENDER_USER_RESOURCES="$PWD/.cache/blender" \
-  /opt/blender/5.2.2/blender --background --factory-startup -noaudio \
+  /opt/blender/5.3.1/blender --background --factory-startup -noaudio \
   --python tests/validate_blender.py
 
 # 実際の部品をJoltで動かす

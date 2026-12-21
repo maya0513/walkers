@@ -50,12 +50,12 @@ with zipfile.ZipFile(D/'walkers2-addon.zip','w',zipfile.ZIP_DEFLATED,compresslev
   z.write(R/n,n)
  z.writestr('README.ja.md','''# Walkers2 Godot部品
 
-Godot 4.7.2 / 内蔵Jolt / 物理60Hz。addons/walkers2/全体をコピーし、gray_humanoid.tscnを配置してください。
+Godot 4.8 / 内蔵Jolt / 物理60Hz。addons/walkers2/全体をコピーし、gray_humanoid.tscnを配置してください。
 入力・カメラはゲーム側から接続します。[APIと導入](docs/integration.md)を参照してください。
 モデルCC0、全15動作CC BY 4.0、コードMIT。[素材クレジット](addons/walkers2/assets/CREDITS.md)と同梱ライセンスをゲームに含めてください。
 編集元・デモ・ギャラリー・再生成ツールは walkers2-project.zip にあります。
 ''')
- z.writestr('README.md','Godot 4.7.2 / Jolt / 60 Hz. Copy addons/walkers2/ and instantiate gray_humanoid.tscn. See docs/integration.md. Motion CC BY 4.0: include assets/CREDITS.md in your game credits.\n')
+ z.writestr('README.md','Godot 4.8 / Jolt / 60 Hz. Copy addons/walkers2/ and instantiate gray_humanoid.tscn. See docs/integration.md. Motion CC BY 4.0: include assets/CREDITS.md in your game credits.\n')
 
 root_files=['README.md','README.ja.md','LICENSE','THIRD_PARTY.md','project.godot','export_presets.cfg','.gitignore']
 with zipfile.ZipFile(D/'walkers2-project.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
@@ -76,7 +76,7 @@ shutil.copytree(R/'addons/walkers2/assets/licenses',D/'licenses',dirs_exist_ok=T
 - walkers2-addon.zip: 自分のGodotゲームへコピーする部品とAPI説明。
 - walkers2-project.zip: F5でそのままWASD操作できるプロジェクト、編集元、ギャラリー、資料、検証、再生成ツール。
 - gray_humanoid.glb / character.blend: 53ボーン・15動作・60fpsの汎用モデル / 編集データ。
-- walkers2-demo.pck: Godot 4.7.2で `godot --main-pack walkers2-demo.pck` と実行できるデモ。
+- walkers2-demo.pck: Godot 4.8で `godot --main-pack walkers2-demo.pck` と実行できるデモ。
 - motion_data.json / asset_manifest.json: ループ・接地区間・速度・固定版・ハッシュ。
 
 操作: WASD/矢印、Shiftでジョグ、右ドラッグで視点、ホイールで距離、Rでリセット、F1で説明とクレジット。

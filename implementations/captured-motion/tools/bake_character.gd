@@ -136,7 +136,7 @@ func build() -> void:
 		var name := hand_sk.get_bone_name(b)
 		if "Thumb" in name or "Index" in name or "Middle" in name or "Ring" in name or "Little" in name:
 			_relaxed_fingers[name] = hand_sk.get_bone_pose_rotation(b)
-	var report: Dictionary = {"fps": 60, "retargeter": "Godot 4.7.2 scene importer / SkeletonProfileHumanoid",
+	var report: Dictionary = {"fps": 60, "retargeter": "Godot 4.8 scene importer / SkeletonProfileHumanoid",
 		"height_m": 1.78, "bone_count": sk.get_bone_count(), "motion_scale": sk.motion_scale, "clips": {}}
 	var metadata: Dictionary = {"clips": {}, "feet": {}, "soles": _support_geometry(target, sk)}
 	sk.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL

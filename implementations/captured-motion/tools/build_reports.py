@@ -102,7 +102,7 @@ lines+=['','地形IK後の実行時結果は [VALIDATION.md](VALIDATION.md)を�
 pos=max(c['position_max_m'] for c in blender['symmetry'].values());rot=max(c['rotation_max_degrees'] for c in blender['symmetry'].values())
 checks=sum('pass' in c for c in runtime['scenarios'].values())
 lines=['# 検証結果','',f'最終GLB SHA-256: `{asset}`','',
- 'Godot 4.7.2 stable / 内蔵Jolt / 物理60Hz、Blender 5.2.2 LTSで検証しました。通常利用はオフラインです。', '',
+ 'Godot 4.8 stable / 内蔵Jolt / 物理60Hz、Blender 5.3.1で検証しました。通常利用はオフラインです。', '',
  '## モデル・動作','',
  f"- 身長（レスト形状）: **{blender['rest_height_m']:.6f}m**。標準的な成人男性、胸筋減少25%、灰色単一材質、画像テクスチャなし。",
  f"- **15動作 / 53ボーン / 60fps**。最大{blender['max_weight_influences']}影響。メッシュ左右差最大{blender['mesh_symmetry_max_m']*1000:.6f}mm、ウェイト左右差{blender['weight_symmetry_max']:.6f}。",
