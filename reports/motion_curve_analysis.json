@@ -5,321 +5,321 @@
   "limits_are": "production regression thresholds, not medical ideals",
   "clips": {
     "Walk": {
-      "duration_seconds": 1.05,
-      "baked_frame_intervals": 63,
+      "duration_seconds": 1.0,
+      "baked_frame_intervals": 60,
       "speed_mps": 1.4,
-      "cadence_steps_per_minute": 114.28571428571428,
-      "step_length_m": 0.735,
-      "stride_length_m": 1.47,
+      "cadence_steps_per_minute": 120.0,
+      "step_length_m": 0.7,
+      "stride_length_m": 1.4,
       "trajectories": {
         "LeftFoot": {
-          "peak_speed_mps": 4.246610336527894,
-          "peak_acceleration_mps2": 38.5602580620851,
-          "peak_jerk_mps3": 1717.7810440784333,
-          "max_adjacent_velocity_change_mps": 0.6426709677014183,
-          "rms_acceleration_mps2": 17.807952112664378,
-          "seam_velocity_difference_mps": 0.0708739419831092,
+          "peak_speed_mps": 4.206822631225601,
+          "peak_acceleration_mps2": 97.11076913465433,
+          "peak_jerk_mps3": 6336.485504312212,
+          "max_adjacent_velocity_change_mps": 1.6185128189109057,
+          "rms_acceleration_mps2": 27.25974945489009,
+          "seam_velocity_difference_mps": 0.7130894345017454,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
+              "frame": 59,
+              "phase": 0.9833333333333333,
+              "mps": 1.6185128189109057
+            },
+            {
               "frame": 41,
-              "phase": 0.6507936507936508,
-              "mps": 0.6426709677014183
-            },
-            {
-              "frame": 42,
-              "phase": 0.6666666666666666,
-              "mps": 0.631431692655253
-            },
-            {
-              "frame": 53,
-              "phase": 0.8412698412698413,
-              "mps": 0.6276968996446102
-            },
-            {
-              "frame": 54,
-              "phase": 0.8571428571428571,
-              "mps": 0.6185403971302431
+              "phase": 0.6833333333333333,
+              "mps": 1.2552921061376634
             },
             {
               "frame": 40,
-              "phase": 0.6349206349206349,
-              "mps": 0.6016730313650015
+              "phase": 0.6666666666666666,
+              "mps": 1.1933059359774973
             },
             {
-              "frame": 52,
-              "phase": 0.8253968253968254,
-              "mps": 0.591108429100286
+              "frame": 42,
+              "phase": 0.7,
+              "mps": 1.0151368114474124
+            },
+            {
+              "frame": 43,
+              "phase": 0.7166666666666667,
+              "mps": 0.7827864122328674
+            },
+            {
+              "frame": 36,
+              "phase": 0.6,
+              "mps": 0.7266824906414991
             }
           ]
         },
         "RightFoot": {
-          "peak_speed_mps": 4.233882124058031,
-          "peak_acceleration_mps2": 38.581614090933265,
-          "peak_jerk_mps3": 1367.2961300280808,
-          "max_adjacent_velocity_change_mps": 0.6430269015155544,
-          "rms_acceleration_mps2": 17.791522488137407,
-          "seam_velocity_difference_mps": 0.08465719104638807,
+          "peak_speed_mps": 4.206736586341641,
+          "peak_acceleration_mps2": 96.68856318183603,
+          "peak_jerk_mps3": 6310.596180326538,
+          "max_adjacent_velocity_change_mps": 1.6114760530306005,
+          "rms_acceleration_mps2": 27.21476820118935,
+          "seam_velocity_difference_mps": 0.1605457595180101,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 10,
-              "phase": 0.15873015873015872,
-              "mps": 0.6430269015155544
-            },
-            {
-              "frame": 9,
-              "phase": 0.14285714285714285,
-              "mps": 0.6292834088279282
-            },
-            {
-              "frame": 22,
-              "phase": 0.3492063492063492,
-              "mps": 0.6292474362597101
-            },
-            {
-              "frame": 21,
-              "phase": 0.3333333333333333,
-              "mps": 0.6146619026307445
+              "frame": 29,
+              "phase": 0.48333333333333334,
+              "mps": 1.6114760530306005
             },
             {
               "frame": 11,
-              "phase": 0.1746031746031746,
-              "mps": 0.6088951084545845
+              "phase": 0.18333333333333332,
+              "mps": 1.2537999424842352
             },
             {
-              "frame": 23,
-              "phase": 0.36507936507936506,
-              "mps": 0.5946924151034922
+              "frame": 10,
+              "phase": 0.16666666666666666,
+              "mps": 1.1918568781199843
+            },
+            {
+              "frame": 12,
+              "phase": 0.2,
+              "mps": 1.0137332872021965
+            },
+            {
+              "frame": 13,
+              "phase": 0.21666666666666667,
+              "mps": 0.7814582865266699
+            },
+            {
+              "frame": 6,
+              "phase": 0.1,
+              "mps": 0.7252474807045534
             }
           ]
         },
         "LeftLowerLeg": {
-          "peak_speed_mps": 3.24041903476422,
-          "peak_acceleration_mps2": 55.62977518998986,
-          "peak_jerk_mps3": 3074.836005262765,
-          "max_adjacent_velocity_change_mps": 0.9271629198331643,
-          "rms_acceleration_mps2": 20.563717158311658,
-          "seam_velocity_difference_mps": 0.2873337372939271,
+          "peak_speed_mps": 2.549841184651979,
+          "peak_acceleration_mps2": 135.93393433300798,
+          "peak_jerk_mps3": 14396.841378797877,
+          "max_adjacent_velocity_change_mps": 2.2655655722167998,
+          "rms_acceleration_mps2": 33.40042655041588,
+          "seam_velocity_difference_mps": 1.5599706715983672,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 39,
-              "phase": 0.6190476190476191,
-              "mps": 0.9271629198331643
+              "frame": 59,
+              "phase": 0.9833333333333333,
+              "mps": 2.2655655722167998
             },
             {
-              "frame": 40,
-              "phase": 0.6349206349206349,
-              "mps": 0.7880266787438015
+              "frame": 58,
+              "phase": 0.9666666666666667,
+              "mps": 1.7395980865616374
+            },
+            {
+              "frame": 60,
+              "phase": 1.0,
+              "mps": 1.5599706715983672
+            },
+            {
+              "frame": 57,
+              "phase": 0.95,
+              "mps": 1.3384413566841586
+            },
+            {
+              "frame": 55,
+              "phase": 0.9166666666666666,
+              "mps": 1.1931962969930008
             },
             {
               "frame": 36,
-              "phase": 0.5714285714285714,
-              "mps": 0.70600084593738
-            },
-            {
-              "frame": 50,
-              "phase": 0.7936507936507936,
-              "mps": 0.6778899930012309
-            },
-            {
-              "frame": 51,
-              "phase": 0.8095238095238095,
-              "mps": 0.6616906291680299
-            },
-            {
-              "frame": 49,
-              "phase": 0.7777777777777778,
-              "mps": 0.6216407315588541
+              "phase": 0.6,
+              "mps": 1.060668166946233
             }
           ]
         },
         "RightLowerLeg": {
-          "peak_speed_mps": 3.244314677923511,
-          "peak_acceleration_mps2": 53.23143287341538,
-          "peak_jerk_mps3": 2047.1687034731701,
-          "max_adjacent_velocity_change_mps": 0.8871905478902563,
-          "rms_acceleration_mps2": 20.54755531312846,
-          "seam_velocity_difference_mps": 0.2445406195526678,
+          "peak_speed_mps": 2.5508834293413942,
+          "peak_acceleration_mps2": 135.92757046418458,
+          "peak_jerk_mps3": 14383.993111282149,
+          "max_adjacent_velocity_change_mps": 2.2654595077364097,
+          "rms_acceleration_mps2": 33.415977541613465,
+          "seam_velocity_difference_mps": 0.1574574973129054,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 8,
-              "phase": 0.12698412698412698,
-              "mps": 0.8871905478902563
+              "frame": 29,
+              "phase": 0.48333333333333334,
+              "mps": 2.2654595077364097
             },
             {
-              "frame": 7,
-              "phase": 0.1111111111111111,
-              "mps": 0.8257737283364304
+              "frame": 28,
+              "phase": 0.4666666666666667,
+              "mps": 1.7360940380563046
             },
             {
-              "frame": 5,
-              "phase": 0.07936507936507936,
-              "mps": 0.712037868084755
+              "frame": 30,
+              "phase": 0.5,
+              "mps": 1.5585266955742925
             },
             {
-              "frame": 19,
-              "phase": 0.30158730158730157,
-              "mps": 0.6787877750439507
+              "frame": 27,
+              "phase": 0.45,
+              "mps": 1.3393260563508615
             },
             {
-              "frame": 9,
-              "phase": 0.14285714285714285,
-              "mps": 0.6744865426809894
+              "frame": 25,
+              "phase": 0.4166666666666667,
+              "mps": 1.2011180811620612
             },
             {
-              "frame": 18,
-              "phase": 0.2857142857142857,
-              "mps": 0.6585721561471856
+              "frame": 6,
+              "phase": 0.1,
+              "mps": 1.0671971067330026
             }
           ]
         },
         "LeftHand": {
-          "peak_speed_mps": 1.079449122346295,
-          "peak_acceleration_mps2": 6.6686862472117046,
-          "peak_jerk_mps3": 44.22928994114894,
-          "max_adjacent_velocity_change_mps": 0.11114477078686175,
-          "rms_acceleration_mps2": 4.776375032927691,
-          "seam_velocity_difference_mps": 0.11019053999209955,
+          "peak_speed_mps": 1.3902579091430083,
+          "peak_acceleration_mps2": 17.613865834411385,
+          "peak_jerk_mps3": 1004.9063941270525,
+          "max_adjacent_velocity_change_mps": 0.2935644305735231,
+          "rms_acceleration_mps2": 7.102740698161804,
+          "seam_velocity_difference_mps": 0.06807623237096368,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 62,
-              "phase": 0.9841269841269841,
-              "mps": 0.11114477078686175
+              "frame": 58,
+              "phase": 0.9666666666666667,
+              "mps": 0.2935644305735231
             },
             {
-              "frame": 61,
-              "phase": 0.9682539682539683,
-              "mps": 0.11080865030113747
+              "frame": 57,
+              "phase": 0.95,
+              "mps": 0.2555644187258155
             },
             {
-              "frame": 63,
-              "phase": 1.0,
-              "mps": 0.11019053999209955
+              "frame": 36,
+              "phase": 0.6,
+              "mps": 0.2026318712597062
             },
             {
-              "frame": 60,
-              "phase": 0.9523809523809523,
-              "mps": 0.10918862610352961
+              "frame": 29,
+              "phase": 0.48333333333333334,
+              "mps": 0.18499411227337306
             },
             {
               "frame": 1,
-              "phase": 0.015873015873015872,
-              "mps": 0.10805484093883332
+              "phase": 0.016666666666666666,
+              "mps": 0.18021706465119752
             },
             {
-              "frame": 59,
-              "phase": 0.9365079365079365,
-              "mps": 0.10625547125474252
+              "frame": 25,
+              "phase": 0.4166666666666667,
+              "mps": 0.16500955555824395
             }
           ]
         },
         "RightHand": {
-          "peak_speed_mps": 1.0801267170874262,
-          "peak_acceleration_mps2": 6.668950891522518,
-          "peak_jerk_mps3": 44.29287908634658,
-          "max_adjacent_velocity_change_mps": 0.1111491815253753,
-          "rms_acceleration_mps2": 4.776376017843651,
-          "seam_velocity_difference_mps": 0.10466013341201666,
+          "peak_speed_mps": 1.3916287686003188,
+          "peak_acceleration_mps2": 17.65273052926534,
+          "peak_jerk_mps3": 1005.7718187250082,
+          "max_adjacent_velocity_change_mps": 0.29421217548775563,
+          "rms_acceleration_mps2": 7.105654339820636,
+          "seam_velocity_difference_mps": 0.14920163982177628,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 30,
-              "phase": 0.47619047619047616,
-              "mps": 0.1111491815253753
+              "frame": 28,
+              "phase": 0.4666666666666667,
+              "mps": 0.29421217548775563
+            },
+            {
+              "frame": 27,
+              "phase": 0.45,
+              "mps": 0.25669910555017267
+            },
+            {
+              "frame": 6,
+              "phase": 0.1,
+              "mps": 0.2027508708861416
+            },
+            {
+              "frame": 59,
+              "phase": 0.9833333333333333,
+              "mps": 0.18413971838755408
             },
             {
               "frame": 31,
-              "phase": 0.49206349206349204,
-              "mps": 0.11081750544970886
+              "phase": 0.5166666666666667,
+              "mps": 0.18057670569052184
             },
             {
-              "frame": 29,
-              "phase": 0.4603174603174603,
-              "mps": 0.11015207518788338
-            },
-            {
-              "frame": 32,
-              "phase": 0.5079365079365079,
-              "mps": 0.10925636308315702
-            },
-            {
-              "frame": 28,
-              "phase": 0.4444444444444444,
-              "mps": 0.10788265462632338
-            },
-            {
-              "frame": 33,
-              "phase": 0.5238095238095238,
-              "mps": 0.1065974775684377
+              "frame": 55,
+              "phase": 0.9166666666666666,
+              "mps": 0.16380679140619275
             }
           ]
         },
         "Hips": {
-          "peak_speed_mps": 0.35272533316561,
-          "peak_acceleration_mps2": 4.167409067127014,
-          "peak_jerk_mps3": 49.496104343214036,
-          "max_adjacent_velocity_change_mps": 0.06945681778545024,
-          "rms_acceleration_mps2": 2.9487604916947525,
-          "seam_velocity_difference_mps": 0.06561756134071273,
-          "longest_near_stationary_interval_seconds": 0.016666666666666666,
+          "peak_speed_mps": 0.5356838348307169,
+          "peak_acceleration_mps2": 15.21241863624457,
+          "peak_jerk_mps3": 981.7996792538772,
+          "max_adjacent_velocity_change_mps": 0.25354031060407617,
+          "rms_acceleration_mps2": 5.9265658745452034,
+          "seam_velocity_difference_mps": 0.04968780187875367,
+          "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 14,
-              "phase": 0.2222222222222222,
-              "mps": 0.06945681778545024
+              "frame": 58,
+              "phase": 0.9666666666666667,
+              "mps": 0.25354031060407617
             },
             {
-              "frame": 46,
-              "phase": 0.7301587301587301,
-              "mps": 0.06935768535800445
+              "frame": 28,
+              "phase": 0.4666666666666667,
+              "mps": 0.2533099594539657
             },
             {
-              "frame": 30,
-              "phase": 0.47619047619047616,
-              "mps": 0.06900836195094033
+              "frame": 27,
+              "phase": 0.45,
+              "mps": 0.2189811698419595
             },
             {
-              "frame": 45,
-              "phase": 0.7142857142857143,
-              "mps": 0.06885403599877374
+              "frame": 57,
+              "phase": 0.95,
+              "mps": 0.21855601862358012
             },
             {
-              "frame": 61,
-              "phase": 0.9682539682539683,
-              "mps": 0.06876312850323747
+              "frame": 1,
+              "phase": 0.016666666666666666,
+              "mps": 0.19221169693275433
             },
             {
-              "frame": 15,
-              "phase": 0.23809523809523808,
-              "mps": 0.06856387145874249
+              "frame": 31,
+              "phase": 0.5166666666666667,
+              "mps": 0.19216511722686777
             }
           ]
         }
       },
       "arms_relative_to_chest": {
         "Left": {
-          "upper_arm_sagittal_min_degrees": -18.000528413158374,
-          "upper_arm_sagittal_max_degrees": 17.97714203479964,
-          "elbow_flexion_min_degrees": 9.208692062334364,
-          "elbow_flexion_max_degrees": 17.09145978188701,
-          "elbow_flexion_span_degrees": 7.882767719552646,
-          "upper_arm_abduction_max_degrees": 4.235082678785917,
-          "hand_forward_of_shoulder_min_m": -0.11007683157733736,
-          "hand_forward_of_shoulder_max_m": 0.22606880769422572
+          "upper_arm_sagittal_min_degrees": -19.560578270527845,
+          "upper_arm_sagittal_max_degrees": 20.906497329913034,
+          "elbow_flexion_min_degrees": 9.543402311298962,
+          "elbow_flexion_max_degrees": 17.02528328872154,
+          "elbow_flexion_span_degrees": 7.481880977422577,
+          "upper_arm_abduction_max_degrees": 2.7629272099383755,
+          "hand_forward_of_shoulder_min_m": -0.1234780368695114,
+          "hand_forward_of_shoulder_max_m": 0.2514745046052505
         },
         "Right": {
-          "upper_arm_sagittal_min_degrees": -17.97819463602434,
-          "upper_arm_sagittal_max_degrees": 17.999465888816548,
-          "elbow_flexion_min_degrees": 9.208572309176532,
-          "elbow_flexion_max_degrees": 17.091268961886527,
-          "elbow_flexion_span_degrees": 7.8826966527099955,
-          "upper_arm_abduction_max_degrees": 4.235651153353382,
-          "hand_forward_of_shoulder_min_m": -0.10993269847724306,
-          "hand_forward_of_shoulder_max_m": 0.22626005543552036
+          "upper_arm_sagittal_min_degrees": -19.560601120567032,
+          "upper_arm_sagittal_max_degrees": 20.906511642841032,
+          "elbow_flexion_min_degrees": 9.543415577627542,
+          "elbow_flexion_max_degrees": 17.02528438016543,
+          "elbow_flexion_span_degrees": 7.481868802537889,
+          "upper_arm_abduction_max_degrees": 2.7629309154590196,
+          "hand_forward_of_shoulder_min_m": -0.12347811272336134,
+          "hand_forward_of_shoulder_max_m": 0.25147454401500674
         }
       },
       "pelvis_vertical_extrema_per_stride": {
@@ -328,333 +328,347 @@
       }
     },
     "Jog": {
-      "duration_seconds": 0.7,
-      "baked_frame_intervals": 42,
+      "duration_seconds": 0.7333333333333333,
+      "baked_frame_intervals": 44,
       "speed_mps": 2.8,
-      "cadence_steps_per_minute": 171.42857142857144,
-      "step_length_m": 0.9799999999999999,
-      "stride_length_m": 1.9599999999999997,
+      "cadence_steps_per_minute": 163.63636363636365,
+      "step_length_m": 1.0266666666666666,
+      "stride_length_m": 2.0533333333333332,
       "trajectories": {
         "LeftFoot": {
-          "peak_speed_mps": 4.63511840685396,
-          "peak_acceleration_mps2": 54.61563545682204,
-          "peak_jerk_mps3": 3004.396616564468,
-          "max_adjacent_velocity_change_mps": 0.9102605909470339,
-          "rms_acceleration_mps2": 32.92653272488001,
-          "seam_velocity_difference_mps": 0.21741479917413467,
+          "peak_speed_mps": 4.589152740044518,
+          "peak_acceleration_mps2": 213.2147924451239,
+          "peak_jerk_mps3": 12442.703807921262,
+          "max_adjacent_velocity_change_mps": 3.553579874085398,
+          "rms_acceleration_mps2": 57.17470681948689,
+          "seam_velocity_difference_mps": 1.0439109008237033,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 40,
-              "phase": 0.9523809523809523,
-              "mps": 0.9102605909470339
+              "frame": 43,
+              "phase": 0.9772727272727273,
+              "mps": 3.553579874085398
             },
             {
-              "frame": 20,
-              "phase": 0.47619047619047616,
-              "mps": 0.8838516920313977
+              "frame": 42,
+              "phase": 0.9545454545454546,
+              "mps": 3.363520138575762
             },
             {
-              "frame": 19,
-              "phase": 0.4523809523809524,
-              "mps": 0.8758920840235257
+              "frame": 24,
+              "phase": 0.5454545454545454,
+              "mps": 2.3025604841876506
             },
             {
-              "frame": 21,
-              "phase": 0.5,
-              "mps": 0.853912372106187
+              "frame": 30,
+              "phase": 0.6818181818181818,
+              "mps": 1.0514859879025784
             },
             {
-              "frame": 11,
-              "phase": 0.2619047619047619,
-              "mps": 0.8319537358963082
+              "frame": 44,
+              "phase": 1.0,
+              "mps": 1.0439109008237033
             },
             {
-              "frame": 18,
-              "phase": 0.42857142857142855,
-              "mps": 0.8055791528737403
+              "frame": 1,
+              "phase": 0.022727272727272728,
+              "mps": 0.9662470077121207
             }
           ]
         },
         "RightFoot": {
-          "peak_speed_mps": 4.6351171675286595,
-          "peak_acceleration_mps2": 54.6150317626588,
-          "peak_jerk_mps3": 3004.4418359813517,
-          "max_adjacent_velocity_change_mps": 0.9102505293776465,
-          "rms_acceleration_mps2": 32.926559756512944,
-          "seam_velocity_difference_mps": 0.8538969766270607,
-          "longest_near_stationary_interval_seconds": 0.0,
-          "largest_velocity_changes": [
-            {
-              "frame": 19,
-              "phase": 0.4523809523809524,
-              "mps": 0.9102505293776465
-            },
-            {
-              "frame": 41,
-              "phase": 0.9761904761904762,
-              "mps": 0.883847648164975
-            },
-            {
-              "frame": 40,
-              "phase": 0.9523809523809523,
-              "mps": 0.875890872061768
-            },
-            {
-              "frame": 42,
-              "phase": 1.0,
-              "mps": 0.8538969766270607
-            },
-            {
-              "frame": 32,
-              "phase": 0.7619047619047619,
-              "mps": 0.8319601229671262
-            },
-            {
-              "frame": 39,
-              "phase": 0.9285714285714286,
-              "mps": 0.8056043142136542
-            }
-          ]
-        },
-        "LeftLowerLeg": {
-          "peak_speed_mps": 4.070778285984643,
-          "peak_acceleration_mps2": 83.9868762436231,
-          "peak_jerk_mps3": 4372.731786910557,
-          "max_adjacent_velocity_change_mps": 1.3997812707270514,
-          "rms_acceleration_mps2": 42.5501152766159,
-          "seam_velocity_difference_mps": 0.6493616215083035,
-          "longest_near_stationary_interval_seconds": 0.0,
-          "largest_velocity_changes": [
-            {
-              "frame": 39,
-              "phase": 0.9285714285714286,
-              "mps": 1.3997812707270514
-            },
-            {
-              "frame": 18,
-              "phase": 0.42857142857142855,
-              "mps": 1.2941146827948933
-            },
-            {
-              "frame": 17,
-              "phase": 0.40476190476190477,
-              "mps": 1.0902940049653531
-            },
-            {
-              "frame": 40,
-              "phase": 0.9523809523809523,
-              "mps": 1.0766374253441804
-            },
-            {
-              "frame": 11,
-              "phase": 0.2619047619047619,
-              "mps": 1.0605400966692624
-            },
-            {
-              "frame": 30,
-              "phase": 0.7142857142857143,
-              "mps": 1.053134885811504
-            }
-          ]
-        },
-        "RightLowerLeg": {
-          "peak_speed_mps": 4.07078841375591,
-          "peak_acceleration_mps2": 83.9891473436287,
-          "peak_jerk_mps3": 4372.572742530934,
-          "max_adjacent_velocity_change_mps": 1.3998191223938115,
-          "rms_acceleration_mps2": 42.55016033436409,
-          "seam_velocity_difference_mps": 0.5844965327647939,
-          "longest_near_stationary_interval_seconds": 0.0,
-          "largest_velocity_changes": [
-            {
-              "frame": 18,
-              "phase": 0.42857142857142855,
-              "mps": 1.3998191223938115
-            },
-            {
-              "frame": 39,
-              "phase": 0.9285714285714286,
-              "mps": 1.294126649177712
-            },
-            {
-              "frame": 38,
-              "phase": 0.9047619047619048,
-              "mps": 1.0902865410724547
-            },
-            {
-              "frame": 19,
-              "phase": 0.4523809523809524,
-              "mps": 1.076608923249426
-            },
-            {
-              "frame": 32,
-              "phase": 0.7619047619047619,
-              "mps": 1.060550172717857
-            },
-            {
-              "frame": 9,
-              "phase": 0.21428571428571427,
-              "mps": 1.0531473618282368
-            }
-          ]
-        },
-        "LeftHand": {
-          "peak_speed_mps": 2.347821768377106,
-          "peak_acceleration_mps2": 21.62225818428734,
-          "peak_jerk_mps3": 331.5341521550831,
-          "max_adjacent_velocity_change_mps": 0.36037096973812227,
-          "rms_acceleration_mps2": 16.872315623445967,
-          "seam_velocity_difference_mps": 0.36037096973812227,
-          "longest_near_stationary_interval_seconds": 0.0,
-          "largest_velocity_changes": [
-            {
-              "frame": 42,
-              "phase": 1.0,
-              "mps": 0.36037096973812227
-            },
-            {
-              "frame": 1,
-              "phase": 0.023809523809523808,
-              "mps": 0.35563164777076384
-            },
-            {
-              "frame": 41,
-              "phase": 0.9761904761904762,
-              "mps": 0.3549341681800063
-            },
-            {
-              "frame": 19,
-              "phase": 0.4523809523809524,
-              "mps": 0.35318440555744035
-            },
-            {
-              "frame": 18,
-              "phase": 0.42857142857142855,
-              "mps": 0.35249851393060766
-            },
-            {
-              "frame": 2,
-              "phase": 0.047619047619047616,
-              "mps": 0.3448555872671131
-            }
-          ]
-        },
-        "RightHand": {
-          "peak_speed_mps": 2.347833629918067,
-          "peak_acceleration_mps2": 21.623555831741722,
-          "peak_jerk_mps3": 331.4540721037807,
-          "max_adjacent_velocity_change_mps": 0.3603925971956953,
-          "rms_acceleration_mps2": 16.872317737851862,
-          "seam_velocity_difference_mps": 0.32215764953141,
+          "peak_speed_mps": 4.580645276108789,
+          "peak_acceleration_mps2": 213.06249696401457,
+          "peak_jerk_mps3": 12438.500029504414,
+          "max_adjacent_velocity_change_mps": 3.551041616066909,
+          "rms_acceleration_mps2": 57.13367786385543,
+          "seam_velocity_difference_mps": 0.4853646487054371,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
               "frame": 21,
-              "phase": 0.5,
-              "mps": 0.3603925971956953
-            },
-            {
-              "frame": 22,
-              "phase": 0.5238095238095238,
-              "mps": 0.355629535737669
+              "phase": 0.4772727272727273,
+              "mps": 3.551041616066909
             },
             {
               "frame": 20,
-              "phase": 0.47619047619047616,
-              "mps": 0.3549199111184685
+              "phase": 0.45454545454545453,
+              "mps": 3.359839676704406
             },
             {
-              "frame": 40,
-              "phase": 0.9523809523809523,
-              "mps": 0.3531810827573544
+              "frame": 2,
+              "phase": 0.045454545454545456,
+              "mps": 2.3020250439033516
             },
             {
-              "frame": 39,
-              "phase": 0.9285714285714286,
-              "mps": 0.35250806522753864
+              "frame": 8,
+              "phase": 0.18181818181818182,
+              "mps": 1.0509120147912838
+            },
+            {
+              "frame": 22,
+              "phase": 0.5,
+              "mps": 1.042360509298355
             },
             {
               "frame": 23,
-              "phase": 0.5476190476190477,
-              "mps": 0.34485379519392106
+              "phase": 0.5227272727272727,
+              "mps": 0.9662421927548698
+            }
+          ]
+        },
+        "LeftLowerLeg": {
+          "peak_speed_mps": 2.2194973861507834,
+          "peak_acceleration_mps2": 115.31453041657025,
+          "peak_jerk_mps3": 12571.764662529331,
+          "max_adjacent_velocity_change_mps": 1.9219088402761706,
+          "rms_acceleration_mps2": 36.125662350258054,
+          "seam_velocity_difference_mps": 0.9242398658681811,
+          "longest_near_stationary_interval_seconds": 0.0,
+          "largest_velocity_changes": [
+            {
+              "frame": 42,
+              "phase": 0.9545454545454546,
+              "mps": 1.9219088402761706
+            },
+            {
+              "frame": 41,
+              "phase": 0.9318181818181818,
+              "mps": 1.5795933636534119
+            },
+            {
+              "frame": 24,
+              "phase": 0.5454545454545454,
+              "mps": 1.4129064342081001
+            },
+            {
+              "frame": 40,
+              "phase": 0.9090909090909091,
+              "mps": 1.1942775596361759
+            },
+            {
+              "frame": 2,
+              "phase": 0.045454545454545456,
+              "mps": 0.9818667233640809
+            },
+            {
+              "frame": 44,
+              "phase": 1.0,
+              "mps": 0.9242398658681811
+            }
+          ]
+        },
+        "RightLowerLeg": {
+          "peak_speed_mps": 2.20542828121893,
+          "peak_acceleration_mps2": 113.60150797922303,
+          "peak_jerk_mps3": 12409.034965459212,
+          "max_adjacent_velocity_change_mps": 1.8933584663203835,
+          "rms_acceleration_mps2": 35.95407622132429,
+          "seam_velocity_difference_mps": 0.14874746581469206,
+          "longest_near_stationary_interval_seconds": 0.0,
+          "largest_velocity_changes": [
+            {
+              "frame": 20,
+              "phase": 0.45454545454545453,
+              "mps": 1.8933584663203835
+            },
+            {
+              "frame": 19,
+              "phase": 0.4318181818181818,
+              "mps": 1.5630570110874016
+            },
+            {
+              "frame": 2,
+              "phase": 0.045454545454545456,
+              "mps": 1.414797010932762
+            },
+            {
+              "frame": 18,
+              "phase": 0.4090909090909091,
+              "mps": 1.18975616139722
+            },
+            {
+              "frame": 24,
+              "phase": 0.5454545454545454,
+              "mps": 0.9810588351478938
+            },
+            {
+              "frame": 22,
+              "phase": 0.5,
+              "mps": 0.9240849729066765
+            }
+          ]
+        },
+        "LeftHand": {
+          "peak_speed_mps": 2.461771457422979,
+          "peak_acceleration_mps2": 36.960024864743694,
+          "peak_jerk_mps3": 1745.7592920986576,
+          "max_adjacent_velocity_change_mps": 0.6160004144123947,
+          "rms_acceleration_mps2": 20.319182251725415,
+          "seam_velocity_difference_mps": 0.38136411746256155,
+          "longest_near_stationary_interval_seconds": 0.0,
+          "largest_velocity_changes": [
+            {
+              "frame": 41,
+              "phase": 0.9318181818181818,
+              "mps": 0.6160004144123947
+            },
+            {
+              "frame": 43,
+              "phase": 0.9772727272727273,
+              "mps": 0.5977466566752323
+            },
+            {
+              "frame": 42,
+              "phase": 0.9545454545454546,
+              "mps": 0.5794899955617815
+            },
+            {
+              "frame": 3,
+              "phase": 0.06818181818181818,
+              "mps": 0.5243959477911887
+            },
+            {
+              "frame": 1,
+              "phase": 0.022727272727272728,
+              "mps": 0.4836815686425741
+            },
+            {
+              "frame": 2,
+              "phase": 0.045454545454545456,
+              "mps": 0.46230174950867214
+            }
+          ]
+        },
+        "RightHand": {
+          "peak_speed_mps": 2.4632929013231952,
+          "peak_acceleration_mps2": 36.9328892018423,
+          "peak_jerk_mps3": 1745.1312273614685,
+          "max_adjacent_velocity_change_mps": 0.6155481533640381,
+          "rms_acceleration_mps2": 20.32548889309927,
+          "seam_velocity_difference_mps": 0.3968896506818358,
+          "longest_near_stationary_interval_seconds": 0.0,
+          "largest_velocity_changes": [
+            {
+              "frame": 19,
+              "phase": 0.4318181818181818,
+              "mps": 0.6155481533640381
+            },
+            {
+              "frame": 21,
+              "phase": 0.4772727272727273,
+              "mps": 0.5975985806888275
+            },
+            {
+              "frame": 20,
+              "phase": 0.45454545454545453,
+              "mps": 0.5803505781631922
+            },
+            {
+              "frame": 25,
+              "phase": 0.5681818181818182,
+              "mps": 0.5245830476523345
+            },
+            {
+              "frame": 23,
+              "phase": 0.5227272727272727,
+              "mps": 0.48403731929320226
+            },
+            {
+              "frame": 24,
+              "phase": 0.5454545454545454,
+              "mps": 0.46253444575196007
             }
           ]
         },
         "Hips": {
-          "peak_speed_mps": 0.32272095066542567,
-          "peak_acceleration_mps2": 5.613241366805482,
-          "peak_jerk_mps3": 100.35124079617138,
-          "max_adjacent_velocity_change_mps": 0.09355402278009134,
-          "rms_acceleration_mps2": 3.9912081205589582,
-          "seam_velocity_difference_mps": 0.039725303652417616,
+          "peak_speed_mps": 0.7007305104311115,
+          "peak_acceleration_mps2": 20.053128424369508,
+          "peak_jerk_mps3": 1497.6810558269544,
+          "max_adjacent_velocity_change_mps": 0.3342188070728251,
+          "rms_acceleration_mps2": 9.99363975424391,
+          "seam_velocity_difference_mps": 0.17063226362515316,
           "longest_near_stationary_interval_seconds": 0.0,
           "largest_velocity_changes": [
             {
-              "frame": 7,
-              "phase": 0.16666666666666666,
-              "mps": 0.09355402278009134
+              "frame": 2,
+              "phase": 0.045454545454545456,
+              "mps": 0.3342188070728251
             },
             {
-              "frame": 28,
-              "phase": 0.6666666666666666,
-              "mps": 0.09355402278009134
+              "frame": 24,
+              "phase": 0.5454545454545454,
+              "mps": 0.33419884660405796
             },
             {
-              "frame": 17,
-              "phase": 0.40476190476190477,
-              "mps": 0.09333821422919272
+              "frame": 25,
+              "phase": 0.5681818181818182,
+              "mps": 0.3029920581442648
             },
             {
-              "frame": 38,
-              "phase": 0.9047619047619048,
-              "mps": 0.0933382101627615
+              "frame": 3,
+              "phase": 0.06818181818181818,
+              "mps": 0.3028797592741359
             },
             {
-              "frame": 27,
-              "phase": 0.6428571428571429,
-              "mps": 0.0916316706932732
+              "frame": 23,
+              "phase": 0.5227272727272727,
+              "mps": 0.29762070679721503
             },
             {
-              "frame": 6,
-              "phase": 0.14285714285714285,
-              "mps": 0.09163165919072641
+              "frame": 1,
+              "phase": 0.022727272727272728,
+              "mps": 0.29760692375753744
             }
           ]
         }
       },
       "arms_relative_to_chest": {
         "Left": {
-          "upper_arm_sagittal_min_degrees": -38.00061166496611,
-          "upper_arm_sagittal_max_degrees": 19.999663308787767,
-          "elbow_flexion_min_degrees": 79.88964762592208,
-          "elbow_flexion_max_degrees": 104.80830172203511,
-          "elbow_flexion_span_degrees": 24.91865409611303,
-          "upper_arm_abduction_max_degrees": 5.06242979150655,
-          "hand_forward_of_shoulder_min_m": 0.024689615076779917,
-          "hand_forward_of_shoulder_max_m": 0.3124852197286213
+          "upper_arm_sagittal_min_degrees": -41.725501395952314,
+          "upper_arm_sagittal_max_degrees": 25.926190170635614,
+          "elbow_flexion_min_degrees": 73.08942240557826,
+          "elbow_flexion_max_degrees": 100.27894180148117,
+          "elbow_flexion_span_degrees": 27.189519395902906,
+          "upper_arm_abduction_max_degrees": 3.4442870335141706,
+          "hand_forward_of_shoulder_min_m": -0.027407573147676688,
+          "hand_forward_of_shoulder_max_m": 0.3422909914683938
         },
         "Right": {
-          "upper_arm_sagittal_min_degrees": -38.00060735746698,
-          "upper_arm_sagittal_max_degrees": 19.999666197847276,
-          "elbow_flexion_min_degrees": 79.88962680625217,
-          "elbow_flexion_max_degrees": 104.80826776711118,
-          "elbow_flexion_span_degrees": 24.91864096085901,
-          "upper_arm_abduction_max_degrees": 5.062426874450531,
-          "hand_forward_of_shoulder_min_m": 0.02468959613044403,
-          "hand_forward_of_shoulder_max_m": 0.3124852783709118
+          "upper_arm_sagittal_min_degrees": -41.725513604467956,
+          "upper_arm_sagittal_max_degrees": 25.926183381110484,
+          "elbow_flexion_min_degrees": 73.08946163448994,
+          "elbow_flexion_max_degrees": 100.27895459052402,
+          "elbow_flexion_span_degrees": 27.189492956034087,
+          "upper_arm_abduction_max_degrees": 3.4440015930437156,
+          "hand_forward_of_shoulder_min_m": -0.027407536036350287,
+          "hand_forward_of_shoulder_max_m": 0.34229104692438894
         }
       },
       "pelvis_vertical_extrema_per_stride": {
-        "maxima": 2,
-        "minima": 2
+        "maxima": 4,
+        "minima": 4
       }
     }
   },
-  "failures": [],
+  "failures": [
+    "Walk: abrupt baked velocity change: LeftFoot",
+    "Walk: abrupt baked velocity change: RightFoot",
+    "Walk: abrupt baked velocity change: LeftLowerLeg",
+    "Walk: abrupt baked velocity change: RightLowerLeg",
+    "Walk: abrupt baked velocity change: Hips",
+    "Jog: pelvis must have one rise/fall pair per step",
+    "Jog: abrupt baked velocity change: LeftFoot",
+    "Jog: abrupt baked velocity change: RightFoot",
+    "Jog: abrupt baked velocity change: LeftLowerLeg",
+    "Jog: abrupt baked velocity change: RightLowerLeg",
+    "Jog: abrupt baked velocity change: LeftHand",
+    "Jog: abrupt baked velocity change: RightHand",
+    "Jog: abrupt baked velocity change: Hips"
+  ],
   "measurement_source": {
     "kind": "evaluated_Blender_FK",
     "blend": "character.blend",
-    "blend_sha256": "4d1669adc251d1dacd0e3fdc8b3834f609ef2b23a4ff9c862318bfe571925aa2"
+    "blend_sha256": "95a2d2d8ab19888fe96896c7625ec6458b3c3fa7cbce697cb5c28ea695610fa8"
   }
 }

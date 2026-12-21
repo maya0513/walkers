@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "candidate": ".cache/authoring_candidates/walkers2-comparison-baseline",
+  "working_inputs": {
+    "source/character.blend": "95a2d2d8ab19888fe96896c7625ec6458b3c3fa7cbce697cb5c28ea695610fa8",
+    "source/locomotion_solution.json": "f102bb9c66945019fba44cca3252e8c55e9b0c9acab73ec8d00d8757dbaad3d4",
+    "source/motion_samples.json": "7524ac22e6afa4c6f2a36ae43720faba4fcc63445e6724079e0105e8c50ec9ee",
+    "addons/walkers/assets/humanoid.glb": "b7763fa125b2a11b5e571ccf796ccd74c6106344cdce60290935d34150e08807",
+    "addons/walkers/assets/motions.json": "2c4a7fe523c0b0d8b1fc44c9634b3f659b6e43bf434ddbcdf5a71060ff9be146",
+    "addons/walkers/assets/sole_samples.json": "a164e1317805d0aa6274f663d20adbcb12fb6d8f5e3abc32e142881b4ee10a65"
+  },
+  "working_assets_changed": [],
+  "generation_sources_sha256": {
+    "tools/build_character.py": "ca8293621d7236e5c7653ada9effdf7ad5e653d705acff576fcad821054ffc21",
+    "tools/blender_presentation.py": "1e569529020d2f7e6cb4639b7defe54e8a0ad892a430c329e21620e861d032b6"
+  },
+  "negative_tests": [
+    "repository root output rejected before writing",
+    "nested directory symlink outside candidate rejected",
+    "output file symlink outside candidate rejected"
+  ],
+  "scope": "full Blender candidate generation plus invalid-output rejection; confirms preservation of working assets, not candidate motion quality"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "scope": "authored recovery pose order, not clinical normal ranges or whole-body acceptance",
+  "source_sha256": "ee87d1671cdfe74b528d3846d30dde16bda97f111816faab7e0777a57f9ac695",
+  "early_shallow_peak_rejected": true,
+  "high_early_peak_rejected": true,
+  "moving_later_folded_leg_allowed": true,
+  "departure_rapid_extension_rejected": true,
+  "departure_hidden_trough_rejected": true,
+  "invalid_inputs_rejected": 7
+}

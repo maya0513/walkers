@@ -1,0 +1,95 @@
+{
+  "status": "pass",
+  "scope": "heel-rise progression and C2 departure; not whole-body dynamics or motion acceptance",
+  "source_sha256": {
+    "motion_authoring.py": "2e0420f36fbc98d7926872691ff24803ed07e05b0e466f5f96fb225cccd54242",
+    "swing_foot.py": "f34e730e0d0ef1a7d97a1555caab53bdf732d93ce00b7be9e62fae63fa23db1b"
+  },
+  "clips": {
+    "baseline/Walk": {
+      "quarter_interval_angles_degrees": [
+        -3.1805546814635168e-15,
+        2.617187499999997,
+        13.749999999999996,
+        28.476562499999996,
+        39.99999999999998
+      ],
+      "rejected_previous_half_interval_angle_degrees": 3.8281249999999987,
+      "minimum_angle_degrees": -3.1805546814635168e-15,
+      "end_rate_degrees_per_second": 173.91304347826087,
+      "contact_to_swing_jet_errors_radians_per_phase_order": [
+        5.551115123125783e-16,
+        7.642908528282533e-11,
+        1.0142369398203602e-05
+      ],
+      "two_stage_midpoint_jet_errors": null,
+      "exact_span_monotonicity_margin": null
+    },
+    "baseline/Jog": {
+      "quarter_interval_angles_degrees": [
+        -4.770832022195275e-15,
+        2.6171874999999933,
+        13.750000000000005,
+        28.4765625,
+        39.99999999999997
+      ],
+      "rejected_previous_half_interval_angle_degrees": 4.531250000000001,
+      "minimum_angle_degrees": -4.770832022195275e-15,
+      "end_rate_degrees_per_second": 303.03030303030306,
+      "contact_to_swing_jet_errors_radians_per_phase_order": [
+        6.661338147750939e-16,
+        3.2940317140628395e-11,
+        7.93401047556849e-06
+      ],
+      "two_stage_midpoint_jet_errors": null,
+      "exact_span_monotonicity_margin": null
+    },
+    "rocker_recovery/Walk": {
+      "quarter_interval_angles_degrees": [
+        -3.1805546814635168e-15,
+        4.062499999999997,
+        13.750000000000007,
+        21.601562499999996,
+        40.00000000000001
+      ],
+      "rejected_previous_half_interval_angle_degrees": 3.8281249999999987,
+      "minimum_angle_degrees": -3.1805546814635168e-15,
+      "end_rate_degrees_per_second": 450.0,
+      "contact_to_swing_jet_errors_radians_per_phase_order": [
+        9.992007221626409e-16,
+        5.771116917685504e-11,
+        1.0978660032562661e-05
+      ],
+      "two_stage_midpoint_jet_errors": [
+        1.3877787807814457e-16,
+        6.865397139677043e-11,
+        1.6181528150969726e-06
+      ],
+      "exact_span_monotonicity_margin": 7.7715611723759745e-16
+    },
+    "rocker_recovery/Jog": {
+      "quarter_interval_angles_degrees": [
+        -4.770832022195275e-15,
+        4.062499999999992,
+        13.75,
+        21.953125,
+        39.999999999999986
+      ],
+      "rejected_previous_half_interval_angle_degrees": 4.531250000000001,
+      "minimum_angle_degrees": -4.770832022195275e-15,
+      "end_rate_degrees_per_second": 785.7142857142858,
+      "contact_to_swing_jet_errors_radians_per_phase_order": [
+        5.551115123125783e-16,
+        9.536549328004185e-11,
+        1.4309927418063781e-05
+      ],
+      "two_stage_midpoint_jet_errors": [
+        1.1102230246251565e-16,
+        5.25002263884744e-12,
+        1.3290834105316473e-06
+      ],
+      "exact_span_monotonicity_margin": -8.326672684688674e-17
+    }
+  },
+  "profile_reset_preserved": true
+}

@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "scope": "exact valid IK, C2 continuation and invalid-trial detection; not accepted motion or naturalness",
+  "maximum_valid_angle_error_radians": 2.0816681711721685e-15,
+  "boundary_jets": [
+    {
+      "cosine": -0.42261826174069933,
+      "first_derivative_error": 2.4799939879471822e-11,
+      "second_derivative_error": 2.9663512365329936e-06
+    },
+    {
+      "cosine": 0.9781476007338057,
+      "first_derivative_error": 6.242849970305997e-08,
+      "second_derivative_error": 0.012511134227324305
+    }
+  ],
+  "unreachable_trial_raw_cosine": 2.125581395348838,
+  "unreachable_trial_finite": true,
+  "unreachable_trial_outside_acceptance": true,
+  "nonfinite_rejected": true
+}

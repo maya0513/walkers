@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "source_report_sha256": "59d2cdb08c0bd2f633ceee89e70666062ac4609ac66d2fae6fb1f4718f0dc4bb",
+  "mutation": "all contact flags stuck true while loads and poses unchanged",
+  "newly_detected_failures": [
+    "Walk: Left: contact_states: geometric and metadata support durations disagree",
+    "Walk: Left: contact_states: geometric and metadata release disagree",
+    "Walk: Right: contact_states: geometric and metadata support durations disagree",
+    "Walk: Right: contact_states: geometric and metadata landing disagree",
+    "Walk: Right: contact_states: geometric and metadata release disagree",
+    "Jog: Left: contact_states: geometric and metadata support durations disagree",
+    "Jog: Left: contact_states: geometric and metadata release disagree",
+    "Jog: Right: contact_states: geometric and metadata support durations disagree",
+    "Jog: Right: contact_states: geometric and metadata landing disagree",
+    "Jog: Right: contact_states: geometric and metadata release disagree"
+  ]
+}

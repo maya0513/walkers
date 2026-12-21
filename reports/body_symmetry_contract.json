@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "scope": "reduced affine body coordinates, not motion acceptance",
+  "full_and_reduced_dimensions": {
+    "12": [
+      121,
+      79
+    ],
+    "24": [
+      231,
+      147
+    ]
+  },
+  "maximum_continuous_c2_reflection_error": 6.821210263296962e-13,
+  "unpaired_arm_swing_and_foot_parameters_unchanged": true,
+  "both_partner_bounds_respected": true,
+  "infeasible_partner_bounds_rejected": true,
+  "invalid_layouts_rejected": 3,
+  "independent_actual_pose_rejects_rocking_and_lane_bias": true,
+  "body_lane_measurement_translation_invariant": true,
+  "fixed_yaw_roll_chest_tracks_share_the_same_reflection": true,
+  "legacy_fixed_body_tracks_unchanged": true,
+  "source_sha256": "df62a07dd24e027ad1fc6e1976b18c39e0644a88838e955469903b2ab68f0e92"
+}

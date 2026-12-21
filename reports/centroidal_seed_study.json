@@ -1,0 +1,1577 @@
+{
+  "status": "isolated_initial_guess_study_not_motion_acceptance",
+  "seed_sha256": "abf26e1d83a1ab60ff922d4718b83995a2ed1ecdb33f7c7f2376f41171582fa0",
+  "warm_sha256": "6dfe28a0c28cd2cde9fd7edb6fd9ef45a4464811aa4b2035655a69ee1415433c",
+  "method": "only root Z controls; force from evaluated full-body COM; fixed contact geometry and hard existing geometry guards",
+  "before": {
+    "flight_acceleration_residual_bw_rms": 1.2729431303295222,
+    "flight_angular_momentum_rate_bw_m_rms": 0.1543666504697738,
+    "support_knee_max_degrees": 34.90895910499537,
+    "air_knee_min_degrees": 18.982143924697617,
+    "maximum_central_knee_speed_degrees_per_second": 840.0270995764951,
+    "maximum_adjacent_knee_speed_degrees_per_second": 869.9438165996038,
+    "minimum_raw_swing_knee_degrees": 18.774689419232878,
+    "minimum_boundary_stencil_knee_degrees": 21.77468943548175,
+    "boundary_continuation_samples": 0,
+    "skin_min_m": 0.00035000000194608527,
+    "root_span_m": [
+      0.02557009029518789,
+      0.05008660745826812,
+      0.027040543947211115
+    ],
+    "root_mean_m": [
+      -0.0014042239662588052,
+      0.05957171535734471,
+      0.9013445653981282
+    ],
+    "root_height_relative_to_idle_mean_m": -0.05233678435620526,
+    "head_height_peak_to_peak_m": 0.02386626409559156,
+    "estimated_com_height_peak_to_peak_m": 0.017058636168292396,
+    "torso_pitch_span_degrees": 6.304488523379652,
+    "pelvis_pitch_span_degrees": 5.0024323359188925
+  },
+  "after": {
+    "flight_acceleration_residual_bw_rms": 1.232445850469895,
+    "flight_angular_momentum_rate_bw_m_rms": 0.15289068705375672,
+    "support_knee_max_degrees": 41.295718368742925,
+    "air_knee_min_degrees": 17.286927896340078,
+    "maximum_central_knee_speed_degrees_per_second": 860.9516230244243,
+    "maximum_adjacent_knee_speed_degrees_per_second": 891.4351970471565,
+    "minimum_raw_swing_knee_degrees": 17.1637959125972,
+    "minimum_boundary_stencil_knee_degrees": 20.17570456771267,
+    "boundary_continuation_samples": 0,
+    "skin_min_m": 0.0003500000019459326,
+    "root_span_m": [
+      0.02557009029518789,
+      0.05008660745826812,
+      0.01509493823979513
+    ],
+    "root_mean_m": [
+      -0.0014042239662588052,
+      0.05957171535734471,
+      0.8977019446926661
+    ],
+    "root_height_relative_to_idle_mean_m": -0.05597940506166732,
+    "head_height_peak_to_peak_m": 0.013606548110665084,
+    "estimated_com_height_peak_to_peak_m": 0.021245815704629467,
+    "torso_pitch_span_degrees": 6.304488523379652,
+    "pelvis_pitch_span_degrees": 5.0024323359188925
+  },
+  "before_cost": 3.5921363489938574,
+  "after_cost": 3.0901228055799117,
+  "geometry_minimum": -0.0004670823155550341,
+  "optimizer_success": false,
+  "message": "Iteration limit reached",
+  "iterations": [
+    {
+      "iteration": 1,
+      "cost": 4.400928170332747,
+      "minimum_geometry_margin": -0.001145522227215423,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.1700267283396981,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15415056969420737,
+        "support_knee_max_degrees": 43.40763695638785,
+        "air_knee_min_degrees": 17.283799440051638,
+        "maximum_central_knee_speed_degrees_per_second": 853.4007519630377,
+        "maximum_adjacent_knee_speed_degrees_per_second": 888.393136155973,
+        "minimum_raw_swing_knee_degrees": 17.116961126044572,
+        "minimum_boundary_stencil_knee_degrees": 20.13723745499672,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194621017,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.033228424242606525
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8999391227280659
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05374222702626763,
+        "head_height_peak_to_peak_m": 0.033763463493683865,
+        "estimated_com_height_peak_to_peak_m": 0.038546361227398296,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 2,
+      "cost": 3.1280930775434013,
+      "minimum_geometry_margin": -0.00046703265558784013,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2575416880684398,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15264798880901484,
+        "support_knee_max_degrees": 44.31051012927522,
+        "air_knee_min_degrees": 17.279545113864245,
+        "maximum_central_knee_speed_degrees_per_second": 862.2547365299693,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.8407251627805,
+        "minimum_raw_swing_knee_degrees": 17.163839010429527,
+        "minimum_boundary_stencil_knee_degrees": 20.17570738345397,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194609915,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.017229265296668905
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8949067111152026
+        ],
+        "root_height_relative_to_idle_mean_m": -0.058774638639130905,
+        "head_height_peak_to_peak_m": 0.021832045704261782,
+        "estimated_com_height_peak_to_peak_m": 0.029018763939488323,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 3,
+      "cost": 3.0925263732289876,
+      "minimum_geometry_margin": -0.00046706867355533754,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2319441029692246,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15290403190663931,
+        "support_knee_max_degrees": 41.114425785036104,
+        "air_knee_min_degrees": 17.285035858719382,
+        "maximum_central_knee_speed_degrees_per_second": 861.1523602508869,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4785175114374,
+        "minimum_raw_swing_knee_degrees": 17.16381090156027,
+        "minimum_boundary_stencil_knee_degrees": 20.175705341219885,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194609915,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015930448003484976
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.89785175990761
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05582958984672359,
+        "head_height_peak_to_peak_m": 0.013463281755201173,
+        "estimated_com_height_peak_to_peak_m": 0.02099063236974963,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 4,
+      "cost": 3.13626706870095,
+      "minimum_geometry_margin": -0.00046716522303374974,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.227670924124747,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15297617079136103,
+        "support_knee_max_degrees": 40.43490946606681,
+        "air_knee_min_degrees": 17.281649636051714,
+        "maximum_central_knee_speed_degrees_per_second": 861.8596298422079,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.6998405528162,
+        "minimum_raw_swing_knee_degrees": 17.16349282572704,
+        "minimum_boundary_stencil_knee_degrees": 20.17569986682254,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194615466,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.01956239070734722
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.898659026911321
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05502232284301245,
+        "head_height_peak_to_peak_m": 0.01740368702142625,
+        "estimated_com_height_peak_to_peak_m": 0.021207332041649263,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 5,
+      "cost": 3.0901416171018616,
+      "minimum_geometry_margin": -0.00046708267092232525,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324968439600348,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15288989402193962,
+        "support_knee_max_degrees": 41.295899839868824,
+        "air_knee_min_degrees": 17.28697673470407,
+        "maximum_central_knee_speed_degrees_per_second": 860.9639404061132,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4388396152646,
+        "minimum_raw_swing_knee_degrees": 17.16379522205412,
+        "minimum_boundary_stencil_knee_degrees": 20.175704547563203,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194604364,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015046544173952126
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.897690038446619
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05599131130771451,
+        "head_height_peak_to_peak_m": 0.013518726909319323,
+        "estimated_com_height_peak_to_peak_m": 0.02111933865458837,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 6,
+      "cost": 3.090146671866768,
+      "minimum_geometry_margin": -0.00046708160504077556,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2326043823105097,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15288887843678645,
+        "support_knee_max_degrees": 41.39385460796841,
+        "air_knee_min_degrees": 17.286829297790597,
+        "maximum_central_knee_speed_degrees_per_second": 860.9525650710154,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4354857560144,
+        "minimum_raw_swing_knee_degrees": 17.163797505031834,
+        "minimum_boundary_stencil_knee_degrees": 20.175704607999013,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019459881,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.01510395090914407
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8976782813753961
+        ],
+        "root_height_relative_to_idle_mean_m": -0.056003068378937426,
+        "head_height_peak_to_peak_m": 0.013761516001927099,
+        "estimated_com_height_peak_to_peak_m": 0.021491564913150296,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 7,
+      "cost": 3.0901228387584454,
+      "minimum_geometry_margin": -0.0004670823352138087,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324339780528393,
+        "flight_angular_momentum_rate_bw_m_rms": 0.1528908349893796,
+        "support_knee_max_degrees": 41.29454716792118,
+        "air_knee_min_degrees": 17.286929889117985,
+        "maximum_central_knee_speed_degrees_per_second": 860.950735741986,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4349344534752,
+        "minimum_raw_swing_knee_degrees": 17.16379595067703,
+        "minimum_boundary_stencil_knee_degrees": 20.175704566598085,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194609915,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015097839313307992
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977039242364065
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05597742551792695,
+        "head_height_peak_to_peak_m": 0.013605329273777667,
+        "estimated_com_height_peak_to_peak_m": 0.02124288452804457,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 8,
+      "cost": 3.0901228108134102,
+      "minimum_geometry_margin": -0.0004670823166237348,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324452068492893,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15289068669991307,
+        "support_knee_max_degrees": 41.2962548213149,
+        "air_knee_min_degrees": 17.28692772025442,
+        "maximum_central_knee_speed_degrees_per_second": 860.9515297130126,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.435168924689,
+        "minimum_raw_swing_knee_degrees": 17.163795932820758,
+        "minimum_boundary_stencil_knee_degrees": 20.17570456765207,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019459881,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015095102671802696
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977017192999427
+        ],
+        "root_height_relative_to_idle_mean_m": -0.055979630454390916,
+        "head_height_peak_to_peak_m": 0.013607427679691586,
+        "estimated_com_height_peak_to_peak_m": 0.021247157372872305,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 9,
+      "cost": 3.0901228070745397,
+      "minimum_geometry_margin": -0.0004670823201008423,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324437528805654,
+        "flight_angular_momentum_rate_bw_m_rms": 0.1528907101137315,
+        "support_knee_max_degrees": 41.295923691723296,
+        "air_knee_min_degrees": 17.286928433522636,
+        "maximum_central_knee_speed_degrees_per_second": 860.9514933200455,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4351589226978,
+        "minimum_raw_swing_knee_degrees": 17.163795918369257,
+        "minimum_boundary_stencil_knee_degrees": 20.175704567454908,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194604364,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015095419975498792
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977021947012258
+        ],
+        "root_height_relative_to_idle_mean_m": -0.055979155053107466,
+        "head_height_peak_to_peak_m": 0.013606999883790216,
+        "estimated_com_height_peak_to_peak_m": 0.02124632905962065,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 10,
+      "cost": 3.0901228052255796,
+      "minimum_geometry_margin": -0.00046708231618008966,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324454599149506,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15289069092602298,
+        "support_knee_max_degrees": 41.295666888659326,
+        "air_knee_min_degrees": 17.2869280090501,
+        "maximum_central_knee_speed_degrees_per_second": 860.9516002423396,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4351902883371,
+        "minimum_raw_swing_knee_degrees": 17.163795918665027,
+        "minimum_boundary_stencil_knee_degrees": 20.175704567677315,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019459465,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015094988680209642
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977019730450467
+        ],
+        "root_height_relative_to_idle_mean_m": -0.055979376709286655,
+        "head_height_peak_to_peak_m": 0.013606479845329478,
+        "estimated_com_height_peak_to_peak_m": 0.021245686895634552,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 11,
+      "cost": 3.0901228052499405,
+      "minimum_geometry_margin": -0.0004670823133572366,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324470625361894,
+        "flight_angular_momentum_rate_bw_m_rms": 0.1528906785322373,
+        "support_knee_max_degrees": 41.29548814933557,
+        "air_knee_min_degrees": 17.28692779763172,
+        "maximum_central_knee_speed_degrees_per_second": 860.9517292040615,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.435228862854,
+        "minimum_raw_swing_knee_degrees": 17.163795914071624,
+        "minimum_boundary_stencil_knee_degrees": 20.1757045678372,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019459881,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.01509470493677012
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977019936804915
+        ],
+        "root_height_relative_to_idle_mean_m": -0.055979356073841746,
+        "head_height_peak_to_peak_m": 0.01360613158656343,
+        "estimated_com_height_peak_to_peak_m": 0.021245240051919634,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 12,
+      "cost": 3.090122805773527,
+      "minimum_geometry_margin": -0.0004670823107219002,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324470453120528,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15289067511554946,
+        "support_knee_max_degrees": 41.29587944649926,
+        "air_knee_min_degrees": 17.286927576591857,
+        "maximum_central_knee_speed_degrees_per_second": 860.9516943820114,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4352183407962,
+        "minimum_raw_swing_knee_degrees": 17.163795914383517,
+        "minimum_boundary_stencil_knee_degrees": 20.175704567986777,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019460714,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.01509477639786827
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977018508268277
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05597949892750553,
+        "head_height_peak_to_peak_m": 0.013606761632664055,
+        "estimated_com_height_peak_to_peak_m": 0.021246218741221345,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 13,
+      "cost": 3.090122904687226,
+      "minimum_geometry_margin": -0.000467082237745442,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324812864209937,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15289033284293796,
+        "support_knee_max_degrees": 41.30117523748931,
+        "air_knee_min_degrees": 17.286917373784764,
+        "maximum_central_knee_speed_degrees_per_second": 860.9535938604134,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.435785061411,
+        "minimum_raw_swing_knee_degrees": 17.16379589518426,
+        "minimum_boundary_stencil_knee_degrees": 20.175704572124427,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019461963,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015090610183706943
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8976991213524407
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05598222840189271,
+        "head_height_peak_to_peak_m": 0.013614015826461046,
+        "estimated_com_height_peak_to_peak_m": 0.02125946944407109,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 14,
+      "cost": 3.0901228054335133,
+      "minimum_geometry_margin": -0.0004670823107528199,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.232447041729861,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15289067660220487,
+        "support_knee_max_degrees": 41.29582240887599,
+        "air_knee_min_degrees": 17.286927165873653,
+        "maximum_central_knee_speed_degrees_per_second": 860.9516337051294,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4352000844842,
+        "minimum_raw_swing_knee_degrees": 17.16379591519054,
+        "minimum_boundary_stencil_knee_degrees": 20.175704567984987,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194596037,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015094921962897967
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977018811602581
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05597946859407554,
+        "head_height_peak_to_peak_m": 0.013606676345230051,
+        "estimated_com_height_peak_to_peak_m": 0.021246075933068265,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 15,
+      "cost": 3.090122953663592,
+      "minimum_geometry_margin": -0.00046708213678986477,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324883277263174,
+        "flight_angular_momentum_rate_bw_m_rms": 0.1528903103329037,
+        "support_knee_max_degrees": 41.29953778505399,
+        "air_knee_min_degrees": 17.28690283048321,
+        "maximum_central_knee_speed_degrees_per_second": 860.952161606665,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4353524318044,
+        "minimum_raw_swing_knee_degrees": 17.163795862043344,
+        "minimum_boundary_stencil_knee_degrees": 20.175704577848613,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019459326,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015093980034051269
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8976996176708368
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05598173208349655,
+        "head_height_peak_to_peak_m": 0.013611281637442518,
+        "estimated_com_height_peak_to_peak_m": 0.021255369728942597,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 16,
+      "cost": 3.090122805417207,
+      "minimum_geometry_margin": -0.0004670823144278802,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.232445847299289,
+        "flight_angular_momentum_rate_bw_m_rms": 0.1528906871850942,
+        "support_knee_max_degrees": 41.295716724569566,
+        "air_knee_min_degrees": 17.286927861583038,
+        "maximum_central_knee_speed_degrees_per_second": 860.9516177525422,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4351954583233,
+        "minimum_raw_swing_knee_degrees": 17.163795911233354,
+        "minimum_boundary_stencil_knee_degrees": 20.1757045677763,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019457661,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.01509495093707991
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977019463716785
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05597940338265517,
+        "head_height_peak_to_peak_m": 0.013606546128938524,
+        "estimated_com_height_peak_to_peak_m": 0.021245811580223095,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 17,
+      "cost": 3.090122805368786,
+      "minimum_geometry_margin": -0.0004670823163887561,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.232445862522409,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15289068693994357,
+        "support_knee_max_degrees": 41.29571581193535,
+        "air_knee_min_degrees": 17.28692790285739,
+        "maximum_central_knee_speed_degrees_per_second": 860.9516256440987,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4351978597746,
+        "minimum_raw_swing_knee_degrees": 17.16379590892953,
+        "minimum_boundary_stencil_knee_degrees": 20.175704567665566,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194604364,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.015094931801999167
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.897701944343686
+        ],
+        "root_height_relative_to_idle_mean_m": -0.055979405410647165,
+        "head_height_peak_to_peak_m": 0.013606543272492999,
+        "estimated_com_height_peak_to_peak_m": 0.02124580931438047,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    },
+    {
+      "iteration": 18,
+      "cost": 3.090122805282413,
+      "minimum_geometry_margin": -0.00046708231904485364,
+      "metrics": {
+        "flight_acceleration_residual_bw_rms": 1.2324460942847135,
+        "flight_angular_momentum_rate_bw_m_rms": 0.15289068452750842,
+        "support_knee_max_degrees": 41.295668822940925,
+        "air_knee_min_degrees": 17.28692810121608,
+        "maximum_central_knee_speed_degrees_per_second": 860.9516770414225,
+        "maximum_adjacent_knee_speed_degrees_per_second": 891.4352132582827,
+        "minimum_raw_swing_knee_degrees": 17.163795916049235,
+        "minimum_boundary_stencil_knee_degrees": 20.175704567514792,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194609915,
+        "root_span_m": [
+          0.02557009029518789,
+          0.05008660745826812,
+          0.01509480319687484
+        ],
+        "root_mean_m": [
+          -0.0014042239662588052,
+          0.05957171535734471,
+          0.8977019367103177
+        ],
+        "root_height_relative_to_idle_mean_m": -0.05597941304401577,
+        "head_height_peak_to_peak_m": 0.013606453569740218,
+        "estimated_com_height_peak_to_peak_m": 0.021245691887900486,
+        "torso_pitch_span_degrees": 6.304488523379652,
+        "pelvis_pitch_span_degrees": 5.0024323359188925
+      }
+    }
+  ],
+  "root_before": [
+    [
+      0.011134295748548947,
+      0.040760049237792674,
+      0.8880378233815687
+    ],
+    [
+      0.010299462077355423,
+      0.05073677765248069,
+      0.8905562803555216
+    ],
+    [
+      0.008584804165756792,
+      0.061511432368766494,
+      0.894768666964398
+    ],
+    [
+      0.006166340163409219,
+      0.0704610678065335,
+      0.8998586749769867
+    ],
+    [
+      0.003222441472469115,
+      0.07499664565275604,
+      0.9050120177623109
+    ],
+    [
+      7.267464510785429e-05,
+      0.07456356361986308,
+      0.9095357047034615
+    ],
+    [
+      -0.002744541283980019,
+      0.07176059525973812,
+      0.912924754005333
+    ],
+    [
+      -0.0046719612600979645,
+      0.06945777226099202,
+      0.9146903566746969
+    ],
+    [
+      -0.005222789022423764,
+      0.0702683358209982,
+      0.9144114571806448
+    ],
+    [
+      -0.004729195538924196,
+      0.07382033767649443,
+      0.9124546339917518
+    ],
+    [
+      -0.004051717731623468,
+      0.07781590087993746,
+      0.9096946165440005
+    ],
+    [
+      -0.004059698621780069,
+      0.07992504967237941,
+      0.9070146034561649
+    ],
+    [
+      -0.005351171572178712,
+      0.0783583829103061,
+      0.9050861496729083
+    ],
+    [
+      -0.007438931311709,
+      0.07348879791193821,
+      0.9037342354424548
+    ],
+    [
+      -0.009564462910786737,
+      0.06622976661093026,
+      0.9025721973389187
+    ],
+    [
+      -0.010977354725494654,
+      0.05749651778851369,
+      0.9012160020723922
+    ],
+    [
+      -0.011413392251929987,
+      0.04830969108054206,
+      0.8994394245116398
+    ],
+    [
+      -0.011361966553212465,
+      0.039853312947533096,
+      0.8972608421713686
+    ],
+    [
+      -0.011377294977797076,
+      0.03332546463062082,
+      0.8947196736541081
+    ],
+    [
+      -0.011960974574624961,
+      0.029864551419763023,
+      0.8918918215571041
+    ],
+    [
+      -0.01300289141078868,
+      0.02991524567249421,
+      0.8892773149161699
+    ],
+    [
+      -0.013998279307026873,
+      0.03347465011252743,
+      0.8876498127274858
+    ],
+    [
+      -0.014435794546638944,
+      0.04053240796967868,
+      0.8877875344865714
+    ],
+    [
+      -0.013912055130912355,
+      0.05063775956012191,
+      0.8902037958915424
+    ],
+    [
+      -0.012455525933086775,
+      0.06157833354546282,
+      0.8943522974508958
+    ],
+    [
+      -0.010202633544389913,
+      0.07070135567366505,
+      0.8994218358757254
+    ],
+    [
+      -0.007292491324371354,
+      0.07538803306932972,
+      0.9046030201670833
+    ],
+    [
+      -0.004025418731892879,
+      0.07505845545531227,
+      0.9091951967235711
+    ],
+    [
+      -0.0009516046797500261,
+      0.07229298058176213,
+      0.9126662549099908
+    ],
+    [
+      0.001357267772686624,
+      0.06994381721192934,
+      0.9144985824108187
+    ],
+    [
+      0.002395052812606449,
+      0.07061191463404215,
+      0.9142450098957888
+    ],
+    [
+      0.002417475118457576,
+      0.07397733073920121,
+      0.912277267738267
+    ],
+    [
+      0.0021717887178873676,
+      0.07783567735584421,
+      0.9094954087010589
+    ],
+    [
+      0.002413439794363169,
+      0.07995115887803114,
+      0.9068082909201275
+    ],
+    [
+      0.0036677806981980313,
+      0.07859123632904683,
+      0.9049048246640646
+    ],
+    [
+      0.0055397884470877925,
+      0.07403639724907563,
+      0.9035941287319788
+    ],
+    [
+      0.0074043462255740265,
+      0.06707038580752664,
+      0.9024653740556078
+    ],
+    [
+      0.008643078810640869,
+      0.058480065140491866,
+      0.9011107180339781
+    ],
+    [
+      0.009042106525828125,
+      0.04923943638503282,
+      0.8993015061034924
+    ],
+    [
+      0.009014517791836877,
+      0.04061256457971332,
+      0.8970868251584827
+    ],
+    [
+      0.009027333768908956,
+      0.033888466496560035,
+      0.8945396538315987
+    ],
+    [
+      0.009501362110184057,
+      0.030289802197827256,
+      0.8917663422717826
+    ],
+    [
+      0.010320178448739519,
+      0.03026783499466778,
+      0.8892611845048841
+    ],
+    [
+      0.011020757114386633,
+      0.033776152874942955,
+      0.8877687609289513
+    ]
+  ],
+  "root_after": [
+    [
+      0.011134295748548947,
+      0.040760049237792674,
+      0.8904972335389467
+    ],
+    [
+      0.010299462077355423,
+      0.05073677765248069,
+      0.8931220752709154
+    ],
+    [
+      0.008584804165756792,
+      0.061511432368766494,
+      0.8968257956274025
+    ],
+    [
+      0.006166340163409219,
+      0.0704610678065335,
+      0.8999396284211887
+    ],
+    [
+      0.003222441472469115,
+      0.07499664565275604,
+      0.9008162629415144
+    ],
+    [
+      7.267464510785429e-05,
+      0.07456356361986308,
+      0.8990957170652332
+    ],
+    [
+      -0.002744541283980019,
+      0.07176059525973812,
+      0.8964133679799973
+    ],
+    [
+      -0.0046719612600979645,
+      0.06945777226099202,
+      0.8945762366851407
+    ],
+    [
+      -0.005222789022423764,
+      0.0702683358209982,
+      0.895226334005784
+    ],
+    [
+      -0.004729195538924196,
+      0.07382033767649443,
+      0.8980874274918043
+    ],
+    [
+      -0.004051717731623468,
+      0.07781590087993746,
+      0.9016457083864717
+    ],
+    [
+      -0.004059698621780069,
+      0.07992504967237941,
+      0.9043667416612803
+    ],
+    [
+      -0.005351171572178712,
+      0.0783583829103061,
+      0.9051016428198547
+    ],
+    [
+      -0.007438931311709,
+      0.07348879791193821,
+      0.9042437294943468
+    ],
+    [
+      -0.009564462910786737,
+      0.06622976661093026,
+      0.9025718698490408
+    ],
+    [
+      -0.010977354725494654,
+      0.05749651778851369,
+      0.9008579842241069
+    ],
+    [
+      -0.011413392251929987,
+      0.04830969108054206,
+      0.8994571235129343
+    ],
+    [
+      -0.011361966553212465,
+      0.039853312947533096,
+      0.8980781909663997
+    ],
+    [
+      -0.011377294977797076,
+      0.03332546463062082,
+      0.8963745072424764
+    ],
+    [
+      -0.011960974574624961,
+      0.029864551419763023,
+      0.8940643703271672
+    ],
+    [
+      -0.01300289141078868,
+      0.02991524567249421,
+      0.8916214396448319
+    ],
+    [
+      -0.013998279307026873,
+      0.03347465011252743,
+      0.8900067045800596
+    ],
+    [
+      -0.014435794546638944,
+      0.04053240796967868,
+      0.890189276683443
+    ],
+    [
+      -0.013912055130912355,
+      0.05063775956012191,
+      0.8926988817708975
+    ],
+    [
+      -0.012455525933086775,
+      0.06157833354546282,
+      0.8963077027196255
+    ],
+    [
+      -0.010202633544389913,
+      0.07070135567366505,
+      0.8993485366721515
+    ],
+    [
+      -0.007292491324371354,
+      0.07538803306932972,
+      0.9001756278164584
+    ],
+    [
+      -0.004025418731892879,
+      0.07505845545531227,
+      0.8984300430680191
+    ],
+    [
+      -0.0009516046797500261,
+      0.07229298058176213,
+      0.8957474245699162
+    ],
+    [
+      0.001357267772686624,
+      0.06994381721192934,
+      0.8939349908288975
+    ],
+    [
+      0.002395052812606449,
+      0.07061191463404215,
+      0.8946346245487362
+    ],
+    [
+      0.002417475118457576,
+      0.07397733073920121,
+      0.8975661797236232
+    ],
+    [
+      0.0021717887178873676,
+      0.07783567735584421,
+      0.901209491825438
+    ],
+    [
+      0.002413439794363169,
+      0.07995115887803114,
+      0.9040237293506885
+    ],
+    [
+      0.0036677806981980313,
+      0.07859123632904683,
+      0.9048525383240147
+    ],
+    [
+      0.0055397884470877925,
+      0.07403639724907563,
+      0.9040774748825878
+    ],
+    [
+      0.0074043462255740265,
+      0.06707038580752664,
+      0.9024645726917111
+    ],
+    [
+      0.008643078810640869,
+      0.058480065140491866,
+      0.9007731772423839
+    ],
+    [
+      0.009042106525828125,
+      0.04923943638503282,
+      0.899361343567386
+    ],
+    [
+      0.009014517791836877,
+      0.04061256457971332,
+      0.8979651264892541
+    ],
+    [
+      0.009027333768908956,
+      0.033888466496560035,
+      0.8962670754360968
+    ],
+    [
+      0.009501362110184057,
+      0.030289802197827256,
+      0.8940121874002809
+    ],
+    [
+      0.010320178448739519,
+      0.03026783499466778,
+      0.8916714123086829
+    ],
+    [
+      0.011020757114386633,
+      0.033776152874942955,
+      0.8901840568201213
+    ]
+  ],
+  "com_before": [
+    [
+      0.001447066683589635,
+      0.01803453752104244,
+      0.9803017767949259
+    ],
+    [
+      0.0011665415518672929,
+      0.019964973257816883,
+      0.9800818985936026
+    ],
+    [
+      0.0007121145424276152,
+      0.022725326069605045,
+      0.980476204050905
+    ],
+    [
+      7.978509037217564e-05,
+      0.024828920946137863,
+      0.9821551021197608
+    ],
+    [
+      -0.000766883960051441,
+      0.025605126862276652,
+      0.9850523742371218
+    ],
+    [
+      -0.0017784904723665586,
+      0.024763506074819544,
+      0.9886783598168774
+    ],
+    [
+      -0.002745832794648062,
+      0.023173585425209045,
+      0.9922039595523967
+    ],
+    [
+      -0.0034393766025689965,
+      0.02186720625775926,
+      0.9947486216956709
+    ],
+    [
+      -0.0036193825699541026,
+      0.021481174974607324,
+      0.99570465474624
+    ],
+    [
+      -0.00330800096588857,
+      0.02223077935376351,
+      0.9953357060563403
+    ],
+    [
+      -0.0027726789973713485,
+      0.023670501316608746,
+      0.994546580059189
+    ],
+    [
+      -0.0023621024566231113,
+      0.0249252843601006,
+      0.9942456426018015
+    ],
+    [
+      -0.0023505209039206064,
+      0.025316717584094494,
+      0.9949703995161842
+    ],
+    [
+      -0.002599714227163371,
+      0.024829630597881635,
+      0.9961047850609237
+    ],
+    [
+      -0.0028754754022815273,
+      0.023630940251130224,
+      0.9967589732528375
+    ],
+    [
+      -0.0030049306228381277,
+      0.022420064161376707,
+      0.9961374762880345
+    ],
+    [
+      -0.0029478283420550913,
+      0.021962972841558646,
+      0.9941121631910398
+    ],
+    [
+      -0.0027782515577284205,
+      0.0227480132069132,
+      0.9913681580653448
+    ],
+    [
+      -0.0027120862576574516,
+      0.022682648252832168,
+      0.9883627755058456
+    ],
+    [
+      -0.002891384237613045,
+      0.020242477511406055,
+      0.985097070362094
+    ],
+    [
+      -0.0032415708129363216,
+      0.01797727661229191,
+      0.9825838468754786
+    ],
+    [
+      -0.0035327597883606384,
+      0.017232871365123158,
+      0.9809435762592956
+    ],
+    [
+      -0.003591077688647204,
+      0.017916527809985688,
+      0.9800151984484596
+    ],
+    [
+      -0.003435961038765795,
+      0.01990984241705382,
+      0.9797003370845451
+    ],
+    [
+      -0.0031358649286883445,
+      0.022728301836429304,
+      0.9800134373629755
+    ],
+    [
+      -0.0026554492354538143,
+      0.0248770834906025,
+      0.981644183130929
+    ],
+    [
+      -0.0019265908926598871,
+      0.025679106492254,
+      0.9845542169334905
+    ],
+    [
+      -0.0009728735365102034,
+      0.024839145962410863,
+      0.9882600081877458
+    ],
+    [
+      6.52945262060692e-06,
+      0.02322348633034642,
+      0.9918962740002542
+    ],
+    [
+      0.000782200171737972,
+      0.021858087931846674,
+      0.9945393338926203
+    ],
+    [
+      0.0011038443010394309,
+      0.021373567992652928,
+      0.9955433571793665
+    ],
+    [
+      0.0009571355568383667,
+      0.022025321643409493,
+      0.995174437839389
+    ],
+    [
+      0.0005642055203229363,
+      0.023435648902405206,
+      0.9943619990929025
+    ],
+    [
+      0.0002292390257566015,
+      0.024793738142859907,
+      0.9940338463534495
+    ],
+    [
+      0.00019205542084697901,
+      0.02545194961857252,
+      0.9947421759906468
+    ],
+    [
+      0.00035379925344083897,
+      0.025305527407330955,
+      0.995874515993823
+    ],
+    [
+      0.000540392036317428,
+      0.02440806724020718,
+      0.9965401660880957
+    ],
+    [
+      0.0006323382623310001,
+      0.023350188647008573,
+      0.9959377923839576
+    ],
+    [
+      0.0006085532680014433,
+      0.022858510733459493,
+      0.9939334607037908
+    ],
+    [
+      0.000514504791896703,
+      0.023490831110648827,
+      0.9912165511372057
+    ],
+    [
+      0.0005403235053364252,
+      0.023230590961434542,
+      0.9882594027488777
+    ],
+    [
+      0.0007936220657759191,
+      0.020625406673727836,
+      0.9850745097688968
+    ],
+    [
+      0.001175654114369719,
+      0.018244392489973896,
+      0.9826634811869464
+    ],
+    [
+      0.0014541215866945127,
+      0.017416216436083518,
+      0.9811293870487714
+    ]
+  ],
+  "com_after": [
+    [
+      0.001448189022920513,
+      0.018446121806522484,
+      0.9824022743406106
+    ],
+    [
+      0.0011679810360879686,
+      0.020379680325073084,
+      0.9823101951991892
+    ],
+    [
+      0.0007131209539756743,
+      0.023066228831854985,
+      0.9822784338118913
+    ],
+    [
+      7.933721368254504e-05,
+      0.024855940763064625,
+      0.982219237605638
+    ],
+    [
+      -0.0007716670034568535,
+      0.025033316085295194,
+      0.981275417197403
+    ],
+    [
+      -0.0017936283547159316,
+      0.023416167090460228,
+      0.9791976615797953
+    ],
+    [
+      -0.00277575592959907,
+      0.021131719974434457,
+      0.9770756477819041
+    ],
+    [
+      -0.0034812423680725866,
+      0.019423761025573815,
+      0.9761638959797065
+    ],
+    [
+      -0.0036608206726998576,
+      0.019130574486655044,
+      0.9778356229416929
+    ],
+    [
+      -0.003337513846735404,
+      0.02041300848312243,
+      0.9818405210217006
+    ],
+    [
+      -0.0027868587297040365,
+      0.022613216337166002,
+      0.9869091630186901
+    ],
+    [
+      -0.002364906991560729,
+      0.024583201486532064,
+      0.9916921596194888
+    ],
+    [
+      -0.0023492498596619175,
+      0.02533177805621013,
+      0.9949595367831604
+    ],
+    [
+      -0.002598832729775297,
+      0.024895826523795024,
+      0.9965887002919489
+    ],
+    [
+      -0.0028767430198843773,
+      0.023617617531605635,
+      0.9967869195270547
+    ],
+    [
+      -0.003007823226576347,
+      0.022346959722464164,
+      0.9958533262085689
+    ],
+    [
+      -0.002950582653144601,
+      0.02192066718362922,
+      0.9942080914093985
+    ],
+    [
+      -0.002779569707924514,
+      0.022834530477905873,
+      0.9922403395320544
+    ],
+    [
+      -0.002710772058674173,
+      0.022900659854844307,
+      0.9900010410594495
+    ],
+    [
+      -0.0028866718870006755,
+      0.02052512595215466,
+      0.9870760651437844
+    ],
+    [
+      -0.0032371942404962164,
+      0.018345572673305877,
+      0.984592309487954
+    ],
+    [
+      -0.0035310588775331318,
+      0.017654527243468738,
+      0.9829228704938714
+    ],
+    [
+      -0.003591385898806119,
+      0.018320465873275554,
+      0.9820660311866101
+    ],
+    [
+      -0.0034365669941764498,
+      0.020314169468956457,
+      0.9818669750604868
+    ],
+    [
+      -0.003136344923670877,
+      0.023052394084940885,
+      0.9817265416963731
+    ],
+    [
+      -0.0026549964408907273,
+      0.02487950297393978,
+      0.9815719801377563
+    ],
+    [
+      -0.0019221431303699734,
+      0.025073641396540974,
+      0.980570414803209
+    ],
+    [
+      -0.0009574381891034982,
+      0.02344865294727183,
+      0.9784859937690883
+    ],
+    [
+      3.887334853010043e-05,
+      0.021130758011735477,
+      0.9763968129482792
+    ],
+    [
+      0.0008296270050396259,
+      0.019360176512314847,
+      0.9755411038224252
+    ],
+    [
+      0.0011533415574740673,
+      0.01897155955787968,
+      0.9772790311411415
+    ],
+    [
+      0.000994812572360842,
+      0.02016481893206321,
+      0.9813561130938779
+    ],
+    [
+      0.0005840764653171737,
+      0.022347489972029618,
+      0.9864993146485763
+    ],
+    [
+      0.00023420717083181002,
+      0.024433565260739778,
+      0.9913489557378482
+    ],
+    [
+      0.00019079372632087115,
+      0.025458523508155834,
+      0.9946654687747781
+    ],
+    [
+      0.0003525122347212775,
+      0.025368653053690394,
+      0.996332936690657
+    ],
+    [
+      0.000541757352830856,
+      0.024394373444878173,
+      0.9965683159238292
+    ],
+    [
+      0.0006357008821324705,
+      0.023278618385971978,
+      0.995675193315212
+    ],
+    [
+      0.0006114831742630824,
+      0.022820233230752673,
+      0.9940727419385276
+    ],
+    [
+      0.0005151855241146935,
+      0.02358537528027004,
+      0.9921510528341159
+    ],
+    [
+      0.0005378208709868975,
+      0.023459238180977404,
+      0.9899703670204714
+    ],
+    [
+      0.0007879105572988546,
+      0.020917544352328614,
+      0.9871221813986399
+    ],
+    [
+      0.0011708862139670662,
+      0.018621221689974116,
+      0.98472999952114
+    ],
+    [
+      0.0014527825621439843,
+      0.017845998353314418,
+      0.9831583326029903
+    ]
+  ],
+  "nominal_normal_bw": [
+    0.0,
+    0.1248040454711474,
+    0.437722822520953,
+    0.8556069661228962,
+    1.3074280099423692,
+    1.7342783863366762,
+    2.0893714263550356,
+    2.3380413597385767,
+    2.4577433149203407,
+    2.438053319025286,
+    2.280668297870277,
+    1.999406075964096,
+    1.620205376507436,
+    1.1811258213929012,
+    0.7323479312050117,
+    0.33617312522019654,
+    0.06702372140679999,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1248040454711472,
+    0.43772282252095235,
+    0.8556069661228993,
+    1.3074280099423676,
+    1.734278386336679,
+    2.089371426355034,
+    2.3380413597385776,
+    2.4577433149203407,
+    2.4380533190252853,
+    2.280668297870277,
+    1.999406075964096,
+    1.620205376507436,
+    1.1811258213929021,
+    0.7323479312050086,
+    0.3361731252201978,
+    0.067023721406799,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

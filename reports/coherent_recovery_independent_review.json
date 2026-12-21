@@ -1,0 +1,240 @@
+{
+  "status": "review_complete_implementation_fix_verified_candidate_rejected",
+  "date": "2026-10-30",
+  "reviewer": "coherent_unit_review",
+  "scope": "End-of-unit independent source review, separate mathematical tests, current saved reports and raw capture inspection; no production adoption or goal completion",
+  "source_sha256": {
+    "tools/joint_swing.py": "d002d7a2364b8b5fb345a0203ef39921e0b7efcf31b3902c2a478fba5ff132ca",
+    "tools/recovery_order.py": "588c5bbfe1bfc90248ed327f318d6a492b220fdda2363e8464e767f70d00dfb3",
+    "tools/body_dynamics.py": "6c4a1f235cb1a87cafb5feca3a072fa78c4f5bfd7c62e5de4ca66aa3628ad27a",
+    "tools/build_character.py": "ddc44e14575b7b955bcf69debcdcf8f28790372789add412be4d109f7645acdd",
+    "tools/ankle_articulation.py": "56bd6c64d6da84d3d790301c90e6cf6b8a0e2c1e5b224d6ad6e751443ede1952",
+    "tools/validate_gait_support.py": "035c40efd4f6c5ad6c993b3e4566e99bb8d9f92b7f684d2d6284de8172cf0cbd",
+    "tools/validate_ankle_articulation.py": "2dfca2bf6796ca00eb89ea0d36c4b9423f5565144bb0adcbade1459efd149bd9"
+  },
+  "unresolved_implementation_p1_p2": [],
+  "resolved_findings": [
+    {
+      "priority": "P2",
+      "file": "tools/validate_ankle_articulation.py",
+      "reason": "The new run_checks Blender invocation could not import ankle_articulation because Blender does not add the script folder to sys.path. Direct bundled-Python execution masked this failure.",
+      "reproduction": "/opt/blender/5.2.2/blender -b --python tools/validate_ankle_articulation.py",
+      "initial_result": "ModuleNotFoundError at helper import, followed by hanging Blender audio teardown; reviewer terminated only its own process153149.",
+      "fix": "Parent added ROOT/tools to sys.path before helper import.",
+      "independent_retest": "Same Blender command exited0 and produced pass after fix."
+    }
+  ],
+  "checks": {
+    "variational_spline": "Independently checked zero first variation of squared-jerk functional along six random C2 perturbations with fixed values and endpoint v/a. Maximum normalized cross integral2.5406764955915675e-16. Existing20-random contract independently rerun; ratio<=.7761489627416975 and C4join error1.8285373215576328e-13.",
+    "exact_rates": "Reviewed per-span stationary roots plus both one-sided span endpoints. Saved Walk/Jog reports pass their own angle/speed/acceleration production guards; no naturalness inferred.",
+    "body_model": "Verified synthetic CERV1.5→MIDH.9 gives trunkCOM1.19172, radius.328, normalized mass1. Proxy endpoints, one transverse isotropic radius and omitted axial inertia remain explicit. Original deLeva PDF not independently acquired in this review.",
+    "generation_reset": "Factory empty-scene reset removes orphan Actions, preventing later exact-name selection of old Walk/Jog. Current loaded-vs-fresh complete15-stream comparison passes with no rig/global/metadata changes; independent saved Action/skin replay also passes. No source .blend save is performed by reset.",
+    "ankle_proxy": "Positive plantarflexion sign and global-motion cancellation consistent with X-left/-Y-forward/Z-up rest-calibrated deformation frames. Measures shank-relative foot up-axis sagittal tilt; not clinical Cardan or world foot pitch. Correctly descriptive only.",
+    "reference_analysis": "Reference ankle summary remains separate from authoring; signs and contact convention documented; mixed strike cohorts and normalized last-support sampling are not clinical thresholds."
+  },
+  "current_evidence": {
+    "replay_status": "pass",
+    "scene_independence_status": "pass",
+    "scope_status": "pass",
+    "source_dynamics_status": "fail",
+    "runtime": [
+      {
+        "render_rate": 30,
+        "physics_rate": 60.0,
+        "status": "pass",
+        "failures": [],
+        "cases": [
+          {
+            "name": "walk_jog_stop",
+            "support_drift_max_m": 0.00025015152641572,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "interrupt_start",
+            "support_drift_max_m": 0.0,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "search_entries",
+            "support_drift_max_m": 0.00225551775656641,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "slow_stop_resume",
+            "support_drift_max_m": 0.00047231410280801,
+            "full_mesh_penetration_m": 0.0
+          }
+        ],
+        "report_sha256": "ceb189aa5f9da7fbb0028f71579a678788f7d43286f966e2a49c422b834ab7a8"
+      },
+      {
+        "render_rate": 60,
+        "physics_rate": 60.0,
+        "status": "pass",
+        "failures": [],
+        "cases": [
+          {
+            "name": "walk_jog_stop",
+            "support_drift_max_m": 0.00025015152641572,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "interrupt_start",
+            "support_drift_max_m": 0.0,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "search_entries",
+            "support_drift_max_m": 0.00225551775656641,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "slow_stop_resume",
+            "support_drift_max_m": 0.00047231410280801,
+            "full_mesh_penetration_m": 0.0
+          }
+        ],
+        "report_sha256": "4e2a238d336ae5aa296dbf6b30d8ae3668722a2e41592de9452006328125ef5f"
+      },
+      {
+        "render_rate": 120,
+        "physics_rate": 60.0,
+        "status": "pass",
+        "failures": [],
+        "cases": [
+          {
+            "name": "walk_jog_stop",
+            "support_drift_max_m": 0.00025015152641572,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "interrupt_start",
+            "support_drift_max_m": 0.0,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "search_entries",
+            "support_drift_max_m": 0.00225551775656641,
+            "full_mesh_penetration_m": 0.0
+          },
+          {
+            "name": "slow_stop_resume",
+            "support_drift_max_m": 0.00047231410280801,
+            "full_mesh_penetration_m": 0.0
+          }
+        ],
+        "report_sha256": "eaa8be0378ac9446999820679171a15badbc3db60d5510d8af8a8f9e5e784348"
+      }
+    ],
+    "captures": [
+      {
+        "view": "side",
+        "frames": 204,
+        "all_frame_hashes_match": true,
+        "source_inputs_unchanged": true,
+        "manifest_sha256": "69682d1116a2ff76067b69d60caa2fe1893003b8f356a7419568ded1c2df02fe"
+      },
+      {
+        "view": "feet",
+        "frames": 204,
+        "all_frame_hashes_match": true,
+        "source_inputs_unchanged": true,
+        "manifest_sha256": "a8cb9d71851f26f63e44ebc43d1ece4a39cd3a5bd55adcbfac3c73239ac68ac3"
+      }
+    ],
+    "six_production_assets_unchanged": {
+      "source/character.blend": true,
+      "source/locomotion_solution.json": true,
+      "source/motion_samples.json": true,
+      "addons/walkers/assets/humanoid.glb": true,
+      "addons/walkers/assets/motions.json": true,
+      "addons/walkers/assets/sole_samples.json": true
+    }
+  },
+  "quality_assessment": {
+    "status": "reject_do_not_adopt",
+    "blockers": [
+      {
+        "issue": "Jog support has compression/rebound/compression inside a single contact; current objective/constraints lack event-conditioned COM order.",
+        "evidence": [
+          {
+            "frame": 2,
+            "phase": 0.047619047619047616,
+            "com_z_m": 0.9995393405857737,
+            "required_normal_force_BW": 2.798536483231408
+          },
+          {
+            "frame": 6,
+            "phase": 0.14285714285714285,
+            "com_z_m": 1.0071253099449156,
+            "required_normal_force_BW": 0.0751740934936075
+          },
+          {
+            "frame": 11,
+            "phase": 0.2619047619047619,
+            "com_z_m": 0.9861231748996497,
+            "required_normal_force_BW": 2.6574929725974483
+          },
+          {
+            "frame": 12,
+            "phase": 0.2857142857142857,
+            "com_z_m": 0.9870106553538447,
+            "required_normal_force_BW": 2.7999782109077747
+          }
+        ],
+        "interpretation": "Gravity-consistent flight and bounded support force do not prove a coherent load-and-push rhythm. Candidate retains a false interim rebound."
+      },
+      {
+        "issue": "Contact wrench/friction remains infeasible.",
+        "jog_contact_wrench_rms_BW_height": 0.021108789736093633,
+        "jog_contact_wrench_max_BW_height": 0.05987383607631489,
+        "jog_friction_excess_BW": 0.041640068912294936,
+        "full_source_failures": [
+          "Walk: Left: physical_loads: geometric and metadata support durations disagree",
+          "Walk: Left: physical_loads: geometric and metadata landing disagree",
+          "Walk: Right: physical_loads: geometric and metadata support durations disagree",
+          "Walk: Right: physical_loads: geometric and metadata landing disagree",
+          "Walk: required contact wrench lies outside actual loaded skin support (rms)",
+          "Walk: required contact wrench lies outside actual loaded skin support (max)",
+          "Walk: normal load falls below the production minimum",
+          "Walk: normal load exceeds the production maximum",
+          "Jog: required contact wrench lies outside actual loaded skin support (rms)",
+          "Jog: required contact wrench lies outside actual loaded skin support (max)",
+          "Jog: tangential contact force exceeds the friction cone",
+          "Jog: normal load exceeds the production maximum"
+        ]
+      },
+      {
+        "issue": "Walk relative ankle extension remains weak at geometric release; world sole pitch/heel height do not certify push-off.",
+        "observations": {
+          "Left": {
+            "minimum_plantarflexion_proxy_degrees": -22.708478714120705,
+            "maximum_plantarflexion_proxy_degrees": 4.533883017672611,
+            "last_geometric_contact_frame": 35,
+            "last_geometric_contact_plantarflexion_proxy_degrees": 0.4974708788707088,
+            "last_geometric_contact_knee_flexion_degrees": 30.047008017926913,
+            "descriptive_only": true
+          },
+          "Right": {
+            "minimum_plantarflexion_proxy_degrees": -22.26817205045818,
+            "maximum_plantarflexion_proxy_degrees": 4.870948413567597,
+            "last_geometric_contact_frame": 5,
+            "last_geometric_contact_plantarflexion_proxy_degrees": 1.4904466121175137,
+            "last_geometric_contact_knee_flexion_degrees": 27.7910921577201,
+            "descriptive_only": true
+          }
+        }
+      }
+    ],
+    "next_change_assessment": "Prioritize support-conditioned COM compression/rebound and loading. Do not simply increase world-foot angle: controlled same-body angle study already worsens knee/recovery. Preserve replay/skin and unchanged-clip gates, and retain independent source dynamics checks. New profile names must preserve the coherent exact-rate gates rather than silently bypass their profile selection."
+  },
+  "visual_scope": {
+    "opened": [
+      "review_media/Jog_before_after.png",
+      "runtime_project/reports/captures/coherent_feet60/Jog_0063.png"
+    ],
+    "observations": "Side pose strip shows later knee recovery is less abrupt but remains insufficient to accept temporal quality. Raw foot frame shows articulated toe-supported heel rise and an airborne opposite foot; a single frame cannot prove physical load or rhythmic push-off.",
+    "video": "Parent supplied normal60fps/slow MP4 decoded-frame evidence. Reviewer inspected raw captures and hash binding, not a human real-time watching session.",
+    "feet_comparison_board": "Parent reported fixing mixed whole-body/feet comparison-camera selection in auxiliary cache script; raw captures themselves remain unchanged."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "scope": "quintic variational interpolation and continuous rate constraints; no gait acceptance",
+  "source_sha256": {
+    "joint_swing.py": "d002d7a2364b8b5fb345a0203ef39921e0b7efcf31b3902c2a478fba5ff132ca",
+    "recovery_order.py": "588c5bbfe1bfc90248ed327f318d6a492b220fdda2363e8464e767f70d00dfb3"
+  },
+  "random_trajectories": 20,
+  "largest_integrated_jerk_ratio": 0.7761489627416975,
+  "maximum_c4_relative_join_error": 1.8285373215576328e-13,
+  "linear_motion_does_not_stop_at_keys": true,
+  "hidden_rate_peak_rejected": true,
+  "invalid_inputs_rejected": 3
+}

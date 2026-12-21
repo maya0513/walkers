@@ -1,0 +1,111 @@
+{
+  "status": "source_study_not_adopted",
+  "blender": "5.2.2 LTS",
+  "source_gltf_sha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+  "source_bin_sha256": "6e65377d81558333c4093dbb144a48fd19019343d82b1a3a7992a98ec0e0543c",
+  "attribution": "Quaternius / Gonzalo Furnier; Universal Animation Library Standard FREE, CC0 1.0; bundled original unchanged",
+  "method": "Imported source FK at native 60Hz, duplicate endpoint excluded; world Z; geometric 3D knee and Hips-to-Neck inclination",
+  "limits": [
+    "Native source proportions and timing; no speed is inferred from the clip name.",
+    "Whole-cycle knee extrema do not identify support compression.",
+    "This is source evaluation, not visual or physical acceptance of the target model."
+  ],
+  "clips": {
+    "Walk_Loop": {
+      "native_duration_seconds": 1.3333333333333333,
+      "samples": 80,
+      "head_height_m": {
+        "min": 1.5070178508758545,
+        "max": 1.5580679178237915,
+        "range": 0.05105006694793701
+      },
+      "hips_height_m": {
+        "min": 0.8658674955368042,
+        "max": 0.9170457720756531,
+        "range": 0.05117827653884888
+      },
+      "trunk_tilt_3d_degrees": {
+        "min": 10.245245335205045,
+        "max": 11.256291771058999,
+        "range": 1.0110464358539542
+      },
+      "left_whole_cycle_knee_flexion_degrees": {
+        "min": 13.916709363160557,
+        "max": 87.3892309961325,
+        "range": 73.47252163297193
+      }
+    },
+    "Walk_Formal_Loop": {
+      "native_duration_seconds": 1.3333333333333333,
+      "samples": 80,
+      "head_height_m": {
+        "min": 1.5211641788482666,
+        "max": 1.5530462265014648,
+        "range": 0.03188204765319824
+      },
+      "hips_height_m": {
+        "min": 0.8742468357086182,
+        "max": 0.9086683392524719,
+        "range": 0.03442150354385376
+      },
+      "trunk_tilt_3d_degrees": {
+        "min": 8.39758268829457,
+        "max": 9.727951566904022,
+        "range": 1.3303688786094519
+      },
+      "left_whole_cycle_knee_flexion_degrees": {
+        "min": 9.427003186789504,
+        "max": 89.16121429326559,
+        "range": 79.73421110647608
+      }
+    },
+    "Jog_Fwd_Loop": {
+      "native_duration_seconds": 0.9166666666666666,
+      "samples": 55,
+      "head_height_m": {
+        "min": 1.306415319442749,
+        "max": 1.5248608589172363,
+        "range": 0.2184455394744873
+      },
+      "hips_height_m": {
+        "min": 0.7116249799728394,
+        "max": 0.9421647787094116,
+        "range": 0.23053979873657227
+      },
+      "trunk_tilt_3d_degrees": {
+        "min": 21.000432593843243,
+        "max": 25.841293309596637,
+        "range": 4.840860715753394
+      },
+      "left_whole_cycle_knee_flexion_degrees": {
+        "min": 0.3026119847446645,
+        "max": 128.5606892374314,
+        "range": 128.25807725268675
+      }
+    },
+    "Sprint_Loop": {
+      "native_duration_seconds": 0.6666666666666666,
+      "samples": 40,
+      "head_height_m": {
+        "min": 1.3189717531204224,
+        "max": 1.4385377168655396,
+        "range": 0.11956596374511719
+      },
+      "hips_height_m": {
+        "min": 0.8003270030021667,
+        "max": 0.9315526485443115,
+        "range": 0.13122564554214478
+      },
+      "trunk_tilt_3d_degrees": {
+        "min": 35.5799853489705,
+        "max": 39.33375486397196,
+        "range": 3.7537695150014585
+      },
+      "left_whole_cycle_knee_flexion_degrees": {
+        "min": 0.3026119847446645,
+        "max": 128.8348803514724,
+        "range": 128.53226836672775
+      }
+    }
+  }
+}

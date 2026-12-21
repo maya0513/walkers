@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "scope": "actual CLI metadata-scope mutations; no motion acceptance",
+  "cases": [
+    {
+      "case": "identical",
+      "status": "pass",
+      "unexpected_changes": []
+    },
+    {
+      "case": "clip_roundoff",
+      "status": "pass",
+      "unexpected_changes": []
+    },
+    {
+      "case": "meaningful_load_change",
+      "status": "fail",
+      "unexpected_changes": [
+        "Walk: metadata"
+      ]
+    },
+    {
+      "case": "global_integer_to_boolean",
+      "status": "fail",
+      "unexpected_changes": [
+        "global metadata: sole_envelope"
+      ]
+    },
+    {
+      "case": "global_null_added",
+      "status": "fail",
+      "unexpected_changes": [
+        "global metadata: unexpected_schema_key"
+      ]
+    },
+    {
+      "case": "global_null_removed",
+      "status": "fail",
+      "unexpected_changes": [
+        "global metadata: unexpected_schema_key"
+      ]
+    },
+    {
+      "case": "null_clip_added",
+      "status": "fail",
+      "unexpected_changes": [
+        "MissingClip: metadata"
+      ]
+    },
+    {
+      "case": "null_clip_removed",
+      "status": "fail",
+      "unexpected_changes": [
+        "MissingClip: metadata"
+      ]
+    }
+  ],
+  "source_glb_bytes_unchanged": true,
+  "comparator_sha256": "cd4b8bd8eee736c13a908aea7e0ce722e5d6cdcfccec285cdd25c3f3b9da143f"
+}

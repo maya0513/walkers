@@ -1,0 +1,31 @@
+{
+  "status": "diagnosis_only_no_motion_acceptance",
+  "method": "same Walk body and foot geometry; forward finite-difference1e-5 in every solver parameter, frozen same support hulls; no optimization or baking",
+  "input_solution_sha256": "be020239a63b5c432a5fb4a28d00c4dd33b8c828b460f96feb42fc2e1e3ade27",
+  "dead_loading_rows": [
+    {
+      "frame": 1,
+      "side": "Left",
+      "margin_BW": -0.03,
+      "maximum_parameter_derivative": 0.0,
+      "nominal_phase_sharing_margin_BW": 0.1842380980772403
+    },
+    {
+      "frame": 2,
+      "side": "Left",
+      "margin_BW": -0.03,
+      "maximum_parameter_derivative": 0.0,
+      "nominal_phase_sharing_margin_BW": 0.5760722359398698
+    },
+    {
+      "frame": 32,
+      "side": "Right",
+      "margin_BW": -0.03,
+      "maximum_parameter_derivative": 0.0,
+      "nominal_phase_sharing_margin_BW": 0.5649661509389209
+    }
+  ],
+  "inverse_sharing_wrench_rms_BW_m": 0.10655090905112011,
+  "nominal_sharing_wrench_rms_BW_m": 0.10339400129632884,
+  "interpretation": "A violated load row with zero local gradient cannot be restored by the local constrained QP. Phase sharing is only an ablation; a full coupled solve and final skin verification are still needed."
+}

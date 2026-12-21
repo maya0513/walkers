@@ -1,0 +1,457 @@
+{
+  "status": "endpoint_unit_verified_authored_motion_not_accepted",
+  "date": "2026-10-29",
+  "valid_baseline_curve_difference_max": {
+    "root_controls": 0.0,
+    "torso_controls": 0.0,
+    "arm_controls": 0.0,
+    "pelvis_pitch_controls": 0.0,
+    "swing_coordinates": 0.0,
+    "swing_foot_curves": 0.0,
+    "normal_sharing": 0.0
+  },
+  "math_contract": {
+    "status": "pass",
+    "scope": "exact valid IK, C2 continuation and invalid-trial detection; not accepted motion or naturalness",
+    "maximum_valid_angle_error_radians": 2.0816681711721685e-15,
+    "boundary_jets": [
+      {
+        "cosine": -0.42261826174069933,
+        "first_derivative_error": 2.4799939879471822e-11,
+        "second_derivative_error": 2.9663512365329936e-06
+      },
+      {
+        "cosine": 0.9781476007338057,
+        "first_derivative_error": 6.242849970305997e-08,
+        "second_derivative_error": 0.012511134227324305
+      }
+    ],
+    "unreachable_trial_raw_cosine": 2.125581395348838,
+    "unreachable_trial_finite": true,
+    "unreachable_trial_outside_acceptance": true,
+    "nonfinite_rejected": true
+  },
+  "valid_baseline_boundary_minimum_degrees": 21.821616437791782,
+  "valid_baseline_continuation_samples": 0,
+  "raised_20mm_trial": {
+    "support_knee_max_degrees": 34.70785115442306,
+    "minimum_air_knee_degrees": 3.875280470555462,
+    "invalid_boundary_samples": 12,
+    "endpoint_extension_margin": -3.4708096801586263,
+    "accepted": false
+  },
+  "source_sha256": {
+    "coupled_optimizer.py": "8a73c66bd1a9725fa40bc1a419bb97fd1b76e904da7ee6f3a06ba4ee8b4275fc",
+    "validate_coupled_endpoint.py": "46b189648165a8cd7a8be817bf2ef6bcbeef2924d52f2ad26093fa9e9e2fe239"
+  },
+  "limitations": [
+    "Endpoint continuation is only an optimizer trial model. Final constraints reject extension or folding outside the nonsingular range.",
+    "This preserves a valid numerical baseline; it does not establish authored dynamics or naturalness.",
+    "Native full-body motion and final assets remain unaccepted."
+  ],
+  "tested_authoring_settings": {
+    "name": "baseline",
+    "durations": {
+      "Walk": 1.0,
+      "Jog": 0.7333333333333333
+    },
+    "speeds": {
+      "Walk": 1.4,
+      "Jog": 2.8
+    },
+    "duties": {
+      "Walk": 0.58,
+      "Jog": 0.38
+    },
+    "front_factors": {
+      "Walk": 0.36,
+      "Jog": 0.34
+    },
+    "bilateral_guide_weight": 100000000.0,
+    "stance_knee_guides": {
+      "Walk": [
+        [
+          0,
+          8
+        ],
+        [
+          0.08,
+          16
+        ],
+        [
+          0.24,
+          7
+        ],
+        [
+          0.39,
+          8
+        ],
+        [
+          0.5,
+          15
+        ],
+        [
+          0.58,
+          25
+        ]
+      ],
+      "Jog": [
+        [
+          0,
+          21
+        ],
+        [
+          0.14,
+          41
+        ],
+        [
+          0.24,
+          35
+        ],
+        [
+          0.3,
+          26
+        ],
+        [
+          0.38,
+          26
+        ]
+      ]
+    },
+    "push_angles": {
+      "Walk": 40.0,
+      "Jog": 40.0
+    },
+    "push_rates": {
+      "Walk": 450.0,
+      "Jog": 550.0
+    },
+    "landing_angles": {
+      "Walk": -16.0,
+      "Jog": 8.0
+    },
+    "landing_rates": {
+      "Walk": 180.0,
+      "Jog": -180.0
+    },
+    "landing_settle": {
+      "Walk": 0.1,
+      "Jog": 0.065
+    },
+    "swing_roll_knots": [
+      0.0,
+      0.12,
+      0.45,
+      0.8,
+      0.97,
+      1.0
+    ],
+    "swing_guides": {
+      "Walk": [
+        [
+          0.24,
+          -4,
+          57
+        ],
+        [
+          0.48,
+          25,
+          63
+        ],
+        [
+          0.73,
+          35,
+          35
+        ],
+        [
+          0.9,
+          27,
+          12
+        ]
+      ],
+      "Jog": [
+        [
+          0.12,
+          -12,
+          28
+        ],
+        [
+          0.27,
+          -3,
+          55
+        ],
+        [
+          0.48,
+          18,
+          90
+        ],
+        [
+          0.68,
+          37,
+          74
+        ],
+        [
+          0.84,
+          36,
+          36
+        ]
+      ]
+    }
+  },
+  "tested_full_model_source_sha256": {
+    "coupled_optimizer.py": "8a73c66bd1a9725fa40bc1a419bb97fd1b76e904da7ee6f3a06ba4ee8b4275fc",
+    "coupled_body.py": "c7f41ac1d7f9d73ddd736828f469d7b769ab1a2e9455a5d217b0de4dcd329509",
+    "motion_authoring.py": "e67776f66589f3bb818768f5b767e3b380829d4cd7293447b3cf703528c3a7d2",
+    "body_dynamics.py": "8c92562ec842a8ee63c4a08c50edf280cec15365b675ff6185fc60f43b7d014f",
+    "periodic_support.py": "16d28effe684271c317d1c87ded2113947083c190d015795d99e1f1990d1a124",
+    "refine_support.py": "1a44d9d304ed4b92ae956f52c48b43b3f98190be00756222ea2f225e03ed4722",
+    "joint_swing.py": "9ec0fd9d2092c1c798455abfd76042ddc5e284cfd5a9155c0f4b9147e5c45a64",
+    "swing_trajectory.py": "7f8f915acdc2c64aa3cc59ed6ce24b115558e753aa6c422c87d30bb05ab3e291",
+    "build_character.py": "7859e66e5968cc26efd6f3e8f6d2fb8cb57ab5b8b785c9a95ecf0d919e770911",
+    "coupled_solution.py": "556487aac2e3cf9657b883bf55c70f9a77020af2df4b60e6394e57f822fbaf1b",
+    "contact_wrench.py": "6618d98849814a53082df80e184355a01841b57841d19873b6761808cd46128d",
+    "foot_geometry.py": "5009b6722a1ff6873664fa679acc6fbda6c9311429e04055838b7ebdad8a1eb9",
+    "swing_foot.py": "f34e730e0d0ef1a7d97a1555caab53bdf732d93ce00b7be9e62fae63fa23db1b"
+  },
+  "post_guard_optimizer_trials": {
+    "jog_endpoint_restore_v6": {
+      "constraints_satisfied": false,
+      "before": {
+        "flight_acceleration_residual_bw_rms": 0.6867004486578788,
+        "flight_angular_momentum_rate_bw_m_rms": 0.388902749095691,
+        "support_knee_max_degrees": 42.536980660904064,
+        "air_knee_min_degrees": 19.036641601917502,
+        "maximum_central_knee_speed_degrees_per_second": 556.7186809719466,
+        "maximum_adjacent_knee_speed_degrees_per_second": 593.9929983540253,
+        "minimum_raw_swing_knee_degrees": 18.821388443296925,
+        "minimum_boundary_stencil_knee_degrees": 21.821616437791782,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.00035000000194285175,
+        "root_span_m": [
+          0.02553336952770452,
+          0.0527436878673764,
+          0.032938354256628055
+        ],
+        "root_mean_m": [
+          -0.0034148810348518673,
+          0.04958217003540441,
+          0.8878927914251071
+        ],
+        "root_height_relative_to_idle_mean_m": -0.06578855832922637,
+        "head_height_peak_to_peak_m": 0.029906658943038567,
+        "estimated_com_height_peak_to_peak_m": 0.020393637068786608,
+        "torso_pitch_span_degrees": 6.29707762898846,
+        "pelvis_pitch_span_degrees": 4.935674967777908
+      },
+      "after": {
+        "flight_acceleration_residual_bw_rms": 0.3696682836859267,
+        "flight_angular_momentum_rate_bw_m_rms": 0.1997741290725896,
+        "support_knee_max_degrees": 42.46430009730645,
+        "air_knee_min_degrees": 15.008492436156727,
+        "maximum_central_knee_speed_degrees_per_second": 594.0848055238444,
+        "maximum_adjacent_knee_speed_degrees_per_second": 630.3577970879397,
+        "minimum_raw_swing_knee_degrees": 14.431395328062393,
+        "minimum_boundary_stencil_knee_degrees": 20.384543782968706,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019428934,
+        "root_span_m": [
+          0.02504914150237965,
+          0.05087447566165684,
+          0.03175228728958235
+        ],
+        "root_mean_m": [
+          -0.003320695862172435,
+          0.05039452363016268,
+          0.888372431012039
+        ],
+        "root_height_relative_to_idle_mean_m": -0.0653089187422945,
+        "head_height_peak_to_peak_m": 0.036567174819185144,
+        "estimated_com_height_peak_to_peak_m": 0.02545564161737701,
+        "torso_pitch_span_degrees": 6.030776018283785,
+        "pelvis_pitch_span_degrees": 4.96865429052374
+      },
+      "constraint_minimum_margins": {
+        "endpoint_extension": 4.077161389695894,
+        "endpoint_folding": 12.779867442062542,
+        "swing_knee_lower": 0.04243585389229643,
+        "swing_knee_upper": 0.7163085911730722,
+        "actual_air_knee": 0.05250809853228017,
+        "swing_speed": 0.3303031888039309,
+        "late_extension": 0.628892953843565,
+        "terminal_rebound": -0.05154216383829842,
+        "support_knee": -0.0143084527835583,
+        "body_knee_speed": 0.36964220291206035,
+        "target_reach": 0.8108298059537602,
+        "skin_floor": 0.16903411357544637,
+        "contact_height": 0.2070699713219417,
+        "terminal_knee_speed": 0.3473505422131272,
+        "accepting_knee": 0.0032129208807373244,
+        "foot_pitch_low": 0.40956481139418427,
+        "foot_pitch_high": 0.4545221695783994,
+        "toe_range_low": 1e-08,
+        "toe_range_high": 0.5365910054993783,
+        "foot_speed": 0.5833333333333331,
+        "arm_range_low": -1.6518525837838638e-05,
+        "arm_range_high": 0.0010402006490258797,
+        "arm_speed": 2.7529274982840413e-05,
+        "torso_speed": 0.26755987358215616,
+        "pelvis_speed": 0.4257528487069765,
+        "flight_force": -0.4680435048988277,
+        "flight_momentum": -0.27022950063142853,
+        "contact_wrench": -0.060180505210195745,
+        "friction": -0.004983875224669263,
+        "positive_support": 0.13172988375930486,
+        "maximum_support": -0.48650314376902193,
+        "foot_loading": 0.10172988375930486
+      },
+      "accepted": false
+    },
+    "jog_endpoint_raised_restore_v6": {
+      "constraints_satisfied": false,
+      "before": {
+        "flight_acceleration_residual_bw_rms": 1.034623974448552,
+        "flight_angular_momentum_rate_bw_m_rms": 0.4155779885293613,
+        "support_knee_max_degrees": 34.70785115442306,
+        "air_knee_min_degrees": 3.875280470555462,
+        "maximum_central_knee_speed_degrees_per_second": 827.2280292971619,
+        "maximum_adjacent_knee_speed_degrees_per_second": 942.8104691031976,
+        "minimum_raw_swing_knee_degrees": -8.707362630277503,
+        "minimum_boundary_stencil_knee_degrees": 0.0,
+        "boundary_continuation_samples": 12,
+        "skin_min_m": 0.0003500000019430599,
+        "root_span_m": [
+          0.02553336952770452,
+          0.0527436878673764,
+          0.032938354256627944
+        ],
+        "root_mean_m": [
+          -0.0034148810348518673,
+          0.04958217003540441,
+          0.9078927914251067
+        ],
+        "root_height_relative_to_idle_mean_m": -0.04578855832922646,
+        "head_height_peak_to_peak_m": 0.02990665894303901,
+        "estimated_com_height_peak_to_peak_m": 0.017228395408985464,
+        "torso_pitch_span_degrees": 6.29707762898846,
+        "pelvis_pitch_span_degrees": 4.935674967777908
+      },
+      "after": {
+        "flight_acceleration_residual_bw_rms": 0.8226516011675927,
+        "flight_angular_momentum_rate_bw_m_rms": 0.3522953566182738,
+        "support_knee_max_degrees": 34.67291238960816,
+        "air_knee_min_degrees": 3.8752804705553685,
+        "maximum_central_knee_speed_degrees_per_second": 806.3674107380765,
+        "maximum_adjacent_knee_speed_degrees_per_second": 852.8161094379533,
+        "minimum_raw_swing_knee_degrees": -5.085845333796455,
+        "minimum_boundary_stencil_knee_degrees": 0.0,
+        "boundary_continuation_samples": 12,
+        "skin_min_m": 0.00035000000194292114,
+        "root_span_m": [
+          0.02530859977213186,
+          0.05311340419276054,
+          0.03334795835272031
+        ],
+        "root_mean_m": [
+          -0.0033952304321823224,
+          0.049545684596912914,
+          0.907603547459058
+        ],
+        "root_height_relative_to_idle_mean_m": -0.04607780229527525,
+        "head_height_peak_to_peak_m": 0.029224414283625322,
+        "estimated_com_height_peak_to_peak_m": 0.01679164054385618,
+        "torso_pitch_span_degrees": 6.276652749829907,
+        "pelvis_pitch_span_degrees": 4.933162516878851
+      },
+      "constraint_minimum_margins": {
+        "endpoint_extension": -2.9584456163903594,
+        "endpoint_folding": 13.436405062341317,
+        "swing_knee_lower": -0.29820425656125776,
+        "swing_knee_upper": 0.7163976752997874,
+        "actual_air_knee": -0.1418031065898932,
+        "swing_speed": 0.07005253065980636,
+        "late_extension": 0.9583393175631392,
+        "terminal_rebound": -0.05710033363780874,
+        "support_knee": 0.15752650565504833,
+        "body_knee_speed": 0.1471838905620468,
+        "target_reach": 0.2902320492192958,
+        "skin_floor": 0.16289704465325267,
+        "contact_height": -0.38425109712079586,
+        "terminal_knee_speed": -0.43068841436952887,
+        "accepting_knee": -0.2814294467494346,
+        "foot_pitch_low": 0.4113996622209095,
+        "foot_pitch_high": 0.4550942372030238,
+        "toe_range_low": 1e-08,
+        "toe_range_high": 0.5365910105852509,
+        "foot_speed": 0.5833333333333331,
+        "arm_range_low": -6.31915016221507e-05,
+        "arm_range_high": 0.0008147033204988219,
+        "arm_speed": -1.1816495147032313e-05,
+        "torso_speed": 0.25763031978002926,
+        "pelvis_speed": 0.37125861527515425,
+        "flight_force": -1.08102000123845,
+        "flight_momentum": -0.5504439010059194,
+        "contact_wrench": -0.04434692165367937,
+        "friction": -0.008812372649217868,
+        "positive_support": 0.10764771310928811,
+        "maximum_support": -0.14113213459230245,
+        "foot_loading": 0.07764771310928811
+      },
+      "accepted": false
+    }
+  },
+  "independent_review": {
+    "status": "pass_reviewed_endpoint_scope",
+    "scope": "valid-domain acos equivalence and C2 boundaries for Walk8/Jog12; every one of24 stencils independently rejects extension/folding; finite invalid trial remains infeasible; not motion acceptance",
+    "source_sha256": {
+      "coupled_optimizer.py": "8a73c66bd1a9725fa40bc1a419bb97fd1b76e904da7ee6f3a06ba4ee8b4275fc",
+      "validate_coupled_endpoint.py": "46b189648165a8cd7a8be817bf2ef6bcbeef2924d52f2ad26093fa9e9e2fe239",
+      "run_checks.py": "33722f7deb6ad7f1b1303955a48f9a91722e31d5c2183379dcea4b486a3c3e1d"
+    },
+    "math": {
+      "8.0": {
+        "valid_domain_max_angle_error_radians": 2.8033131371785203e-15,
+        "boundary_derivative_errors": [
+          {
+            "first_error": 1.5283574406055322e-10,
+            "second_error": 0.00015690576430937853
+          },
+          {
+            "first_error": 5.332970509641655e-09,
+            "second_error": 0.018191110507416397
+          }
+        ]
+      },
+      "12.0": {
+        "valid_domain_max_angle_error_radians": 2.0816681711721685e-15,
+        "boundary_derivative_errors": [
+          {
+            "first_error": 1.5283574406055322e-10,
+            "second_error": 0.00015690576430937853
+          },
+          {
+            "first_error": 1.3065593051919677e-09,
+            "second_error": 0.004436204613455175
+          }
+        ]
+      }
+    },
+    "valid_baseline_max_coefficient_differences": {
+      "root_controls": 0.0,
+      "torso_controls": 0.0,
+      "arm_controls": 0.0,
+      "pelvis_pitch_controls": 0.0,
+      "normal_sharing": 0.0,
+      "swing_coordinates": 0.0
+    },
+    "independently_mutated_stencils": 24,
+    "extension_and_folding_mutations_rejected": 48,
+    "raised20mm_trial": {
+      "endpoint_extension_minimum_margin": -3.4708096801586263,
+      "continuation_stencils": 12,
+      "finite_residual": true,
+      "accepted": false
+    },
+    "saved_baseline_foot_curves_max_difference": 0.0,
+    "working_six_assets_unchanged": true
+  }
+}

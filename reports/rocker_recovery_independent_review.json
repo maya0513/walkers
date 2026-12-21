@@ -1,0 +1,250 @@
+{
+  "status": "review_complete_implementation_P2_fixed_candidate_not_accepted",
+  "scope": {
+    "candidate": "rocker_recovery_v12/preview_baked",
+    "numerical_inputs": [
+      "seed.json",
+      "walk_coupled.json",
+      "jog_coupled.json"
+    ],
+    "excluded_candidates": [
+      "jog_continued.json and all subsequent contact feasibility/restoration outputs"
+    ],
+    "review_mode": "read-only implementation, saved FK/skin, independent numerical/contract reruns, actual viewport still images. No human real-time video viewing claimed."
+  },
+  "findings": [
+    {
+      "priority": "P2",
+      "status": "fixed_independently_verified",
+      "file": "tools/analyze_swing_polynomials.py",
+      "line": 45,
+      "summary": "Valid JSON with non-object top level crashes outside main error handling and leaves an old passing report intact.",
+      "reproduction": "candidate=[] and preexisting output status=pass -> AttributeError at document.get; nonzero CLI, old output still pass.",
+      "fix": "Validate top-level dict with ValueError before field access and add actual CLI regression asserting stale pass replaced by fail.",
+      "evidence": [
+        "invalid_top_level.json",
+        "invalid_top_level.log",
+        "invalid_report.json"
+      ],
+      "fix_verification": {
+        "actual_cli_old_pass_replaced": {
+          "status": "fail",
+          "error_type": "ValueError",
+          "failures": [
+            "analysis failed: Expected a candidate object"
+          ]
+        },
+        "all_positive_polynomial_results_unchanged": true,
+        "independent_contract": "contracts_fixed.log",
+        "positive_comparison": "polynomial_compare_before_cli_fix.json vs polynomial_compare.json"
+      }
+    },
+    {
+      "priority": "P2",
+      "status": "fixed_independently_verified",
+      "file": "tools/archive_authoring_inputs.py",
+      "summary": "Same-seed alternate solve could be archived beside a preview built from different controls, causing false regeneration provenance.",
+      "before": "archive_provenance_probe.json",
+      "after": "archive_provenance_fixed.json",
+      "fix_verification": "Original input bytes archived exactly; alternate same-seed Jog and building/failed states rejected; manifest bound to saved blend and build report."
+    }
+  ],
+  "remaining_goal_failures": [
+    {
+      "priority": "P1",
+      "summary": "Both preview gaits still fail full-body contact mechanics; no motion-quality acceptance.",
+      "failures": [
+        "Walk: Left: physical_loads: geometric and metadata support durations disagree",
+        "Walk: Left: physical_loads: geometric and metadata landing disagree",
+        "Walk: Right: physical_loads: geometric and metadata support durations disagree",
+        "Walk: Right: physical_loads: geometric and metadata landing disagree",
+        "Walk: required contact wrench lies outside actual loaded skin support (rms)",
+        "Walk: required contact wrench lies outside actual loaded skin support (max)",
+        "Walk: normal load exceeds the production maximum",
+        "Jog: flight CoM acceleration disagrees with gravity (rms)",
+        "Jog: flight CoM acceleration disagrees with gravity (max)",
+        "Jog: geometric_flight CoM acceleration disagrees with gravity (rms)",
+        "Jog: geometric_flight CoM acceleration disagrees with gravity (max)",
+        "Jog: evaluated CoM acceleration disagrees with contact force (max)",
+        "Jog: required contact wrench lies outside actual loaded skin support (rms)",
+        "Jog: required contact wrench lies outside actual loaded skin support (max)",
+        "Jog: tangential contact force exceeds the friction cone",
+        "Jog: normal load exceeds the production maximum"
+      ],
+      "dynamics": {
+        "Walk": {
+          "flight_ballistic_residual_body_weights_rms": null,
+          "flight_angular_momentum_rate_body_weight_heights_rms": null,
+          "total_normal_load_body_weights_range": [
+            0.5000080905313276,
+            1.9173251437024144
+          ],
+          "maximum_friction_excess_body_weights": 0.0,
+          "contact_wrench_feasibility_error_body_weight_heights_rms": 0.06599732741940185
+        },
+        "Jog": {
+          "flight_ballistic_residual_body_weights_rms": 0.16301323793469616,
+          "flight_angular_momentum_rate_body_weight_heights_rms": 0.016355460350979137,
+          "total_normal_load_body_weights_range": [
+            0.0,
+            2.8076738236920624
+          ],
+          "maximum_friction_excess_body_weights": 0.06305731181473369,
+          "contact_wrench_feasibility_error_body_weight_heights_rms": 0.03497663003337417
+        }
+      }
+    },
+    {
+      "priority": "P2",
+      "kind": "naturalness_observation_to_investigate_not_medical_limit",
+      "summary": "Recovery order is substantially repaired, but rapid flexion remains concentrated immediately after departure. C2 and speed bounds alone do not establish comfortable rhythm.",
+      "evidence": {
+        "Left": {
+          "exact_peak_knee_degrees": 95.4261735405392,
+          "peak_cycle_phase": 0.663768232378595,
+          "departure_speed_deg_s": -13.870017653153003,
+          "maximum_flexion_speed_deg_s": 840.4184979891818,
+          "time_of_maximum_flexion_speed_after_departure_s": 0.03704507686715914,
+          "maximum_acceleration_deg_s2": 38540.44947931118,
+          "time_of_maximum_acceleration_after_departure_s": 0.016020098566545717
+        },
+        "Right": {
+          "exact_peak_knee_degrees": 95.43045559801199,
+          "peak_cycle_phase": 0.6642615537813585,
+          "departure_speed_deg_s": -49.871440040894264,
+          "maximum_flexion_speed_deg_s": 916.831322588762,
+          "time_of_maximum_flexion_speed_after_departure_s": 0.03697855590771298,
+          "maximum_acceleration_deg_s2": 43572.16348713486,
+          "time_of_maximum_acceleration_after_departure_s": 0.015972865569735244
+        }
+      },
+      "cause_to_test": "Profile first swing key u=.12 requests50deg knee after a much straighter departure. That gives only54.6ms to fold to the first key. Independent peak acceleration occurs~16ms and speed~37ms after departure.",
+      "recommendation": "Use an isolated full-body comparison reducing the early key and distributing flexion later while retaining recovery-order, exact extrema, contact and passage guards. Do not replace the accepted-in-scope preview/production based on scalar cost."
+    }
+  ],
+  "confirmed_improvements": {
+    "old_v9_Jog_polynomial_guard": "fail",
+    "new_v12_Jog_polynomial_guard": "pass",
+    "new_v12_Walk_polynomial_guard": "pass",
+    "recovery_peak": "v9~78.66deg/.544cycle ->v12~95.43deg/.664cycle",
+    "departure": "v9\u2212571/\u2212599deg/s ->v12\u221213.87/\u221249.87deg/s",
+    "old_profile_foot_nonregression": "4001 phases per clip and baseline/support_events/centroidal_jog: exact zero differences versus frozen source"
+  },
+  "posture_limit_assessment": {
+    "mean_35mm_is_stronger_than_local_caps": true,
+    "baseline_head_passage_degrees": [
+      26.4081,
+      26.5482
+    ],
+    "minus10mm_head_passage_degrees": [
+      31.6184,
+      31.6923
+    ],
+    "minus10mm_other_posture_recovery_swing_departure_limits_pass_except_mean": true,
+    "mean_relaxation_adopted": false,
+    "interpretation": "Fixed-control lowering improves wrench but worsens flight force and angular momentum. At\u22125mm normalized full-contact violation cost drops117.53->96.49, while lower10/15mm is not monotonically better. This is a diagnostic feasible-direction tradeoff, not evidence that a looser mean bound produces a valid/natural motion. A paired coupled solve would be needed.",
+    "evidence": "posture_height_ablation.json"
+  },
+  "independent_checks": {
+    "contracts": [
+      "push_timing",
+      "recovery_order",
+      "swing_polynomials",
+      "candidate_paths"
+    ],
+    "all_contracts_pass": true,
+    "saved_blender_skin_FK_gait_support_rerun": "same failure list as saved preview",
+    "reference_cohort_recomputed": "Pinned cached28-participant departure summary recomputed and identical",
+    "runtime": {
+      "version": "4.7.2-stable (official)",
+      "physics_rate": 60,
+      "render_rate": 60,
+      "cases": 4,
+      "status": "pass",
+      "failures": [],
+      "independent_vertices": 2548,
+      "maximum_material_drift_m": 0.00287580513395369,
+      "maximum_penetration_m": 0.0,
+      "maximum_low_speed_release_prediction_error_m": 0.0073471306823194
+    },
+    "new_CLI_negative_cases_pass": [
+      "list",
+      "null",
+      "string",
+      "number",
+      "boolean",
+      "duration overflow",
+      "missing input"
+    ]
+  },
+  "documentation_review": {
+    "departure_summary_method_matches_code": true,
+    "cohort_vs_character_speed_and_angle_caveats_present": true,
+    "no_measured_trajectories_copied_into_generator_observed": true,
+    "note": "Human text says101\u5206\u5272, while files are101 points/100 intervals; minor wording improvement, not a numerical defect."
+  },
+  "visual_inspection": {
+    "opened": [
+      "review_media/Jog_before_after.png",
+      "review_media/Walk_before_after.png",
+      "runtime_project/reports/captures/rocker_feet60/Jog_0064.png",
+      "runtime_project/reports/captures/rocker_feet60/Jog_0065.png",
+      "runtime_project/reports/captures/rocker_side60/Jog_0063.png",
+      "runtime_project/reports/captures/rocker_side60/Jog_0065.png",
+      "runtime_project/reports/captures/rocker_front_probe/Jog_0007.png"
+    ],
+    "observations": [
+      "Toe rocker and folded leg shape are more apparent than v9 in selected phases.",
+      "Frontal probe inspected, but sparse stills cannot establish complete self-collision/naturalness."
+    ],
+    "mp4_metadata_checked": {
+      "Jog_60fps": {
+        "fps": 60,
+        "frames": 84,
+        "seconds": 1.4
+      },
+      "Jog_slow": {
+        "fps": 60,
+        "frames": 167,
+        "seconds": 2.783333
+      }
+    },
+    "human_realtime_video_viewed": false
+  },
+  "unverified_scope": [
+    "30/120fps scenarios and terrain/side-wall/reset regressions were not repeated in this unit; runtime code unchanged.",
+    "No actual force plate, muscle activity or physical-world propulsion measured.",
+    "No full-body naturalness acceptance or real-time human watching inferred from numbers/stills.",
+    "No completed or adopted result inferred from subsequent live optimization."
+  ],
+  "production_assets_unchanged": {
+    "source/character.blend": true,
+    "source/locomotion_solution.json": true,
+    "source/motion_samples.json": true,
+    "addons/walkers/assets/humanoid.glb": true,
+    "addons/walkers/assets/motions.json": true,
+    "addons/walkers/assets/sole_samples.json": true
+  },
+  "preview_input_sha256": {
+    "seed.json": "1dd85c675af28d96b98fa1a87ff2c022da241dd0b103796738f871aaba1da504",
+    "walk_coupled.json": "3d5b06290ab128563bc9dabeeba3802127b0966b1743ae239e88b5fb98d816d1",
+    "jog_coupled.json": "1c1d021e6b96413804c7784d80a28dd3b3da7a5b4d49ece45a5f4b569c384ca8"
+  },
+  "reviewed_source_sha256": {
+    "motion_authoring.py": "2550b3f4000ba49c5d988aa4da562b9ef1f943d01e5a836fee820ec760b393a5",
+    "coupled_optimizer.py": "5afe83de65a43d4017834d3a602b41ab29077ab945f02300b654f49ad2271545",
+    "recovery_order.py": "c1e6651214078db1d963862d0756fd48b2ff5c6ee5c563adc3e23060b628d16d",
+    "analyze_swing_polynomials.py": "8b077d39ff83e65e9b767a500123311e4feacc2e9846d0141c2cb60fb15288e7",
+    "archive_authoring_inputs.py": "a05ec37cc2134805fa73e43e37f7eb93bd68472457e0858dc85ed0ea45dc30e0",
+    "analyze_departure_reference.py": "775091191a01e295e000ae219ecf20646b3c78f1f48cf0e66502542516673eaf"
+  },
+  "evidence_reports": [
+    "evaluated_gait_support.json",
+    "polynomial_compare.json",
+    "posture_height_ablation.json",
+    "independent_old_profile_foot_nonregression.json",
+    "independent_departure_reference.json",
+    "archive_provenance_fixed.json",
+    "runtime/reports/pose_search_on_r60.json"
+  ]
+}

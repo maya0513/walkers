@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "scope": "all six previous authoring settings and complete foot curves unchanged; new profile is isolated; not whole-body quality acceptance",
+  "old_source_sha256": "2e0420f36fbc98d7926872691ff24803ed07e05b0e466f5f96fb225cccd54242",
+  "new_source_sha256": "a5793b388086dc6a45adfffc179653eef8b7166c3d5a2067e00d81bda2bef596",
+  "sample_count_per_clip": 4001,
+  "maximum_radian_error": {
+    "baseline": {
+      "Walk": 0.0,
+      "Jog": 0.0
+    },
+    "support_events": {
+      "Walk": 0.0,
+      "Jog": 0.0
+    },
+    "centroidal_jog": {
+      "Walk": 0.0,
+      "Jog": 0.0
+    },
+    "recovery_jog": {
+      "Walk": 0.0,
+      "Jog": 0.0
+    },
+    "rocker_recovery": {
+      "Walk": 0.0,
+      "Jog": 0.0
+    },
+    "coherent_recovery": {
+      "Walk": 0.0,
+      "Jog": 0.0
+    }
+  }
+}

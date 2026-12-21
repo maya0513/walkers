@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "scope": "projection CLI input preservation and exact nested control projection, not motion acceptance",
+  "producer_sha256": "73c95b24cd21ee99caca792099587088981ab681124b8bef1310f0c09e6a696a",
+  "blender": "Blender 5.2.2 LTS",
+  "negative_cases": [
+    {
+      "case": "seed_direct",
+      "rejected": true,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "seed_symlink",
+      "rejected": true,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "seed_hardlink",
+      "rejected": true,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "warm_direct",
+      "rejected": true,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "warm_symlink",
+      "rejected": true,
+      "inputs_unchanged": true
+    },
+    {
+      "case": "warm_hardlink",
+      "rejected": true,
+      "inputs_unchanged": true
+    }
+  ],
+  "positive": {
+    "unrelated_hardlink_preserved": true,
+    "curve_errors": {
+      "root_controls": 2.9976021664879227e-15,
+      "torso_controls": 1.734723475976807e-16,
+      "arm_controls": 4.6629367034256575e-15,
+      "pelvis_pitch_controls": 6.245004513516506e-17
+    },
+    "slsqp_objective_scale": 113588.55526016321
+  }
+}

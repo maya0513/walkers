@@ -1,0 +1,196 @@
+{
+  "status": "model_correction_kinematics_unchanged_no_motion_acceptance",
+  "old_model_sha256": "8c92562ec842a8ee63c4a08c50edf280cec15365b675ff6185fc60f43b7d014f",
+  "new_model_sha256": "6c4a1f235cb1a87cafb5feca3a072fa78c4f5bfd7c62e5de4ca66aa3628ad27a",
+  "clips": {
+    "Walk": {
+      "fk_position_max_error_m": 0.0,
+      "skin_max_error_m": 0.0,
+      "old_model_metrics": {
+        "flight_acceleration_residual_bw_rms": null,
+        "flight_angular_momentum_rate_bw_m_rms": null,
+        "support_knee_max_degrees": 33.45432226547173,
+        "air_knee_min_degrees": 16.302037825438628,
+        "maximum_central_knee_speed_degrees_per_second": 387.88189280573033,
+        "maximum_adjacent_knee_speed_degrees_per_second": 391.8996130375347,
+        "minimum_raw_swing_knee_degrees": 16.338802926075825,
+        "departure_knee_speed_degrees_per_second": [
+          13.668227626275796,
+          -10.806452157138905
+        ],
+        "minimum_boundary_stencil_knee_degrees": 19.452828208016836,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019466959,
+        "root_span_m": [
+          0.05528036130607371,
+          0.028325571067812607,
+          0.06806622599274081
+        ],
+        "root_mean_m": [
+          -0.008119610255237181,
+          0.022279212198595452,
+          0.922012847242165
+        ],
+        "root_height_relative_to_idle_mean_m": -0.03166850251216835,
+        "head_height_peak_to_peak_m": 0.06126338777611373,
+        "estimated_com_height_peak_to_peak_m": 0.061618788682279435,
+        "torso_pitch_span_degrees": 7.553177248653378,
+        "pelvis_pitch_span_degrees": 4.459704220671772
+      },
+      "new_model_metrics": {
+        "flight_acceleration_residual_bw_rms": null,
+        "flight_angular_momentum_rate_bw_m_rms": null,
+        "support_knee_max_degrees": 33.45432226547173,
+        "air_knee_min_degrees": 16.302037825438628,
+        "maximum_central_knee_speed_degrees_per_second": 387.88189280573033,
+        "maximum_adjacent_knee_speed_degrees_per_second": 391.8996130375347,
+        "minimum_raw_swing_knee_degrees": 16.338802926075825,
+        "departure_knee_speed_degrees_per_second": [
+          13.668227626275796,
+          -10.806452157138905
+        ],
+        "minimum_boundary_stencil_knee_degrees": 19.452828208016836,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019466959,
+        "root_span_m": [
+          0.05528036130607371,
+          0.028325571067812607,
+          0.06806622599274081
+        ],
+        "root_mean_m": [
+          -0.008119610255237181,
+          0.022279212198595452,
+          0.922012847242165
+        ],
+        "root_height_relative_to_idle_mean_m": -0.03166850251216835,
+        "head_height_peak_to_peak_m": 0.06126338777611373,
+        "estimated_com_height_peak_to_peak_m": 0.061793884465937365,
+        "torso_pitch_span_degrees": 7.553177248653378,
+        "pelvis_pitch_span_degrees": 4.459704220671772
+      },
+      "mean_com_old_new_m": [
+        [
+          -0.006301936601694673,
+          0.0066115984581833235,
+          0.9932982763013972
+        ],
+        [
+          -0.006330562225547273,
+          0.009360983767015902,
+          0.9853563586775418
+        ]
+      ],
+      "input_controls_sha256": "3d5b06290ab128563bc9dabeeba3802127b0966b1743ae239e88b5fb98d816d1"
+    },
+    "Jog": {
+      "fk_position_max_error_m": 0.0,
+      "skin_max_error_m": 0.0,
+      "old_model_metrics": {
+        "flight_acceleration_residual_bw_rms": 0.16212795369603208,
+        "flight_angular_momentum_rate_bw_m_rms": 0.02972876742096477,
+        "support_knee_max_degrees": 33.49365301512731,
+        "air_knee_min_degrees": 17.374748699516438,
+        "maximum_central_knee_speed_degrees_per_second": 810.2513397962904,
+        "maximum_adjacent_knee_speed_degrees_per_second": 817.9115197733285,
+        "minimum_raw_swing_knee_degrees": 17.408533760649274,
+        "departure_knee_speed_degrees_per_second": [
+          -13.87001765315306,
+          -49.87144004089441
+        ],
+        "minimum_boundary_stencil_knee_degrees": 18.14543829834877,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019468069,
+        "root_span_m": [
+          0.03498861676916573,
+          0.05736159297070555,
+          0.035317551072309494
+        ],
+        "root_mean_m": [
+          -0.03195372249595619,
+          -0.0032555558169009417,
+          0.9187593166387542
+        ],
+        "root_height_relative_to_idle_mean_m": -0.03492203311557929,
+        "head_height_peak_to_peak_m": 0.03885351975621165,
+        "estimated_com_height_peak_to_peak_m": 0.04278551099341865,
+        "torso_pitch_span_degrees": 6.442752458796429,
+        "pelvis_pitch_span_degrees": 3.93693990320533
+      },
+      "new_model_metrics": {
+        "flight_acceleration_residual_bw_rms": 0.17448520393251832,
+        "flight_angular_momentum_rate_bw_m_rms": 0.09095372262634997,
+        "support_knee_max_degrees": 33.49365301512731,
+        "air_knee_min_degrees": 17.374748699516438,
+        "maximum_central_knee_speed_degrees_per_second": 810.2513397962904,
+        "maximum_adjacent_knee_speed_degrees_per_second": 817.9115197733285,
+        "minimum_raw_swing_knee_degrees": 17.408533760649274,
+        "departure_knee_speed_degrees_per_second": [
+          -13.87001765315306,
+          -49.87144004089441
+        ],
+        "minimum_boundary_stencil_knee_degrees": 18.14543829834877,
+        "boundary_continuation_samples": 0,
+        "skin_min_m": 0.0003500000019468069,
+        "root_span_m": [
+          0.03498861676916573,
+          0.05736159297070555,
+          0.035317551072309494
+        ],
+        "root_mean_m": [
+          -0.03195372249595619,
+          -0.0032555558169009417,
+          0.9187593166387542
+        ],
+        "root_height_relative_to_idle_mean_m": -0.03492203311557929,
+        "head_height_peak_to_peak_m": 0.03885351975621165,
+        "estimated_com_height_peak_to_peak_m": 0.042817961338213695,
+        "torso_pitch_span_degrees": 6.442752458796429,
+        "pelvis_pitch_span_degrees": 3.93693990320533
+      },
+      "mean_com_old_new_m": [
+        [
+          -0.027127796931880083,
+          -0.027341071923539666,
+          1.0056541922275035
+        ],
+        [
+          -0.02712448185673458,
+          -0.024390470775074308,
+          0.9977915962672123
+        ]
+      ],
+      "input_controls_sha256": "1c1d021e6b96413804c7784d80a28dd3b3da7a5b4d49ece45a5f4b569c384ca8"
+    }
+  },
+  "limitations": "Proxy landmarks, isotropic transverse inertia, no axial inertia. Physical values across versions are not interchangeable acceptance evidence.",
+  "input_blend_sha256": "7e8594b88835f4f16206a2d694f3ea1ac74b41f79165f3ad5088e629eed4f3b0",
+  "study_source_sha256": "d6f70c2b7ae0a68f2597e098c892aad6a95069cfe95f0d8efb72a6d973b1a71e",
+  "model_version": "cervicale_to_midhip_proxy_v2",
+  "parameter_audit": {
+    "status": "audit_in_progress_no_asset_adoption",
+    "old_model_sha256": "8c92562ec842a8ee63c4a08c50edf280cec15365b675ff6185fc60f43b7d014f",
+    "observations": [
+      "Trunk .496 transverse radius is not the CERV\u2013MIDH male ratio .328 in the cited adjusted parameter convention.",
+      "Trunk .5138 is measured from CERV toward MIDH; implementation measured it from Hips toward Neck.",
+      "Hips root is not guaranteed to equal the midpoint of both hip joint centres."
+    ],
+    "sources": [
+      {
+        "title": "de Leva1996",
+        "url": "https://doi.org/10.1016/0021-9290(95)00178-6",
+        "access_note": "Abstract verified; original publicPDF mirrors timed out/failed."
+      },
+      {
+        "title": "HAS Motion, Adjusted Zatsiorsky-Seluyanov segment inertia parameters",
+        "url": "https://has-motion.com/wiki/doku.php?id=visual3d%3Adocumentation%3Adefinitions%3Aadjusted_zatsiorsky-seluyanov_s_segment_inertia_parameters",
+        "access_note": "Official parameter tables indexed by search; table convention corroborated against the primary multibody implementation below."
+      },
+      {
+        "title": "Bova, Massaro, Petrone2020, A Three-Dimensional Parametric Biomechanical Rider Model for Multibody Applications",
+        "url": "https://doi.org/10.3390/app10134509",
+        "sections": "AppendixA.1, TableA1; explicit endpoint/coordinate conversion, not running motion data."
+      }
+    ],
+    "scope": "Parameter/convention audit; not naturalness acceptance, no copied motion signals."
+  }
+}

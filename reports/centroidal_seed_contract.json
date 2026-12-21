@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "scope": "initial-guess math and profile isolation; not whole-body motion acceptance",
+  "source_sha256": {
+    "seed_centroidal_controls.py": "5c5990352e02d670923d67d7c4583308c25920ddc30d1a4f73bfecc6fc5ab302",
+    "motion_authoring.py": "94d626904895e08a5ff98059d160b3d38dc7f5bf9ddbf3fd46f5b554f3073a93",
+    "periodic_support.py": "16d28effe684271c317d1c87ded2113947083c190d015795d99e1f1990d1a124"
+  },
+  "maximum_normal_force_reconstruction_error_bw": 2.935429677108914e-13,
+  "flight_samples": 12,
+  "mean_normal_impulse_each_foot": [
+    0.5000000000000001,
+    0.4999999999999999
+  ],
+  "invalid_inputs_rejected": 6,
+  "aliased_output_cases_rejected": 4,
+  "unrelated_hardlink_preserved": true,
+  "baseline_settings_restored": true
+}
