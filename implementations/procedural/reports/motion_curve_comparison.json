@@ -8,7 +8,7 @@
   "after_source": {
     "kind": "evaluated_Blender_FK",
     "blend": "character.blend",
-    "blend_sha256": "95a2d2d8ab19888fe96896c7625ec6458b3c3fa7cbce697cb5c28ea695610fa8"
+    "blend_sha256": "a7d7c7f7cc38b0c95fdcdf395b6bb53a2f87ddd6db89784a51e7565800d64b4d"
   },
   "clips": {
     "Walk": {
@@ -59,77 +59,77 @@
         },
         "after": {
           "Left": {
-            "upper_arm_sagittal_min_degrees": -19.560578270527845,
-            "upper_arm_sagittal_max_degrees": 20.906497329913034,
-            "elbow_flexion_min_degrees": 9.543402311298962,
-            "elbow_flexion_max_degrees": 17.02528328872154,
-            "elbow_flexion_span_degrees": 7.481880977422577,
-            "upper_arm_abduction_max_degrees": 2.7629272099383755,
-            "hand_forward_of_shoulder_min_m": -0.1234780368695114,
-            "hand_forward_of_shoulder_max_m": 0.2514745046052505
+            "upper_arm_sagittal_min_degrees": -29.737405730226335,
+            "upper_arm_sagittal_max_degrees": 25.926811555221263,
+            "elbow_flexion_min_degrees": 1.1489307757419738,
+            "elbow_flexion_max_degrees": 25.904655633515205,
+            "elbow_flexion_span_degrees": 24.75572485777323,
+            "upper_arm_abduction_max_degrees": 2.9687202221424225,
+            "hand_forward_of_shoulder_min_m": -0.2767310336942288,
+            "hand_forward_of_shoulder_max_m": 0.3106737089894231
           },
           "Right": {
-            "upper_arm_sagittal_min_degrees": -19.560601120567032,
-            "upper_arm_sagittal_max_degrees": 20.906511642841032,
-            "elbow_flexion_min_degrees": 9.543415577627542,
-            "elbow_flexion_max_degrees": 17.02528438016543,
-            "elbow_flexion_span_degrees": 7.481868802537889,
-            "upper_arm_abduction_max_degrees": 2.7629309154590196,
-            "hand_forward_of_shoulder_min_m": -0.12347811272336134,
-            "hand_forward_of_shoulder_max_m": 0.25147454401500674
+            "upper_arm_sagittal_min_degrees": -29.73740297295662,
+            "upper_arm_sagittal_max_degrees": 25.926812414904067,
+            "elbow_flexion_min_degrees": 1.1489808905271843,
+            "elbow_flexion_max_degrees": 25.904642742466706,
+            "elbow_flexion_span_degrees": 24.75566185193952,
+            "upper_arm_abduction_max_degrees": 2.9686435250547314,
+            "hand_forward_of_shoulder_min_m": -0.2767311543044068,
+            "hand_forward_of_shoulder_max_m": 0.31067378319317596
           }
         }
       },
       "adjacent_velocity_change": {
         "LeftFoot": {
           "before_mps": 0.702525663993198,
-          "after_mps": 1.6185128189109057,
-          "reduction_percent": -130.38486732444503
+          "after_mps": 1.5670197559939616,
+          "reduction_percent": -123.05516172703604
         },
         "RightFoot": {
           "before_mps": 0.7021864851382482,
-          "after_mps": 1.6114760530306005,
-          "reduction_percent": -129.49402860029826
+          "after_mps": 1.5670198312825778,
+          "reduction_percent": -123.16291532926029
         },
         "LeftLowerLeg": {
           "before_mps": 0.9776620989326908,
-          "after_mps": 2.2655655722167998,
-          "reduction_percent": -131.73298573097054
+          "after_mps": 1.161568152037797,
+          "reduction_percent": -18.810799079341976
         },
         "RightLowerLeg": {
           "before_mps": 0.97665411959007,
-          "after_mps": 2.2654595077364097,
-          "reduction_percent": -131.9612913410214
+          "after_mps": 1.1615512556903542,
+          "reduction_percent": -18.93169059460793
         },
         "LeftHand": {
           "before_mps": 0.10677566421851761,
-          "after_mps": 0.2935644305735231,
-          "reduction_percent": -174.93571004413528
+          "after_mps": 4.988741857162105,
+          "reduction_percent": -4572.171223353467
         },
         "RightHand": {
           "before_mps": 0.10668759632476832,
-          "after_mps": 0.29421217548775563,
-          "reduction_percent": -175.7698041974277
+          "after_mps": 4.988735090491487,
+          "reduction_percent": -4576.02163920279
         },
         "Hips": {
           "before_mps": 0.0694568310133371,
-          "after_mps": 0.25354031060407617,
-          "reduction_percent": -265.0329375888044
+          "after_mps": 0.33665149901346353,
+          "reduction_percent": -384.69170577163203
         }
       }
     },
     "Jog": {
       "period_seconds": {
         "before": 0.7,
-        "after": 0.7333333333333333
+        "after": 0.7
       },
       "cadence_steps_per_minute": {
         "before": 171.42857142857144,
-        "after": 163.63636363636365
+        "after": 171.42857142857144
       },
       "step_length_m": {
         "before": 0.9799999999999999,
-        "after": 1.0266666666666666
+        "after": 0.9799999999999999
       },
       "pelvis_vertical_extrema_per_stride": {
         "before": {
@@ -137,8 +137,8 @@
           "minima": 2
         },
         "after": {
-          "maxima": 4,
-          "minima": 4
+          "maxima": 2,
+          "minima": 2
         }
       },
       "arms_relative_to_chest": {
@@ -166,62 +166,62 @@
         },
         "after": {
           "Left": {
-            "upper_arm_sagittal_min_degrees": -41.725501395952314,
-            "upper_arm_sagittal_max_degrees": 25.926190170635614,
-            "elbow_flexion_min_degrees": 73.08942240557826,
-            "elbow_flexion_max_degrees": 100.27894180148117,
-            "elbow_flexion_span_degrees": 27.189519395902906,
-            "upper_arm_abduction_max_degrees": 3.4442870335141706,
-            "hand_forward_of_shoulder_min_m": -0.027407573147676688,
-            "hand_forward_of_shoulder_max_m": 0.3422909914683938
+            "upper_arm_sagittal_min_degrees": -55.8739768492131,
+            "upper_arm_sagittal_max_degrees": 41.16613785642538,
+            "elbow_flexion_min_degrees": 56.24808266706499,
+            "elbow_flexion_max_degrees": 120.49996903338251,
+            "elbow_flexion_span_degrees": 64.25188636631752,
+            "upper_arm_abduction_max_degrees": 4.608732214792452,
+            "hand_forward_of_shoulder_min_m": -0.21163348769441476,
+            "hand_forward_of_shoulder_max_m": 0.3776821282458285
           },
           "Right": {
-            "upper_arm_sagittal_min_degrees": -41.725513604467956,
-            "upper_arm_sagittal_max_degrees": 25.926183381110484,
-            "elbow_flexion_min_degrees": 73.08946163448994,
-            "elbow_flexion_max_degrees": 100.27895459052402,
-            "elbow_flexion_span_degrees": 27.189492956034087,
-            "upper_arm_abduction_max_degrees": 3.4440015930437156,
-            "hand_forward_of_shoulder_min_m": -0.027407536036350287,
-            "hand_forward_of_shoulder_max_m": 0.34229104692438894
+            "upper_arm_sagittal_min_degrees": -55.873984260867076,
+            "upper_arm_sagittal_max_degrees": 41.16613723792335,
+            "elbow_flexion_min_degrees": 56.24806695238152,
+            "elbow_flexion_max_degrees": 120.4999574323396,
+            "elbow_flexion_span_degrees": 64.25189047995808,
+            "upper_arm_abduction_max_degrees": 4.608750323790434,
+            "hand_forward_of_shoulder_min_m": -0.21163368053005666,
+            "hand_forward_of_shoulder_max_m": 0.37768209701223976
           }
         }
       },
       "adjacent_velocity_change": {
         "LeftFoot": {
           "before_mps": 0.9119626451359542,
-          "after_mps": 3.553579874085398,
-          "reduction_percent": -289.66287632928595
+          "after_mps": 4.287251565126773,
+          "reduction_percent": -370.11262884431363
         },
         "RightFoot": {
           "before_mps": 0.9119762298712609,
-          "after_mps": 3.551041616066909,
-          "reduction_percent": -289.3787469184577
+          "after_mps": 4.287279100101827,
+          "reduction_percent": -370.1086453434253
         },
         "LeftLowerLeg": {
           "before_mps": 1.5170046104297028,
-          "after_mps": 1.9219088402761706,
-          "reduction_percent": -26.691034889589147
+          "after_mps": 1.8003095419062205,
+          "reduction_percent": -18.675284803272252
         },
         "RightLowerLeg": {
           "before_mps": 1.5169918284751034,
-          "after_mps": 1.8933584663203835,
-          "reduction_percent": -24.810063625959543
+          "after_mps": 1.8003716037662099,
+          "reduction_percent": -18.680375857789745
         },
         "LeftHand": {
           "before_mps": 0.3673450039662448,
-          "after_mps": 0.6160004144123947,
-          "reduction_percent": -67.68988492055243
+          "after_mps": 4.36609618806514,
+          "reduction_percent": -1088.55466684565
         },
         "RightHand": {
           "before_mps": 0.367305102520798,
-          "after_mps": 0.6155481533640381,
-          "reduction_percent": -67.58497204083457
+          "after_mps": 4.366141646567853,
+          "reduction_percent": -1088.6961592973319
         },
         "Hips": {
           "before_mps": 0.0935611337565298,
-          "after_mps": 0.3342188070728251,
-          "reduction_percent": -257.21970614694413
+          "after_mps": 0.4794862430217256,
+          "reduction_percent": -412.48442998721293
         }
       }
     }

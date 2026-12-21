@@ -1,5 +1,19 @@
 # 検証結果
 
+## 2026-12-22 round3-ac採用時の検証
+
+Godot 4.8 / Blender 5.3.1。barrier制約付きcoupled解法とsupport_events_42プロファイルで生成した候補round3-acを、新しい作業ベースとして採用しました。品質合格ではありません。
+
+- 一括検査 `tools/run_checks.py` は、インポートと契約テスト6件（pose_search、foot_inertia、animation_phase、collision_layers、stride_warp_math、contact_clock）通過の後、`gait_support` で停止しました。失敗は4件です：Walk正常荷重が下限未満、Walk正常荷重が上限超過、Jog滞空中の角運動量変化RMS（実測・幾何の2件）。
+- 残り50件を個別実行し46件通過、4件失敗でした。失敗はpose_search遷移（30/60/120fpsとも `slow_stop_resume` で接触皮膚の滑り2cm超）と `validate_blender`（ベイク速度急変12件、頭部ループ速度不連続1件の計13件）です。全体では58件中53件通過、5件失敗です。
+- 通過したものには、runtime 30/60/120fps、stride_warp on/off、controls、presentation、articulation、hull_envelope、extensibility、contact_mechanics、各種契約テスト、contact export、assets、previews、motion comparison、pack書き出しと単体起動が含まれます。
+- プレビュー（ポーズシート45枚・GIF45本）と修正前後の比較動画24本を採用アセットから再生成し、検証を通過しています。
+- 生成入力は `source/authoring/`（seed.json、Walk.json、Jog.json、manifest.json）に保管しています。
+
+以下は採用前の旧アセットに対する歴史的記録です（Godot 4.7.2 / Blender 5.2.2時点）。
+
+---
+
 Godot 4.7.2 / Blender 5.2.2。物理60Hz、描画30・60・120fpsで検証。
 
 ## 定速・接地
