@@ -1,0 +1,917 @@
+{
+ "upstream": "Mesh2Motion/mesh2motion-app",
+ "upstream_commit": "342da14956893dab0d2a4687588c2ce09f423e01",
+ "license": "CC0 1.0 Universal（アート素材）",
+ "model": {
+  "file": "model.glb",
+  "source": "static/assets/human/model.glb",
+  "sha256": "bce15f56f0ca4daf4e085337b2412116ab18d3165cb51ea672d1cb9f1194b37f"
+ },
+ "clips": [
+  {
+   "file": "idle-subtle.glb",
+   "role": "待機",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Idle_Subtle",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2.5417,
+   "source_sha256": "847e7940489504963800a04c5c25fdf29532b5f92064154c8a8cc87c74bdea30",
+   "asset_sha256": "28a4902f1e884fc73231c481de64e5c5b4045ab355658c762974a3420df3964d"
+  },
+  {
+   "file": "walk-female.glb",
+   "role": "歩行",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "主歩行",
+   "manifest_name": "Walk_Female",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.3333,
+   "source_sha256": "af85db7f3cc5889c9b035d18283e5454479f2bcde3501b10b4c11832cba3250e",
+   "asset_sha256": "491b4d0e722dd15a176501aad3b8fed7eed88201b19c59002a4f03e1e8121d22"
+  },
+  {
+   "file": "walk-relaxed.glb",
+   "role": "歩行（比較）",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Walk_Relaxed",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.375,
+   "source_sha256": "3c4faf439c45d808865ecf62c0f6c273b1899d70a37d3df3752e51fb92040b40",
+   "asset_sha256": "521c473b4ed09de4de59b778f7a07fc9db39616823292ca91c442462fd1e1850"
+  },
+  {
+   "file": "run-female.glb",
+   "role": "走行",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "主走行",
+   "manifest_name": "Run_Female",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 0.8333,
+   "source_sha256": "24f4fbe93f6be857e77a517b3d2c1bc5f5c21b2c7dc11099658e2b4590c8752f",
+   "asset_sha256": "60620a7bfb6561114d814e5cc67e776002352e61cb03339310e40be029d8b4d6"
+  },
+  {
+   "file": "run-stealth.glb",
+   "role": "速走行（比較）",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": "忍び姿勢のため主走行には使わない",
+   "manifest_name": "Run_Stealth",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 0.5,
+   "source_sha256": "9dc8458c5623285b992e52a4670e845221d78cfc6d18650631223e587986757d",
+   "asset_sha256": "01bae0c861a9a3e17a0697dee4046d03e108bed23b581bf8519757b9e1732b79"
+  },
+  {
+   "file": "walk-backwards.glb",
+   "role": "後退",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Walk_Backwards",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 0.9583,
+   "source_sha256": "8bda5df89c58b1cd7d8b1b25e577db53f71f6f2ae1b49049a097f9b515caf985",
+   "asset_sha256": "0eecce6f5b4b6a5f83377358b75fb19fc72cc907bce1c031f1f06ce868317c9e"
+  },
+  {
+   "file": "strafe-left.glb",
+   "role": "横移動（左）",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Strafe_left",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 0.9583,
+   "source_sha256": "e71951fcfe62e967f1e514df1f33b9b5691c92868aa3857667fbccd8d83f9148",
+   "asset_sha256": "3e417fb1f30e99c8c0c4c22c7f3eb44c91eb535eeb7a224afe1da7b77a18b294"
+  },
+  {
+   "file": "strafe-right.glb",
+   "role": "横移動（右）",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Strafe_right",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 0.9583,
+   "source_sha256": "a08aeaf5f88916b7c668a68e114ac3065ebd36098af4c0dc40cd12073d573713",
+   "asset_sha256": "c13192499058bee2d90ca3a154f5d8ac4e9c243dada3bab8e962fd00ecfedfc5"
+  },
+  {
+   "file": "jump-2.glb",
+   "role": "ジャンプ",
+   "layer": 1,
+   "use": "評価",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Jump_2",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.6667,
+   "source_sha256": "a76a0842d3f55e9da82a72fdec28e5f56a73311bdfe0b5ede364cc3eeae1d61b",
+   "asset_sha256": "4115f65e5730c5d5c29c8dd816f30298d0463671319f720cd32eddf83b8fc87b"
+  },
+  {
+   "file": "freefall.glb",
+   "role": "落下",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Freefall",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.4583,
+   "source_sha256": "af892d3b93bdaa937197a80b70c9dba1593f2fcc136324603a422b8288651df8",
+   "asset_sha256": "eb3d5c947164b0ab75aa1d42037dd1ad395948dac6d5f376f3cddd31e7dae905"
+  },
+  {
+   "file": "kneel.glb",
+   "role": "膝つき",
+   "layer": 1,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "しゃがみ移動の代替ではない",
+   "manifest_name": "Kneel",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2.9167,
+   "source_sha256": "2457c362480533e9f31c3ccd16625791dfd8737f125e2e77abd53029a3dd4418",
+   "asset_sha256": "eb7aec6343b3900a7836a79c74f5c4cc1229a7917cdaa12ccfbef620a77bb386"
+  },
+  {
+   "file": "crawl.glb",
+   "role": "這う",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Crawl",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.6667,
+   "source_sha256": "e8aa32a3796ff709930084a1b4683b200e7f6ae1dbd74840f01c73ec9de164be",
+   "asset_sha256": "47014c2016d37fc42dc7065024a4363243f5623e044df9ab9646d24755f9f02e"
+  },
+  {
+   "file": "sit-ground-idle.glb",
+   "role": "床に座る",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "座る遷移クリップは無い",
+   "manifest_name": "Sit_Ground_Idle",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 2.9583,
+   "source_sha256": "4fd660495f41d22fb1229873395e66c15e1369b8481948c11507177ed0d2d74f",
+   "asset_sha256": "faa4a8c1be6e39d1a4c01fcc55532fae2bb710139d0673c311ba9f3c30ed7bf8"
+  },
+  {
+   "file": "sleeping.glb",
+   "role": "横になる",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "起きる遷移クリップは無い",
+   "manifest_name": "Sleeping",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.5833,
+   "source_sha256": "8da3191f387ca1c8fed4ad75b52555ac4c1a46538b7b2581eebead661c24b5fa",
+   "asset_sha256": "6876c42f911cd1a1086bb5ec6b85a9fb0bc17a73f17d546e1cabeeb715776ca6"
+  },
+  {
+   "file": "pick-up.glb",
+   "role": "拾う",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Pick Up",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2.3333,
+   "source_sha256": "e7cce9330a8402d733e06c60291667316182bf3f66b0e247478dfc66ebd75ff4",
+   "asset_sha256": "f2a5a0562a9fe31f9c31b4864a5b3b64954c5be83e7ed7fd9128f790a97f606a"
+  },
+  {
+   "file": "open-door.glb",
+   "role": "ドアを開ける",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Open Door",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 4.5417,
+   "source_sha256": "37b95b2d8b2e0c672068d7e7316f224b368232c3743daf0d7cb39c147aaebf18",
+   "asset_sha256": "87df0568cbf06a64cc0c8e28c1068aa6b0afa2a8a22e7863b82db7ea3de1530a"
+  },
+  {
+   "file": "knock.glb",
+   "role": "ノック",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Knock",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2.875,
+   "source_sha256": "829cd52d12607de4821f4eae344e3966d7f98e6b0114d181cf888c299f749042",
+   "asset_sha256": "05370f9687cf170decefc50d78c22b0c8667ab1d460052b121c565f034222a4f"
+  },
+  {
+   "file": "rope-pull.glb",
+   "role": "引く",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Rope Pull",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.3333,
+   "source_sha256": "607c859ba973964631575fb505e5c45ba9f7184b332c1586401f8a7833ddee00",
+   "asset_sha256": "b0ab5c3afb767c6120af99654f8e678f6b4799256763429a00b044cdf4c34e5f"
+  },
+  {
+   "file": "throw-ball.glb",
+   "role": "投げる",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Throw Object",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.8333,
+   "source_sha256": "2405f53a9c571f9d311f6370ffbcd7050d8d020b7747f4ca5927b9135f004ceb",
+   "asset_sha256": "3d3f583e6392489b13921a7f2bd4ce434bc8146c622e8387e919cce9ded7dac8"
+  },
+  {
+   "file": "greeting.glb",
+   "role": "挨拶",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Greeting",
+   "tags": [
+    "emotes"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 4.9167,
+   "source_sha256": "abf286fad0374970d78e72f1d0d8ce190d4b6d976adf58d8bbd6072d873b88bf",
+   "asset_sha256": "65ce25be0f5b67827eb553b1568a824cbf7a149b89a129c0e8a9e0b72da7ce4e"
+  },
+  {
+   "file": "clapping.glb",
+   "role": "拍手",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Clapping",
+   "tags": [
+    "emotes"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.4583,
+   "source_sha256": "4d603cf8b90b109950c82f73f11f00232c438670770a57a4ebb901a153319c5a",
+   "asset_sha256": "310385fb5a37a3805f401d1766e1f244252056909ef395c77b13b457a2206c1b"
+  },
+  {
+   "file": "head-nod.glb",
+   "role": "うなずく",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Head Nod",
+   "tags": [
+    "emotes"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 0.7917,
+   "source_sha256": "8a44b309edc5c9371e10afa823caa48bfcb2d2cf4fe1faf98f036b429644a8d3",
+   "asset_sha256": "55faf7b62581475b2d104ef034af0d489b51e1a285e471f2bd7afa368d4bdd8e"
+  },
+  {
+   "file": "idle-listening.glb",
+   "role": "話を聞く待機",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Idle Listening",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.625,
+   "source_sha256": "baf99e376c145322be3a4132603df41c9a125ec603df9f116beaca0011d20f81",
+   "asset_sha256": "b551d8a678962ad69d2cd28f25c5498703329d649a6ff97bbe1e1ee17ff839b5"
+  },
+  {
+   "file": "sitting-writing.glb",
+   "role": "座って書く",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Sitting Writing",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 3.9583,
+   "source_sha256": "4553a2491e586a1459c106d2b3829ba92783ea1b848612dc83b110749453ab85",
+   "asset_sha256": "fbc45486d5d68c3d06f6cb7520b2908904db746fc67b1732bd7d689fac52ac93"
+  },
+  {
+   "file": "chop-wood.glb",
+   "role": "薪割り",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Chop_Wood",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.625,
+   "source_sha256": "8e4f6b2b8d749cb5c6ee13679f8f9a98bcf9e9a11ccfddf7039e7d7f17bfa8cc",
+   "asset_sha256": "06e519ea48a6ffe96ee2214a705ce08b5ff8aced8ce8f88337c49abb6f83aaee"
+  },
+  {
+   "file": "hammering.glb",
+   "role": "打つ",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Hammering",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 0.9583,
+   "source_sha256": "a9e559ca6bb62bff7d16e757458a0bf0cc5eec942aea8335c400ba80937c9037",
+   "asset_sha256": "d33c9e1ada3e28c6bbbfcc2db68ce4ed8b565177b2b3b59919525ca5d1edd561"
+  },
+  {
+   "file": "shovel-dig.glb",
+   "role": "掘る",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Shovel Dig",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 4.0833,
+   "source_sha256": "87da2d81a144a2a04323cf9dbb857a8d54cf2552a8c6a943188c43c31811aae1",
+   "asset_sha256": "990e7ca6a0cc16fd8cd4e57b7efe5e9060886f7038f8b98ed591810c73c219fe"
+  },
+  {
+   "file": "guitar-playing.glb",
+   "role": "演奏",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Guitar_Playing",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 3.9583,
+   "source_sha256": "6c2aaa53647bb77d07b8b3ad4cdb565021bffb1dd796790a9dc62bd7e552fba5",
+   "asset_sha256": "d97a8a2f1cf44c25ddec2c80a9f50ceb05bfd70eb602c37737fae20074f2063b"
+  },
+  {
+   "file": "swim-2.glb",
+   "role": "泳ぐ",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Swim_2",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2,
+   "source_sha256": "b955888a494c965eb5538051e9bb37d69649c01bcd3d16015d45f85c06063565",
+   "asset_sha256": "5b7527bc965569938975825fb6ab52d88ee936ee1f9aafe76b65844ffa73eed7"
+  },
+  {
+   "file": "climb-ladder.glb",
+   "role": "はしご登り",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Climb Ladder",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 3.5833,
+   "source_sha256": "8670c655c2122ab9c7e17e1e6ba491e520a7686979fbc5cee9bd94c8e02a4a6f",
+   "asset_sha256": "4bdc57492e2e5eddd4641edec43863442af9d3ccd86866a8df7006d2b8f92aa8"
+  },
+  {
+   "file": "climb-wall.glb",
+   "role": "壁登り",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Climb Wall",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2.0417,
+   "source_sha256": "2b12e8d24b772cf4aacc0e4bc69e6d495c904aa161191664e9312c152c89dc19",
+   "asset_sha256": "6db63090cc7e7d50961e5a5d97e67908e865b7e7745644eec829c80bcec0508a"
+  },
+  {
+   "file": "kick-front.glb",
+   "role": "蹴る",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Kick Front",
+   "tags": [
+    "combat",
+    "unarmed"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.3333,
+   "source_sha256": "44f265489d6f0c732be908919bc352b38fbcdf5dcf78ffac475f3d8e1e9e8fe2",
+   "asset_sha256": "7a3964908879acdcfaf77006202045438e2ade2fe83e8b0736341b67d56ca5e4"
+  },
+  {
+   "file": "dance-charleston.glb",
+   "role": "踊る",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Dance Charleston",
+   "tags": [
+    "emotes"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2.25,
+   "source_sha256": "8601731bf4ff1899aeba695d7dca4f6b818ca503a39951d3eb1029d698dd7510",
+   "asset_sha256": "380c463acca4571b95f185f72f637c66fbb8e6256138f7743e8d7aa84c27233d"
+  },
+  {
+   "file": "dance-arm-pump.glb",
+   "role": "踊る",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Dance_Arm_Pump",
+   "tags": [
+    "emotes"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.9583,
+   "source_sha256": "f74803590c39d8e12d9b535cb2c3056f2b8b3564ae6621fe625178caa92d0af8",
+   "asset_sha256": "366cc0a90688b0c771ded3bc59caf0bbd86b9b0d1ec97b0646c40dbb31319a77"
+  },
+  {
+   "file": "death-a.glb",
+   "role": "転倒",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Death_A",
+   "tags": [
+    "combat",
+    "reactions"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 4.5833,
+   "source_sha256": "b2cd811cf25dd0d669b1884bac6a3a292d441eff197ea72a707b2f43a492cf14",
+   "asset_sha256": "33e9dec951a82e2b2ae2c401612002e3898a709898ac232ebbe40e1f6158be27"
+  },
+  {
+   "file": "zombie-rise.glb",
+   "role": "起き上がり",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "転倒と対ではない",
+   "manifest_name": "Zombie_Rise",
+   "tags": [
+    "zombie"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 3.75,
+   "source_sha256": "529be972c672db9e54a7dab99aff13e7726059eaf61d3cf921152adc2e7caf33",
+   "asset_sha256": "f831ff8dcfb4beaab6737d05b1e77d44514ca47969aeecce0a4857cfbcc887ed"
+  },
+  {
+   "file": "backflip.glb",
+   "role": "後方宙返り",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Backflip",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 2.5,
+   "source_sha256": "5096de0f828756a2aac71d927d878b243f5c947cf08be79f3da66153775cc513",
+   "asset_sha256": "4b9ef25524b0fe1106113904e4cbc4b5f25c266c65840f84b9490ab6d41e9e1d"
+  },
+  {
+   "file": "ledge-hang.glb",
+   "role": "ぶら下がり",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Ledge Hang",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.8333,
+   "source_sha256": "b5c82bae80a02e74dec3f95c4a01227a78042aa9f356eefde245e24bbdac4bb4",
+   "asset_sha256": "d307f381f81f70a564d1034ed6aba4d2f4493636b7204fa8ae5b59b919182b9f"
+  },
+  {
+   "file": "rope-swing.glb",
+   "role": "ロープで揺れる",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Rope Swing",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 2,
+   "source_sha256": "9625889fb113321916d2f07ea631fd5975ceff3fc67af2f30c5fc62fa778348d",
+   "asset_sha256": "2c37a306f21b9a531db73d8513c30d94f5ce935a07794da8b4e10743634f2a44"
+  },
+  {
+   "file": "idle-hurt.glb",
+   "role": "負傷待機",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Idle Hurt",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.625,
+   "source_sha256": "61f4364b3673d7626aabfc9ad7ff396537fef19f0c7bc623435e2d424a47b0f6",
+   "asset_sha256": "a96f5cf399d7418d388f45d0d69dc85f8f441148e955d432302efe5cac91d172"
+  },
+  {
+   "file": "meditate.glb",
+   "role": "瞑想",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Meditate",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.4167,
+   "source_sha256": "d9102b6851bc15f5b646b908ec7ae8e5750bbeb602924eb5cb9805f0e24a31ce",
+   "asset_sha256": "8c69390c86d18d5b5ed42a9e9331cb3c8b9386604cda8ce88ced7def12f80d0a"
+  },
+  {
+   "file": "pray.glb",
+   "role": "祈る",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Pray",
+   "tags": [
+    "idles"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 3.9583,
+   "source_sha256": "56227211af98020c88879325fa99252517cc030c7cceba7e27da3f81d106a700",
+   "asset_sha256": "ef9ce8152407851dedcc12ed56b6d94b64136df0965af392ec9ae31036c1c2d7"
+  },
+  {
+   "file": "singing.glb",
+   "role": "歌う",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Singing",
+   "tags": [
+    "emotes"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 3.9583,
+   "source_sha256": "f7f2d1a7e79bf5bb1ce11487f34efc2ce3f85298d7a000b7ee0b8d9bff7091f5",
+   "asset_sha256": "6d28e774ac738256aebc96a7387a538d1419a2d757e22f07946500fa81094195"
+  },
+  {
+   "file": "moonwalk.glb",
+   "role": "ムーンウォーク",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Moonwalk",
+   "tags": [
+    "emotes"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 0.9583,
+   "source_sha256": "114f2f51e2a2069c48adf855651f0a00791e4f5625dabf63cb1d17ac1c2043d9",
+   "asset_sha256": "cdbd2fcc2a6b6138c838aa1f201ac232134194d55be2e95c779aa1e819aef50a"
+  },
+  {
+   "file": "burpee.glb",
+   "role": "バーピー",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Burpee",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 3.2917,
+   "source_sha256": "b95835b26d61f130d580b62b4af5443eaae78790dad5f37e00f2cbd87fd45943",
+   "asset_sha256": "a6b95ce7995bca2b75ff7df927f32c98b95eee87edbe5af68d460786a1ceac36"
+  },
+  {
+   "file": "pushup.glb",
+   "role": "腕立て伏せ",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Pushup",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.5417,
+   "source_sha256": "dc4a89fcf51f9242ebd2fe09ed59d661a4b8de8b20a56bcdbe55c7375a5b98bf",
+   "asset_sha256": "d3a2bd283f787923c029e22346d808fdb7115f0ed5876e89cdd918eaa842baa4"
+  },
+  {
+   "file": "jumping-jacks.glb",
+   "role": "跳躍運動",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Jumping Jacks",
+   "tags": [
+    "activities"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.25,
+   "source_sha256": "6f33651902b227f2950bbb73703c4a7333c2fcd9b055a2eb92e12b7b0b0c8d81",
+   "asset_sha256": "ae9a8bceebb0bfab1ae5be5bac097eccab51c7da5367bebb1207cc6aa4c02b10"
+  },
+  {
+   "file": "victory.glb",
+   "role": "勝利",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Victory",
+   "tags": [
+    "emotions"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.8333,
+   "source_sha256": "660f7b607d0b396a863c0036028c81a5ef369309710d2e87ac04f1dfec49715d",
+   "asset_sha256": "666af99654596b97966ee18fd3d912a54612717a9158cf0d5be8ec8733ac2994"
+  },
+  {
+   "file": "drunk-walk.glb",
+   "role": "千鳥足",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Drunk Walk",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.625,
+   "source_sha256": "0638a89bcb857be416009c084ea77b9c524f277eb8dbecc4de7db148c8a0b335",
+   "asset_sha256": "5d3444c39308d184c23c7571d7872797e9616c71d9425fbadd1b2bb0f3f39074"
+  },
+  {
+   "file": "walk-injured.glb",
+   "role": "負傷歩行",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Walk Injured",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.625,
+   "source_sha256": "f8d5b2e79f0d50ee9671feb729f0233d7f665df4f2fbc390d0376e9ca05e1304",
+   "asset_sha256": "9a401bc76d504bb7736e43d1d716de7f2e6681c9a5cec5f3b9f0ef0c650a2925"
+  },
+  {
+   "file": "texting-walk.glb",
+   "role": "スマホ歩行",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Walk_Texting",
+   "tags": [
+    "locomotion"
+   ],
+   "loop_declared": true,
+   "root_motion_declared": false,
+   "duration_s": 1.125,
+   "source_sha256": "719cc79635097b82a8426d4125d7c06e6378ca86837f04e4414b86125156a9d6",
+   "asset_sha256": "a9887892703f3fc06302756e5da9bff11ae27c81286b494471f1e9e360170141"
+  },
+  {
+   "file": "fighting-idle.glb",
+   "role": "構え待機",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "",
+   "manifest_name": "Fighting Idle",
+   "tags": [
+    "combat",
+    "unarmed"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1.625,
+   "source_sha256": "ab21876f3ee73618a73d1bcea9103ebf523ff5a9737b18636d4ad71068a6cd8d",
+   "asset_sha256": "2888ea8130d496ce80a167413d830d6d951204d91a414dbfcf6352aa5c48e4b6"
+  },
+  {
+   "file": "dodge-back.glb",
+   "role": "後方回避",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "",
+   "manifest_name": "Dodge_back",
+   "tags": [
+    "combat",
+    "defense"
+   ],
+   "loop_declared": false,
+   "root_motion_declared": false,
+   "duration_s": 1,
+   "source_sha256": "f47f45d604f92c7c2e4d2cb7260e83e1dcd3f64f786271437ba4075c527e4bfc",
+   "asset_sha256": "f03c6d37ca84fe586f508b1b3d14f4f438c22dd468a228f40921f8bc3a2f03da"
+  }
+ ]
+}
