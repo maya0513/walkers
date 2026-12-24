@@ -300,10 +300,10 @@ record-godot-accad:
             --fixed-fps 60 \
             --path godot-accad -- --preview --camera="$cam" --capture="$frames"
         ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.jpg" \
-            -vf "scale=960:540,fps=30" -c:v libx264 -crf 30 -pix_fmt yuv420p \
+            -vf "scale=960:540,fps=30" -c:v libx264 -crf 32 -pix_fmt yuv420p \
             -movflags +faststart "godot-accad/previews/godot-accad-$cam-1x.mp4"
         ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.jpg" \
-            -vf "scale=960:540" -c:v libx264 -crf 30 -pix_fmt yuv420p \
+            -vf "scale=960:540" -c:v libx264 -crf 32 -pix_fmt yuv420p \
             -movflags +faststart "godot-accad/previews/godot-accad-$cam-0.5x.mp4"
         if [ "$cam" = side ]; then
             ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.jpg" \
@@ -316,7 +316,7 @@ record-godot-accad:
         --fixed-fps 60 \
         --path godot-accad -- --gallery --capture="$frames" --capture-stride=2
     ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.jpg" \
-        -vf "scale=960:540" -c:v libx264 -crf 30 -pix_fmt yuv420p \
+        -vf "scale=960:540" -c:v libx264 -crf 32 -pix_fmt yuv420p \
         -movflags +faststart "godot-accad/previews/godot-accad-gallery-diag-1x.mp4"
     rm -rf "$frames"
     rm -f godot-accad/previews/*.png.import
