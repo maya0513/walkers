@@ -12,8 +12,15 @@ Mesh2Motionのクリップで動かす実装です。体型バリエーション
 
 ## 起動
 
-Godot 4.8で `project.godot` を開いて実行します。リポジトリ直下から
-`just demo-godot-mpfb` でも起動できます。
+Godot 4.8で `project.godot` を開いて実行します。リポジトリ直下では
+次のコマンドを使います。
+
+```sh
+just demo-godot-mpfb     # デモ起動
+just check-godot-mpfb    # 入力再生スモーク（6体すべて）
+just measure-godot-mpfb  # 計測してreports/replay.jsonへ保存
+just record-godot-mpfb   # 代表カットとギャラリー録画
+```
 
 | 入力 | 操作 |
 |---|---|
@@ -57,3 +64,9 @@ JPEG化し、ウェイトを正規化しています。
 
 評価の進め方は [docs/evaluation.md](../docs/evaluation.md) にあります。
 計測要約は [reports/summary.md](reports/summary.md) です。
+
+`previews/` には代表カット（front・side・diag、各通常速度と
+0.5倍速）、側面静止画 `godot-mpfb-side.png`、日常・拡張動作26件の
+ギャラリー録画 `godot-mpfb-gallery-diag-1x.mp4`、6体のラインアップ
+`godot-mpfb-lineup.png` があります。代表カットとギャラリー録画は
+`just record-godot-mpfb` で録画します。
