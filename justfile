@@ -51,5 +51,29 @@ record-godot-kaykit:
         godot-kaykit/previews/godot-kaykit-side.mp4
     cp "$frames/frame00000180.png" godot-kaykit/previews/godot-kaykit-side.png
 
+# godot-mesh2motionの入力再生スモーク（計測要約を表示する）
+check-godot-mesh2motion:
+    {{godot}} --headless --fixed-fps 60 --path godot-mesh2motion -- --replay
+
+# godot-mesh2motionのデモを起動する
+demo-godot-mesh2motion:
+    {{godot}} --path godot-mesh2motion
+
+# godot-mesh2motionの代表カットを側面から録画してpreviewsへ置く
+record-godot-mesh2motion:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    frames=$(mktemp -d)
+    trap 'rm -rf "$frames"' EXIT
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    timeout 180 {{godot}} --display-driver wayland --rendering-driver vulkan \
+        --fixed-fps 30 --path godot-mesh2motion \
+        -- --preview --camera=side --capture="$frames"
+    ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+        -vf scale=960:-2 -c:v libx264 -pix_fmt yuv420p \
+        godot-mesh2motion/previews/godot-mesh2motion-side.mp4
+    cp "$frames/frame00000180.png" godot-mesh2motion/previews/godot-mesh2motion-side.png
+
 # リンク確認と一括検査をまとめて実行する
-check: check-links check-godot-100style check-godot-kaykit
+check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion

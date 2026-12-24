@@ -1,0 +1,75 @@
+# godot-mesh2motion
+
+Mesh2Motionのマネキンと手付けクリップを使い、Godot 4.8で日常動作を
+中心に試す実装です。体は身長約1.83m、66骨（指あり）のマネキンです。
+
+## 起動
+
+Godot 4.8で `project.godot` を開いてF5を押すと評価コース兼デモが
+起動します。リポジトリ直下からは `just demo-godot-mesh2motion` でも
+起動できます。
+
+| 入力 | 操作 |
+|---|---|
+| WASD / 矢印 | カメラ基準で移動 |
+| Shift | 走行 |
+| Space | ジャンプ |
+| F | 向き固定モードの切替（後退・横移動用） |
+| Tab | 日常・拡張動作を順に再生 |
+| 右ドラッグ / ホイール | 視点回転 / 距離 |
+| R | 初期位置へ戻る |
+
+入力再生と計測は `just check-godot-mesh2motion`、代表カットの録画は
+`just record-godot-mesh2motion` です。録画は
+[previews/godot-mesh2motion-side.mp4](previews/godot-mesh2motion-side.mp4)
+にあります。
+
+## 方式
+
+- 体: Mesh2Motionのマネキン（`assets/model.glb`）
+- モーション: Mesh2Motionの人間クリップ250件から、出自が明確なものを
+  53件選別して同梱しています（`tools/selection.json`）。Quaternius由来
+  とモーションキャプチャ由来は同梱していません。理由は
+  [THIRD_PARTY.md](THIRD_PARTY.md) にあります
+- 制御: CharacterBody3Dと速度ブレンド。状態は移動（向き追従）、
+  移動（向き固定）、空中、単発動作の4つです。日常・拡張動作は
+  状態機械に入れず単発再生で見せます
+- 速度: 歩行0.98m/s、走行2.74m/s、後退1.02m/s、横移動0.8m/s。
+  クリップの自然速度推定に合わせています（[reports/metrics.md](reports/metrics.md)）
+- 足IKは入れていません。階段の当たり判定は斜面状です
+
+アニメーションGLBはEXT_meshopt_compressionで圧縮されておりGodotへ
+直接取り込めないため、glTF-Transformで解凍して同梱しています。
+素材の再構築は次の順序です。
+
+```sh
+python3 tools/fetch_assets.py   # 固定コミットから素材だけ取得
+npm --prefix tools ci           # 変換ツールの依存（Nodeはmise.tomlで固定）
+python3 tools/build_assets.py   # 選別クリップを変換してassets/へ
+godot --headless --import --path .
+python3 tools/fix_imports.py    # animation/fpsを24に固定
+godot --headless --import --path .
+python3 tools/make_report.py    # 計測要約をreports/へ
+```
+
+## 動作の範囲
+
+| 層 | 対応 | 該当なし |
+|---|---|---|
+| 第1層 | 待機、歩行、走行、後退、横移動、坂、階段、ジャンプ・落下・着地 | 方向転換・発進停止の専用クリップ（向き補間と速度ブレンドで賄う）、しゃがみ移動 |
+| 第2層 | 床に座る、横になる、拾う、ドアを開ける、ノック、引く、挨拶、拍手、うなずく、話を聞く待機、座って書く、作業動作 | 座る・立つ・起きるの遷移、運ぶ歩行、押す |
+| 第3層 | 這う、泳ぐ、はしご・壁登り、投げる、蹴る、踊る、転倒、起き上がり | 転倒と起き上がりは対のクリップではない |
+
+第2層の「拾う」「ドアを開ける」はクリップ再生のみで、手の位置合わせと
+小道具の着脱は含みません。
+
+## 構成
+
+| 場所 | 内容 |
+|---|---|
+| `character/` | キャラクター本体。入力とカメラを持たない |
+| `demo/` | 評価コース兼デモ、入力再生、録画用シナリオ |
+| `assets/` | モデル、選別クリップ、ライセンス、素材メタデータ |
+| `tools/` | 取得、変換、計測、選別表 |
+| `reports/` | 計測要約 |
+| `previews/` | 代表カットの録画と画像 |

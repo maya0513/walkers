@@ -15,6 +15,7 @@
 |---|---|---|---|---|
 | [godot-100style](godot-100style/README.md) | MakeHuman / MPFB の灰色マネキン | 100STYLE の収録モーション15クリップ | 速度駆動in-place、Idle/Walk/Jogの速度ブレンド | 試作 |
 | [godot-kaykit](godot-kaykit/README.md) | KayKitのマネキン（デフォルメ体） | KayKit Character Animationsの手付けクリップ | 速度駆動in-place、Idle/Walk/Runの速度ブレンドと日常動作の順次再生 | 試作 |
+| [godot-mesh2motion](godot-mesh2motion/README.md) | Mesh2Motionのマネキン（66骨、指あり） | Mesh2Motionの手付けクリップ53件を選別 | 速度駆動in-place、速度ブレンドと向き固定モード、日常・拡張動作の単発再生 | 試作 |
 
 使い方は各実装のREADMEにあります。
 
@@ -36,14 +37,16 @@ just implementations        # 実装一覧
 just check-links            # 相対リンク切れの確認
 just check-godot-100style   # godot-100styleの入力再生スモーク
 just check-godot-kaykit     # godot-kaykitの入力再生スモーク
+just check-godot-mesh2motion # godot-mesh2motionの入力再生スモーク
 just demo                   # godot-100styleのデモ起動
 just demo-godot-kaykit      # godot-kaykitのデモ起動
+just demo-godot-mesh2motion # godot-mesh2motionのデモ起動
 ```
 
 ## ライセンス
 
 コードはMITです。素材のライセンスは実装ごとに違います。
 `godot-100style` のモデル形状はCC0、100STYLE由来のモーションは
-CC BY 4.0です。`godot-kaykit` の素材はCC0です。詳細は
+CC BY 4.0です。`godot-kaykit` と `godot-mesh2motion` の素材はCC0です。詳細は
 [THIRD_PARTY.md](THIRD_PARTY.md) と各実装の `THIRD_PARTY.md` を
 参照してください。
