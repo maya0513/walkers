@@ -108,7 +108,7 @@ func _probe() -> void:
 	var skeleton := get_skeleton()
 	var mode: int = character.get("foot_ik_mode")
 	var enabled: bool = mode != 0 and character.is_on_floor() \
-			and not character.call("is_single_playing")
+			and character.call("foot_ik_active")
 	var delta := get_physics_process_delta_time()
 	var facing: Vector3 = character.get_node("Visual").global_transform.basis.z
 	facing.y = 0.0

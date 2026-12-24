@@ -3,9 +3,11 @@ extends Node3D
 ## 通常起動ではWASDで操作できる。計測は補助で、最終判定は録画を目で見る。
 ##
 ## 操作: WASD/矢印=移動、Shift=走行、Space=ジャンプ、F=向き固定の切替、
-## Tab=日常・拡張動作の再生、I=足IKの切替、T=方向転換方式の切替、右ドラッグ=視点、
-## ホイール=距離、R=初期位置。
+## C=しゃがみ、E=椅子・箱・押す対象への操作、Tab=日常・拡張動作の再生、
+## I=足IKの切替、T=方向転換方式の切替、右ドラッグ=視点、ホイール=距離、
+## R=初期位置。
 ## 引数: --replay で入力再生と計測、--preview で録画用シナリオ、
+## --gallery で日常動作シーケンスの録画用シナリオ、
 ## --camera=side|front|diag で録画カメラの方向、
 ## --foot-ik=off|position|full で足IKのモード、
 ## --turn=off|phase|decouple|lock|step|combined で方向転換の方式。
@@ -27,6 +29,15 @@ var preview_camera := "side"
 var foot_ik_arg := ""  # off / position / full。空ならキャラクターの既定
 var turn_arg := ""  # off / phase / decouple / lock / step / combined
 var idle_turn := false  # 静止したまま向きだけ変える撮影用シナリオ
+var gallery_seq := false  # 日常動作シーケンスの撮影用シナリオ
+# 日常動作の小道具。椅子のアンカーは座る位置の足の原点で、座面中心は
+# 向きと反対へ約0.33mずれる（クリップの骨盤移動に合わせた配置）。
+const CHAIR_ANCHOR := Vector3(4, 0, -5.67)
+const CHAIR_YAW := 0.0  # 座ると+Yではなく+Zを向く
+const CARRY_ANCHOR := Vector3(-4, 0, -5.9)
+const PUSH_ANCHOR := Vector3(-8, 0, -6.9)
+var carry_ground_box: MeshInstance3D
+var push_crate: MeshInstance3D
 var capture_dir := ""
 var capture_count := 0
 var physics_ticks := 0
@@ -86,6 +97,9 @@ func _ready() -> void:
 			foot_ik_arg = arg.trim_prefix("--foot-ik=")
 		elif arg.begins_with("--turn="):
 			turn_arg = arg.trim_prefix("--turn=")
+		elif arg == "--gallery":
+			gallery_seq = true
+			mode = "preview"
 		elif arg == "--idle-turn":
 			idle_turn = true
 			mode = "preview"
@@ -112,6 +126,8 @@ func _ready() -> void:
 			character.turn_mode = CharacterScript.TurnMode.STEP
 		"combined":
 			character.turn_mode = CharacterScript.TurnMode.COMBINED
+	character.carry_changed.connect(func(carrying: bool) -> void:
+		carry_ground_box.visible = not carrying)
 	camera = Camera3D.new()
 	camera.fov = 50.0
 	add_child(camera)
@@ -201,18 +217,44 @@ func _build_course() -> void:
 	_add_box(Vector3(16, 0.93, -8.5), Vector3(3, 0.2, 3), Color(0.55, 0.5, 0.5))
 	# 壁
 	_add_box(Vector3(-6, 1.0, -10), Vector3(4, 2, 0.3), Color(0.65, 0.45, 0.4))
+	# 椅子（座面高0.45m、背もたれは-Z側。座ると+Zを向く）。
+	# 着座時にカプセルが座面と重なるため、椅子は見た目だけにする。
+	_add_box(Vector3(4, 0.225, -6.0), Vector3(0.55, 0.45, 0.5),
+			Color(0.5, 0.4, 0.3), 0.0, false)
+	_add_box(Vector3(4, 0.75, -6.28), Vector3(0.55, 1.0, 0.08),
+			Color(0.5, 0.4, 0.3), 0.0, false)
+	# 運搬用の台と箱（箱は台の上、拾うと消えて手元の箱に替わる）
+	_add_box(Vector3(-4, 0.4, -6.6), Vector3(1.0, 0.8, 0.6),
+			Color(0.45, 0.45, 0.5))
+	carry_ground_box = MeshInstance3D.new()
+	var carry_mesh := BoxMesh.new()
+	carry_mesh.size = Vector3(0.42, 0.32, 0.28)
+	carry_mesh.material = _material(Color(0.65, 0.5, 0.35))
+	carry_ground_box.mesh = carry_mesh
+	carry_ground_box.position = Vector3(-4, 0.96, -6.6)
+	add_child(carry_ground_box)
+	# 押す対象の木箱（回転しない運動学的な箱としてデモ側が動かす）
+	push_crate = MeshInstance3D.new()
+	var crate_mesh := BoxMesh.new()
+	crate_mesh.size = Vector3(1, 1, 1)
+	crate_mesh.material = _material(Color(0.55, 0.45, 0.3))
+	push_crate.mesh = crate_mesh
+	push_crate.position = Vector3(-8, 0.5, -8.0)
+	add_child(push_crate)
 
 
 func _update_hud() -> void:
 	if mode != "play":
 		hud.text = phase_name
 		return
-	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / R 初期位置"
+	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / C しゃがみ / E 操作 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / R 初期位置"
 	hud.text += "\n足IK: " + ["off", "position", "full"][character.foot_ik_mode]
 	hud.text += " / 転換: " + ["off", "phase", "decouple", "lock", "step",
 			"combined"][character.turn_mode]
 	if character.heading_fixed:
 		hud.text += "\n向き固定モード"
+	var posture_names := ["通常", "しゃがみ", "運搬", "押す", "着座"]
+	hud.text += "\n姿勢: " + posture_names[character.posture]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -230,12 +272,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		match event.keycode:
 			KEY_SPACE:
 				character.jump()
+			KEY_C:
+				if character.posture == CharacterScript.Posture.CROUCH:
+					character.set_crouch(false)
+				else:
+					character.set_crouch(true)
+				_update_hud()
+			KEY_E:
+				_interact()
+				_update_hud()
 			KEY_F:
 				character.heading_fixed = not character.heading_fixed
 				character.fixed_facing = -camera.global_transform.basis.z
 				character.fixed_facing.y = 0
 				character.fixed_facing = character.fixed_facing.normalized()
 			KEY_TAB:
+				if character.posture != CharacterScript.Posture.STAND:
+					return
 				gallery_index = (gallery_index + 1) % gallery_clips.size()
 				character.play_single(gallery_clips[gallery_index])
 				hud.text = gallery_clips[gallery_index]
@@ -248,6 +301,29 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_R:
 				character.global_position = Vector3.ZERO
 				character.velocity = Vector3.ZERO
+				push_crate.position = Vector3(-8, 0.5, -8.0)
+
+
+# 近くの小道具に対する操作。椅子はアンカー近傍、箱は台の前、
+# 木箱は押す位置にいるときだけ受け付ける。自動接近はしない。
+func _interact() -> void:
+	var pos := character.global_position
+	match character.posture:
+		CharacterScript.Posture.SEATED:
+			character.stand_up()
+		CharacterScript.Posture.CARRY:
+			character.drop_carry()
+		CharacterScript.Posture.PUSH:
+			character.stop_push()
+		CharacterScript.Posture.STAND:
+			if pos.distance_to(CHAIR_ANCHOR) < 0.8:
+				character.sit_down(CHAIR_ANCHOR, CHAIR_YAW)
+			elif pos.distance_to(CARRY_ANCHOR) < 0.8:
+				character.set_facing(Vector3(0, 0, -1))
+				character.start_carry()
+			elif pos.distance_to(PUSH_ANCHOR) < 0.8:
+				character.set_facing(Vector3(0, 0, -1))
+				character.start_push()
 
 
 func _play_input() -> void:
@@ -311,6 +387,9 @@ func _build_timeline() -> void:
 			character.fixed_facing = Vector3(-1, 0, 0))
 		_phase(1.0, "待機", func() -> void: character.move_direction = Vector3.ZERO)
 		return
+	if mode == "preview" and gallery_seq:
+		_build_daily_timeline()
+		return
 	if mode == "preview":
 		# 代表カット用。待機、歩行、走行、停止、90度方向転換、坂、階段。
 		_phase(1.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
@@ -350,9 +429,53 @@ func _build_timeline() -> void:
 		_move(Vector3(0, 0, -1), walk)
 		character.jump())
 	_phase(2.0, "着地と停止", func() -> void: _move(Vector3.ZERO, 0))
-	_phase(3.0, "しゃがみ（該当なし、膝つきで代替表示）", func() -> void:
+	_phase(0.5, "平地へ移動", func() -> void: _teleport(Vector3(0, 0, 0)))
+	_phase(3.0, "しゃがみ移動", func() -> void:
+		character.set_crouch(true)
+		_move(Vector3(0, 0, -1), CharacterScript.CROUCH_SPEED))
+	_phase(1.0, "しゃがみ解除と停止", func() -> void:
+		character.set_crouch(false)
+		_move(Vector3.ZERO, 0))
+	_build_daily_timeline()
+
+
+# 日常動作の状態シーケンス。入力再生とギャラリー録画で共用する。
+func _build_daily_timeline() -> void:
+	_phase(0.5, "台へ移動", func() -> void:
+		_teleport(CARRY_ANCHOR)
+		character.set_facing(Vector3(0, 0, -1))
+		_move(Vector3.ZERO, 0))
+	_phase(1.5, "拾う", func() -> void: character.start_carry())
+	_phase(4.0, "運搬歩行", func() -> void:
+		_move(Vector3(0, 0, 1), CharacterScript.CARRY_SPEED))
+	_phase(1.0, "運搬停止", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(1.5, "置く", func() -> void: character.drop_carry())
+	_phase(0.5, "椅子へ移動", func() -> void:
+		_teleport(Vector3(4, 0, -4.2))
+		character.set_facing(Vector3(0, 0, -1))
+		_move(Vector3.ZERO, 0))
+	_phase(1.55, "椅子へ歩行", func() -> void:
+		_move(Vector3(0, 0, -1), CharacterScript.WALK_SPEED))
+	_phase(1.5, "椅子の前で転換", func() -> void:
+		_move(Vector3.ZERO, 0, true)
+		character.fixed_facing = Vector3(0, 0, 1))
+	_phase(2.2, "座る", func() -> void:
+		character.heading_fixed = false
 		_move(Vector3.ZERO, 0)
-		character.play_single("kneel"))
+		character.sit_down(CHAIR_ANCHOR, CHAIR_YAW))
+	_phase(2.5, "座って話す", func() -> void:
+		character.set_seated_talking(true))
+	_phase(2.0, "立つ", func() -> void: character.stand_up())
+	_phase(0.5, "木箱へ移動", func() -> void:
+		_teleport(PUSH_ANCHOR)
+		character.set_facing(Vector3(0, 0, -1))
+		_move(Vector3.ZERO, 0))
+	_phase(0.5, "押す構え", func() -> void: character.start_push())
+	_phase(5.0, "押す", func() -> void:
+		_move(Vector3(0, 0, -1), CharacterScript.PUSH_SPEED))
+	_phase(1.0, "押す解除", func() -> void:
+		character.stop_push()
+		_move(Vector3.ZERO, 0))
 
 
 func _run_timeline(delta: float) -> void:
@@ -629,6 +752,15 @@ func _finish() -> void:
 		_eval["foot_ik"]["mode"] = ["off", "position", "full"][character.foot_ik_mode]
 		_eval["turn_mode"] = ["off", "phase", "decouple", "lock", "step",
 				"combined"][character.turn_mode]
+		_eval["daily"] = {
+			"crouch_distance_m": metrics.get("しゃがみ移動", {}).get(
+					"distance_m"),
+			"carry_distance_m": metrics.get("運搬歩行", {}).get(
+					"distance_m"),
+			"push_distance_m": metrics.get("押す", {}).get("distance_m"),
+			"crate_end_z": snappedf(push_crate.position.z, 0.01),
+			"final_posture": character.posture,
+		}
 		print("EVAL_SUMMARY ", JSON.stringify(_eval))
 	get_tree().quit()
 
@@ -639,6 +771,11 @@ func _physics_process(delta: float) -> void:
 		_play_input()
 	else:
 		_run_timeline(delta)
+	# 押している間、木箱はキャラクターと同じだけ進む（回転はしない）。
+	if character.posture == CharacterScript.Posture.PUSH:
+		var dz := character.velocity.z * delta
+		push_crate.position.z = clampf(push_crate.position.z + dz,
+				-11.0, -8.0)
 
 
 func _process(_delta: float) -> void:
