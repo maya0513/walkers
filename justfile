@@ -265,5 +265,5 @@ check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2moti
 # 全実装の共通定義による計測をまとめて実行する
 measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb
 
-# 全実装の代表カット録画をまとめて実行する
+# 全実装の録画（代表カット。ギャラリー録画がある実装はそれも含む）をまとめて実行する
 record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb
