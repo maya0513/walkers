@@ -216,7 +216,7 @@ measure-godot-mpfb:
     grep ^EVAL_SUMMARY  "$out" | sed s/^EVAL_SUMMARY // > godot-mpfb/reports/replay.json
     cat godot-mpfb/reports/replay.json
 
-# godot-mpfbの代表カットを3カメラ・通常速度と0.5倍速で録画する
+# godot-mpfbの代表カット（3カメラ・通常速度と0.5倍速）とギャラリーを録画する
 record-godot-mpfb:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -227,9 +227,8 @@ record-godot-mpfb:
     for cam in front side diag; do
         frames=$(mktemp -d)
         timeout 400 {{godot}} --display-driver wayland --rendering-driver vulkan \
-            --write-movie "$frames/frame.png" --fixed-fps 60 \
-            --resolution 960x540 \
-            --path godot-mpfb -- --preview --camera="$cam"
+            --fixed-fps 60 \
+            --path godot-mpfb -- --preview --camera="$cam" --capture="$frames"
         ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
             -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
             -movflags +faststart "godot-mpfb/previews/godot-mpfb-$cam-1x.mp4"
@@ -242,6 +241,14 @@ record-godot-mpfb:
         fi
         rm -rf "$frames"
     done
+    frames=$(mktemp -d)
+    timeout 900 {{godot}} --display-driver wayland --rendering-driver vulkan \
+        --fixed-fps 60 \
+        --path godot-mpfb -- --gallery --capture="$frames" --capture-stride=2
+    ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+        -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+        -movflags +faststart "godot-mpfb/previews/godot-mpfb-gallery-diag-1x.mp4"
+    rm -rf "$frames"
     rm -f godot-mpfb/previews/*.png.import
 
 # リンク確認と一括検査をまとめて実行する
