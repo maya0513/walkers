@@ -1,0 +1,10 @@
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/.cache/
+/Assets/Generated/
+/Assets/Imported/UAL1_Standard.fbx
+/Assets/Imported/UAL1_Standard_RM.fbx
+*.csproj
+*.sln
