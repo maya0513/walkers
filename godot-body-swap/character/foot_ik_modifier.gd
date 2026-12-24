@@ -242,7 +242,7 @@ func _update_lock(enabled: bool, feet: Array[Vector3],
 	# TurnMode.LOCK=3, COMBINED=5（character.gdのenumと対応）
 	var turn_mode: int = character.get("turn_mode")
 	var turning: bool = enabled and turn_mode in [3, 5] \
-			and absf(character.get("_yaw_error")) > deg_to_rad(12.0)
+			and absf(character.get("_yaw_error")) > deg_to_rad(5.0)
 	if _lock_foot >= 0:
 		_lock_age += delta
 		var foot := feet[_lock_foot]
@@ -279,7 +279,7 @@ func _update_foot_lock(enabled: bool, feet: Array[Vector3],
 		balls: Array[Vector3], contacts: Array, delta: float) -> void:
 	var skeleton := get_skeleton()
 	# 転換中は転換LOCKに任せ、直進の接地足固定は解除する。
-	var turning: bool = absf(character.get("_yaw_error")) > deg_to_rad(12.0)
+	var turning: bool = absf(character.get("_yaw_error")) > deg_to_rad(5.0)
 	for i in 2:
 		if not enabled or foot_lock_strength <= 0.001 or turning:
 			_flock_active[i] = false
