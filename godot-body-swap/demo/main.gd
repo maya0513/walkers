@@ -14,7 +14,12 @@ extends Node3D
 ## --camera=side|front|diag で録画カメラの方向、
 ## --body=mesh2motion|rocketbox|mpfb で体、
 ## --foot-ik=off|position|full で足IKのモード、
-## --turn=off|phase|decouple|lock|step|combined で方向転換の方式。
+## --turn=off|phase|decouple|lock|step|combined で方向転換の方式、
+## --secondary で二次モーション（視線・手IK・表情）のシナリオ、
+## --secondary-face で表情の近距離シナリオ、
+## --secondary=on|off で二次モーションの有効・無効。
+## 二次モーションは通常起動では有効、入力再生と代表カット・
+## ギャラリー録画では既定で無効（ベースラインを変えないため）。
 
 const CharacterScene := preload("res://character/character.tscn")
 const CharacterScript := preload("res://character/character.gd")
@@ -35,6 +40,13 @@ var turn_arg := ""  # off / phase / decouple / lock / step / combined
 var body_arg := "mesh2motion"  # mesh2motion / rocketbox / mpfb
 var idle_turn := false  # 静止したまま向きだけ変える撮影用シナリオ
 var gallery_seq := false  # 日常動作シーケンスの撮影用シナリオ
+var secondary_seq := false  # 二次モーションの撮影用シナリオ
+var secondary_face := false  # 表情の近距離撮影用シナリオ
+var secondary_arg := ""  # on / off。空ならモードごとの既定
+var gaze_marker: MeshInstance3D
+var _sec_hand_err: Array[float] = []
+var _sec_hand_pre_err: Array[float] = []
+var _sec_gaze_err: Array[float] = []
 # 日常動作の小道具。椅子のアンカーは座る位置の足の原点で、座面中心は
 # 向きと反対へ約0.33mずれる（クリップの骨盤移動に合わせた配置）。
 const CHAIR_ANCHOR := Vector3(4, 0, -5.67)
@@ -114,6 +126,14 @@ func _ready() -> void:
 		elif arg == "--idle-turn":
 			idle_turn = true
 			mode = "preview"
+		elif arg == "--secondary":
+			secondary_seq = true
+			mode = "preview"
+		elif arg == "--secondary-face":
+			secondary_face = true
+			mode = "preview"
+		elif arg.begins_with("--secondary="):
+			secondary_arg = arg.trim_prefix("--secondary=")
 	_build_course()
 	character = CharacterScene.instantiate()
 	character.body_id = body_arg
@@ -140,6 +160,25 @@ func _ready() -> void:
 			character.turn_mode = CharacterScript.TurnMode.COMBINED
 	character.carry_changed.connect(func(carrying: bool) -> void:
 		carry_ground_box.visible = not carrying)
+	# 二次モーションの既定。通常起動と二次モーションのシナリオでは
+	# 有効、入力再生と代表カット・ギャラリーでは無効にする。
+	var secondary_on := mode == "play" or secondary_seq or secondary_face
+	if secondary_arg == "on":
+		secondary_on = true
+	elif secondary_arg == "off":
+		secondary_on = false
+	character.secondary.gaze_enabled = secondary_on
+	character.secondary.hand_enabled = secondary_on
+	character.secondary.face_enabled = secondary_on
+	character.secondary.hair_enabled = secondary_on
+	if secondary_seq:
+		gaze_marker = MeshInstance3D.new()
+		var marker_mesh := SphereMesh.new()
+		marker_mesh.radius = 0.08
+		marker_mesh.height = 0.16
+		marker_mesh.material = _material(Color(0.9, 0.25, 0.2))
+		gaze_marker.mesh = marker_mesh
+		add_child(gaze_marker)
 	camera = Camera3D.new()
 	camera.fov = 50.0
 	add_child(camera)
@@ -271,7 +310,7 @@ func _update_hud() -> void:
 		if gallery_label:
 			gallery_label.text = phase_name
 		return
-	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / C しゃがみ / E 操作 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / 1/2/3 体 / R 初期位置"
+	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / C しゃがみ / E 操作 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / G 視線 / H 手IK / J 表情 / 1/2/3/4 体 / R 初期位置"
 	hud.text += "\n体: " + character.body_label()
 	hud.text += "\n足IK: " + ["off", "position", "full"][character.foot_ik_mode]
 	hud.text += " / 転換: " + ["off", "phase", "decouple", "lock", "step",
@@ -280,6 +319,12 @@ func _update_hud() -> void:
 		hud.text += "\n向き固定モード"
 	var posture_names := ["通常", "しゃがみ", "運搬", "押す", "着座"]
 	hud.text += "\n姿勢: " + posture_names[character.posture]
+	var sec = character.secondary
+	hud.text += "\n二次: 視線%s 手IK%s 表情%s 揺れ物%s" % [
+		"ON" if sec.gaze_enabled else "off",
+		"ON" if sec.hand_enabled else "off",
+		"ON" if sec.face_enabled else "off",
+		"該当なし（髪骨なし）" if not sec.hair_available else "ON"]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -323,9 +368,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_T:
 				character.turn_mode = (character.turn_mode + 1) % 6
 				_update_hud()
-			KEY_1, KEY_2, KEY_3:
-				var index := [KEY_1, KEY_2, KEY_3].find(event.keycode)
-				character.set_body(CharacterScript.BODY_ORDER[index])
+			KEY_1, KEY_2, KEY_3, KEY_4:
+				var bodies := ["mesh2motion", "rocketbox",
+						"rocketbox-facial", "mpfb"]
+				var index := [KEY_1, KEY_2, KEY_3, KEY_4].find(event.keycode)
+				character.set_body(bodies[index])
+				_update_hud()
+			KEY_G:
+				character.secondary.gaze_enabled = \
+						not character.secondary.gaze_enabled
+				_update_hud()
+			KEY_H:
+				character.secondary.hand_enabled = \
+						not character.secondary.hand_enabled
+				_update_hud()
+			KEY_J:
+				character.secondary.face_enabled = \
+						not character.secondary.face_enabled
 				_update_hud()
 			KEY_R:
 				character.global_position = Vector3.ZERO
@@ -419,6 +478,12 @@ func _build_timeline() -> void:
 	if mode == "preview" and gallery_seq:
 		_build_daily_timeline()
 		return
+	if mode == "preview" and secondary_face:
+		_build_face_timeline()
+		return
+	if mode == "preview" and secondary_seq:
+		_build_secondary_timeline()
+		return
 	if mode == "preview":
 		# 代表カット用。待機、歩行、走行、停止、90度方向転換、坂、階段。
 		_phase(1.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
@@ -510,6 +575,61 @@ func _build_daily_timeline() -> void:
 		_move(Vector3.ZERO, 0))
 	_phase(3.0, "話す待機", func() -> void:
 		character.play_single("idle_talking"))
+
+
+# 二次モーションのシナリオ。視線対象は_physics_processで決める。
+func _build_secondary_timeline() -> void:
+	var walk: float = CharacterScript.WALK_SPEED
+	var run: float = CharacterScript.RUN_SPEED
+	_phase(3.0, "待機視線", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(4.0, "歩行視線", func() -> void: _move(Vector3(0, 0, -1), walk))
+	_phase(3.0, "走行視線", func() -> void: _move(Vector3(0, 0, -1), run))
+	_phase(1.5, "停止", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(2.5, "転換視線", func() -> void: _move(Vector3(1, 0, 0), walk))
+	_phase(0.5, "台へ移動", func() -> void:
+		_teleport(CARRY_ANCHOR)
+		character.set_facing(Vector3(0, 0, -1))
+		_move(Vector3.ZERO, 0))
+	_phase(1.5, "拾う", func() -> void: character.start_carry())
+	_phase(4.0, "運搬歩行", func() -> void:
+		_move(Vector3(0, 0, 1), CharacterScript.CARRY_SPEED))
+	_phase(1.0, "運搬停止", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(1.5, "置く", func() -> void: character.drop_carry())
+	_phase(0.5, "木箱へ移動", func() -> void:
+		_teleport(PUSH_ANCHOR)
+		character.set_facing(Vector3(0, 0, -1))
+		_move(Vector3.ZERO, 0))
+	_phase(0.5, "押す構え", func() -> void: character.start_push())
+	_phase(5.0, "押す", func() -> void:
+		_move(Vector3(0, 0, -1), CharacterScript.PUSH_SPEED))
+	_phase(1.0, "押す解除", func() -> void:
+		character.stop_push()
+		_move(Vector3.ZERO, 0))
+
+
+# 表情の近距離シナリオ。facial版で撮る前提で、通常版では
+# シェイプキーが無いため表情は変わらない（比較用）。
+func _build_face_timeline() -> void:
+	_phase(0.5, "顔へ移動", func() -> void:
+		_teleport(Vector3(0, 0, 0))
+		character.set_facing(Vector3(0, 0, 1))
+		_move(Vector3.ZERO, 0)
+		character.secondary.expression_preset = "neutral")
+	_phase(2.0, "中立とまばたき", func() -> void:
+		character.secondary.expression_preset = "neutral")
+	_phase(2.0, "喜び", func() -> void:
+		character.secondary.expression_preset = "smile")
+	_phase(2.0, "驚き", func() -> void:
+		character.secondary.expression_preset = "surprise")
+	_phase(2.0, "怒り", func() -> void:
+		character.secondary.expression_preset = "angry")
+	_phase(2.0, "悲しみ", func() -> void:
+		character.secondary.expression_preset = "sad")
+	_phase(3.0, "話す口", func() -> void:
+		character.secondary.expression_preset = "smile")
+	_phase(1.5, "中立", func() -> void:
+		character.secondary.expression_preset = "neutral"
+		character.secondary.mouth_level = 0.0)
 
 
 func _run_timeline(delta: float) -> void:
@@ -797,8 +917,112 @@ func _finish() -> void:
 			"crate_end_z": snappedf(push_crate.position.z, 0.01),
 			"final_posture": character.posture,
 		}
+		_eval["secondary"] = _secondary_summary()
 		print("EVAL_SUMMARY ", JSON.stringify(_eval))
+	elif secondary_seq or secondary_face:
+		print("EVAL_SUMMARY ", JSON.stringify({
+			"implementation": "godot-body-swap",
+			"body": character.body_id,
+			"secondary": _secondary_summary()}))
 	get_tree().quit()
+
+
+func _secondary_summary() -> Dictionary:
+	var sec = character.secondary
+	return {
+		"gaze_enabled": sec.gaze_enabled,
+		"hand_enabled": sec.hand_enabled,
+		"face_enabled": sec.face_enabled,
+		"face_available": sec.face_available,
+		"hair_available": sec.hair_available,
+		"arm_lengths_m": sec.arm_lengths,
+		"hand_error_median_m": snappedf(_median(_sec_hand_err), 0.001),
+		"hand_error_max_m": snappedf(
+				_sec_hand_err.max() if not _sec_hand_err.is_empty()
+				else -1.0, 0.001),
+		"hand_error_pre_median_m": snappedf(
+				_median(_sec_hand_pre_err), 0.001),
+		"hand_samples": _sec_hand_err.size(),
+		"gaze_error_median_deg": snappedf(_median(_sec_gaze_err), 0.1),
+		"gaze_error_p90_deg": snappedf(
+				_percentile(_sec_gaze_err, 0.9), 0.1),
+		"gaze_samples": _sec_gaze_err.size(),
+	}
+
+
+func _update_secondary(delta: float) -> void:
+	character.carry_box_world_pos = carry_ground_box.global_position
+	character.push_crate_world_pos = push_crate.global_position
+	var sec = character.secondary
+	var pos := character.global_position
+	if mode == "play":
+		# カメラの向いている方向へ視線を向ける。
+		var forward := -camera.global_transform.basis.z
+		forward.y = 0.0
+		sec.gaze_target_pos = pos + forward.normalized() * 6.0 \
+				+ Vector3(0, 1.5, 0)
+		sec.gaze_has_target = true
+		return
+	if secondary_face:
+		sec.gaze_has_target = false
+		# まばたきと口は決定的なタイムラインで駆動する。
+		sec.blink_override = -1.0
+		if phase_name == "中立とまばたき":
+			var t := timeline_time
+			sec.blink_override = sin(clampf((t - 0.6) / 0.3, 0.0, 1.0) * PI) \
+					if t >= 0.6 and t <= 0.9 else 0.0
+		if phase_name == "話す口":
+			sec.mouth_level = 0.5 + 0.5 * sin(timeline_time * 9.0)
+		else:
+			sec.mouth_level = 0.0
+		return
+	if secondary_seq:
+		sec.gaze_has_target = true
+		match phase_name:
+			"待機視線":
+				sec.gaze_target_pos = pos + Vector3(
+						3.0 * sin(_elapsed * 0.8), 1.5, -3.0)
+			"歩行視線":
+				sec.gaze_target_pos = pos + Vector3(
+						3.0 * sin(timeline_time * 1.2), 1.5, -4.0)
+			"走行視線", "停止":
+				sec.gaze_target_pos = pos + character.facing_dir() * 8.0 \
+						+ Vector3(0, 1.4, 0)
+			"転換視線":
+				sec.gaze_target_pos = pos + Vector3(6.0, 1.5, 0.0)
+			"拾う", "運搬歩行", "運搬停止", "置く":
+				sec.gaze_target_pos = carry_ground_box.global_position \
+						if character.posture != CharacterScript.Posture.CARRY \
+						else pos + character.facing_dir() * 4.0 \
+								+ Vector3(0, 1.3, 0)
+			"押す構え", "押す", "押す解除":
+				sec.gaze_target_pos = push_crate.global_position \
+						+ Vector3(0, 0.3, 0)
+			_:
+				sec.gaze_target_pos = pos + character.facing_dir() * 5.0 \
+						+ Vector3(0, 1.5, 0)
+		if gaze_marker:
+			gaze_marker.global_position = sec.gaze_target_pos
+	elif mode == "replay" and sec.gaze_enabled:
+		# 入力再生で二次モーションを有効にした場合の視線計測用。
+		var facing: Vector3 = character.facing_dir()
+		var right := Vector3(facing.z, 0.0, -facing.x)
+		sec.gaze_target_pos = pos + facing * 5.0 \
+				+ right * 2.0 * sin(_elapsed * 0.5) + Vector3(0, 1.5, 0)
+		sec.gaze_has_target = true
+	else:
+		sec.gaze_has_target = false
+	# 補助計測。握り区間の手と目標の距離、視線の角度誤差を集める。
+	if sec.hand_weight_desired > 0.5 and timeline_time > 0.3:
+		for i in 2:
+			_sec_hand_err.append(
+					sec.hand_final[i].distance_to(sec.grip_targets[i]))
+			_sec_hand_pre_err.append(
+					sec.hand_pre[i].distance_to(sec.grip_targets[i]))
+	if sec.gaze_has_target and _elapsed > 1.0:
+		var error: float = sec.gaze_error_deg()
+		if error >= 0.0:
+			_sec_gaze_err.append(error)
 
 
 func _physics_process(delta: float) -> void:
@@ -807,6 +1031,7 @@ func _physics_process(delta: float) -> void:
 		_play_input()
 	else:
 		_run_timeline(delta)
+	_update_secondary(delta)
 	# 押している間、木箱はキャラクターと同じだけ進む（回転はしない）。
 	if character.posture == CharacterScript.Posture.PUSH:
 		var dz := character.velocity.z * delta
@@ -820,7 +1045,15 @@ func _process(_delta: float) -> void:
 				+ Vector3(0, 2.2, 0)
 	var target: Vector3 = character.global_position + Vector3(0, 1.1, 0)
 	var offset := Vector3.ZERO
-	if mode == "preview":
+	if mode == "preview" and secondary_face:
+		# 表情の近距離カット。顔が画面の大半を占める距離で撮る。
+		target = character.global_position + Vector3(0, 1.52, 0)
+		camera.global_position = target + Vector3(0.18, 0.05, 0.65)
+	elif mode == "preview" and secondary_seq:
+		# 二次モーションの確認用に寄った斜め前カメラ。
+		target = character.global_position + Vector3(0, 1.1, 0)
+		camera.global_position = target + Vector3(3.0, 1.0, 0.8)
+	elif mode == "preview":
 		# docs/evaluation.mdの共通カメラ
 		match preview_camera:
 			"front":

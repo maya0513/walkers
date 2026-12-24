@@ -33,6 +33,7 @@ enum TurnMode { OFF, PHASE, DECOUPLE, LOCK, STEP, COMBINED }
 enum Posture { STAND, CROUCH, CARRY, PUSH, SEATED }
 
 const FootIKModifierScript := preload("res://character/foot_ik_modifier.gd")
+const SecondaryMotionScript := preload("res://character/secondary_motion.gd")
 
 # 体ごとの設定。ankle_heightは待機時の足首高さh0の実測値で、
 # 足IKの目標高さと踏み替え目標に使う。yawとvisual_yは体の
@@ -143,6 +144,11 @@ var _step_t := 0.0
 var _step_from := Vector3.ZERO
 var _step_to := Vector3.ZERO
 var _step_done := [false, false]
+# 二次モーション（視線・手IK・指・表情）。デモ側が注視対象と
+# 小道具の位置を設定し、姿勢状態から握り目標を決める。
+var secondary: Node3D
+var carry_box_world_pos := Vector3.ZERO  # 台の上の箱の中心（デモが設定）
+var push_crate_world_pos := Vector3.ZERO  # 押す木箱の中心（デモが設定）
 
 
 func _ready() -> void:
@@ -175,6 +181,9 @@ func _ready() -> void:
 	_carry_box.position = Vector3(0, 1.02, 0.30)
 	_carry_box.visible = false
 	$Visual.add_child(_carry_box)
+	secondary = SecondaryMotionScript.new()
+	secondary.name = "SecondaryMotion"
+	add_child(secondary)
 	set_body(body_id)
 	$AnimationTree.animation_finished.connect(_on_animation_finished)
 
@@ -212,6 +221,7 @@ func set_body(id: String) -> void:
 	$AnimationTree.root_node = NodePath("../Visual/Body")
 	_load_library(config)
 	_build_foot_ik(config)
+	secondary.setup(self, _skeleton, _body_instance, id)
 	posture = Posture.STAND
 	_transition = ""
 	_single_name = ""
@@ -759,6 +769,52 @@ func _physics_process(delta: float) -> void:
 	var local: Vector3 = $Visual.global_transform.basis.inverse() * Vector3(velocity.x, 0, velocity.z)
 	$AnimationTree.set("parameters/fixed/blend_position",
 			Vector2(local.x / STRAFE_SPEED, local.z / WALK_SPEED))
+	_update_grip()
+
+
+# 手IKの握り目標を姿勢状態から決める。目標は手首の位置で、
+# 掌が小道具の面に来るよう面から少し手前に置く。
+func _update_grip() -> void:
+	if secondary == null:
+		return
+	var facing := facing_dir()
+	var right := Vector3(facing.z, 0.0, -facing.x)
+	secondary.hand_weight_desired = 0.0
+	match posture:
+		Posture.CARRY:
+			# 胸前の箱（Visual局所 (0, 1.02, 0.30)、寸法0.42x0.32x0.28）の
+			# 左右側面の上寄り。手首は側面の少し外・上に置く。
+			for i in 2:
+				var side := 1.0 if i == 0 else -1.0
+				secondary.grip_targets[i] = $Visual.global_transform \
+						* Vector3(side * 0.24, 1.16, 0.30)
+			secondary.finger_curl = 0.55
+			secondary.hand_weight_desired = 1.0
+		Posture.PUSH:
+			# 木箱の手前側の面。掌が面につくよう手首は面の手前に置く。
+			var face := push_crate_world_pos - facing * 0.5
+			for i in 2:
+				var side := 1.0 if i == 0 else -1.0
+				secondary.grip_targets[i] = face + right * side * 0.25 \
+						+ Vector3(0, 0.75, 0) - facing * 0.10
+			secondary.finger_curl = 0.05
+			secondary.hand_weight_desired = 1.0
+	if _transition == "pickup":
+		# 台の上の箱の左右側面。拾う遷移の間だけ合わせる。
+		for i in 2:
+			var side := 1.0 if i == 0 else -1.0
+			secondary.grip_targets[i] = carry_box_world_pos \
+					+ right * side * 0.24 + Vector3(0, 0.10, 0)
+		secondary.finger_curl = 0.45
+		secondary.hand_weight_desired = 1.0
+	elif _transition == "drop":
+		# 置く遷移では手元の箱（運搬と同じ位置）に合わせる。
+		for i in 2:
+			var side := 1.0 if i == 0 else -1.0
+			secondary.grip_targets[i] = $Visual.global_transform \
+					* Vector3(side * 0.24, 1.16, 0.30)
+		secondary.finger_curl = 0.45
+		secondary.hand_weight_desired = 1.0
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
