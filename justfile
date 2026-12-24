@@ -356,7 +356,7 @@ record-godot-body-swap:
     for body in mesh2motion rocketbox mpfb; do
         for cam in front side diag; do
             frames=$(mktemp -d)
-            timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            timeout 600 {{godot}} --display-driver wayland --rendering-driver vulkan \
                 --fixed-fps 60 --path godot-body-swap \
                 -- --preview --camera="$cam" --body="$body" --capture="$frames"
             ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
@@ -372,7 +372,7 @@ record-godot-body-swap:
             rm -rf "$frames"
         done
         frames=$(mktemp -d)
-        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+        timeout 600 {{godot}} --display-driver wayland --rendering-driver vulkan \
             --fixed-fps 60 --path godot-body-swap \
             -- --gallery --camera=diag --body="$body" --capture="$frames" --capture-stride=2
         ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
