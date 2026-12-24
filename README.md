@@ -18,6 +18,7 @@
 | [godot-mesh2motion](godot-mesh2motion/README.md) | Mesh2Motionのマネキン（66骨、指あり） | Mesh2Motionの手付けクリップ69件を選別（Quaternius由来16件は原典確認済み） | 速度駆動in-place、速度ブレンドと向き固定モード、足IK、方向転換方式の切替、しゃがみ・運搬・押す・着座の姿勢状態 | 試作 |
 | [godot-rocketbox](godot-rocketbox/README.md) | Rocketboxの完成体3体（服・髪込み、80骨） | Mesh2Motionのクリップ30件をリターゲット | 速度駆動in-place、速度と方向によるクリップ選択、日常・拡張動作のギャラリー再生 | 試作 |
 | [godot-mpfb](godot-mpfb/README.md) | MPFBで生成した6体（服・髪込み、53骨） | Mesh2Motionの手付けクリップ36件を選別 | 速度駆動in-place、速度選択と向き固定モード、日常・拡張動作のギャラリー再生 | 試作 |
+| [godot-accad](godot-accad/README.md) | ACCADの22骨に一致するカプセル型マネキン | ACCADの収録モーション42クリップを選別 | 速度駆動in-place、方向転換・発進・停止は専用クリップのroot軌跡で駆動 | 試作 |
 
 使い方は各実装のREADMEにあります。
 
@@ -42,10 +43,12 @@ just check-godot-kaykit     # godot-kaykitの入力再生スモーク
 just check-godot-mesh2motion # godot-mesh2motionの入力再生スモーク
 just check-godot-rocketbox   # godot-rocketboxの入力再生スモーク
 just check-godot-mpfb        # godot-mpfbの入力再生スモーク
+just check-godot-accad       # godot-accadの入力再生スモーク
 just demo                   # godot-100styleのデモ起動
 just demo-godot-kaykit      # godot-kaykitのデモ起動
 just demo-godot-mesh2motion # godot-mesh2motionのデモ起動
 just demo-godot-rocketbox   # godot-rocketboxのデモ起動
+just demo-godot-accad        # godot-accadのデモ起動
 just demo-godot-mpfb        # godot-mpfbのデモ起動
 ```
 
@@ -55,6 +58,7 @@ just demo-godot-mpfb        # godot-mpfbのデモ起動
 `godot-100style` のモデル形状はCC0、100STYLE由来のモーションは
 CC BY 4.0です。`godot-kaykit` と `godot-mesh2motion` の素材はCC0です。
 `godot-rocketbox` の体はMIT、モーションはCC0です。
-`godot-mpfb` の体とモーションはCC0です。詳細は
+`godot-mpfb` の体とモーションはCC0です。
+`godot-accad` のモーションはCC BY 3.0（ACCAD）、体は自作です。詳細は
 [THIRD_PARTY.md](THIRD_PARTY.md) と各実装の `THIRD_PARTY.md` を
 参照してください。

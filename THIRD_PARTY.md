@@ -12,6 +12,7 @@
 | [godot-mesh2motion](godot-mesh2motion/README.md) | MIT | CC0 1.0 | CC0 1.0 | [godot-mesh2motion/THIRD_PARTY.md](godot-mesh2motion/THIRD_PARTY.md) |
 | [godot-rocketbox](godot-rocketbox/README.md) | MIT | MIT（Rocketbox） | CC0 1.0（Mesh2Motion） | [godot-rocketbox/THIRD_PARTY.md](godot-rocketbox/THIRD_PARTY.md) |
 | [godot-mpfb](godot-mpfb/README.md) | MIT | CC0 1.0（MPFB生成） | CC0 1.0（Mesh2Motion） | [godot-mpfb/THIRD_PARTY.md](godot-mpfb/THIRD_PARTY.md) |
+| [godot-accad](godot-accad/README.md) | MIT | 自作（カプセル型マネキン） | CC BY 3.0（ACCAD、クレジット必須） | [godot-accad/THIRD_PARTY.md](godot-accad/THIRD_PARTY.md) |
 
 ## 参考元
 
@@ -28,6 +29,7 @@
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-rocketbox | 選別クリップ30件を解凍して同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
 | [MPFB](https://github.com/makehumancommunity/mpfb2)（MakeHuman Community） | godot-mpfb | 生成ツールとしてローカル実行。CC0パックのみ使用し、生成した6体を同梱。GPLコードは同梱していない | CC0 1.0（資産・出力） |
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-mpfb | 選別クリップ36件を解凍して同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
+| [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)（Ohio State University） | godot-accad | Female1のBVHから42クリップを選別し、トリムとin-place化をして同梱 | CC BY 3.0 |
 | 歩容の研究論文・運動指導資料・映像 | docs | 観察と説明のための参考。同梱せず、[歩容の読み物](docs/gait_reference.md) からリンク | 各権利者 |
 | [Godot Engine](https://godotengine.org/) 4.8 / [Blender](https://www.blender.org/) 5.3.1 | godot-100style | 実行エンジンと制作ツール。配布物へバイナリは含めない | MIT / GPL（ツールのみ） |
 
