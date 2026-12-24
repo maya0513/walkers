@@ -21,7 +21,7 @@ check-links:
 
 # godot-100styleの入力再生スモーク（計測要約を表示する）
 check-godot-100style:
-    {{godot}} --headless --path godot-100style -- --replay
+    {{godot}} --headless --fixed-fps 60 --path godot-100style -- --replay
 
 # godot-100styleのデモを起動する
 demo:
