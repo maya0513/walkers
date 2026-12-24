@@ -32,6 +32,8 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5a48, 1.1));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(6, 12, 4);
 sun.castShadow = true;
+sun.shadow.bias = -0.0005;
+sun.shadow.normalBias = 0.03;
 sun.shadow.camera.left = -8;
 sun.shadow.camera.right = 8;
 sun.shadow.camera.top = 8;
@@ -39,11 +41,33 @@ sun.shadow.camera.bottom = -8;
 scene.add(sun);
 scene.add(sun.target);
 
+// 坂の見た目。上面が解析的な高さ関数と一致する三角柱にする。
+function wedgeGeometry(run, height, width) {
+  const w = width / 2;
+  const vertices = new Float32Array([
+    0, 0, -w, run, height, -w, run, -0.05, -w, 0, -0.05, -w,
+    0, 0, w, run, height, w, run, -0.05, w, 0, -0.05, w,
+  ]);
+  const indices = [
+    0, 1, 5, 0, 5, 4,
+    3, 7, 6, 3, 6, 2,
+    0, 4, 7, 0, 7, 3,
+    1, 2, 6, 1, 6, 5,
+    0, 3, 2, 0, 2, 1,
+    4, 5, 6, 4, 6, 7,
+  ];
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(vertices, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 // コースの見た目。地面、坂、台、階段を箱と斜面で作る。
 function buildCourse() {
   const group = new THREE.Group();
   const groundMat = new THREE.MeshStandardMaterial({ color: 0x6b7a5e });
-  const featureMat = new THREE.MeshStandardMaterial({ color: 0x9a8f7a });
+  const featureMat = new THREE.MeshStandardMaterial({ color: 0x9a8f7a, side: THREE.DoubleSide });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), groundMat);
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, -0.001, -20);
@@ -59,10 +83,7 @@ function buildCourse() {
     const width = course.corridorHalf * 2;
     const { slopeRun, slopeHeight, platformRun, stairSteps, stairTread, stairRise } = COURSE;
     const totalRun = slopeRun + platformRun + stairSteps * stairTread;
-    // 坂: 斜面を箱の回転で近似する
-    const slopeLen = Math.hypot(slopeRun, slopeHeight);
-    const slope = new THREE.Mesh(new THREE.BoxGeometry(width, 0.1, slopeLen), featureMat);
-    const angle = Math.atan2(slopeHeight, slopeRun);
+    const slope = new THREE.Mesh(wedgeGeometry(slopeRun, slopeHeight, width), featureMat);
     // 台
     const platform = new THREE.Mesh(
       new THREE.BoxGeometry(width, slopeHeight, platformRun),
@@ -70,12 +91,8 @@ function buildCourse() {
     );
     const parts = [];
     if (course.axis === "z") {
-      slope.rotation.x = -angle;
-      slope.position.set(
-        course.corridorCenter,
-        slopeHeight / 2 - 0.05,
-        course.slopeStart - slopeRun / 2,
-      );
+      slope.rotation.y = Math.PI / 2;
+      slope.position.set(course.corridorCenter, 0, course.slopeStart);
       platform.position.set(
         course.corridorCenter,
         slopeHeight / 2,
@@ -93,13 +110,8 @@ function buildCourse() {
         parts.push(step);
       }
     } else {
-      slope.rotation.z = angle;
-      slope.geometry = new THREE.BoxGeometry(slopeLen, 0.1, width);
-      slope.position.set(
-        course.slopeStart - slopeRun / 2,
-        slopeHeight / 2 - 0.05,
-        course.corridorCenter,
-      );
+      slope.rotation.y = Math.PI;
+      slope.position.set(course.slopeStart, 0, course.corridorCenter);
       platform.geometry = new THREE.BoxGeometry(platformRun, slopeHeight, width);
       platform.position.set(
         course.slopeStart - slopeRun - platformRun / 2,
