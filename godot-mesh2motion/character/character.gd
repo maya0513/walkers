@@ -11,10 +11,16 @@ extends CharacterBody3D
 ##
 ## 足IKは切り替え式で、接地した足の高さ（POSITION）と足裏角度（FULL）を
 ## 地面へ合わせる。水平位置は変えない。詳細はfoot_ik_modifier.gd。
+##
+## 方向転換も切り替え式で試す。OFFは向き補間のみ、PHASEは回転速度を
+## 歩行周期（遊脚の有無）で変調、DECOUPLEは体の向きの追従を遅らせて
+## 横・後ろ歩きクリップでつなぐ、LOCKは接地足を部分的にワールド固定、
+## STEPは低速・大角度で手続き的に踏み替える、COMBINEDはその組み合わせ。
 
 signal single_finished(clip_name: String)
 
 enum FootIKMode { OFF, POSITION, FULL }
+enum TurnMode { OFF, PHASE, DECOUPLE, LOCK, STEP, COMBINED }
 
 const FootIKModifierScript := preload("res://character/foot_ik_modifier.gd")
 
@@ -33,6 +39,12 @@ var target_speed := 0.0
 var heading_fixed := false
 var fixed_facing := Vector3(0, 0, -1)
 var foot_ik_mode := FootIKMode.FULL
+var turn_mode := TurnMode.OFF
+# 転換の状態。foot_ik_modifier.gdがLOCKとSTEPで読む。
+var _yaw_error := 0.0  # 目標の向きと体の向きの差（rad）
+var _step_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _step_weights := [0.0, 0.0]
+var _step_yaw := 0.0
 
 var _playback: AnimationNodeStateMachinePlayback
 var _single_node: AnimationNodeAnimation
@@ -46,6 +58,14 @@ var _final_sole_normals: Array[Vector3] = [Vector3.UP, Vector3.UP]
 var _final_valid := false
 var _was_on_floor := true
 var _jump_single := false
+var _decouple_active := false
+# STEP（踏み替え）の状態
+var _step_active := false
+var _step_foot := 0
+var _step_t := 0.0
+var _step_from := Vector3.ZERO
+var _step_to := Vector3.ZERO
+var _step_done := [false, false]
 
 
 func _ready() -> void:
@@ -159,6 +179,7 @@ func _build_foot_ik() -> void:
 		ik.set_pole_node(0, ik.get_path_to(poles[i]))
 		probe.ik_nodes.append(ik)
 		probe.foot_bones.append(_skeleton.find_bone("foot_" + suffix))
+		probe.ball_bones.append(_skeleton.find_bone("ball_" + suffix))
 	for i in 2:
 		var suffix := "l" if i == 0 else "r"
 		var align = FootIKModifierScript.new()
@@ -236,6 +257,89 @@ func _bone_world_positions(bone_names: Array) -> Array[Vector3]:
 	return out
 
 
+# 転換モードごとの向き追従の速さ（指数補間の係数）。
+func _turn_rate(speed: float) -> float:
+	match turn_mode:
+		TurnMode.PHASE, TurnMode.COMBINED:
+			if _step_active:
+				return 3.5
+			# 遊脚がある間（左右の足の高さ差が大きい間）に回転を寄せ、
+			# 両足接地の間は緩める。空中では速く回してよい。
+			if not is_on_floor():
+				return 14.0
+			var swing := 0.0
+			if _final_valid:
+				swing = clampf(absf(_final_feet[0].y - _final_feet[1].y) \
+						/ 0.10, 0.0, 1.0)
+			var base := lerpf(3.5, 14.0, swing)
+			# COMBINEDでは向き分離とロックが効くため全体を少し緩める。
+			return base * 0.7 if turn_mode == TurnMode.COMBINED else base
+		TurnMode.DECOUPLE:
+			# 歩行速度域では追従を遅らせ、横・後ろ歩きでつなぐ。
+			# 走行では素材が合わないため従来の速さに戻す。
+			return 4.0 if speed < 1.4 else TURN_RATE
+		TurnMode.LOCK:
+			return 6.0
+		TurnMode.STEP:
+			return 3.5 if _step_active else TURN_RATE
+		_:
+			return TURN_RATE
+
+
+# STEP: 低速で向きの差が大きいとき、足を1つずつ目標の向きの立ち位置へ
+# 踏み替える。目標はfoot_ik_modifier.gdがIK目標として使う。
+func _update_step(delta: float, target_yaw: float, speed: float) -> void:
+	if turn_mode not in [TurnMode.STEP, TurnMode.COMBINED] \
+			or not is_on_floor() or is_single_playing() or not _final_valid:
+		_step_active = false
+		_step_weights = [0.0, 0.0]
+		return
+	if not _step_active:
+		# 移動意図があるときは発動しない。180度転換で速度が0を
+		# 横切る瞬間に踏み替えが割り込むのを防ぐ。
+		if speed > 0.35 or target_speed > 0.35 \
+				or absf(_yaw_error) < deg_to_rad(35.0):
+			_step_weights = [0.0, 0.0]
+			return
+		_step_active = true
+		_step_done = [false, false]
+		_step_yaw = target_yaw
+		# 目標の立ち位置から遠い方の足から踏み替える。
+		var d0 := _final_feet[0].distance_to(_stance_pos(0, target_yaw))
+		var d1 := _final_feet[1].distance_to(_stance_pos(1, target_yaw))
+		_begin_step(0 if d0 >= d1 else 1, target_yaw)
+		return
+	_step_t += delta / 0.3
+	var t := clampf(_step_t, 0.0, 1.0)
+	var smooth := t * t * (3.0 - 2.0 * t)
+	var pos := _step_from.lerp(_step_to, smooth)
+	pos.y += sin(t * PI) * 0.07
+	_step_targets[_step_foot] = pos
+	_step_weights[_step_foot] = 0.95
+	_step_weights[1 - _step_foot] = 0.0
+	if _step_t >= 1.0:
+		_step_done[_step_foot] = true
+		if _step_done[0] and _step_done[1]:
+			_step_active = false
+			_step_weights = [0.0, 0.0]
+		else:
+			_begin_step(1 - _step_foot, target_yaw)
+
+
+func _begin_step(foot: int, target_yaw: float) -> void:
+	_step_foot = foot
+	_step_t = 0.0
+	_step_from = _final_feet[foot]
+	_step_to = _stance_pos(foot, target_yaw)
+	_step_targets[foot] = _step_from
+
+
+func _stance_pos(foot: int, yaw: float) -> Vector3:
+	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
+	var side := -0.11 if foot == 0 else 0.11
+	return global_position + right * side + Vector3(0.0, 0.098, 0.0)
+
+
 func _physics_process(delta: float) -> void:
 	var on_floor := is_on_floor()
 	if not on_floor:
@@ -255,8 +359,19 @@ func _physics_process(delta: float) -> void:
 	var facing := fixed_facing if heading_fixed else horizontal
 	if facing.length() > 0.1:
 		var target_yaw := atan2(facing.x, facing.z)
+		_yaw_error = angle_difference($Visual.rotation.y, target_yaw)
+		_update_step(delta, target_yaw, horizontal.length())
+		var turn_rate := _turn_rate(horizontal.length())
 		$Visual.rotation.y = lerp_angle($Visual.rotation.y, target_yaw,
-				minf(1.0, TURN_RATE * delta))
+				minf(1.0, turn_rate * delta))
+	else:
+		_yaw_error = 0.0
+		_step_active = false
+		_step_weights = [0.0, 0.0]
+	_decouple_active = turn_mode in [TurnMode.DECOUPLE, TurnMode.COMBINED] \
+			and not heading_fixed and is_on_floor() \
+			and absf(_yaw_error) > deg_to_rad(20.0) \
+			and horizontal.length() > 0.2 and horizontal.length() < 1.4
 
 	move_and_slide()
 
@@ -269,7 +384,7 @@ func _physics_process(delta: float) -> void:
 		if _playback.get_current_node() != "air":
 			_playback.travel("air")
 	else:
-		var want := "fixed" if heading_fixed else "locomotion"
+		var want := "fixed" if heading_fixed or _decouple_active else "locomotion"
 		if _playback.get_current_node() != want:
 			_playback.travel(want)
 	_was_on_floor = is_on_floor()

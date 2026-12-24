@@ -3,11 +3,12 @@ extends Node3D
 ## 通常起動ではWASDで操作できる。計測は補助で、最終判定は録画を目で見る。
 ##
 ## 操作: WASD/矢印=移動、Shift=走行、Space=ジャンプ、F=向き固定の切替、
-## Tab=日常・拡張動作の再生、I=足IKの切替、右ドラッグ=視点、
+## Tab=日常・拡張動作の再生、I=足IKの切替、T=方向転換方式の切替、右ドラッグ=視点、
 ## ホイール=距離、R=初期位置。
 ## 引数: --replay で入力再生と計測、--preview で録画用シナリオ、
 ## --camera=side|front|diag で録画カメラの方向、
-## --foot-ik=off|position|full で足IKのモード。
+## --foot-ik=off|position|full で足IKのモード、
+## --turn=off|phase|decouple|lock|step|combined で方向転換の方式。
 
 const CharacterScene := preload("res://character/character.tscn")
 const CharacterScript := preload("res://character/character.gd")
@@ -24,6 +25,8 @@ var gallery_clips: Array[String] = []
 var mode := "play"  # play / replay / preview
 var preview_camera := "side"
 var foot_ik_arg := ""  # off / position / full。空ならキャラクターの既定
+var turn_arg := ""  # off / phase / decouple / lock / step / combined
+var idle_turn := false  # 静止したまま向きだけ変える撮影用シナリオ
 var capture_dir := ""
 var capture_count := 0
 var physics_ticks := 0
@@ -81,6 +84,11 @@ func _ready() -> void:
 			preview_camera = arg.trim_prefix("--camera=")
 		elif arg.begins_with("--foot-ik="):
 			foot_ik_arg = arg.trim_prefix("--foot-ik=")
+		elif arg.begins_with("--turn="):
+			turn_arg = arg.trim_prefix("--turn=")
+		elif arg == "--idle-turn":
+			idle_turn = true
+			mode = "preview"
 	_build_course()
 	character = CharacterScene.instantiate()
 	add_child(character)
@@ -91,6 +99,19 @@ func _ready() -> void:
 			character.foot_ik_mode = CharacterScript.FootIKMode.POSITION
 		"full":
 			character.foot_ik_mode = CharacterScript.FootIKMode.FULL
+	match turn_arg:
+		"off":
+			character.turn_mode = CharacterScript.TurnMode.OFF
+		"phase":
+			character.turn_mode = CharacterScript.TurnMode.PHASE
+		"decouple":
+			character.turn_mode = CharacterScript.TurnMode.DECOUPLE
+		"lock":
+			character.turn_mode = CharacterScript.TurnMode.LOCK
+		"step":
+			character.turn_mode = CharacterScript.TurnMode.STEP
+		"combined":
+			character.turn_mode = CharacterScript.TurnMode.COMBINED
 	camera = Camera3D.new()
 	camera.fov = 50.0
 	add_child(camera)
@@ -186,8 +207,10 @@ func _update_hud() -> void:
 	if mode != "play":
 		hud.text = phase_name
 		return
-	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / Tab 日常・拡張動作 / I 足IK / R 初期位置"
+	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / R 初期位置"
 	hud.text += "\n足IK: " + ["off", "position", "full"][character.foot_ik_mode]
+	hud.text += " / 転換: " + ["off", "phase", "decouple", "lock", "step",
+			"combined"][character.turn_mode]
 	if character.heading_fixed:
 		hud.text += "\n向き固定モード"
 
@@ -218,6 +241,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				hud.text = gallery_clips[gallery_index]
 			KEY_I:
 				character.foot_ik_mode = (character.foot_ik_mode + 1) % 3
+				_update_hud()
+			KEY_T:
+				character.turn_mode = (character.turn_mode + 1) % 6
 				_update_hud()
 			KEY_R:
 				character.global_position = Vector3.ZERO
@@ -273,6 +299,18 @@ func _teleport(pos: Vector3) -> void:
 func _build_timeline() -> void:
 	var walk: float = CharacterScript.WALK_SPEED
 	var run: float = CharacterScript.RUN_SPEED
+	if mode == "preview" and idle_turn:
+		# 静止転換の確認用。向き固定で目標の向きだけを変える。
+		_phase(1.0, "待機", func() -> void:
+			character.heading_fixed = true
+			character.fixed_facing = Vector3(0, 0, -1)
+			_move(Vector3.ZERO, 0, true))
+		_phase(2.0, "静止90度転換", func() -> void:
+			character.fixed_facing = Vector3(1, 0, 0))
+		_phase(2.5, "静止180度転換", func() -> void:
+			character.fixed_facing = Vector3(-1, 0, 0))
+		_phase(1.0, "待機", func() -> void: character.move_direction = Vector3.ZERO)
+		return
 	if mode == "preview":
 		# 代表カット用。待機、歩行、走行、停止、90度方向転換、坂、階段。
 		_phase(1.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
@@ -589,6 +627,8 @@ func _finish() -> void:
 		if not _eval.has("foot_ik"):
 			_eval["foot_ik"] = {}
 		_eval["foot_ik"]["mode"] = ["off", "position", "full"][character.foot_ik_mode]
+		_eval["turn_mode"] = ["off", "phase", "decouple", "lock", "step",
+				"combined"][character.turn_mode]
 		print("EVAL_SUMMARY ", JSON.stringify(_eval))
 	get_tree().quit()
 
