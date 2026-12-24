@@ -34,6 +34,7 @@ enum Posture { STAND, CROUCH, CARRY, PUSH, SEATED }
 
 const FootIKModifierScript := preload("res://character/foot_ik_modifier.gd")
 const SecondaryMotionScript := preload("res://character/secondary_motion.gd")
+const ReactionLayerScript := preload("res://character/reaction_layer.gd")
 
 # 体ごとの設定。ankle_heightは待機時の足首高さh0の実測値で、
 # 足IKの目標高さと踏み替え目標に使う。yawとvisual_yは体の
@@ -147,6 +148,9 @@ var _step_done := [false, false]
 # 二次モーション（視線・手IK・指・表情）。デモ側が注視対象と
 # 小道具の位置を設定し、姿勢状態から握り目標を決める。
 var secondary: Node3D
+# 反応レイヤー（よろけ・転倒・起き上がり）。既定の有効・無効は
+# デモ側がモードごとに設定する。
+var reaction: Node3D
 var carry_box_world_pos := Vector3.ZERO  # 台の上の箱の中心（デモが設定）
 var push_crate_world_pos := Vector3.ZERO  # 押す木箱の中心（デモが設定）
 
@@ -181,6 +185,9 @@ func _ready() -> void:
 	_carry_box.position = Vector3(0, 1.02, 0.30)
 	_carry_box.visible = false
 	$Visual.add_child(_carry_box)
+	reaction = ReactionLayerScript.new()
+	reaction.name = "ReactionLayer"
+	add_child(reaction)
 	secondary = SecondaryMotionScript.new()
 	secondary.name = "SecondaryMotion"
 	add_child(secondary)
@@ -222,6 +229,7 @@ func set_body(id: String) -> void:
 	_load_library(config)
 	_build_foot_ik(config)
 	secondary.setup(self, _skeleton, _body_instance, id)
+	reaction.setup(self, _skeleton, id)
 	posture = Posture.STAND
 	_transition = ""
 	_single_name = ""
@@ -417,6 +425,20 @@ func _play_single(clip_name: String, time_scale := 1.0) -> void:
 	_playback.travel("single")
 
 
+# 反応レイヤー用の単発クリップ。姿勢状態の制限を受けない。
+func play_reaction_clip(clip_name: String, time_scale := 1.0) -> void:
+	_play_single(clip_name, time_scale)
+
+
+func stop_reaction_clip() -> void:
+	_single_name = ""
+	_playback.travel("fixed" if heading_fixed else "locomotion")
+
+
+func set_collision_enabled(enabled: bool) -> void:
+	_collision.disabled = not enabled
+
+
 func stop_single() -> void:
 	_single_name = ""
 	_playback.travel("fixed" if heading_fixed else "locomotion")
@@ -439,12 +461,14 @@ func jump() -> void:
 # --- 日常動作の姿勢状態 ---
 
 func is_busy() -> bool:
-	return _transition != "" or is_single_playing()
+	return _transition != "" or is_single_playing() \
+			or (reaction != null and reaction.is_active())
 
 
 func foot_ik_active() -> bool:
 	# 着座・押す・遷移中は足IKを切る。腰と座面、手と対象物の関係を優先する。
 	return not is_single_playing() and _transition == "" \
+			and not (reaction != null and reaction.is_active()) \
 			and posture in [Posture.STAND, Posture.CROUCH, Posture.CARRY]
 
 
@@ -658,6 +682,8 @@ func _stance_pos(foot: int, yaw: float) -> Vector3:
 
 
 func _physics_process(delta: float) -> void:
+	if reaction != null and reaction.is_active():
+		reaction.physics_update(delta)
 	var on_floor := is_on_floor()
 	if not on_floor:
 		velocity.y -= GRAVITY * delta
@@ -666,7 +692,8 @@ func _physics_process(delta: float) -> void:
 
 	var desired := Vector3.ZERO
 	if move_direction.length() > 0.01 and not is_single_playing() \
-			and _transition == "":
+			and _transition == "" \
+			and not (reaction != null and reaction.is_active()):
 		var cap := target_speed
 		match posture:
 			Posture.CROUCH:
@@ -684,6 +711,8 @@ func _physics_process(delta: float) -> void:
 			desired = forward * maxf(0.0, desired.dot(forward))
 	var horizontal := Vector3(velocity.x, 0, velocity.z)
 	var rate := ACCELERATION if desired.length() > horizontal.length() else DECELERATION
+	if reaction != null and reaction.is_active():
+		rate = 5.0  # よろけの押し出しは減速して止まる
 	horizontal = horizontal.move_toward(desired, rate * delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
@@ -718,7 +747,10 @@ func _physics_process(delta: float) -> void:
 			and absf(_yaw_error) > deg_to_rad(20.0) \
 			and horizontal.length() > 0.2 and horizontal.length() < 1.4
 
-	move_and_slide()
+	if reaction != null and reaction.freeze_root():
+		velocity = Vector3.ZERO
+	else:
+		move_and_slide()
 
 	# AnimationTreeのanimation_finishedは状態機械経由では届かないため、
 	# 単発クリップの終了は再生位置で検出する。ループクリップは位置が
@@ -818,6 +850,9 @@ func _update_grip() -> void:
 
 
 func _on_animation_finished(anim_name: StringName) -> void:
+	if reaction != null and reaction.is_active():
+		reaction.on_clip_finished(String(anim_name))
+		return
 	if String(anim_name) != _single_name or _jump_single:
 		return
 	var finished := _single_name

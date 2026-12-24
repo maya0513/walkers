@@ -17,7 +17,13 @@ extends Node3D
 ## --turn=off|phase|decouple|lock|step|combined で方向転換の方式、
 ## --secondary で二次モーション（視線・手IK・表情）のシナリオ、
 ## --secondary-face で表情の近距離シナリオ、
-## --secondary=on|off で二次モーションの有効・無効。
+## --secondary=on|off で二次モーションの有効・無効、
+## --reaction で反応レイヤー（よろけ・転倒・起き上がり）の衝撃
+## シナリオ、--reaction=on|off で反応レイヤーの有効・無効、
+## --reaction-mode=anim|ragdoll で案A／案B、
+## --reaction-limit=N で衝撃条件数の上限（検査用）。
+## 反応レイヤーは通常起動と衝撃シナリオでは有効、入力再生と
+## 代表カット・ギャラリー録画では既定で無効。
 ## 二次モーションは通常起動では有効、入力再生と代表カット・
 ## ギャラリー録画では既定で無効（ベースラインを変えないため）。
 
@@ -43,6 +49,18 @@ var gallery_seq := false  # 日常動作シーケンスの撮影用シナリオ
 var secondary_seq := false  # 二次モーションの撮影用シナリオ
 var secondary_face := false  # 表情の近距離撮影用シナリオ
 var secondary_arg := ""  # on / off。空ならモードごとの既定
+var reaction_seq := false  # 反応レイヤーの衝撃シナリオ
+var reaction_arg := ""  # on / off。空ならモードごとの既定
+var reaction_mode_arg := "ragdoll"  # anim / ragdoll
+var reaction_limit := 0  # 0なら全条件
+var _reaction_conditions: Array = []
+var _reaction_index := -1
+var _reaction_phase := ""  # pre / wait / done
+var _reaction_t := 0.0
+var _reaction_start_pos := Vector3.ZERO
+var _reaction_results: Array = []
+var _reaction_wall_start := 0
+var _reaction_frames := 0
 var gaze_marker: MeshInstance3D
 var _sec_hand_err: Array[float] = []
 var _sec_hand_pre_err: Array[float] = []
@@ -134,6 +152,14 @@ func _ready() -> void:
 			mode = "preview"
 		elif arg.begins_with("--secondary="):
 			secondary_arg = arg.trim_prefix("--secondary=")
+		elif arg == "--reaction":
+			reaction_seq = true
+		elif arg.begins_with("--reaction-mode="):
+			reaction_mode_arg = arg.trim_prefix("--reaction-mode=")
+		elif arg.begins_with("--reaction-limit="):
+			reaction_limit = arg.trim_prefix("--reaction-limit=").to_int()
+		elif arg.begins_with("--reaction="):
+			reaction_arg = arg.trim_prefix("--reaction=")
 	_build_course()
 	character = CharacterScene.instantiate()
 	character.body_id = body_arg
@@ -171,6 +197,15 @@ func _ready() -> void:
 	character.secondary.hand_enabled = secondary_on
 	character.secondary.face_enabled = secondary_on
 	character.secondary.hair_enabled = secondary_on
+	# 反応レイヤーの既定。通常起動と衝撃シナリオでは有効、入力再生と
+	# 代表カット・ギャラリーでは無効にする。
+	var reaction_on := mode == "play" or reaction_seq
+	if reaction_arg == "on":
+		reaction_on = true
+	elif reaction_arg == "off":
+		reaction_on = false
+	character.reaction.enabled = reaction_on
+	character.reaction.mode = 0 if reaction_mode_arg == "anim" else 1
 	if secondary_seq:
 		gaze_marker = MeshInstance3D.new()
 		var marker_mesh := SphereMesh.new()
@@ -201,10 +236,12 @@ func _ready() -> void:
 		capture_camera = Camera3D.new()
 		capture_camera.fov = 50.0
 		capture_viewport.add_child(capture_camera)
-	if mode != "play":
+	if reaction_seq:
+		_build_reaction_conditions()
+	elif mode != "play":
 		_build_timeline()
 	hud.visible = mode != "preview"
-	if gallery_seq:
+	if gallery_seq or reaction_seq:
 		# ギャラリー録画には動作名ラベルを表示する（docs/evaluation.md）。
 		gallery_label = Label3D.new()
 		gallery_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -310,7 +347,7 @@ func _update_hud() -> void:
 		if gallery_label:
 			gallery_label.text = phase_name
 		return
-	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / C しゃがみ / E 操作 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / G 視線 / H 手IK / J 表情 / 1/2/3/4 体 / R 初期位置"
+	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / C しゃがみ / E 操作 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / G 視線 / H 手IK / J 表情 / X 衝撃 / 1/2/3/4 体 / R 初期位置"
 	hud.text += "\n体: " + character.body_label()
 	hud.text += "\n足IK: " + ["off", "position", "full"][character.foot_ik_mode]
 	hud.text += " / 転換: " + ["off", "phase", "decouple", "lock", "step",
@@ -386,6 +423,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				character.secondary.face_enabled = \
 						not character.secondary.face_enabled
 				_update_hud()
+			KEY_X:
+				# 正面からの強い衝撃。Shift併用で横からの衝撃。
+				var facing: Vector3 = character.facing_dir()
+				var right := Vector3(facing.z, 0.0, -facing.x)
+				if Input.is_key_pressed(KEY_SHIFT):
+					character.reaction.apply_impulse(-right, 4.0, "left", "chest")
+				else:
+					character.reaction.apply_impulse(-facing, 4.0, "front", "chest")
 			KEY_R:
 				character.global_position = Vector3.ZERO
 				character.velocity = Vector3.ZERO
@@ -1027,7 +1072,9 @@ func _update_secondary(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	physics_ticks += 1
-	if mode == "play":
+	if reaction_seq:
+		_run_reaction(delta)
+	elif mode == "play":
 		_play_input()
 	else:
 		_run_timeline(delta)
@@ -1049,6 +1096,9 @@ func _process(_delta: float) -> void:
 		# 表情の近距離カット。顔が画面の大半を占める距離で撮る。
 		target = character.global_position + Vector3(0, 1.52, 0)
 		camera.global_position = target + Vector3(0.18, 0.05, 0.65)
+	elif reaction_seq:
+		target = character.global_position + Vector3(0, 0.9, 0)
+		camera.global_position = target + Vector3(3.4, 1.2, 2.6)
 	elif mode == "preview" and secondary_seq:
 		# 二次モーションの確認用に寄った斜め前カメラ。
 		target = character.global_position + Vector3(0, 1.1, 0)
@@ -1076,3 +1126,155 @@ func _process(_delta: float) -> void:
 		image.save_png("%s/frame%08d.png" % [capture_dir, capture_count])
 		capture_count += 1
 		capturing = false
+
+
+# --- 反応レイヤーの衝撃シナリオ ---
+# 中核24条件（方向4×強さ3×移動2、部位は胸）と部位補助8条件
+# （方向2×強さ2×部位2、歩行中）。強さは速度変化換算の衝撃で、
+# 弱1.2・中2.4・強4.0 m/s。合格条件はREADMEに事前固定する。
+
+func _build_reaction_conditions() -> void:
+	var strengths := {"weak": 1.2, "medium": 2.4, "strong": 4.0}
+	for dir_name in ["front", "back", "left", "right"]:
+		for strength in strengths:
+			for moving in [false, true]:
+				_reaction_conditions.append({
+					"dir": dir_name, "strength": strength,
+					"dv": strengths[strength], "part": "chest",
+					"moving": moving})
+	for dir_name in ["front", "left"]:
+		for strength in ["medium", "strong"]:
+			for part in ["pelvis", "shoulder"]:
+				_reaction_conditions.append({
+					"dir": dir_name, "strength": strength,
+					"dv": strengths[strength], "part": part,
+					"moving": true})
+	if reaction_limit > 0:
+		_reaction_conditions = _reaction_conditions.slice(0, reaction_limit)
+	# 録画（capture指定）では代表条件だけに絞る。
+	if capture_dir != "":
+		var picked: Array = []
+		for cond in _reaction_conditions:
+			var key := "%s/%s/%s/%s" % [cond["dir"], cond["strength"],
+					cond["part"], "walk" if cond["moving"] else "idle"]
+			if key in ["front/weak/chest/idle", "left/medium/chest/walk",
+					"front/strong/chest/idle", "back/strong/chest/walk",
+					"right/medium/chest/walk", "left/strong/pelvis/walk",
+					"front/strong/shoulder/walk", "back/medium/chest/idle"]:
+				picked.append(cond)
+		_reaction_conditions = picked
+
+
+func _run_reaction(delta: float) -> void:
+	_elapsed += delta
+	_reaction_t += delta
+	_reaction_frames += 1
+	match _reaction_phase:
+		"":
+			_next_reaction_condition()
+		"pre":
+			if _reaction_t >= 1.0:
+				var cond: Dictionary = _reaction_conditions[_reaction_index]
+				var facing: Vector3 = character.facing_dir()
+				var right := Vector3(facing.z, 0.0, -facing.x)
+				var push := Vector3.ZERO
+				match cond["dir"]:
+					"front":
+						push = -facing
+					"back":
+						push = facing
+					"left":
+						push = -right
+					"right":
+						push = right
+				_reaction_start_pos = character.global_position
+				_reaction_wall_start = Time.get_ticks_usec()
+				_reaction_frames = 0
+				character.reaction.apply_impulse(push, cond["dv"],
+						cond["dir"], cond["part"])
+				_reaction_phase = "wait"
+				_reaction_t = 0.0
+		"wait":
+			if not character.reaction.is_active() or _reaction_t >= 9.0:
+				_record_reaction_condition()
+				_next_reaction_condition()
+
+
+func _next_reaction_condition() -> void:
+	_reaction_index += 1
+	if _reaction_index >= _reaction_conditions.size():
+		_finish_reaction()
+		return
+	var cond: Dictionary = _reaction_conditions[_reaction_index]
+	_teleport(Vector3(0, 0, 2))
+	character.set_facing(Vector3(0, 0, -1))
+	character.velocity = Vector3.ZERO
+	if cond["moving"]:
+		_move(Vector3(0, 0, -1), CharacterScript.WALK_SPEED)
+	else:
+		_move(Vector3.ZERO, 0)
+	phase_name = "%s %s %s %s" % [cond["dir"], cond["strength"],
+			cond["part"], "walk" if cond["moving"] else "idle"]
+	_update_hud()
+	_reaction_phase = "pre"
+	_reaction_t = 0.0
+
+
+func _record_reaction_condition() -> void:
+	var cond: Dictionary = _reaction_conditions[_reaction_index]
+	var result: Dictionary = character.reaction.last_result.duplicate()
+	result["dir"] = cond["dir"]
+	result["strength"] = cond["strength"]
+	result["dv"] = cond["dv"]
+	result["part"] = cond["part"]
+	result["moving"] = cond["moving"]
+	result["root_displacement_m"] = snappedf(Vector2(
+			character.global_position.x - _reaction_start_pos.x,
+			character.global_position.z - _reaction_start_pos.z).length(), 0.001)
+	# 物理処理時間は壁時計をフレーム数で割った平均。固定フレーム
+	# レートのヘッドレス実行では処理時間そのものになる。
+	result["physics_ms_per_frame"] = snappedf(
+			(Time.get_ticks_usec() - _reaction_wall_start) / 1000.0
+			/ maxf(_reaction_frames, 1), 0.001)
+	result["timed_out"] = character.reaction.is_active()
+	_reaction_results.append(result)
+
+
+func _finish_reaction() -> void:
+	_reaction_phase = "done"
+	var fallen := 0
+	var weak_fallen := 0
+	var strong_fallen := 0
+	var strong_total := 0
+	var timeouts := 0
+	var recoveries: Array[float] = []
+	var jumps: Array[float] = []
+	for result in _reaction_results:
+		if result.get("fallen", false):
+			fallen += 1
+			recoveries.append(result.get("recovery_time_s", 0.0))
+			jumps.append(result.get("pelvis_jump_max_m", 0.0))
+		if result["strength"] == "weak" and result.get("fallen", false):
+			weak_fallen += 1
+		if result["strength"] == "strong":
+			strong_total += 1
+			if result.get("fallen", false):
+				strong_fallen += 1
+		if result.get("settle_timeout", false) or result.get("timed_out", false):
+			timeouts += 1
+	print("REACTION_SUMMARY ", JSON.stringify({
+		"implementation": "godot-body-swap",
+		"body": character.body_id,
+		"mode": reaction_mode_arg,
+		"conditions": _reaction_results.size(),
+		"fallen": fallen,
+		"weak_fallen": weak_fallen,
+		"strong_fallen": strong_fallen,
+		"strong_total": strong_total,
+		"timeouts": timeouts,
+		"recovery_median_s": snappedf(_median(recoveries), 0.001),
+		"pelvis_jump_max_m": snappedf(
+				jumps.max() if not jumps.is_empty() else -1.0, 0.001),
+		"results": _reaction_results,
+	}))
+	get_tree().quit()

@@ -537,4 +537,39 @@ record-godot-body-swap-secondary:
     record godot-body-swap-rocketbox-facial-face-on --secondary-face --body=rocketbox-facial
     record godot-body-swap-rocketbox-facial-face-off --secondary-face --secondary=off --body=rocketbox-facial
 
+# godot-body-swapの反応レイヤー衝撃シナリオを案A・案Bで計測しreports/reaction-<案>.jsonへ保存する
+measure-godot-body-swap-reaction:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    {{godot}} --headless --path godot-body-swap --import >/dev/null 2>&1 || true
+    mkdir -p godot-body-swap/reports
+    for mode in anim ragdoll; do
+        out="$(mktemp)"
+        timeout 600 {{godot}} --headless --fixed-fps 60 --path godot-body-swap -- --reaction --body=rocketbox --reaction-mode="$mode" > "$out"
+        grep '^REACTION_SUMMARY ' "$out" | sed 's/^REACTION_SUMMARY //' > "godot-body-swap/reports/reaction-$mode.json"
+        rm -f "$out"
+        cat "godot-body-swap/reports/reaction-$mode.json"
+    done
+
+# godot-body-swapの反応レイヤー代表条件を案A・案Bで録画する（斜め・通常速度）
+record-godot-body-swap-reaction:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-body-swap/previews
+    record() {
+        name=$1; shift
+        frames=$(mktemp -d)
+        timeout 600 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 --path godot-body-swap \
+            -- --reaction --body=rocketbox "$@" --capture="$frames" --capture-stride=2
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 34 -pix_fmt yuv420p \
+            -movflags +faststart "godot-body-swap/previews/$name.mp4"
+        rm -rf "$frames"
+    }
+    record godot-body-swap-rocketbox-reaction-anim --reaction-mode=anim
+    record godot-body-swap-rocketbox-reaction-ragdoll --reaction-mode=ragdoll
+
 record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap record-godot-motion-matching record-web-threejs
