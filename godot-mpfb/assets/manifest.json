@@ -1,0 +1,560 @@
+{
+  "bodies": [
+    {
+      "id": "male_adult",
+      "label_ja": "成人男性（標準）",
+      "target_height_m": 1.75,
+      "file": "bodies/male_adult.glb",
+      "bytes": 3044048,
+      "sha256": "ffde85479bc964ae363125e8c8aa59d703840f209c60610fb9788bdc3630d6ce"
+    },
+    {
+      "id": "female_adult",
+      "label_ja": "成人女性（標準）",
+      "target_height_m": 1.62,
+      "file": "bodies/female_adult.glb",
+      "bytes": 2964140,
+      "sha256": "b2cae840c992e25b17923304e1722d62a5ebf8b1bf7b94ec6300de89c645c958"
+    },
+    {
+      "id": "male_muscular",
+      "label_ja": "筋肉質男性",
+      "target_height_m": 1.78,
+      "file": "bodies/male_muscular.glb",
+      "bytes": 3081212,
+      "sha256": "e0cbc8376b3e2e247be7e5ab7c24a35afadde532ad1e3c9d288cdb7384ec84db"
+    },
+    {
+      "id": "female_heavy",
+      "label_ja": "体重のある女性",
+      "target_height_m": 1.6,
+      "file": "bodies/female_heavy.glb",
+      "bytes": 3759300,
+      "sha256": "f0be2050ee3b1a396ad3998052a18908d401276dce946235ffc966d514aad776"
+    },
+    {
+      "id": "female_elderly",
+      "label_ja": "高齢女性",
+      "target_height_m": 1.55,
+      "file": "bodies/female_elderly.glb",
+      "bytes": 3255184,
+      "sha256": "216ab8154bcac5b74235bb8464dce44b8c566b91e053dfa2e761e3c31b0f2d29"
+    },
+    {
+      "id": "male_slim",
+      "label_ja": "細身男性",
+      "target_height_m": 1.8,
+      "file": "bodies/male_slim.glb",
+      "bytes": 3876484,
+      "sha256": "746193671904596e83fbb652d49d5d691fbe129b3d49b291306ae66af65384b1"
+    }
+  ],
+  "clips": [
+    {
+      "loop": true,
+      "name": "Idle_Subtle",
+      "role": "idle",
+      "file": "animations/idle-subtle.glb",
+      "duration": 2.5417,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "idles"
+      ],
+      "sha256": "847e7940489504963800a04c5c25fdf29532b5f92064154c8a8cc87c74bdea30",
+      "converted_sha256": "28a4902f1e884fc73231c481de64e5c5b4045ab355658c762974a3420df3964d"
+    },
+    {
+      "loop": true,
+      "name": "Walk_Relaxed",
+      "role": "walk",
+      "file": "animations/walk-relaxed.glb",
+      "duration": 1.375,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "3c4faf439c45d808865ecf62c0f6c273b1899d70a37d3df3752e51fb92040b40",
+      "converted_sha256": "521c473b4ed09de4de59b778f7a07fc9db39616823292ca91c442462fd1e1850"
+    },
+    {
+      "loop": true,
+      "name": "Walk_Female",
+      "role": "gallery",
+      "file": "animations/walk-female.glb",
+      "duration": 1.3333,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "af85db7f3cc5889c9b035d18283e5454479f2bcde3501b10b4c11832cba3250e",
+      "converted_sha256": "491b4d0e722dd15a176501aad3b8fed7eed88201b19c59002a4f03e1e8121d22"
+    },
+    {
+      "loop": true,
+      "name": "Run_Female",
+      "role": "run",
+      "file": "animations/run-female.glb",
+      "duration": 0.8333,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "24f4fbe93f6be857e77a517b3d2c1bc5f5c21b2c7dc11099658e2b4590c8752f",
+      "converted_sha256": "60620a7bfb6561114d814e5cc67e776002352e61cb03339310e40be029d8b4d6"
+    },
+    {
+      "loop": true,
+      "name": "Walk_Backwards",
+      "role": "backwards",
+      "file": "animations/walk-backwards.glb",
+      "duration": 0.9583,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "8bda5df89c58b1cd7d8b1b25e577db53f71f6f2ae1b49049a097f9b515caf985",
+      "converted_sha256": "0eecce6f5b4b6a5f83377358b75fb19fc72cc907bce1c031f1f06ce868317c9e"
+    },
+    {
+      "loop": true,
+      "name": "Strafe_left",
+      "role": "strafe_left",
+      "file": "animations/strafe-left.glb",
+      "duration": 0.9583,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "e71951fcfe62e967f1e514df1f33b9b5691c92868aa3857667fbccd8d83f9148",
+      "converted_sha256": "3e417fb1f30e99c8c0c4c22c7f3eb44c91eb535eeb7a224afe1da7b77a18b294"
+    },
+    {
+      "loop": true,
+      "name": "Strafe_right",
+      "role": "strafe_right",
+      "file": "animations/strafe-right.glb",
+      "duration": 0.9583,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "a08aeaf5f88916b7c668a68e114ac3065ebd36098af4c0dc40cd12073d573713",
+      "converted_sha256": "c13192499058bee2d90ca3a154f5d8ac4e9c243dada3bab8e962fd00ecfedfc5"
+    },
+    {
+      "loop": false,
+      "name": "Jump_2",
+      "role": "jump",
+      "file": "animations/jump-2.glb",
+      "duration": 1.6667,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "a76a0842d3f55e9da82a72fdec28e5f56a73311bdfe0b5ede364cc3eeae1d61b",
+      "converted_sha256": "4115f65e5730c5d5c29c8dd816f30298d0463671319f720cd32eddf83b8fc87b"
+    },
+    {
+      "loop": true,
+      "name": "Freefall",
+      "role": "fall",
+      "file": "animations/freefall.glb",
+      "duration": 1.4583,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "af892d3b93bdaa937197a80b70c9dba1593f2fcc136324603a422b8288651df8",
+      "converted_sha256": "eb3d5c947164b0ab75aa1d42037dd1ad395948dac6d5f376f3cddd31e7dae905"
+    },
+    {
+      "loop": false,
+      "name": "Land_Three_Point",
+      "role": "land",
+      "file": "animations/land-three-point.glb",
+      "duration": 1.4583,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "a69e0a003e65357172b59d7583055637789b3e0697450eabbe3b00bc2e0e7063",
+      "converted_sha256": "68ad742595f358e794ebc07647dc26eaefbeff01b7334be1390a771b4681669f"
+    },
+    {
+      "loop": false,
+      "name": "Kneel",
+      "role": "gallery",
+      "file": "animations/kneel.glb",
+      "duration": 2.9167,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "idles"
+      ],
+      "sha256": "2457c362480533e9f31c3ccd16625791dfd8737f125e2e77abd53029a3dd4418",
+      "converted_sha256": "eb7aec6343b3900a7836a79c74f5c4cc1229a7917cdaa12ccfbef620a77bb386"
+    },
+    {
+      "loop": true,
+      "name": "Zombie_Idle_Crouch",
+      "role": "crouch",
+      "file": "animations/zombie-idle.glb",
+      "duration": 2.9583,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "zombie"
+      ],
+      "sha256": "301a0877b339ff6209e7fac4688eddfdc705a8411d53cdbeb0a71fc505cf88e8",
+      "converted_sha256": "bdb5cf178015ab1c8842a98bc185a317b2a426c4804ba4c3e86fc232e5cb295a"
+    },
+    {
+      "loop": true,
+      "name": "Sit_Ground_Idle",
+      "role": "gallery",
+      "file": "animations/sit-ground-idle.glb",
+      "duration": 2.9583,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "idles"
+      ],
+      "sha256": "4fd660495f41d22fb1229873395e66c15e1369b8481948c11507177ed0d2d74f",
+      "converted_sha256": "faa4a8c1be6e39d1a4c01fcc55532fae2bb710139d0673c311ba9f3c30ed7bf8"
+    },
+    {
+      "loop": true,
+      "name": "Sleeping",
+      "role": "gallery",
+      "file": "animations/sleeping.glb",
+      "duration": 1.5833,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "idles"
+      ],
+      "sha256": "8da3191f387ca1c8fed4ad75b52555ac4c1a46538b7b2581eebead661c24b5fa",
+      "converted_sha256": "6876c42f911cd1a1086bb5ec6b85a9fb0bc17a73f17d546e1cabeeb715776ca6"
+    },
+    {
+      "loop": false,
+      "name": "Pick Up",
+      "role": "gallery",
+      "file": "animations/pick-up.glb",
+      "duration": 2.3333,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "e7cce9330a8402d733e06c60291667316182bf3f66b0e247478dfc66ebd75ff4",
+      "converted_sha256": "f2a5a0562a9fe31f9c31b4864a5b3b64954c5be83e7ed7fd9128f790a97f606a"
+    },
+    {
+      "loop": false,
+      "name": "Open Door",
+      "role": "gallery",
+      "file": "animations/open-door.glb",
+      "duration": 4.5417,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "37b95b2d8b2e0c672068d7e7316f224b368232c3743daf0d7cb39c147aaebf18",
+      "converted_sha256": "87df0568cbf06a64cc0c8e28c1068aa6b0afa2a8a22e7863b82db7ea3de1530a"
+    },
+    {
+      "loop": true,
+      "name": "Rope Pull",
+      "role": "gallery",
+      "file": "animations/rope-pull.glb",
+      "duration": 1.3333,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "607c859ba973964631575fb505e5c45ba9f7184b332c1586401f8a7833ddee00",
+      "converted_sha256": "b0ab5c3afb767c6120af99654f8e678f6b4799256763429a00b044cdf4c34e5f"
+    },
+    {
+      "loop": false,
+      "name": "Throw Object",
+      "role": "gallery",
+      "file": "animations/throw-ball.glb",
+      "duration": 1.8333,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "2405f53a9c571f9d311f6370ffbcd7050d8d020b7747f4ca5927b9135f004ceb",
+      "converted_sha256": "3d3f583e6392489b13921a7f2bd4ce434bc8146c622e8387e919cce9ded7dac8"
+    },
+    {
+      "loop": true,
+      "name": "Clapping",
+      "role": "gallery",
+      "file": "animations/clapping.glb",
+      "duration": 1.4583,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "emotes"
+      ],
+      "sha256": "4d603cf8b90b109950c82f73f11f00232c438670770a57a4ebb901a153319c5a",
+      "converted_sha256": "310385fb5a37a3805f401d1766e1f244252056909ef395c77b13b457a2206c1b"
+    },
+    {
+      "loop": false,
+      "name": "Greeting",
+      "role": "gallery",
+      "file": "animations/greeting.glb",
+      "duration": 4.9167,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "emotes"
+      ],
+      "sha256": "abf286fad0374970d78e72f1d0d8ce190d4b6d976adf58d8bbd6072d873b88bf",
+      "converted_sha256": "65ce25be0f5b67827eb553b1568a824cbf7a149b89a129c0e8a9e0b72da7ce4e"
+    },
+    {
+      "loop": false,
+      "name": "Head Nod",
+      "role": "gallery",
+      "file": "animations/head-nod.glb",
+      "duration": 0.7917,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "emotes"
+      ],
+      "sha256": "8a44b309edc5c9371e10afa823caa48bfcb2d2cf4fe1faf98f036b429644a8d3",
+      "converted_sha256": "55faf7b62581475b2d104ef034af0d489b51e1a285e471f2bd7afa368d4bdd8e"
+    },
+    {
+      "loop": true,
+      "name": "Idle Listening",
+      "role": "gallery",
+      "file": "animations/idle-listening.glb",
+      "duration": 1.625,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "idles"
+      ],
+      "sha256": "baf99e376c145322be3a4132603df41c9a125ec603df9f116beaca0011d20f81",
+      "converted_sha256": "b551d8a678962ad69d2cd28f25c5498703329d649a6ff97bbe1e1ee17ff839b5"
+    },
+    {
+      "loop": true,
+      "name": "Crawl",
+      "role": "gallery",
+      "file": "animations/crawl.glb",
+      "duration": 1.6667,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "e8aa32a3796ff709930084a1b4683b200e7f6ae1dbd74840f01c73ec9de164be",
+      "converted_sha256": "47014c2016d37fc42dc7065024a4363243f5623e044df9ab9646d24755f9f02e"
+    },
+    {
+      "loop": true,
+      "name": "Swim_2",
+      "role": "gallery",
+      "file": "animations/swim-2.glb",
+      "duration": 2,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "b955888a494c965eb5538051e9bb37d69649c01bcd3d16015d45f85c06063565",
+      "converted_sha256": "5b7527bc965569938975825fb6ab52d88ee936ee1f9aafe76b65844ffa73eed7"
+    },
+    {
+      "loop": true,
+      "name": "Climb Ladder",
+      "role": "gallery",
+      "file": "animations/climb-ladder.glb",
+      "duration": 3.5833,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "8670c655c2122ab9c7e17e1e6ba491e520a7686979fbc5cee9bd94c8e02a4a6f",
+      "converted_sha256": "4bdc57492e2e5eddd4641edec43863442af9d3ccd86866a8df7006d2b8f92aa8"
+    },
+    {
+      "loop": true,
+      "name": "Climb Wall",
+      "role": "gallery",
+      "file": "animations/climb-wall.glb",
+      "duration": 2.0417,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "locomotion"
+      ],
+      "sha256": "2b12e8d24b772cf4aacc0e4bc69e6d495c904aa161191664e9312c152c89dc19",
+      "converted_sha256": "6db63090cc7e7d50961e5a5d97e67908e865b7e7745644eec829c80bcec0508a"
+    },
+    {
+      "loop": false,
+      "name": "Kick Front",
+      "role": "gallery",
+      "file": "animations/kick-front.glb",
+      "duration": 1.3333,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "combat",
+        "unarmed"
+      ],
+      "sha256": "44f265489d6f0c732be908919bc352b38fbcdf5dcf78ffac475f3d8e1e9e8fe2",
+      "converted_sha256": "7a3964908879acdcfaf77006202045438e2ade2fe83e8b0736341b67d56ca5e4"
+    },
+    {
+      "loop": true,
+      "name": "Dance_Arm_Pump",
+      "role": "gallery",
+      "file": "animations/dance-arm-pump.glb",
+      "duration": 1.9583,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "emotes"
+      ],
+      "sha256": "f74803590c39d8e12d9b535cb2c3056f2b8b3564ae6621fe625178caa92d0af8",
+      "converted_sha256": "366cc0a90688b0c771ded3bc59caf0bbd86b9b0d1ec97b0646c40dbb31319a77"
+    },
+    {
+      "loop": false,
+      "name": "Death_B",
+      "role": "gallery",
+      "file": "animations/death-b.glb",
+      "duration": 2,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "combat",
+        "reactions"
+      ],
+      "sha256": "ed3c28b7e5404e99b280a204c859b42d9e96ff87886f8280bb2d026d1a040150",
+      "converted_sha256": "7270e4249f937b35911e5488c368b0c47761b36b5dab52f2aa67392aa3943a1c"
+    },
+    {
+      "loop": false,
+      "name": "Zombie_Rise",
+      "role": "gallery",
+      "file": "animations/zombie-rise.glb",
+      "duration": 3.75,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "zombie"
+      ],
+      "sha256": "529be972c672db9e54a7dab99aff13e7726059eaf61d3cf921152adc2e7caf33",
+      "converted_sha256": "f831ff8dcfb4beaab6737d05b1e77d44514ca47969aeecce0a4857cfbcc887ed"
+    },
+    {
+      "loop": true,
+      "name": "Hammering",
+      "role": "gallery",
+      "file": "animations/hammering.glb",
+      "duration": 0.9583,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "a9e559ca6bb62bff7d16e757458a0bf0cc5eec942aea8335c400ba80937c9037",
+      "converted_sha256": "d33c9e1ada3e28c6bbbfcc2db68ce4ed8b565177b2b3b59919525ca5d1edd561"
+    },
+    {
+      "loop": true,
+      "name": "Chop_Wood",
+      "role": "gallery",
+      "file": "animations/chop-wood.glb",
+      "duration": 1.625,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "8e4f6b2b8d749cb5c6ee13679f8f9a98bcf9e9a11ccfddf7039e7d7f17bfa8cc",
+      "converted_sha256": "06e519ea48a6ffe96ee2214a705ce08b5ff8aced8ce8f88337c49abb6f83aaee"
+    },
+    {
+      "loop": true,
+      "name": "Guitar_Playing",
+      "role": "gallery",
+      "file": "animations/guitar-playing.glb",
+      "duration": 3.9583,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "6c2aaa53647bb77d07b8b3ad4cdb565021bffb1dd796790a9dc62bd7e552fba5",
+      "converted_sha256": "d97a8a2f1cf44c25ddec2c80a9f50ceb05bfd70eb602c37737fae20074f2063b"
+    },
+    {
+      "loop": true,
+      "name": "Meditate",
+      "role": "gallery",
+      "file": "animations/meditate.glb",
+      "duration": 1.4167,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "idles"
+      ],
+      "sha256": "d9102b6851bc15f5b646b908ec7ae8e5750bbeb602924eb5cb9805f0e24a31ce",
+      "converted_sha256": "8c69390c86d18d5b5ed42a9e9331cb3c8b9386604cda8ce88ced7def12f80d0a"
+    },
+    {
+      "loop": true,
+      "name": "Pushup",
+      "role": "gallery",
+      "file": "animations/pushup.glb",
+      "duration": 1.5417,
+      "manifest_loop": false,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "dc4a89fcf51f9242ebd2fe09ed59d661a4b8de8b20a56bcdbe55c7375a5b98bf",
+      "converted_sha256": "d3a2bd283f787923c029e22346d808fdb7115f0ed5876e89cdd918eaa842baa4"
+    },
+    {
+      "loop": true,
+      "name": "Sitting Writing",
+      "role": "gallery",
+      "file": "animations/sitting-writing.glb",
+      "duration": 3.9583,
+      "manifest_loop": true,
+      "root_motion": false,
+      "tags": [
+        "activities"
+      ],
+      "sha256": "4553a2491e586a1459c106d2b3829ba92783ea1b848612dc83b110749453ab85",
+      "converted_sha256": "fbc45486d5d68c3d06f6cb7520b2908904db746fc67b1732bd7d689fac52ac93"
+    }
+  ]
+}
