@@ -22,7 +22,8 @@
 | [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) | godot-100style | 指の静的ポーズのみ | CC0 1.0 |
 | Fukuchiらの公開歩行・走行計測データ（[Figshare](https://doi.org/10.6084/m9.figshare.5722711)） | docs | [歩容の読み物](docs/gait_reference.md) の独立集計の統計のみ | CC BY 4.0 |
 | [KayKit Character Animations](https://kaylousberg.itch.io/kaykit-character-animations)（Kay Lousberg） | godot-kaykit | Rig_Mediumの4セットを原本のまま同梱。表示スケールとループ指定は実行時 | CC0 1.0 |
-| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-mesh2motion | マネキンと選別クリップ53件を同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
+| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-mesh2motion | マネキンと選別クリップ69件を同梱。モーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
+| Quaternius（Universal Animation Library 1・2） | godot-mesh2motion | Mesh2Motion経由のQuaternius由来クリップ16件。Standard版収録を対応表で確認したものだけ | CC0 1.0 |
 | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)（Microsoft） | godot-rocketbox | 完成体3体をGLBへ変換して同梱。付属モーションは使わない | MIT |
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-rocketbox | 選別クリップ30件を解凍して同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
 | [MPFB](https://github.com/makehumancommunity/mpfb2)（MakeHuman Community） | godot-mpfb | 生成ツールとしてローカル実行。CC0パックのみ使用し、生成した6体を同梱。GPLコードは同梱していない | CC0 1.0（資産・出力） |
