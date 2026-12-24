@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | [godot-100style](godot-100style/README.md) | MakeHuman / MPFB の灰色マネキン | 100STYLE の収録モーション15クリップ | 速度駆動in-place、Idle/Walk/Jogの速度ブレンド | 試作 |
 | [godot-kaykit](godot-kaykit/README.md) | KayKitのマネキン（デフォルメ体） | KayKit Character Animationsの手付けクリップ | 速度駆動in-place、Idle/Walk/Runの速度ブレンドと日常動作の順次再生 | 試作 |
-| [godot-mesh2motion](godot-mesh2motion/README.md) | Mesh2Motionのマネキン（66骨、指あり） | Mesh2Motionの手付けクリップ53件を選別 | 速度駆動in-place、速度ブレンドと向き固定モード、日常・拡張動作の単発再生 | 試作 |
+| [godot-mesh2motion](godot-mesh2motion/README.md) | Mesh2Motionのマネキン（66骨、指あり） | Mesh2Motionの手付けクリップ53件を選別 | 速度駆動in-place、速度ブレンドと向き固定モード、足IK、日常・拡張動作の単発再生 | 試作 |
 
 使い方は各実装のREADMEにあります。
 

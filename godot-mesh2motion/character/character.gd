@@ -32,7 +32,7 @@ var move_direction := Vector3.ZERO  # ワールド座標、水平成分のみ使
 var target_speed := 0.0
 var heading_fixed := false
 var fixed_facing := Vector3(0, 0, -1)
-var foot_ik_mode := FootIKMode.OFF
+var foot_ik_mode := FootIKMode.FULL
 
 var _playback: AnimationNodeStateMachinePlayback
 var _single_node: AnimationNodeAnimation
