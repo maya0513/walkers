@@ -17,6 +17,7 @@ Godot 4.8で `project.godot` を開いてF5を押すと評価コース兼デモ�
 | F | 向き固定モードの切替（後退・横移動用） |
 | Tab | 日常・拡張動作を順に再生 |
 | I | 足IKの切替（full → off → position） |
+| T | 方向転換方式の切替（combined → off → phase → decouple → lock → step） |
 | 右ドラッグ / ホイール | 視点回転 / 距離 |
 | R | 初期位置へ戻る |
 
@@ -43,6 +44,15 @@ Godot 4.8で `project.godot` を開いてF5を押すと評価コース兼デモ�
   `--foot-ik=off|position|full` で切替）。水平位置は変えず、傾いた
   面でのみ効くため平地のクリップは変わりません。空中と単発動作中は
   無効です。階段の当たり判定は斜面状で、足はその斜面へ合わせます
+- 方向転換: 専用クリップがないため、方式を切り替えて比べられます
+  （既定combined、Tキーと
+  `--turn=off|phase|decouple|lock|step|combined` で切替）。offは
+  向き補間のみ、phaseは回転速度を歩行周期で変調、decoupleは体の
+  向きの追従を遅らせて横・後ろ歩きでつなぐ、lockは接地足を部分的
+  にワールド固定、stepは静止・低速の大角度転換で踏み替える方式で、
+  combinedはその組み合わせです。lockとstepは足IKがoffのときは
+  効きません。比較結果は
+  [reports/summary.md](reports/summary.md) にあります
 
 アニメーションGLBはEXT_meshopt_compressionで圧縮されておりGodotへ
 直接取り込めないため、glTF-Transformで解凍して同梱しています。

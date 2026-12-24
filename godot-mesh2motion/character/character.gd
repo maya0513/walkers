@@ -39,7 +39,7 @@ var target_speed := 0.0
 var heading_fixed := false
 var fixed_facing := Vector3(0, 0, -1)
 var foot_ik_mode := FootIKMode.FULL
-var turn_mode := TurnMode.OFF
+var turn_mode := TurnMode.COMBINED
 # 転換の状態。foot_ik_modifier.gdがLOCKとSTEPで読む。
 var _yaw_error := 0.0  # 目標の向きと体の向きの差（rad）
 var _step_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
