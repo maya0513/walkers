@@ -16,7 +16,6 @@
 | [MakeHuman / MPFB](https://static.makehumancommunity.org/about/license.html) コア人体・GameEngineリグ・ウェイト | godot-100style | 人体の土台素材として加工。MPFB本体のGPLコードは同梱していない | CC0 1.0 |
 | [100STYLE Dataset](https://www.ianxmason.com/100style/)（Ian Mason、Sebastian Starke、Taku Komura） | godot-100style | 15動作の収録元。リターゲット、鏡像、半周期平均などの加工あり | CC BY 4.0 |
 | [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) | godot-100style | 指の静的ポーズのみ | CC0 1.0 |
-| [Stairs Character](https://github.com/Andicraft/stairs-character)（Andrea Jörgensen / Andicraft） | godot-100style | 段差移動の部品。原ファイルは無改変で同梱 | MIT |
 | Fukuchiらの公開歩行・走行計測データ（[Figshare](https://doi.org/10.6084/m9.figshare.5722711)） | docs | [歩容の読み物](docs/gait_reference.md) の独立集計の統計のみ | CC BY 4.0 |
 | 歩容の研究論文・運動指導資料・映像 | docs | 観察と説明のための参考。同梱せず、[歩容の読み物](docs/gait_reference.md) からリンク | 各権利者 |
 | [Godot Engine](https://godotengine.org/) 4.8 / [Blender](https://www.blender.org/) 5.3.1 | godot-100style | 実行エンジンと制作ツール。配布物へバイナリは含めない | MIT / GPL（ツールのみ） |

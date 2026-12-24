@@ -13,11 +13,9 @@
 
 | 実装 | 体 | モーション | 制御 | status |
 |---|---|---|---|---|
-| [godot-100style](godot-100style/README.md) | MakeHuman / MPFB の灰色マネキン | 100STYLE の収録モーション15クリップ | Godot標準のAnimationTree、Root Motion、TwoBoneIK3D | 試作 |
+| [godot-100style](godot-100style/README.md) | MakeHuman / MPFB の灰色マネキン | 100STYLE の収録モーション15クリップ | 速度駆動in-place、Idle/Walk/Jogの速度ブレンド | 試作 |
 
-`godot-100style` は現状のままではゲーム開発に使える品質ではなく、
-引き算で素直に実装し直す予定です。現在の使い方は
-[godot-100style/README.md](godot-100style/README.md) にあります。
+使い方は [godot-100style/README.md](godot-100style/README.md) にあります。
 
 ## 文書
 
@@ -35,7 +33,7 @@
 ```sh
 just implementations        # 実装一覧
 just check-links            # 相対リンク切れの確認
-just check-godot-100style   # godot-100styleの一括検査
+just check-godot-100style   # godot-100styleの入力再生スモーク
 just demo                   # godot-100styleのデモ起動
 ```
 
