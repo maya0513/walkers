@@ -20,6 +20,7 @@
 | [godot-mpfb](godot-mpfb/README.md) | MPFBで生成した6体（服・髪込み、53骨） | Mesh2Motionの手付けクリップ36件を選別 | 速度駆動in-place、速度選択と向き固定モード、日常・拡張動作のギャラリー再生 | 試作 |
 | [godot-accad](godot-accad/README.md) | ACCADの22骨に一致するカプセル型マネキン | ACCADの収録モーション42クリップを選別 | 速度駆動in-place、方向転換・発進・停止は専用クリップのroot軌跡で駆動 | 試作 |
 | [godot-body-swap](godot-body-swap/README.md) | Mesh2Motionマネキン・Rocketbox成人女性・MPFB生成成人女性の3体切替 | Mesh2Motionの手付けクリップ69件（3体共通） | godot-mesh2motionの制御を移植し、同じ制御定数で体だけ差し替え | 試作 |
+| [godot-motion-matching](godot-motion-matching/README.md) | ACCADの22骨に一致するカプセル型マネキン | ACCAD Female1の移動系40クリップと左右反転版 | モーションマッチング（10Hz検索、慣性化）と対照用の状態機械 | 試作 |
 
 使い方は各実装のREADMEにあります。
 
@@ -46,6 +47,7 @@ just check-godot-rocketbox   # godot-rocketboxの入力再生スモーク
 just check-godot-mpfb        # godot-mpfbの入力再生スモーク
 just check-godot-accad       # godot-accadの入力再生スモーク
 just check-godot-body-swap   # godot-body-swapの入力再生スモーク（3体分）
+just check-godot-motion-matching # godot-motion-matchingの入力再生スモーク
 just demo                   # godot-100styleのデモ起動
 just demo-godot-kaykit      # godot-kaykitのデモ起動
 just demo-godot-mesh2motion # godot-mesh2motionのデモ起動
@@ -53,6 +55,7 @@ just demo-godot-rocketbox   # godot-rocketboxのデモ起動
 just demo-godot-accad        # godot-accadのデモ起動
 just demo-godot-mpfb        # godot-mpfbのデモ起動
 just demo-godot-body-swap   # godot-body-swapのデモ起動
+just demo-godot-motion-matching # godot-motion-matchingのデモ起動
 ```
 
 ## ライセンス
@@ -64,6 +67,6 @@ CC BY 4.0です。`godot-kaykit` と `godot-mesh2motion` の素材はCC0です�
 `godot-mpfb` の体とモーションはCC0です。
 `godot-accad` のモーションはCC BY 3.0（ACCAD）、体は自作です。
 `godot-body-swap` は上記の体の組み合わせで、体はCC0とMIT（Rocketbox）、
-モーションはCC0です。詳細は
+モーションはCC0です。`godot-motion-matching` のモーションはCC BY 3.0（ACCAD）、体は自作です。詳細は
 [THIRD_PARTY.md](THIRD_PARTY.md) と各実装の `THIRD_PARTY.md` を
 参照してください。
