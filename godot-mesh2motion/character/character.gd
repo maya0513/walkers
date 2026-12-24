@@ -47,6 +47,9 @@ var target_speed := 0.0
 var heading_fixed := false
 var fixed_facing := Vector3(0, 0, -1)
 var foot_ik_mode := FootIKMode.FULL
+# 階段で足IKの地面を斜面状の当たり判定（false）ではなく踏面形状
+# （true、レイ専用レイヤー）から取るか。衝突判定は変わらない。
+var stair_tread_ik := true
 var turn_mode := TurnMode.COMBINED
 var posture := Posture.STAND
 var seated_talking := false

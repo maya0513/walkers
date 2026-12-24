@@ -9,6 +9,11 @@ extends SkeletonModifier3D
 ## 接地している足だけに効かせる。遊脚、空中、単発動作中は重みを落とす。
 ## 平地では不感帯により元のクリップをほぼ邪魔しない。
 ##
+## 階段の踏面配置では、踏面形状（レイ専用レイヤー2）へのレイを
+## 通常地面より優先し、接地開始時に踏面高さをラッチして接地中は
+## 固定する。法線は上向きとして扱い、足裏を平地と同じ相対ピッチに
+## 寄せる。衝突判定は斜面状のまま変わらない。
+##
 ## 方向転換のLOCKでは、転換中に接地した足を部分的にワールド固定する
 ## （位置と向き）。STEPではキャラクターが用意した踏み替え目標へ足を
 ## 運ぶ。どちらも足IKがOFFのときは効かない。
@@ -23,6 +28,8 @@ const DEADBAND_SLOPE := 0.035  # これ未満の傾き（約2度）は平地と�
 const LOCK_STRENGTH := 0.75  # 完全固定ではなく部分的に寄せる
 const LOCK_MAX_AGE := 0.7  # 固定の持続上限（秒）
 const LOCK_MAX_DIST := 0.5  # アニメーション本来の足位置との距離上限（m）
+const TREAD_LAYER := 2  # 踏面プローブ形状のレイヤー（衝突には使わない）
+const TREAD_DY_RATE := 1.5  # 踏面への高さ補正の変化速度上限（m/s）
 
 var role := Role.PROBE
 var character: CharacterBody3D
@@ -49,6 +56,10 @@ var _lock_pos := Vector3.ZERO
 var _lock_yaw := 0.0
 var _lock_age := 0.0
 var _lock_weight := 0.0
+# 踏面ラッチ（PROBE側、左右）。接地開始時の踏面高さを接地中固定する。
+var _tread_latched := [false, false]
+var _tread_ground_y := [0.0, 0.0]
+var _tread_dy := [0.0, 0.0]
 
 
 func _process_modification() -> void:
@@ -133,8 +144,28 @@ func _probe() -> void:
 	if enabled:
 		for i in 2:
 			var foot := feet[i]
+			# 踏面プローブを通常地面より優先する。単にマスクへ足すと
+			# 踏面より上を通る斜面が最近傍で勝つため、2段に分ける。
+			var tread_y := _tread_probe(space, foot, i, delta, move_dir)
+			if tread_y > -INF:
+				normals[i] = Vector3.UP
+				contacts[i] = _contact_weight(foot, tread_y, i, delta,
+						move_dir)
+				var desired := clampf(tread_y + ANKLE_HEIGHT - foot.y,
+						-MAX_CORRECTION, MAX_CORRECTION)
+				_tread_dy[i] = move_toward(_tread_dy[i], desired,
+						TREAD_DY_RATE * delta)
+				dys[i] = _tread_dy[i]
+				# 踏面は平地として扱う。傾きの不感帯は通さず、接地
+				# ウェイトで直接効かせる。
+				slope_weights[i] = contacts[i]
+				continue
+			_tread_latched[i] = false
+			_tread_dy[i] = move_toward(_tread_dy[i], 0.0,
+					TREAD_DY_RATE * delta)
 			var query := PhysicsRayQueryParameters3D.create(
 					foot + Vector3.UP * 0.4, foot - Vector3.UP * 0.6)
+			query.collision_mask = 1
 			query.exclude = [character.get_rid()]
 			var hit := space.intersect_ray(query)
 			if hit.is_empty():
@@ -194,6 +225,33 @@ func _probe() -> void:
 				if mode == 2 else 0.0
 	_prev_feet = feet
 	_prev_valid = true
+
+
+# 踏面プローブへのレイ。接地開始時に踏面高さをラッチし、接地中は
+# レイ原点が段鼻を跨いでも目標高さを変えない。踏面でない、または
+# 切替が無効な場合は-INFを返す。
+func _tread_probe(space: PhysicsDirectSpaceState3D, foot: Vector3,
+		index: int, delta: float, move_dir: Vector3) -> float:
+	if not character.get("stair_tread_ik"):
+		return -INF
+	var query := PhysicsRayQueryParameters3D.create(
+			foot + Vector3.UP * 0.4, foot - Vector3.UP * 0.6)
+	query.collision_mask = TREAD_LAYER
+	query.exclude = [character.get_rid()]
+	var hit := space.intersect_ray(query)
+	if hit.is_empty():
+		return -INF
+	var hit_y: float = hit["position"].y
+	if _tread_latched[index]:
+		var contact := _contact_weight(foot, _tread_ground_y[index],
+				index, delta, move_dir)
+		if contact >= 0.25:
+			return _tread_ground_y[index]
+		_tread_latched[index] = false
+	if _contact_weight(foot, hit_y, index, delta, move_dir) > 0.5:
+		_tread_latched[index] = true
+		_tread_ground_y[index] = hit_y
+	return hit_y
 
 
 # LOCKの開始・継続・解除。転換中に接地した片足だけを固定する。

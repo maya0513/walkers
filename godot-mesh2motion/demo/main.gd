@@ -4,12 +4,15 @@ extends Node3D
 ##
 ## 操作: WASD/矢印=移動、Shift=走行、Space=ジャンプ、F=向き固定の切替、
 ## C=しゃがみ、E=椅子・箱・押す対象への操作、Tab=日常・拡張動作の再生、
-## I=足IKの切替、T=方向転換方式の切替、右ドラッグ=視点、ホイール=距離、
+## I=足IKの切替、U=階段の踏面配置の切替、T=方向転換方式の切替、
+## 右ドラッグ=視点、ホイール=距離、
 ## R=初期位置。
 ## 引数: --replay で入力再生と計測、--preview で録画用シナリオ、
 ## --gallery で日常動作シーケンスの録画用シナリオ、
 ## --camera=side|front|diag で録画カメラの方向、
 ## --foot-ik=off|position|full で足IKのモード、
+## --stair-foot-surface=ramp|tread で階段の足IKの地面（斜面/踏面）、
+## --stairs-down で階段を下る撮影用シナリオ、
 ## --turn=off|phase|decouple|lock|step|combined で方向転換の方式。
 
 const CharacterScene := preload("res://character/character.tscn")
@@ -28,6 +31,8 @@ var mode := "play"  # play / replay / preview
 var preview_camera := "side"
 var foot_ik_arg := ""  # off / position / full。空ならキャラクターの既定
 var turn_arg := ""  # off / phase / decouple / lock / step / combined
+var stair_arg := ""  # ramp / tread。空ならキャラクターの既定
+var stairs_down := false  # 階段を下る撮影用シナリオ
 var idle_turn := false  # 静止したまま向きだけ変える撮影用シナリオ
 var gallery_seq := false  # 日常動作シーケンスの撮影用シナリオ
 # 日常動作の小道具。椅子のアンカーは座る位置の足の原点で、座面中心は
@@ -98,6 +103,11 @@ func _ready() -> void:
 			foot_ik_arg = arg.trim_prefix("--foot-ik=")
 		elif arg.begins_with("--turn="):
 			turn_arg = arg.trim_prefix("--turn=")
+		elif arg.begins_with("--stair-foot-surface="):
+			stair_arg = arg.trim_prefix("--stair-foot-surface=")
+		elif arg == "--stairs-down":
+			stairs_down = true
+			mode = "preview"
 		elif arg == "--gallery":
 			gallery_seq = true
 			mode = "preview"
@@ -114,6 +124,11 @@ func _ready() -> void:
 			character.foot_ik_mode = CharacterScript.FootIKMode.POSITION
 		"full":
 			character.foot_ik_mode = CharacterScript.FootIKMode.FULL
+	match stair_arg:
+		"ramp":
+			character.stair_tread_ik = false
+		"tread":
+			character.stair_tread_ik = true
 	match turn_arg:
 		"off":
 			character.turn_mode = CharacterScript.TurnMode.OFF
@@ -219,10 +234,23 @@ func _build_course() -> void:
 	_add_box(Vector3(10, 0.65, -8), Vector3(4, 0.3, 6), Color(0.6, 0.55, 0.45),
 			deg_to_rad(15.0))
 	_add_box(Vector3(10, 1.45, -13.5), Vector3(4, 0.3, 5), Color(0.6, 0.55, 0.45))
-	# 階段（見た目は段、当たり判定は斜面）
+	# 階段（見た目は段、当たり判定は斜面）。踏面プローブは見た目と
+	# 同じ定義から生成し、レイ専用レイヤー2に置く。キャラクターの
+	# 衝突マスクはレイヤー1だけなので、移動には影響しない。
 	for i in 6:
-		_add_box(Vector3(16, 0.09 + i * 0.18, -5.0 - i * 0.32),
-				Vector3(3, 0.18, 0.32), Color(0.55, 0.5, 0.5), 0.0, false)
+		var step_pos := Vector3(16, 0.09 + i * 0.18, -5.0 - i * 0.32)
+		var step_size := Vector3(3, 0.18, 0.32)
+		_add_box(step_pos, step_size, Color(0.55, 0.5, 0.5), 0.0, false)
+		var tread_body := StaticBody3D.new()
+		tread_body.collision_layer = 2
+		tread_body.collision_mask = 0
+		var tread_shape := CollisionShape3D.new()
+		var tread_box := BoxShape3D.new()
+		tread_box.size = step_size
+		tread_shape.shape = tread_box
+		tread_body.add_child(tread_shape)
+		tread_body.position = step_pos
+		add_child(tread_body)
 	_add_box(Vector3(16, 0.45, -5.8), Vector3(3, 0.2, 2.6), Color(0.55, 0.5, 0.5),
 			deg_to_rad(24.0))
 	_add_box(Vector3(16, 0.93, -8.5), Vector3(3, 0.2, 3), Color(0.55, 0.5, 0.5))
@@ -262,6 +290,7 @@ func _update_hud() -> void:
 		return
 	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / C しゃがみ / E 操作 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / R 初期位置"
 	hud.text += "\n足IK: " + ["off", "position", "full"][character.foot_ik_mode]
+	hud.text += " / 階段の地面: " + ("踏面" if character.stair_tread_ik else "斜面")
 	hud.text += " / 転換: " + ["off", "phase", "decouple", "lock", "step",
 			"combined"][character.turn_mode]
 	if character.heading_fixed:
@@ -307,6 +336,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				hud.text = gallery_clips[gallery_index]
 			KEY_I:
 				character.foot_ik_mode = (character.foot_ik_mode + 1) % 3
+				_update_hud()
+			KEY_U:
+				character.stair_tread_ik = not character.stair_tread_ik
 				_update_hud()
 			KEY_T:
 				character.turn_mode = (character.turn_mode + 1) % 6
@@ -399,6 +431,16 @@ func _build_timeline() -> void:
 		_phase(2.5, "静止180度転換", func() -> void:
 			character.fixed_facing = Vector3(-1, 0, 0))
 		_phase(1.0, "待機", func() -> void: character.move_direction = Vector3.ZERO)
+		return
+	if mode == "preview" and stairs_down:
+		# 階段を下る確認用。台の上から+Z方向へ歩いて下り、平地へ出る。
+		_phase(0.5, "台へ移動", func() -> void:
+			_teleport(Vector3(16, 1.03, -8.2))
+			character.set_facing(Vector3(0, 0, 1))
+			_move(Vector3.ZERO, 0))
+		_phase(4.5, "階段を下る", func() -> void:
+			_move(Vector3(0, 0, 1), walk))
+		_phase(1.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
 		return
 	if mode == "preview" and gallery_seq:
 		_build_daily_timeline()
@@ -639,7 +681,9 @@ func _close_turn_segment(i: int) -> void:
 
 # 足IK試行の補助計測。接地らしい足について、足首高さと地面の距離誤差と、
 # 足裏法線が地面法線からずれる角度を集める。共通定義の指標ではなく、
-# 足IKの前後比較専用。階段の地面は斜面状の当たり判定を指す。
+# 足IKの前後比較専用。階段の地面は踏面形状（レイ専用レイヤー）を
+# 指すため、斜面で合わせる条件と踏面で合わせる条件を同じ基準で
+# 比べられる。坂では踏面形状がないため斜面そのものを指す。
 func _measure_ground(feet: Array[Vector3]) -> void:
 	var sole_normals: Array[Vector3] = character.sole_world_normals()
 	var space := get_world_3d().direct_space_state
@@ -768,6 +812,8 @@ func _finish() -> void:
 		if not _eval.has("foot_ik"):
 			_eval["foot_ik"] = {}
 		_eval["foot_ik"]["mode"] = ["off", "position", "full"][character.foot_ik_mode]
+		_eval["foot_ik"]["stair_surface"] = "tread" \
+				if character.stair_tread_ik else "ramp"
 		_eval["turn_mode"] = ["off", "phase", "decouple", "lock", "step",
 				"combined"][character.turn_mode]
 		_eval["daily"] = {
