@@ -9,7 +9,7 @@
 | 実装 | コード | モデル・アセット | モーション | 詳細 |
 |---|---|---|---|---|
 | `implementations/procedural/`（旧 `walkers`） | MIT | CC0 1.0 Universal | CC0 1.0 Universal（制作アニメーション） | [procedural/THIRD_PARTY.md](implementations/procedural/THIRD_PARTY.md) |
-| `implementations/captured-motion/`（旧 `walkers2`） | MIT | CC0（形状・ウェイト） | CC BY 4.0（100STYLE由来、クレジット必須） | [captured-motion/THIRD_PARTY.md](implementations/captured-motion/THIRD_PARTY.md) |
+| `godot-100style/`（旧 `walkers2`） | MIT | CC0（形状・ウェイト） | CC BY 4.0（100STYLE由来、クレジット必須） | [captured-motion/THIRD_PARTY.md](godot-100style/THIRD_PARTY.md) |
 
 ## 参考元の一覧
 

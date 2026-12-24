@@ -1,0 +1,21 @@
+{
+  "note": "godot-100style visual design requirements, not medical norms. Positive foot progression is outward. Degrees/metres. Support is geometric contact weight >= 0.5.",
+  "Idle": {"trunk_max_degrees": 1.0, "ankle_hips_forward_max_m": 0.03, "ankle_head_lean_max_degrees": 3.0, "knee_flexion_max_degrees": 15.0},
+  "Walk": {"trunk_max_degrees": 5.0, "support_foot_outward_min_degrees": -5.0, "support_foot_outward_mean_min_degrees": 0.0, "support_foot_outward_max_degrees": 25.0, "support_heel_lateral_min_m": 0.025},
+  "Jog": {"trunk_max_degrees": 8.0, "support_foot_outward_min_degrees": -5.0, "support_foot_outward_mean_min_degrees": 0.0, "support_foot_outward_max_degrees": 25.0, "support_heel_lateral_min_m": 0.025},
+  "turn_quarter_travel_min_m": 0.10,
+  "turn_quarter_travel_max_m": 0.80,
+  "turn_lead_forward_min_m": 0.03,
+  "turn_lead_backward_max_m": 0.03,
+  "turn_following_retraction_max_m": 0.03,
+  "forward_action_root_lateral_max_m": 0.001,
+  "stop_final_0_2s_travel_max_m": 0.025,
+  "turn_yaw_reverse_max_degrees": 0.1,
+  "turn_foot_outward_min_degrees": 0.0,
+  "turn_heel_lateral_min_m": 0.015,
+  "turn_knee_frame_step_max_m": 0.06,
+  "turn_knee_second_difference_max_m": 0.05,
+  "turn_ankle_second_difference_max_m": 0.015,
+  "turn_hand_chest_speed_max_m_s": 1.2,
+  "all_clips_upper_arm_elevation_max_degrees": 45.0
+}

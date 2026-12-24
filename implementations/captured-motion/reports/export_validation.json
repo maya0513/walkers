@@ -1,9 +1,0 @@
-{
-  "status": "pass",
-  "preset": "Linux Desktop",
-  "pack_startup_ticks": 120,
-  "json_filters_included": true,
-  "runtime_errors": 0,
-  "pack_sha256": "d85224ef261fc7a8e73154b81abe9369e95b4e1f2c554e3473d6bf5fa9982154",
-  "bytes": 3395124
-}

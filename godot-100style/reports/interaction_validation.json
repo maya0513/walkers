@@ -1,0 +1,248 @@
+{
+	"asset_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+	"camera_sha256": "69ed2691067ea01f69a98162e34a861fc8372aa548bd76482a1ce90a69045744",
+	"checks": {
+		"camera_requires_right_drag": {
+			"details": null,
+			"pass": true
+		},
+		"camera_rotated_input_settles": {
+			"details": "Move",
+			"pass": true
+		},
+		"diagonal_[\"move_back\", \"move_left\"]": {
+			"details": {
+				"speed": 0.911791145801544,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"diagonal_[\"move_back\", \"move_right\"]": {
+			"details": {
+				"speed": 0.911788105964661,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"diagonal_[\"move_forward\", \"move_left\"]": {
+			"details": {
+				"speed": 0.911788105964661,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"diagonal_[\"move_forward\", \"move_right\"]": {
+			"details": {
+				"speed": 0.911788105964661,
+				"state": "Move"
+			},
+			"pass": true
+		},
+		"focus_loss_releases_camera": {
+			"details": null,
+			"pass": true
+		},
+		"focus_loss_releases_movement": {
+			"details": "Idle",
+			"pass": true
+		},
+		"long_hold_at_demo_edge_stops": {
+			"details": "(-15.55662, 0.00145, 5.0)",
+			"pass": true
+		},
+		"move_back_bounded_stepping_turn": {
+			"details": 0.672234833240509,
+			"pass": true
+		},
+		"move_back_does_not_orbit": {
+			"details": {
+				"turns": 1,
+				"yaw_degrees": 179.999999886314
+			},
+			"pass": true
+		},
+		"move_back_faces_input": {
+			"details": 1.0,
+			"pass": true
+		},
+		"move_back_idle_feet_symmetric": {
+			"details": {
+				"Left": 6.40555232460596,
+				"Right": 6.40548380993359
+			},
+			"pass": true
+		},
+		"move_back_stops": {
+			"details": null,
+			"pass": true
+		},
+		"move_back_walks_forward": {
+			"details": "(2.816676, 0.003388, 7.859749)",
+			"pass": true
+		},
+		"move_forward_bounded_stepping_turn": {
+			"details": 0.0,
+			"pass": true
+		},
+		"move_forward_does_not_orbit": {
+			"details": {
+				"turns": 0,
+				"yaw_degrees": 0.0
+			},
+			"pass": true
+		},
+		"move_forward_faces_input": {
+			"details": 1.0,
+			"pass": true
+		},
+		"move_forward_idle_feet_symmetric": {
+			"details": {
+				"Left": 6.40548900236837,
+				"Right": 6.40548380993359
+			},
+			"pass": true
+		},
+		"move_forward_stops": {
+			"details": null,
+			"pass": true
+		},
+		"move_forward_walks_forward": {
+			"details": "(-3.014114, 0.003388, -8.257148)",
+			"pass": true
+		},
+		"move_left_bounded_stepping_turn": {
+			"details": 0.688503444194794,
+			"pass": true
+		},
+		"move_left_does_not_orbit": {
+			"details": {
+				"turns": 1,
+				"yaw_degrees": 89.999995674289
+			},
+			"pass": true
+		},
+		"move_left_faces_input": {
+			"details": 0.999999940395355,
+			"pass": true
+		},
+		"move_left_idle_feet_symmetric": {
+			"details": {
+				"Left": 6.40549289561976,
+				"Right": 6.4054800283883
+			},
+			"pass": true
+		},
+		"move_left_stops": {
+			"details": null,
+			"pass": true
+		},
+		"move_left_walks_forward": {
+			"details": "(-7.720474, 0.003388, 2.641233)",
+			"pass": true
+		},
+		"move_right_bounded_stepping_turn": {
+			"details": 0.688503563404083,
+			"pass": true
+		},
+		"move_right_does_not_orbit": {
+			"details": {
+				"turns": 1,
+				"yaw_degrees": 90.0000025044782
+			},
+			"pass": true
+		},
+		"move_right_faces_input": {
+			"details": 1.0,
+			"pass": true
+		},
+		"move_right_idle_feet_symmetric": {
+			"details": {
+				"Left": 6.4054943021803,
+				"Right": 6.40548222118621
+			},
+			"pass": true
+		},
+		"move_right_stops": {
+			"details": null,
+			"pass": true
+		},
+		"move_right_walks_forward": {
+			"details": "(7.651667, 0.003388, -2.970076)",
+			"pass": true
+		},
+		"opposite_keys_cancel": {
+			"details": null,
+			"pass": true
+		},
+		"redirect_does_not_finish_wrong_pivot": {
+			"details": 0.0,
+			"pass": true
+		},
+		"redirect_does_not_snap_yaw": {
+			"details": 2.61702796162541,
+			"pass": true
+		},
+		"redirect_during_turn_settles": {
+			"details": "Move",
+			"pass": true
+		},
+		"released_turn_returns_idle": {
+			"details": "Idle",
+			"pass": true
+		},
+		"reset_first_step_deterministic": {
+			"details": "StartWalkL",
+			"pass": true
+		},
+		"reset_restores_camera": {
+			"details": 4.8,
+			"pass": true
+		},
+		"shift_released_during_start": {
+			"details": "Walk",
+			"pass": true
+		},
+		"tap_15_settles": {
+			"details": null,
+			"pass": true
+		},
+		"tap_1_settles": {
+			"details": null,
+			"pass": true
+		},
+		"tap_30_settles": {
+			"details": null,
+			"pass": true
+		},
+		"tap_5_settles": {
+			"details": null,
+			"pass": true
+		},
+		"tap_60_settles": {
+			"details": null,
+			"pass": true
+		},
+		"visual_root_upright_[\"move_back\", \"move_left\"]": {
+			"details": "(0.0, 5.847787, 0.0)",
+			"pass": true
+		},
+		"visual_root_upright_[\"move_back\", \"move_right\"]": {
+			"details": "(0.0, 1.135398, 0.0)",
+			"pass": true
+		},
+		"visual_root_upright_[\"move_forward\", \"move_left\"]": {
+			"details": "(0.0, 4.276991, 0.0)",
+			"pass": true
+		},
+		"visual_root_upright_[\"move_forward\", \"move_right\"]": {
+			"details": "(0.0, 2.706195, 0.0)",
+			"pass": true
+		}
+	},
+	"controller_sha256": "cbf428f9e27f7e03d96b0aa69a170d3cd7ebddc9ad218c9249b30d19413b9485",
+	"engine": "4.8-stable (official)",
+	"failures": [],
+	"input_sha256": "9fe6d8276b7b32c7fdf0727e89a7eee080a1a22f9d70be2e054f2ef67df20d3c",
+	"method": "Headless real InputMap replay at 60 Hz; empty floor, no visual judgement.",
+	"status": "pass"
+}

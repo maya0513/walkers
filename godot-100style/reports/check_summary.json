@@ -1,0 +1,320 @@
+{
+  "status": "pass",
+  "mode": "full",
+  "checks": [
+    {
+      "name": "python_syntax",
+      "pass": true
+    },
+    {
+      "name": "import",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 13.186,
+      "log": ".cache/checks/import.stdout"
+    },
+    {
+      "name": "parse_addons_godot_100style_character.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.471,
+      "log": ".cache/checks/parse_addons_godot_100style_character.gd.stdout"
+    },
+    {
+      "name": "parse_addons_godot_100style_foot_targets.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.427,
+      "log": ".cache/checks/parse_addons_godot_100style_foot_targets.gd.stdout"
+    },
+    {
+      "name": "parse_addons_godot_100style_locomotion_config.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.351,
+      "log": ".cache/checks/parse_addons_godot_100style_locomotion_config.gd.stdout"
+    },
+    {
+      "name": "parse_addons_godot_100style_third_party_stairs_character_stairs_character.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.375,
+      "log": ".cache/checks/parse_addons_godot_100style_third_party_stairs_character_stairs_character.gd.stdout"
+    },
+    {
+      "name": "parse_demo_main.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.606,
+      "log": ".cache/checks/parse_demo_main.gd.stdout"
+    },
+    {
+      "name": "parse_demo_orbit_camera.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.434,
+      "log": ".cache/checks/parse_demo_orbit_camera.gd.stdout"
+    },
+    {
+      "name": "parse_demo_player_input.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.529,
+      "log": ".cache/checks/parse_demo_player_input.gd.stdout"
+    },
+    {
+      "name": "parse_demo_stage.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.423,
+      "log": ".cache/checks/parse_demo_stage.gd.stdout"
+    },
+    {
+      "name": "parse_tests_camera.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.495,
+      "log": ".cache/checks/parse_tests_camera.gd.stdout"
+    },
+    {
+      "name": "parse_tests_interaction.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.345,
+      "log": ".cache/checks/parse_tests_interaction.gd.stdout"
+    },
+    {
+      "name": "parse_tests_locomotion.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.472,
+      "log": ".cache/checks/parse_tests_locomotion.gd.stdout"
+    },
+    {
+      "name": "parse_tests_portable.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.367,
+      "log": ".cache/checks/parse_tests_portable.gd.stdout"
+    },
+    {
+      "name": "parse_tests_regression.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.347,
+      "log": ".cache/checks/parse_tests_regression.gd.stdout"
+    },
+    {
+      "name": "parse_tests_smoke.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.5,
+      "log": ".cache/checks/parse_tests_smoke.gd.stdout"
+    },
+    {
+      "name": "parse_tests_turn_stability.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.52,
+      "log": ".cache/checks/parse_tests_turn_stability.gd.stdout"
+    },
+    {
+      "name": "parse_tools_analyze_asset.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.427,
+      "log": ".cache/checks/parse_tools_analyze_asset.gd.stdout"
+    },
+    {
+      "name": "parse_tools_bake_character.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.359,
+      "log": ".cache/checks/parse_tools_bake_character.gd.stdout"
+    },
+    {
+      "name": "parse_tools_capture_startup.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.422,
+      "log": ".cache/checks/parse_tools_capture_startup.gd.stdout"
+    },
+    {
+      "name": "parse_tools_configure_imports.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.375,
+      "log": ".cache/checks/parse_tools_configure_imports.gd.stdout"
+    },
+    {
+      "name": "parse_tools_ground_asset.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.355,
+      "log": ".cache/checks/parse_tools_ground_asset.gd.stdout"
+    },
+    {
+      "name": "parse_tools_record_demo.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.473,
+      "log": ".cache/checks/parse_tools_record_demo.gd.stdout"
+    },
+    {
+      "name": "parse_tools_render_previews.gd",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 0.368,
+      "log": ".cache/checks/parse_tools_render_previews.gd.stdout"
+    },
+    {
+      "name": "pose_contract",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 21.851,
+      "log": ".cache/checks/pose_contract.stdout"
+    },
+    {
+      "name": "bilateral_asset",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 26.503,
+      "log": ".cache/checks/bilateral_asset.stdout"
+    },
+    {
+      "name": "editable_asset",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 3.062,
+      "log": ".cache/checks/editable_asset.stdout"
+    },
+    {
+      "name": "camera_30",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 1.341,
+      "log": ".cache/checks/camera_30.stdout"
+    },
+    {
+      "name": "camera_60",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 1.34,
+      "log": ".cache/checks/camera_60.stdout"
+    },
+    {
+      "name": "camera_75",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 1.336,
+      "log": ".cache/checks/camera_75.stdout"
+    },
+    {
+      "name": "camera_120",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 1.243,
+      "log": ".cache/checks/camera_120.stdout"
+    },
+    {
+      "name": "camera_144",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 1.255,
+      "log": ".cache/checks/camera_144.stdout"
+    },
+    {
+      "name": "interaction",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 5.953,
+      "log": ".cache/checks/interaction.stdout"
+    },
+    {
+      "name": "locomotion",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 19.032,
+      "log": ".cache/checks/locomotion.stdout"
+    },
+    {
+      "name": "turn_stability",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 2.396,
+      "log": ".cache/checks/turn_stability.stdout"
+    },
+    {
+      "name": "terrain",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 14.093,
+      "log": ".cache/checks/terrain.stdout"
+    },
+    {
+      "name": "portable",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 5.758,
+      "log": ".cache/checks/portable.stdout"
+    },
+    {
+      "name": "export",
+      "pass": true,
+      "exit_code": 0,
+      "seconds": 6.231,
+      "log": ".cache/checks/export.stdout"
+    }
+  ],
+  "hashes": {
+    "addons/godot_100style/character.gd": "cbf428f9e27f7e03d96b0aa69a170d3cd7ebddc9ad218c9249b30d19413b9485",
+    "addons/godot_100style/foot_targets.gd": "6021139f6de89fa24bb3050e064f85469684e064dfc2c85b20f3c5ec3419f031",
+    "addons/godot_100style/locomotion_config.gd": "b767f0b2daf014579a52615c4893ad1e4bf2ceb8ec1a31b54c9fc5e9603d56f6",
+    "addons/godot_100style/third_party/stairs_character/stairs_character.gd": "3d5b55124b62156608c3c1082672fb9a9c6ac5556f2ec33d4ff08e55fde41bc2",
+    "demo/main.gd": "71c2a9fe50cf3262603312b05a0f0a4c8453c5d0db2e100bfb3ae94975b5c750",
+    "demo/orbit_camera.gd": "69ed2691067ea01f69a98162e34a861fc8372aa548bd76482a1ce90a69045744",
+    "demo/player_input.gd": "9fe6d8276b7b32c7fdf0727e89a7eee080a1a22f9d70be2e054f2ef67df20d3c",
+    "demo/stage.gd": "b166094023e51dc4f861abcd021eefc4c23a54048da107acf8886f72b77e9e40",
+    "tests/camera.gd": "eaea3b67d702156d8160de880590db9bc19542ad50a0936f589e3e4f4f47cb17",
+    "tests/check_editable.py": "9b88dc75fc05e0319e44854059da26c5e513bac4f1d868e5cd67a49129f9fb86",
+    "tests/interaction.gd": "46cb0b8e5096caafabbc9059e40654fd44c485cbea4070c11ba71dba359da0b5",
+    "tests/locomotion.gd": "86f42a142820781174b94ca336dec483cfa1cb7aee09c5dbc84e57f43f5c4e2b",
+    "tests/portable.gd": "7baa9867cde36b11cafd18c6eb93f87ba2b66576b4a3cbdf8578d07e97d664ba",
+    "tests/pose_contract.py": "374cfb9e5f9f2a486754878a64fe082af943383e769b7897552dffe5b20961a7",
+    "tests/regression.gd": "3b96d3f1f171e6f58fd97bd94083d7eeae9b24fea939b948284b44116299f41a",
+    "tests/smoke.gd": "edb376791b4e95924dc88ba318681991621041ef7d676ecb4b6dbdb6fb7fd07e",
+    "tests/turn_stability.gd": "a56bb1f3edee06537936b97a55560471cc042752dd7ef8c481792444114bb0af",
+    "tests/validate_blender.py": "df37d398ddd8e4085ef3cdbc0ea00cee175a99f1c740678079f36d8b624cd266",
+    "tools/analyze_asset.gd": "323087d477504b08a5226a3d3675c8a3124adcad417ee4788210fcd644da20cf",
+    "tools/annotate_contacts.py": "676425a44b9f67145833ab942bfcf5db335aebf7b5fa2fd5ded35bab5440c19a",
+    "tools/bake_character.gd": "8c00aca0ca2945cc0d85ac5676b0bd2fc1b41f75a445fd50272d5569f19de3c6",
+    "tools/build_body.py": "0fe1fb3620fa1bf89dc010a20bdaea5bb16ac32eb6c3bc6a7291f7c952fd2a13",
+    "tools/build_reports.py": "15b56e26c164727d81a0baff810bd5eb2c1e28d62076b442058f6743523b0eb8",
+    "tools/capture_startup.gd": "860abfd9c5a63d4751954bbaaf0ff9b77ec00f07a732f862e28480ea54231c7b",
+    "tools/check.py": "e40b36a0cd65603ac1e9daa2642eb88bada3bd03ded5919d3d0024f48ba70c39",
+    "tools/check_camera.py": "73b630fb9afd5e83faa951acc4549c86a223edf60848c86f0864eaeeec6fc536",
+    "tools/check_previews.py": "5356ffebe1452aac73103f474622844888bc393533c656153df35f36c05df075",
+    "tools/configure_imports.gd": "4fcc6de9efd59bd09e68d0453e7add1354532ef10e71e00644e2357662f6e824",
+    "tools/encode_previews.py": "0b801bee27f3c520a2f052e49b9097c9389589ed74d8a6e154aaf060043b36f1",
+    "tools/encode_runtime.py": "c0873f934aa7c7e22b7f2268f720ca3ffa3dd7664c49802679ef89fd557ece26",
+    "tools/enforce_symmetry.py": "78691b27550387f4dfa576749c18b09fe4f079220ca2c5f1f624637a6e559bb2",
+    "tools/fetch_assets.py": "239b4ac9c371ab7877709d60d8926e61644aed91aaa367ab251a570a93198389",
+    "tools/finalize_asset.py": "dbf3aaa054ff70d47faac859645dbd0e83745b2ec82fcb2faca6c273872b74de",
+    "tools/ground_asset.gd": "0e855749f987b60f2d411400c5605295202ee63efff7e1a8a0d4c7b35dcbd9b1",
+    "tools/mesh_cleanup.py": "6e2c98be06fa58d5d90bd26fcb954afafa10cd6483f27975ca5498c01718195b",
+    "tools/package.py": "e018fd87da52bd2e229a3569d475867726b3c4b10f493c10870e961f3ef8a95e",
+    "tools/prepare_mocap.py": "d2581769c971885fb392cd507e3da8de46a2625082a17dedee8221f9433721d6",
+    "tools/rebuild.py": "1336334741a3c53ca570e733b9bcb0ad5e153047299d5357ce27c91528078ce2",
+    "tools/record_demo.gd": "035fb70daa7f9063fc4c57198f0152fbcc94ecb8e4d83a92ff319102f96f6c46",
+    "tools/render_previews.gd": "23016dd7ece35e60ce65d5ffdfe51a823651f2b32edc2426ad0a299e6bf8ba84",
+    "tools/save_blender.py": "b002cc61bb1a5bf37ed52a4b25006b7772bc4196affee013d2ededa09533ffbb",
+    "tools/symmetrize_asset.py": "61ba9e668ba5b3478e2012f7f239c02e10913b347ba6bd18394d9fcbeb9c01c0",
+    "tools/verify_export.py": "e2e9313828bf11e81eb006fdc29f3b2127be168f0d05209417025948a73a2fea",
+    "tools/verify_portable.py": "4ce2ecf5a5036a9b07e5075451348a250ce435640e3632bce1345d76c16859ee",
+    "addons/godot_100style/assets/gray_humanoid.glb": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
+    "addons/godot_100style/assets/motion_data.json": "2317296777b7d09e716e50241dc45c250422da450f85625a979b2b66f34702a2",
+    "tests/pose_limits.json": "67deac2b0c0efe54efb355f0beb94c6c834bb8311f5a6d2a6dd953ae4ef11b4b",
+    "project.godot": "278c535b57b33f4d08ce1bdb467cf1e59a3d25bdd483d9bc77b80b78850744c7"
+  },
+  "scope": "Static: Python AST, Godot parser, Blender evaluation of fixed animation data. Full additionally executes real InputMap and Jolt physics without rendering. Neither establishes aesthetic quality."
+}
