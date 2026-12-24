@@ -56,6 +56,15 @@ const BODIES := {
 		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
 				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
 	},
+	"rocketbox-facial": {
+		"label": "Rocketbox成人女性（facial版）",
+		"scene": "res://assets/bodies/rocketbox-female-facial.glb",
+		"animations": "res://assets/animations_retarget/",
+		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
+		"height": 1.72,
+		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
+				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
+	},
 	"mpfb": {
 		"label": "MPFB成人女性",
 		"scene": "res://assets/bodies/mpfb-female.glb",

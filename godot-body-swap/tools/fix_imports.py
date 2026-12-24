@@ -35,7 +35,9 @@ def adjust(path, node_path=None, bone_map=None, extra=""):
 for path in sorted(glob.glob(os.path.join(ROOT, "assets", "**", "*.glb.import"),
                              recursive=True)):
     rel = os.path.relpath(path, ROOT)
-    if rel == os.path.join("assets", "bodies", "rocketbox-female.glb.import"):
+    if rel in (os.path.join("assets", "bodies", "rocketbox-female.glb.import"),
+               os.path.join("assets", "bodies",
+                            "rocketbox-female-facial.glb.import")):
         adjust(path, "PATH:Bip01/Skeleton3D", "rocketbox_body_bone_map.tres",
                '"retarget/rest_fixer/fix_silhouette/enable": true')
     elif rel.startswith(os.path.join("assets", "animations_retarget")):
