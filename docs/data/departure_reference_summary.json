@@ -1,0 +1,179 @@
+{
+  "status": "descriptive_reference_not_motion_input",
+  "reference": {
+    "article_id": 4543435,
+    "version": 5,
+    "api_url": "https://api.figshare.com/v2/articles/4543435/versions/5",
+    "metadata_sha256": "5310b0bccff588bdfb77ebc06b692bcc5d4cbcd43606c6dbb104036957360e9d",
+    "license": {
+      "value": 1,
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "title": "A public data set of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics"
+  },
+  "group": "28 original participants, running2.5m/s, paired leg means per participant",
+  "method": "last normalized force sample above20N; knee angle change over next3% cycle; minimum from5% before to10% after",
+  "caveats": [
+    "101-point normalized cycles; last above-threshold sample is not the exact continuous toe-off time.",
+    "Anatomical Cardan flexion differs from character geometric 3D knee angle.",
+    "Observed summaries are not copied trajectories or universal clinical requirements."
+  ],
+  "analysis_source_sha256": "775091191a01e295e000ae219ecf20646b3c78f1f48cf0e66502542516673eaf",
+  "statistics": {
+    "normalized_support_last_pct": {
+      "n": 28,
+      "min": 33.0,
+      "p05": 34.025,
+      "median": 40.5,
+      "p95": 42.5,
+      "max": 44.0,
+      "mean": 39.517857142857146
+    },
+    "knee_last_support_deg": {
+      "n": 28,
+      "min": 4.614165,
+      "p05": 9.445595500000001,
+      "median": 14.80425,
+      "p95": 22.34159,
+      "max": 24.6023,
+      "mean": 15.3011975
+    },
+    "knee_change_next_3pct_deg": {
+      "n": 28,
+      "min": -2.0778499999999998,
+      "p05": -0.6399125000000002,
+      "median": 3.2341249999999993,
+      "p95": 5.136567499999998,
+      "max": 5.255499999999999,
+      "mean": 2.806513214285714
+    },
+    "minimum_knee_phase_relative_to_last_support_pct": {
+      "n": 28,
+      "min": -3.5,
+      "p05": -3.325,
+      "median": -0.5,
+      "p95": 2.3249999999999993,
+      "max": 2.5,
+      "mean": -0.8214285714285714
+    }
+  },
+  "files": [
+    {
+      "file": "RBDSinfo.txt",
+      "sha256": "7f73e42d12592c5f6149f1adbb78bc3dd12d60d5e17ee5d5d6d44f0dd8349121"
+    },
+    {
+      "file": "RBDS001processed.txt",
+      "sha256": "aa63c23379e26b0419ec5309d789c0507ff39ebf00d476f9a4570cfd481117c5"
+    },
+    {
+      "file": "RBDS002processed.txt",
+      "sha256": "cc870ec7f99290b06a645d2d89e66082533e85c1fdea4934992976290c8ffd60"
+    },
+    {
+      "file": "RBDS003processed.txt",
+      "sha256": "3815d591dbd31bd830fdb32f99f0e51516493d4b465bbadcf8322db88a26cd03"
+    },
+    {
+      "file": "RBDS004processed.txt",
+      "sha256": "bccd20cbdaeb6e3139732bdf69ecd7c943d0adc8175da5dd374a3338fcbb0fda"
+    },
+    {
+      "file": "RBDS005processed.txt",
+      "sha256": "1dce073c7a7c885804a632845c7aec6c1f494e0b684dfb1a97543271eb1f34e8"
+    },
+    {
+      "file": "RBDS006processed.txt",
+      "sha256": "0756d44ea4467ae90dd7f45bc09d761fbb7165f29620b643fcf2e52d58df9c3e"
+    },
+    {
+      "file": "RBDS007processed.txt",
+      "sha256": "3303bf9abdde98dd5433021dc4c1ed567a67b14a0f24337f12208fffaa72148b"
+    },
+    {
+      "file": "RBDS008processed.txt",
+      "sha256": "042d3a00e6e887c43e55f13252adbb05f8a254b35dd6a8314ee470141cc1292f"
+    },
+    {
+      "file": "RBDS009processed.txt",
+      "sha256": "90203cc6409ca2cefb92d0079cc40e205f44d28529408466f86f902b92ac6725"
+    },
+    {
+      "file": "RBDS010processed.txt",
+      "sha256": "8d1c72884c71471f426c8da069a56403de2e4fad24367146b0d2ea6246b15710"
+    },
+    {
+      "file": "RBDS011processed.txt",
+      "sha256": "6bcaa9e2f1dc47af54125d1e8875890b6a9cd0bf8150ff8fb089cb9ba663fb41"
+    },
+    {
+      "file": "RBDS012processed.txt",
+      "sha256": "232f279554f71e38ac295fa84050a682c60f5ea9f9db69e17c2d33279e752ff2"
+    },
+    {
+      "file": "RBDS013processed.txt",
+      "sha256": "7cc904f585fca324faac81681e68d3e29707315267bb6c08b002a975984ee668"
+    },
+    {
+      "file": "RBDS014processed.txt",
+      "sha256": "bdd28e1317254a0fbdfe8b80976352d7d5e9d2bcba14998772aa6241e0da1cd5"
+    },
+    {
+      "file": "RBDS015processed.txt",
+      "sha256": "0ba39fee32c23f67be9f5c01f267a8adf47adeb79f3a73f4d9c690090e6d2867"
+    },
+    {
+      "file": "RBDS016processed.txt",
+      "sha256": "4eb24820b8f967e672f2f8bba17ff9f0dac905a5386034aef5ce1f18f3dc5a38"
+    },
+    {
+      "file": "RBDS017processed.txt",
+      "sha256": "dc3e779d50c18806657e991217376061ac6243ca5ceb77a86c7bef5b4e28741a"
+    },
+    {
+      "file": "RBDS018processed.txt",
+      "sha256": "f2c1a4985aaf1d0eb529f5e0e94832feb60b11e1f34a6ac76ec277b903cc0fa5"
+    },
+    {
+      "file": "RBDS019processed.txt",
+      "sha256": "4019266c775ef840c5484a463f4447dbbc2c35d920574c67f23f609adcd93796"
+    },
+    {
+      "file": "RBDS020processed.txt",
+      "sha256": "d714afcabee254ad7e416ba07eab075a7b922194bb284842bf6b5cae67bdca25"
+    },
+    {
+      "file": "RBDS021processed.txt",
+      "sha256": "187054d27a6d60a7b18934d0738489f79cece8f419c4525dffedcb962611456e"
+    },
+    {
+      "file": "RBDS022processed.txt",
+      "sha256": "b2e62139a486c3e8a200cf9e87f4ab00636dfe7341ff048843d715e6c5ec25ad"
+    },
+    {
+      "file": "RBDS023processed.txt",
+      "sha256": "7940dd98c21fcb11e9b16934e8bc72449504ed8107c56f38328f0646433202c7"
+    },
+    {
+      "file": "RBDS024processed.txt",
+      "sha256": "4f14e01385db309125083cae17660a8e6947f28159f16236aa56aa13be1b7f0f"
+    },
+    {
+      "file": "RBDS025processed.txt",
+      "sha256": "9a5acf04e573aa768875cf97a7e7766e5bef4a26dd5a7cd1d380c308e1e4ca3c"
+    },
+    {
+      "file": "RBDS026processed.txt",
+      "sha256": "50f80d6a786368aaa4a927ebecd4f88fa510f46be2de536af3096c33ee5cc56b"
+    },
+    {
+      "file": "RBDS027processed.txt",
+      "sha256": "8758ccf4bf71dccae1be883deff9a619bc6a18c3c8ab3ca191a70a1497da58c6"
+    },
+    {
+      "file": "RBDS028processed.txt",
+      "sha256": "39ef19ecc0f4d452bf9dcde53b10f05cd04af421561900afbc10dafbfc8f24a8"
+    }
+  ]
+}

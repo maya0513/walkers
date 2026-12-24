@@ -1,0 +1,146 @@
+{
+  "status": "descriptive_comparison_not_motion_acceptance",
+  "purpose": "Review recovery amplitude and timing together; not a normative clinical gait classification.",
+  "reference_report_sha256": "60e5f3c0a7426296a9494af39e21556654ba376a82dae31c99a31f7e1e58b78e",
+  "reference_article": {
+    "article_id": 4543435,
+    "version": 5,
+    "api_url": "https://api.figshare.com/v2/articles/4543435/versions/5",
+    "metadata_sha256": "5310b0bccff588bdfb77ebc06b692bcc5d4cbcd43606c6dbb104036957360e9d",
+    "license": {
+      "value": 1,
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "title": "A public data set of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics"
+  },
+  "reference_group": "28 participants, running 2.5m/s; differs from character speed2.8m/s",
+  "angle_caveat": "Reference uses anatomical/Cardan angles; character observation uses geometric 3D bone-chain flexion. Values and peaks are contextual comparisons, not identical measurement pipelines.",
+  "reference_knee_cycle_max_degrees": {
+    "n": 28,
+    "min": 71.42895,
+    "p05": 78.74182,
+    "median": 92.70315000000001,
+    "p95": 108.471125,
+    "max": 110.4935,
+    "mean": 92.7389125
+  },
+  "reference_knee_cycle_peak_phase_percent": {
+    "n": 28,
+    "min": 67.0,
+    "p05": 67.35,
+    "median": 69.5,
+    "p95": 71.325,
+    "max": 71.5,
+    "mean": 69.55357142857143
+  },
+  "reference_hip_cycle_peak_phase_percent": {
+    "n": 28,
+    "min": 79.0,
+    "p05": 79.175,
+    "median": 83.0,
+    "p95": 85.0,
+    "max": 85.5,
+    "mean": 82.53571428571429
+  },
+  "candidates": [
+    {
+      "candidate": "v7",
+      "source_report": ".cache/authoring_candidates/coupled_push_timing_v7/reports/gait_support.json",
+      "source_report_sha256": "9ac3375eadc9a8d0c0808037b6f0f2bca0c936e7ac04dfe8109127ed84f969a7",
+      "speed_mps": 2.8,
+      "cycle_seconds": 0.7333333333333333,
+      "feet": {
+        "Left": {
+          "hip_flexion_definition": "sagittal thigh direction relative to the evaluated hip/Spine anatomical point frame; Cardan conventions in reference data are not identical",
+          "hip_flexion_max_degrees": 34.78960217445073,
+          "hip_flexion_peak_frame": 35,
+          "hip_flexion_peak_contact_relative_phase": 0.7954545454545454,
+          "knee_flexion_max_degrees": 73.16145700260853,
+          "knee_flexion_peak_frame": 24,
+          "knee_flexion_peak_contact_relative_phase": 0.5454545454545454,
+          "hip_peak_after_knee_peak_cycle_fraction": 0.25,
+          "swing_knee_flexion_min_degrees": 19.020432584128372
+        },
+        "Right": {
+          "hip_flexion_definition": "sagittal thigh direction relative to the evaluated hip/Spine anatomical point frame; Cardan conventions in reference data are not identical",
+          "hip_flexion_max_degrees": 34.93769879443244,
+          "hip_flexion_peak_frame": 13,
+          "hip_flexion_peak_contact_relative_phase": 0.7954545454545454,
+          "knee_flexion_max_degrees": 73.16104036106915,
+          "knee_flexion_peak_frame": 2,
+          "knee_flexion_peak_contact_relative_phase": 0.5454545454545454,
+          "hip_peak_after_knee_peak_cycle_fraction": 0.25,
+          "swing_knee_flexion_min_degrees": 18.98221084553299
+        }
+      }
+    },
+    {
+      "candidate": "v8",
+      "source_report": ".cache/authoring_candidates/contact_centroidal_v8/baked/reports/gait_support.json",
+      "source_report_sha256": "080222b1f4e9ae8e61ddf5a467d8ac17884b8cf2811218dae6f845f9f833e50c",
+      "speed_mps": 2.8,
+      "cycle_seconds": 0.6666666666666666,
+      "feet": {
+        "Left": {
+          "hip_flexion_definition": "sagittal thigh direction relative to the evaluated hip/Spine anatomical point frame; Cardan conventions in reference data are not identical",
+          "hip_flexion_max_degrees": 33.340248790885205,
+          "hip_flexion_peak_frame": 33,
+          "hip_flexion_peak_contact_relative_phase": 0.825,
+          "knee_flexion_max_degrees": 76.61417226956334,
+          "knee_flexion_peak_frame": 22,
+          "knee_flexion_peak_contact_relative_phase": 0.55,
+          "hip_peak_after_knee_peak_cycle_fraction": 0.275,
+          "swing_knee_flexion_min_degrees": 19.717835879521687
+        },
+        "Right": {
+          "hip_flexion_definition": "sagittal thigh direction relative to the evaluated hip/Spine anatomical point frame; Cardan conventions in reference data are not identical",
+          "hip_flexion_max_degrees": 33.494498060228715,
+          "hip_flexion_peak_frame": 13,
+          "hip_flexion_peak_contact_relative_phase": 0.825,
+          "knee_flexion_max_degrees": 76.5835661918925,
+          "knee_flexion_peak_frame": 2,
+          "knee_flexion_peak_contact_relative_phase": 0.55,
+          "hip_peak_after_knee_peak_cycle_fraction": 0.275,
+          "swing_knee_flexion_min_degrees": 19.256579544492382
+        }
+      }
+    },
+    {
+      "candidate": "v9_pose_preview",
+      "source_report": ".cache/authoring_candidates/support_posture_v9/preview_baked/reports/gait_support.json",
+      "source_report_sha256": "5aba599e3fb6cad855c45cb7f28ca4cc46c96c9d3de97d40b0ca56809945264c",
+      "speed_mps": 2.8,
+      "cycle_seconds": 0.6666666666666666,
+      "feet": {
+        "Left": {
+          "hip_flexion_definition": "sagittal thigh direction relative to the evaluated hip/Spine anatomical point frame; Cardan conventions in reference data are not identical",
+          "hip_flexion_max_degrees": 33.50743034640851,
+          "hip_flexion_peak_frame": 33,
+          "hip_flexion_peak_contact_relative_phase": 0.825,
+          "knee_flexion_max_degrees": 78.5753244859491,
+          "knee_flexion_peak_frame": 22,
+          "knee_flexion_peak_contact_relative_phase": 0.55,
+          "hip_peak_after_knee_peak_cycle_fraction": 0.275,
+          "swing_knee_flexion_min_degrees": 14.259708770359453
+        },
+        "Right": {
+          "hip_flexion_definition": "sagittal thigh direction relative to the evaluated hip/Spine anatomical point frame; Cardan conventions in reference data are not identical",
+          "hip_flexion_max_degrees": 33.71380063131949,
+          "hip_flexion_peak_frame": 13,
+          "hip_flexion_peak_contact_relative_phase": 0.825,
+          "knee_flexion_max_degrees": 78.57195720268828,
+          "knee_flexion_peak_frame": 2,
+          "knee_flexion_peak_contact_relative_phase": 0.55,
+          "hip_peak_after_knee_peak_cycle_fraction": 0.275,
+          "swing_knee_flexion_min_degrees": 14.327887718654523
+        }
+      }
+    }
+  ],
+  "observations": [
+    "Candidate peak knee flexion occurs around55% rather than around70% in the independent cohort summary.",
+    "Peak flexion is also lower; raising the pelvis alone does not correct the recovery/extension sequence.",
+    "These statistics are not supplied as trajectories to the generator. Any revised keyposes remain independently authored."
+  ]
+}
