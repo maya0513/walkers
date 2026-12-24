@@ -434,4 +434,28 @@ check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2moti
 measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb measure-godot-accad measure-godot-body-swap measure-godot-motion-matching
 
 # 全実装の録画（代表カット。ギャラリー録画がある実装はそれも含む）をまとめて実行する
+# 二次モーションのON/OFF同一シナリオ録画と、表情の近距離録画。
+record-godot-body-swap-secondary:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-body-swap/previews
+    record() {
+        name=$1; shift
+        frames=$(mktemp -d)
+        timeout 600 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 --path godot-body-swap \
+            -- "$@" --capture="$frames" --capture-stride=2
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 34 -pix_fmt yuv420p \
+            -movflags +faststart "godot-body-swap/previews/$name.mp4"
+        rm -rf "$frames"
+    }
+    record godot-body-swap-rocketbox-secondary-on --secondary --body=rocketbox
+    record godot-body-swap-rocketbox-secondary-off --secondary --secondary=off --body=rocketbox
+    record godot-body-swap-mpfb-secondary-on --secondary --body=mpfb
+    record godot-body-swap-rocketbox-facial-face-on --secondary-face --body=rocketbox-facial
+    record godot-body-swap-rocketbox-facial-face-off --secondary-face --secondary=off --body=rocketbox-facial
+
 record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap record-godot-motion-matching
