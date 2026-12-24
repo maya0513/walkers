@@ -35,6 +35,7 @@ enum TurnMode { OFF, PHASE, DECOUPLE, LOCK, STEP, COMBINED }
 enum Posture { STAND, CROUCH, CARRY, PUSH, SEATED }
 
 const FootIKModifierScript := preload("res://character/foot_ik_modifier.gd")
+const LegOffsetModifierScript := preload("res://character/leg_offset_modifier.gd")
 const SecondaryMotionScript := preload("res://character/secondary_motion.gd")
 const ReactionLayerScript := preload("res://character/reaction_layer.gd")
 
@@ -54,6 +55,11 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.098, "sole_axis": Vector3.BACK,
 		"height": 1.83,
 		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
+		"leg_hip_pitch_deg": 0.0, "leg_knee_pitch_deg": 0.0,
+		"leg_hip_roll_deg": 0.0, "leg_hip_yaw_deg": 0.0,
+		"pelvis_xz_scale": 1.0, "pelvis_y_scale": 1.0, "pelvis_center_y": 0.906,
+		"foot_lock_strength": 0.0, "foot_lock_max_correction": 0.10,
+		"leg_length": 0.84,
 		"pelvis": "pelvis",
 		"bones": [["thigh_l", "calf_l", "foot_l", "ball_l"],
 				["thigh_r", "calf_r", "foot_r", "ball_r"]],
@@ -65,6 +71,11 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": -0.07, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
 		"loco_scale": 1.0, "head_pitch_deg": 5.0, "push_forward_offset": 0.13,
+		"leg_hip_pitch_deg": 0.0, "leg_knee_pitch_deg": 0.0,
+		"leg_hip_roll_deg": 0.0, "leg_hip_yaw_deg": 0.0,
+		"pelvis_xz_scale": 1.0, "pelvis_y_scale": 1.0, "pelvis_center_y": 0.906,
+		"foot_lock_strength": 0.0, "foot_lock_max_correction": 0.10,
+		"leg_length": 0.84,
 		"pelvis": "Hips",
 		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
 				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
@@ -76,6 +87,11 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
 		"loco_scale": 1.0, "head_pitch_deg": 5.0, "push_forward_offset": 0.13,
+		"leg_hip_pitch_deg": 0.0, "leg_knee_pitch_deg": 0.0,
+		"leg_hip_roll_deg": 0.0, "leg_hip_yaw_deg": 0.0,
+		"pelvis_xz_scale": 1.0, "pelvis_y_scale": 1.0, "pelvis_center_y": 0.906,
+		"foot_lock_strength": 0.0, "foot_lock_max_correction": 0.10,
+		"leg_length": 0.84,
 		"pelvis": "Hips",
 		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
 				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
@@ -87,6 +103,11 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.096, "sole_axis": Vector3.BACK,
 		"height": 1.62,
 		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
+		"leg_hip_pitch_deg": 0.0, "leg_knee_pitch_deg": 0.0,
+		"leg_hip_roll_deg": 0.0, "leg_hip_yaw_deg": 0.0,
+		"pelvis_xz_scale": 1.0, "pelvis_y_scale": 1.0, "pelvis_center_y": 0.906,
+		"foot_lock_strength": 0.0, "foot_lock_max_correction": 0.10,
+		"leg_length": 0.84,
 		"pelvis": "pelvis",
 		"bones": [["thigh_l", "calf_l", "foot_l", "ball_l"],
 				["thigh_r", "calf_r", "foot_r", "ball_r"]],
@@ -115,6 +136,19 @@ var loco_scale := 1.0
 var loco_scale_override := 1.0
 var head_pitch_deg := 0.0
 var push_forward_offset := 0.0
+# 脚の近位オフセット補正（度）。BODIESの値に計測用上書きを加える。
+var leg_hip_pitch_deg := 0.0
+var leg_knee_pitch_deg := 0.0
+var leg_hip_roll_deg := 0.0
+var leg_hip_yaw_deg := 0.0
+var leg_offset_override := Vector4.ZERO  # hip_pitch, knee_pitch, hip_roll, hip_yaw
+var pelvis_xz_scale := 1.0
+var pelvis_y_scale := 1.0
+var pelvis_scale_override := Vector2.ONE  # xz, y
+var foot_lock_strength := 0.0
+var foot_lock_max_correction := 0.10
+var foot_lock_override := -1.0  # 負ならBODIESの値
+var foot_lock_max_override := -1.0
 var move_direction := Vector3.ZERO  # ワールド座標、水平成分のみ使う
 var target_speed := 0.0
 var heading_fixed := false
@@ -238,6 +272,16 @@ func set_body(id: String) -> void:
 	loco_scale = config["loco_scale"] * loco_scale_override
 	head_pitch_deg = config["head_pitch_deg"]
 	push_forward_offset = config["push_forward_offset"]
+	leg_hip_pitch_deg = config["leg_hip_pitch_deg"] + leg_offset_override.x
+	leg_knee_pitch_deg = config["leg_knee_pitch_deg"] + leg_offset_override.y
+	leg_hip_roll_deg = config["leg_hip_roll_deg"] + leg_offset_override.z
+	leg_hip_yaw_deg = config["leg_hip_yaw_deg"] + leg_offset_override.w
+	pelvis_xz_scale = config["pelvis_xz_scale"] * pelvis_scale_override.x
+	pelvis_y_scale = config["pelvis_y_scale"] * pelvis_scale_override.y
+	foot_lock_strength = config["foot_lock_strength"] \
+			if foot_lock_override < 0.0 else foot_lock_override
+	foot_lock_max_correction = config["foot_lock_max_correction"] \
+			if foot_lock_max_override < 0.0 else foot_lock_max_override
 	_apply_loco_scale()
 	$AnimationTree.active = false
 	if _body_instance:
@@ -445,6 +489,22 @@ func _build_animation_tree() -> void:
 func _build_foot_ik(config: Dictionary) -> void:
 	_skeleton.modifier_callback_mode_process = \
 			Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS
+	# 脚オフセット補正は足IKのPROBEより前に置く。
+	var leg_offset = LegOffsetModifierScript.new()
+	leg_offset.name = "LegOffset"
+	leg_offset.character = self
+	leg_offset.hip_pitch_deg = leg_hip_pitch_deg
+	leg_offset.knee_pitch_deg = leg_knee_pitch_deg
+	leg_offset.hip_roll_deg = leg_hip_roll_deg
+	leg_offset.hip_yaw_deg = leg_hip_yaw_deg
+	leg_offset.pelvis_bone = _skeleton.find_bone(config["pelvis"])
+	leg_offset.pelvis_center_y = config["pelvis_center_y"] - config["visual_y"]
+	leg_offset.pelvis_xz_scale = pelvis_xz_scale
+	leg_offset.pelvis_y_scale = pelvis_y_scale
+	for i in 2:
+		leg_offset.thigh_bones.append(_skeleton.find_bone(config["bones"][i][0]))
+		leg_offset.calf_bones.append(_skeleton.find_bone(config["bones"][i][1]))
+	_skeleton.add_child(leg_offset)
 	var probe = FootIKModifierScript.new()
 	probe.name = "FootIKProbe"
 	probe.role = FootIKModifierScript.Role.PROBE
@@ -452,6 +512,9 @@ func _build_foot_ik(config: Dictionary) -> void:
 	probe.targets = _ik_targets
 	probe.poles = _ik_poles
 	probe.ankle_height = ankle_height
+	probe.foot_lock_strength = foot_lock_strength
+	probe.foot_lock_max_correction = foot_lock_max_correction
+	probe.leg_length = config["leg_length"]
 	_skeleton.add_child(probe)
 	for i in 2:
 		var bones: Array = config["bones"][i]
@@ -466,6 +529,7 @@ func _build_foot_ik(config: Dictionary) -> void:
 		ik.set_target_node(0, ik.get_path_to(_ik_targets[i]))
 		ik.set_pole_node(0, ik.get_path_to(_ik_poles[i]))
 		probe.ik_nodes.append(ik)
+		probe.thigh_bones.append(_skeleton.find_bone(bones[0]))
 		probe.foot_bones.append(_skeleton.find_bone(bones[2]))
 		probe.ball_bones.append(_skeleton.find_bone(bones[3]))
 	for i in 2:

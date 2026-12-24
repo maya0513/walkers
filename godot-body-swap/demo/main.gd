@@ -22,7 +22,9 @@ extends Node3D
 ## シナリオ、--reaction=on|off で反応レイヤーの有効・無効、
 ## --reaction-mode=anim|ragdoll で案A／案B、
 ## --reaction-limit=N で衝撃条件数の上限（検査用）、
-## --loco-scale=<倍率> で体専用移動速度倍率への計測用上書き。
+## --loco-scale=<倍率> で体専用移動速度倍率への計測用上書き、
+## --hip-pitch=<度>、--knee-pitch=<度>、--hip-roll=<度>、
+## --hip-yaw=<度> で脚オフセット補正への計測用上書き（加算）。
 ## 反応レイヤーは通常起動と衝撃シナリオでは有効、入力再生と
 ## 代表カット・ギャラリー録画では既定で無効。
 ## 二次モーションは通常起動では有効、入力再生と代表カット・
@@ -55,6 +57,10 @@ var reaction_arg := ""  # on / off。空ならモードごとの既定
 var reaction_mode_arg := "ragdoll"  # anim / ragdoll
 var reaction_limit := 0  # 0なら全条件
 var loco_scale_arg := 1.0  # 体専用倍率への計測用上書き
+var leg_offset_arg := Vector4.ZERO  # 脚オフセットへの計測用上書き（度）
+var pelvis_scale_arg := Vector2.ONE  # 骨盤位置スケーリングへの計測用上書き
+var foot_lock_arg := -1.0  # 接地足水平固定の強さへの計測用上書き
+var foot_lock_max_arg := -1.0  # 同・補正量上限（m）への計測用上書き
 var _reaction_conditions: Array = []
 var _reaction_index := -1
 var _reaction_phase := ""  # pre / wait / done
@@ -174,10 +180,30 @@ func _ready() -> void:
 			reaction_arg = arg.trim_prefix("--reaction=")
 		elif arg.begins_with("--loco-scale="):
 			loco_scale_arg = arg.trim_prefix("--loco-scale=").to_float()
+		elif arg.begins_with("--hip-pitch="):
+			leg_offset_arg.x = arg.trim_prefix("--hip-pitch=").to_float()
+		elif arg.begins_with("--knee-pitch="):
+			leg_offset_arg.y = arg.trim_prefix("--knee-pitch=").to_float()
+		elif arg.begins_with("--hip-roll="):
+			leg_offset_arg.z = arg.trim_prefix("--hip-roll=").to_float()
+		elif arg.begins_with("--hip-yaw="):
+			leg_offset_arg.w = arg.trim_prefix("--hip-yaw=").to_float()
+		elif arg.begins_with("--pelvis-xz-scale="):
+			pelvis_scale_arg.x = arg.trim_prefix("--pelvis-xz-scale=").to_float()
+		elif arg.begins_with("--pelvis-y-scale="):
+			pelvis_scale_arg.y = arg.trim_prefix("--pelvis-y-scale=").to_float()
+		elif arg.begins_with("--foot-lock-max="):
+			foot_lock_max_arg = arg.trim_prefix("--foot-lock-max=").to_float()
+		elif arg.begins_with("--foot-lock="):
+			foot_lock_arg = arg.trim_prefix("--foot-lock=").to_float()
 	_build_course()
 	character = CharacterScene.instantiate()
 	character.body_id = body_arg
 	character.loco_scale_override = loco_scale_arg
+	character.leg_offset_override = leg_offset_arg
+	character.pelvis_scale_override = pelvis_scale_arg
+	character.foot_lock_override = foot_lock_arg
+	character.foot_lock_max_override = foot_lock_max_arg
 	add_child(character)
 	match foot_ik_arg:
 		"off":
@@ -715,7 +741,7 @@ func _run_timeline(delta: float) -> void:
 		_diag = {"fwd": [], "lat": [], "vert": [], "foot0": [], "foot1": [],
 				"band10": [], "band20": [], "band30": [],
 				"thr10": [], "thr20": [], "thr50": [], "ball": [],
-				"anim": [], "pelvis_y": [], "pelvis_fwd_vel": [],
+				"anim": [], "pelvis_y": [], "pelvis_x": [], "pelvis_z": [],
 				"knee0": [], "knee1": [], "contact_frames": [0, 0]}
 		_prev_balls.clear()
 		_prev_anim_feet.clear()
@@ -853,6 +879,9 @@ func _measure_slip_diag(feet: Array[Vector3], delta: float) -> void:
 		_diag["knee%d" % i].append(rad_to_deg(thigh_dir.angle_to(calf_dir)))
 	var pelvis: Vector3 = character.pelvis_world_position()
 	_diag["pelvis_y"].append(pelvis.y)
+	# 骨盤位置はキャラクター原点からの相対で集める（モディファイア適用前の値）。
+	_diag["pelvis_x"].append(pelvis.x - character.global_position.x)
+	_diag["pelvis_z"].append(pelvis.z - character.global_position.z)
 	_prev_balls = balls
 	_prev_anim_feet = anim_feet
 
@@ -952,6 +981,10 @@ func _slip_diag_summary() -> Dictionary:
 	if not pelvis_y.is_empty():
 		out["pelvis_y_range_m"] = snappedf(pelvis_y.max() - pelvis_y.min(), 0.001)
 		out["pelvis_y_median_m"] = snappedf(_median(_to_floats(pelvis_y)), 0.001)
+	for axis in ["x", "z"]:
+		var values: Array = _diag.get("pelvis_" + axis, [])
+		if not values.is_empty():
+			out["pelvis_%s_range_m" % axis] = snappedf(values.max() - values.min(), 0.001)
 	out["contact_frames"] = _diag.get("contact_frames", [0, 0])
 	return out
 

@@ -12,6 +12,11 @@ extends SkeletonModifier3D
 ## 方向転換のLOCKでは、転換中に接地した足を部分的にワールド固定する
 ## （位置と向き）。STEPではキャラクターが用意した踏み替え目標へ足を
 ## 運ぶ。どちらも足IKがOFFのときは効かない。
+##
+## 接地足水平固定（ソフトフットロック）は、直進中も含めて接地した
+## 足を部分的にワールド固定する。補正量に上限を設け、脚が伸び切る
+## 場合と接地が終わった場合は解除する。転換LOCKが優先し、単発動作・
+## 着座・押す・反応中はfoot_ik_active()により無効になる。
 
 enum Role { PROBE, ALIGN }
 
@@ -33,6 +38,11 @@ var targets: Array = []  # Node3D（左右）
 var poles: Array = []  # Node3D（左右）
 var foot_bones: Array[int] = []
 var ball_bones: Array[int] = []
+var thigh_bones: Array[int] = []
+# 接地足水平固定の設定。character.gdが体ごとに設定する。
+var foot_lock_strength := 0.0
+var foot_lock_max_correction := 0.10
+var leg_length := 0.84
 var align_bone := -1
 var align_index := 0
 var ball_bone := -1
@@ -50,6 +60,12 @@ var _lock_pos := Vector3.ZERO
 var _lock_yaw := 0.0
 var _lock_age := 0.0
 var _lock_weight := 0.0
+# 接地足水平固定の状態（左右独立）。
+var _flock_pos: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _flock_yaw := [0.0, 0.0]
+var _flock_age := [0.0, 0.0]
+var _flock_weight := [0.0, 0.0]
+var _flock_active := [false, false]
 
 
 func _process_modification() -> void:
@@ -163,6 +179,7 @@ func _probe() -> void:
 					* smoothstep(DEADBAND_SLOPE, 0.105, slope)
 
 	_update_lock(enabled, feet, balls, contacts, delta)
+	_update_foot_lock(enabled, feet, balls, contacts, delta)
 	var step_targets: Array = character.get("_step_targets")
 	var step_weights: Array = character.get("_step_weights")
 
@@ -180,6 +197,20 @@ func _probe() -> void:
 			yaw_strength = step_weights[i] * 0.8 if mode == 2 else 0.0
 			pole_dir = Vector3(sin(align_nodes[i].align_yaw), 0.0,
 					cos(align_nodes[i].align_yaw))
+		elif enabled and _flock_active[i] and _flock_weight[i] > 0.001 \
+				and i != _lock_foot:
+			# 接地足水平固定: 補正量に上限を付けた部分固定。
+			var correction := Vector3(_flock_pos[i].x - target_pos.x, 0.0,
+					_flock_pos[i].z - target_pos.z)
+			if correction.length() > foot_lock_max_correction:
+				correction = correction.normalized() \
+						* foot_lock_max_correction
+			target_pos += correction * foot_lock_strength * _flock_weight[i]
+			target_weight = maxf(target_weight, _flock_weight[i] * 0.9)
+			align_nodes[i].align_yaw = _flock_yaw[i]
+			yaw_strength = foot_lock_strength * _flock_weight[i] \
+					if mode == 2 else 0.0
+			pole_dir = Vector3(sin(_flock_yaw[i]), 0.0, cos(_flock_yaw[i]))
 		elif enabled and i == _lock_foot and _lock_weight > 0.001:
 			# LOCK: 接地足の位置と向きを部分的にワールド固定する。
 			var locked := Vector3(_lock_pos.x, target_pos.y, _lock_pos.z)
@@ -240,6 +271,43 @@ func _update_lock(enabled: bool, feet: Array[Vector3],
 		_lock_age = 0.0
 		_lock_weight = 0.0
 
+
+
+# 接地足水平固定の開始・継続・解除。接地らしさが高い足を捕捉し、
+# 接地が終わる、持続上限を超える、脚が伸び切る場合は解除する。
+func _update_foot_lock(enabled: bool, feet: Array[Vector3],
+		balls: Array[Vector3], contacts: Array, delta: float) -> void:
+	var skeleton := get_skeleton()
+	# 転換中は転換LOCKに任せ、直進の接地足固定は解除する。
+	var turning: bool = absf(character.get("_yaw_error")) > deg_to_rad(12.0)
+	for i in 2:
+		if not enabled or foot_lock_strength <= 0.001 or turning:
+			_flock_active[i] = false
+			_flock_weight[i] = 0.0
+			continue
+		if _flock_active[i]:
+			_flock_age[i] += delta
+			var dist := Vector2(feet[i].x - _flock_pos[i].x,
+					feet[i].z - _flock_pos[i].z).length()
+			var hip := skeleton.global_transform \
+					* skeleton.get_bone_global_pose(thigh_bones[i]).origin
+			var reach := hip.distance_to(_flock_pos[i])
+			if contacts[i] < 0.25 or _flock_age[i] > LOCK_MAX_AGE \
+					or dist > LOCK_MAX_DIST or reach > leg_length * 0.98:
+				_flock_weight[i] = move_toward(_flock_weight[i], 0.0,
+						8.0 * delta)
+				if _flock_weight[i] <= 0.001:
+					_flock_active[i] = false
+			else:
+				_flock_weight[i] = move_toward(_flock_weight[i], 1.0,
+						12.0 * delta)
+		elif contacts[i] > 0.6:
+			_flock_active[i] = true
+			_flock_pos[i] = feet[i]
+			var dir := balls[i] - feet[i]
+			_flock_yaw[i] = atan2(dir.x, dir.z)
+			_flock_age[i] = 0.0
+			_flock_weight[i] = 0.0
 
 # 接地らしさを0..1で返す。地面からの浮き量と、体に対する足の前後速度を使う。
 # 接地足は体に対して後方へ動き、遊脚は前方へ振り出される。
