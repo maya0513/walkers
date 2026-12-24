@@ -13,6 +13,7 @@
 | [godot-rocketbox](godot-rocketbox/README.md) | MIT | MIT（Rocketbox） | CC0 1.0（Mesh2Motion） | [godot-rocketbox/THIRD_PARTY.md](godot-rocketbox/THIRD_PARTY.md) |
 | [godot-mpfb](godot-mpfb/README.md) | MIT | CC0 1.0（MPFB生成） | CC0 1.0（Mesh2Motion） | [godot-mpfb/THIRD_PARTY.md](godot-mpfb/THIRD_PARTY.md) |
 | [godot-accad](godot-accad/README.md) | MIT | 自作（カプセル型マネキン） | CC BY 3.0（ACCAD、クレジット必須） | [godot-accad/THIRD_PARTY.md](godot-accad/THIRD_PARTY.md) |
+| [godot-body-swap](godot-body-swap/README.md) | MIT | CC0 1.0（Mesh2Motion、MPFB生成）とMIT（Rocketbox） | CC0 1.0（Mesh2Motion、Quaternius由来16件を含む） | [godot-body-swap/THIRD_PARTY.md](godot-body-swap/THIRD_PARTY.md) |
 
 ## 参考元
 
