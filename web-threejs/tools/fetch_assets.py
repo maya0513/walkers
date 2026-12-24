@@ -25,7 +25,7 @@ def main() -> int:
         url = base + entry["source_path"]
         dest = ROOT / entry["path"]
         dest.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(url) as response:
+        with urllib.request.urlopen(url, timeout=60) as response:
             data = response.read()
         digest = hashlib.sha256(data).hexdigest()
         if digest != entry["sha256"] or len(data) != entry["bytes"]:

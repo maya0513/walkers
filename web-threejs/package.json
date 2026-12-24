@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "description": "three.jsによる人型モデルの対照実験",
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "name": "web-threejs",
+  "private": true,
+  "scripts": {
+    "demo": "node tools/serve.mjs",
+    "measure": "node tools/measure.mjs",
+    "record": "node tools/record.mjs"
+  },
+  "type": "module"
+}
