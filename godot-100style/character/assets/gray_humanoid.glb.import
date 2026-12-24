@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cxsyaw24kqpxt"
-path="res://.godot/imported/gray_humanoid.glb-a43ffecbd636b8c3617fe7bf35a1edc9.scn"
+uid="uid://dytqg8bt8f7el"
+path="res://.godot/imported/gray_humanoid.glb-b1d424330e00ad60b5571a99a1945b88.scn"
 
 [deps]
 
 source_file="res://character/assets/gray_humanoid.glb"
-dest_files=["res://.godot/imported/gray_humanoid.glb-a43ffecbd636b8c3617fe7bf35a1edc9.scn"]
+dest_files=["res://.godot/imported/gray_humanoid.glb-b1d424330e00ad60b5571a99a1945b88.scn"]
 
 [params]
 
@@ -32,7 +32,7 @@ meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
-animation/fps=60
+animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
@@ -40,14 +40,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:AnimationPlayer": {
-"compression/enabled": false,
-"optimizer/enabled": false
-}
-}
-}
+_subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

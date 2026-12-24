@@ -94,8 +94,8 @@ func _build_animation_tree() -> void:
 	move.min_space = WALK_SPEED
 	move.max_space = JOG_SPEED
 	move.sync = true
-	move.add_blend_point(walk, WALK_SPEED)
-	move.add_blend_point(jog, JOG_SPEED)
+	move.add_blend_point(walk, WALK_SPEED, -1, "Walk")
+	move.add_blend_point(jog, JOG_SPEED, -1, "Jog")
 
 	var blend := AnimationNodeBlend2.new()
 	blend.sync = true
@@ -110,10 +110,11 @@ func _build_animation_tree() -> void:
 
 	_tree = AnimationTree.new()
 	_tree.tree_root = root
-	_tree.anim_player = _tree.get_path_to(player)
+	add_child(_tree)
+	_tree.root_node = NodePath("../Visual/gray_humanoid")
+	_tree.anim_player = NodePath("../Visual/gray_humanoid/AnimationPlayer")
 	# Root骨の水平移動は抽出して捨てる。Hipsの上下動は残る。
 	_tree.root_motion_track = NodePath("Humanoid/Skeleton3D:Root")
 	_tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
-	add_child(_tree)
 	_tree.active = true
 	_update_blend()
