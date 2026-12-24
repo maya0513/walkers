@@ -170,7 +170,7 @@ measure-godot-rocketbox:
     grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-rocketbox/reports/replay.json
     cat godot-rocketbox/reports/replay.json
 
-# godot-rocketboxの代表カットを3カメラ・通常速度と0.5倍速で録画する
+# godot-rocketboxの代表カット（3カメラ・通常速度と0.5倍速）とギャラリーを録画する
 record-godot-rocketbox:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -195,6 +195,14 @@ record-godot-rocketbox:
         fi
         rm -rf "$frames"
     done
+    frames=$(mktemp -d)
+    timeout 900 {{godot}} --display-driver wayland --rendering-driver vulkan \
+        --fixed-fps 60 \
+        --path godot-rocketbox -- --gallery --capture="$frames" --capture-stride=2
+    ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+        -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+        -movflags +faststart "godot-rocketbox/previews/godot-rocketbox-gallery-diag-1x.mp4"
+    rm -rf "$frames"
     rm -f godot-rocketbox/previews/*.png.import
 
 # godot-mpfbの入力再生スモーク（計測要約を表示する）

@@ -1,7 +1,8 @@
 extends Node3D
 ## 評価コース兼デモ。
-## 通常起動: 自由操作。--replay: 入力再生と計測。--preview: 録画用フレーム撮影。
-## --shots: 体とギャラリーの静止画撮影（目視確認用）。
+## 通常起動: 自由操作。--replay: 入力再生と計測。--preview: 代表カット撮影。
+## --gallery: ギャラリー撮影。--shots: 体とギャラリーの静止画撮影（目視確認用）。
+## 撮影はSubViewportを強制描画してフレーム保存するため、画面の提示に依存しない。
 
 const CharacterScene := preload("res://character/character.tscn")
 const GALLERY := [
@@ -34,6 +35,9 @@ var frame := 0
 var capture_dir := ""
 var capture_index := 0
 var capture_enabled := false
+var capture_stride := 1
+var next_capture_frame := 0
+var gallery_label: Label
 var shot_queue: Array = []
 var shot_frame := 0
 
@@ -56,6 +60,8 @@ func _ready() -> void:
 			mode = "replay"
 		elif arg == "--preview":
 			mode = "preview"
+		elif arg == "--gallery":
+			mode = "gallery"
 		elif arg == "--shots":
 			mode = "shots"
 		elif arg.begins_with("--camera="):
@@ -65,7 +71,9 @@ func _ready() -> void:
 		elif arg.begins_with("--capture="):
 			capture_dir = arg.trim_prefix("--capture=")
 			capture_enabled = true
-	if capture_enabled and mode in ["preview", "shots"]:
+		elif arg.begins_with("--capture-stride="):
+			capture_stride = maxi(1, int(arg.trim_prefix("--capture-stride=")))
+	if capture_enabled and mode in ["preview", "gallery", "shots"]:
 		viewport = SubViewport.new()
 		viewport.size = Vector2i(960, 540)
 		viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -88,14 +96,23 @@ func _ready() -> void:
 	elif mode == "replay":
 		segments = _replay_segments()
 		_next_segment()
-	elif mode == "preview":
+	elif mode in ["preview", "gallery"]:
 		if capture_dir == "":
-			capture_dir = "res://demo/output/preview-" + camera_kind
+			capture_dir = "res://demo/output/" + mode
 		DirAccess.make_dir_recursive_absolute(capture_dir if capture_dir.begins_with("/") else ProjectSettings.globalize_path(capture_dir))
 		if capture_enabled:
 			# 撮影は--fixed-fps 60で物理フレームごとに拾う。
 			Engine.max_physics_steps_per_frame = 2
-		segments = _preview_segments()
+		if mode == "gallery":
+			camera_kind = "diag"
+			gallery_label = Label.new()
+			gallery_label.position = Vector2(16, 12)
+			gallery_label.add_theme_font_size_override("font_size", 28)
+			gallery_label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+			viewport.add_child(gallery_label)
+			segments = _gallery_segments()
+		else:
+			segments = _preview_segments()
 		_next_segment()
 	elif mode == "shots":
 		if capture_dir == "":
@@ -120,33 +137,50 @@ func _build_course() -> void:
 	sun.rotation_degrees = Vector3(-50, -30, 0)
 	sun.shadow_enabled = true
 	world_root.add_child(sun)
-	_box(Vector3(0, -0.05, -10), Vector3(30, 0.1, 90), Color(0.58, 0.60, 0.62), true)
-	# 進行レーンの目印
-	for i in range(-8, 5):
-		_box(Vector3(0, 0.005, i * 4.0), Vector3(2.4, 0.01, 0.12), Color(0.9, 0.9, 0.9), false)
-	# 坂: z=-10..-16 で高さ0..2.2
-	var slope := _box(Vector3(0, 1.05, -13), Vector3(4, 0.2, 6.4), Color(0.62, 0.58, 0.52), true)
-	slope.rotation_degrees.x = rad_to_deg(atan2(2.2, 6.0))
-	# 台
-	_box(Vector3(0, 1.1, -18), Vector3(4, 2.2, 4), Color(0.62, 0.58, 0.52), true)
-	# 階段: 見た目は段、当たり判定は坂
-	for i in 8:
-		var h := 2.2 - (i + 1) * 0.275
-		_box(Vector3(0, h / 2.0, -20.4 - i * 0.8), Vector3(4, h, 0.8), Color(0.66, 0.62, 0.56), false)
-	var stair_ramp := StaticBody3D.new()
-	var shape := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3(4, 0.2, 7.0)
-	shape.shape = box
-	stair_ramp.add_child(shape)
-	stair_ramp.position = Vector3(0, 1.05, -23.2)
-	stair_ramp.rotation_degrees.x = rad_to_deg(atan2(2.2, 6.4))
-	world_root.add_child(stair_ramp)
+	_box(Vector3(2, -0.05, 2), Vector3(30, 0.1, 60), Color(0.58, 0.60, 0.62), true)
+	# 進行レーンの目印（2m間隔。接地が読めるようにする）
+	for i in range(-6, 9):
+		_box(Vector3(0, 0.005, i * 2.0), Vector3(2.4, 0.01, 0.12), Color(0.9, 0.9, 0.9), false)
+	for i in range(-1, 7):
+		_box(Vector3(i * 2.0, 0.005, SLOPE_LANE_Z), Vector3(0.12, 0.01, 2.4), Color(0.9, 0.9, 0.9), false)
+	_build_terrain()
 	# ギャラリー用の椅子と箱
 	_box(Vector3(3.2, 0.23, 14), Vector3(0.45, 0.06, 0.45), Color(0.45, 0.35, 0.25), true)
 	_box(Vector3(3.2, 0.55, 14.24), Vector3(0.45, 0.6, 0.06), Color(0.45, 0.35, 0.25), false)
 	_box(Vector3(-3.2, 0.2, 14), Vector3(0.4, 0.4, 0.4), Color(0.7, 0.55, 0.35), true)
 	_box(Vector3(3.2, 0.37, 12.5), Vector3(1.2, 0.06, 0.7), Color(0.5, 0.4, 0.3), true)
+
+
+# 坂・台・階段は90度転換後の進行方向（+X）に置く。勾配0.2、高さ0.64mの
+# 薄い板構造にし、正面・側面・斜めのどのカメラでも地形が体を隠さない。
+# 階段の見た目は段、当たり判定は坂状の板。
+const SLOPE_LANE_Z := 6.9
+const TERRAIN_HEIGHT := 0.64
+
+
+func _build_terrain() -> void:
+	var slope_len := sqrt(3.2 * 3.2 + TERRAIN_HEIGHT * TERRAIN_HEIGHT)
+	var angle := rad_to_deg(atan2(TERRAIN_HEIGHT, 3.2))
+	# 坂: x=1.9..5.1 で高さ0..0.64
+	var slope := _box(Vector3(3.5, TERRAIN_HEIGHT / 2.0 - 0.04, SLOPE_LANE_Z),
+			Vector3(slope_len, 0.08, 2.4), Color(0.62, 0.58, 0.52), true)
+	slope.rotation_degrees.z = angle
+	# 台: x=5.1..6.1、上面0.64
+	_box(Vector3(5.6, TERRAIN_HEIGHT - 0.04, SLOPE_LANE_Z),
+			Vector3(1.0, 0.08, 2.4), Color(0.62, 0.58, 0.52), true)
+	for px in [5.2, 6.0]:
+		for pz in [SLOPE_LANE_Z - 1.1, SLOPE_LANE_Z + 1.1]:
+			_box(Vector3(px, TERRAIN_HEIGHT / 2.0, pz),
+					Vector3(0.08, TERRAIN_HEIGHT, 0.08), Color(0.52, 0.48, 0.42), false)
+	# 階段: x=6.1..9.3 で高さ0.64..0。坂状の板の上に踏み面の板を並べる
+	var ramp := _box(Vector3(7.7, TERRAIN_HEIGHT / 2.0 - 0.04, SLOPE_LANE_Z),
+			Vector3(slope_len, 0.08, 2.4), Color(0.58, 0.54, 0.48), true)
+	ramp.rotation_degrees.z = -angle
+	for i in 6:
+		var cx := 6.1 + (i + 0.5) * (3.2 / 6.0)
+		var top := TERRAIN_HEIGHT - 0.2 * (cx - 6.1) + 0.03
+		_box(Vector3(cx, top - 0.03, SLOPE_LANE_Z),
+				Vector3(0.56, 0.06, 2.4), Color(0.66, 0.62, 0.56), false)
 
 
 func _box(pos: Vector3, size: Vector3, color: Color, collide: bool) -> Node3D:
@@ -202,12 +236,12 @@ func _replay_segments() -> Array:
 		{"name": "turn180", "frames": 150, "dir": Vector3(-1, 0, 0), "speed": RocketboxCharacter.WALK_SPEED},
 		{"name": "backward", "frames": 180, "dir": Vector3(0, 0, 1), "speed": RocketboxCharacter.BACK_SPEED, "lock": true},
 		{"name": "strafe", "frames": 180, "dir": Vector3(1, 0, 0), "speed": RocketboxCharacter.STRAFE_SPEED, "lock": true},
-		{"name": "slope", "frames": 900, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.WALK_SPEED,
-			"teleport": Vector3(0, 0.05, -8), "until_y_above": 2.0},
-		{"name": "stairs", "frames": 900, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.WALK_SPEED,
-			"teleport": Vector3(0, 2.3, -18), "until_y_below": 0.2},
+		{"name": "slope", "frames": 600, "dir": Vector3(1, 0, 0), "speed": RocketboxCharacter.WALK_SPEED,
+			"teleport": Vector3(1.2, 0.05, SLOPE_LANE_Z), "until_x_above": 5.6},
+		{"name": "stairs", "frames": 600, "dir": Vector3(1, 0, 0), "speed": RocketboxCharacter.WALK_SPEED,
+			"teleport": Vector3(5.6, 0.7, SLOPE_LANE_Z), "until_x_above": 10.1},
 		{"name": "jump", "frames": 150, "dir": Vector3.ZERO, "speed": 0.0,
-			"teleport": Vector3(0, 0.05, 8), "jump": true},
+			"teleport": Vector3(0, 0.05, 10), "jump": true},
 		{"name": "gallery_pick_up", "frames": 200, "dir": Vector3.ZERO, "speed": 0.0, "gallery": "Pick_Up"},
 		{"name": "gallery_greeting", "frames": 200, "dir": Vector3.ZERO, "speed": 0.0, "gallery": "Greeting"},
 		{"name": "gallery_sit_ground", "frames": 180, "dir": Vector3.ZERO, "speed": 0.0, "gallery": "Sit_Ground_Idle"},
@@ -215,17 +249,28 @@ func _replay_segments() -> Array:
 
 
 func _preview_segments() -> Array:
+	# 規約シナリオ: 待機→歩行→走行→停止→90度転換→坂→階段。
+	# 坂と階段は到達位置で区間を終え、階段は降り切って平地へ出るまで撮る。
 	return [
 		{"name": "idle", "frames": 60, "dir": Vector3.ZERO, "speed": 0.0},
-		{"name": "walk", "frames": 240, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.WALK_SPEED},
-		{"name": "run", "frames": 240, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.RUN_SPEED},
-		{"name": "stop", "frames": 90, "dir": Vector3.ZERO, "speed": 0.0},
-		{"name": "turn90", "frames": 150, "dir": Vector3(1, 0, 0), "speed": RocketboxCharacter.WALK_SPEED},
-		{"name": "slope", "frames": 420, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.WALK_SPEED,
-			"teleport": Vector3(0, 0.05, -8), "until_y_above": 2.0},
-		{"name": "stairs", "frames": 420, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.WALK_SPEED,
-			"teleport": Vector3(0, 2.3, -18), "until_y_below": 0.2},
+		{"name": "walk", "frames": 180, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.WALK_SPEED},
+		{"name": "run", "frames": 150, "dir": Vector3(0, 0, -1), "speed": RocketboxCharacter.RUN_SPEED},
+		{"name": "stop", "frames": 60, "dir": Vector3.ZERO, "speed": 0.0},
+		{"name": "turn90", "frames": 90, "dir": Vector3(1, 0, 0), "speed": RocketboxCharacter.WALK_SPEED},
+		{"name": "slope", "frames": 600, "dir": Vector3(1, 0, 0), "speed": RocketboxCharacter.WALK_SPEED,
+			"until_x_above": 5.6},
+		{"name": "stairs", "frames": 600, "dir": Vector3(1, 0, 0), "speed": RocketboxCharacter.WALK_SPEED,
+			"until_x_above": 10.1},
 	]
+
+
+func _gallery_segments() -> Array:
+	var result: Array = []
+	for clip in GALLERY:
+		result.append({"name": "gallery:" + clip, "frames": 180,
+				"dir": Vector3.ZERO, "speed": 0.0, "gallery": clip,
+				"teleport": Vector3(0, 0.05, 10)})
+	return result
 
 
 func _next_segment() -> void:
@@ -245,6 +290,8 @@ func _next_segment() -> void:
 	character.target_speed = seg["speed"]
 	if seg.has("gallery"):
 		character.play_gallery(seg["gallery"])
+		if gallery_label:
+			gallery_label.text = seg["gallery"]
 	if seg.get("jump", false):
 		character.jump()
 	segment_start_pos = character.global_position
@@ -253,7 +300,7 @@ func _next_segment() -> void:
 	stop_low_frames = 0
 	if seg["name"] == "stop":
 		stop_start_pos = character.global_position
-	print("SEGMENT ", seg["name"])
+	print("SEGMENT ", seg["name"], " frame=", frame, " pos=", character.global_position)
 
 
 func _finish_scripted() -> void:
@@ -277,16 +324,13 @@ func _physics_process(_delta: float) -> void:
 	if mode == "replay":
 		_collect_sample(seg)
 	var done := segment_frame >= int(seg["frames"])
-	if seg.has("until_y_above") and character.global_position.y > float(seg["until_y_above"]):
-		done = true
-		metrics[seg["name"] + "_completed"] = true
-	if seg.has("until_y_below") and segment_frame > 60 and character.global_position.y < float(seg["until_y_below"]):
+	if seg.has("until_x_above") and segment_frame > 30 \
+			and character.global_position.x >= float(seg["until_x_above"]):
 		done = true
 		metrics[seg["name"] + "_completed"] = true
 	if done:
-		if seg.has("until_y_above") or seg.has("until_y_below"):
-			if not metrics.has(seg["name"] + "_completed"):
-				metrics[seg["name"] + "_completed"] = false
+		if seg.has("until_x_above") and not metrics.has(seg["name"] + "_completed"):
+			metrics[seg["name"] + "_completed"] = false
 		_next_segment()
 
 
@@ -396,14 +440,15 @@ func _write_summary() -> void:
 
 
 func _process(_delta: float) -> void:
-	if mode == "preview":
+	if mode in ["preview", "gallery"]:
 		_update_preview_camera()
-		if capture_enabled and frame > capture_index:
+		if capture_enabled and frame >= next_capture_frame:
 			# 画面の提示に依存せず、SubViewportを強制描画して保存する。
 			RenderingServer.force_draw(false)
 			var img := viewport.get_texture().get_image()
 			img.save_png(capture_dir.path_join("frame%08d.png" % capture_index))
 			capture_index += 1
+			next_capture_frame = frame + capture_stride
 	elif mode == "shots":
 		camera_kind = "diag"
 		_update_preview_camera()
