@@ -19,7 +19,7 @@
 | [godot-rocketbox](godot-rocketbox/README.md) | Rocketboxの完成体3体（服・髪込み、80骨） | Mesh2Motionのクリップ30件をリターゲット | 速度駆動in-place、速度と方向によるクリップ選択、日常・拡張動作のギャラリー再生 | 試作 |
 | [godot-mpfb](godot-mpfb/README.md) | MPFBで生成した6体（服・髪込み、53骨） | Mesh2Motionの手付けクリップ36件を選別 | 速度駆動in-place、速度選択と向き固定モード、日常・拡張動作のギャラリー再生 | 試作 |
 | [godot-accad](godot-accad/README.md) | ACCADの22骨に一致するカプセル型マネキン | ACCADの収録モーション42クリップを選別 | 速度駆動in-place、方向転換・発進・停止は専用クリップのroot軌跡で駆動 | 試作 |
-| [godot-body-swap](godot-body-swap/README.md) | Mesh2Motionマネキン・Rocketbox成人女性・MPFB生成成人女性の3体切替 | Mesh2Motionの手付けクリップ69件（3体共通） | godot-mesh2motionの制御を移植し、同じ制御定数で体だけ差し替え | 試作 |
+| [godot-body-swap](godot-body-swap/README.md) | Mesh2Motionマネキン・Rocketbox成人女性・MPFB生成成人女性の3体切替 | Mesh2Motionの手付けクリップ69件（3体共通） | godot-mesh2motionの制御を移植し、体専用調整付きで体を差し替え | 試作 |
 | [godot-motion-matching](godot-motion-matching/README.md) | ACCADの22骨に一致するカプセル型マネキン | ACCAD Female1の移動系40クリップと左右反転版 | モーションマッチング（10Hz検索、慣性化）と対照用の状態機械 | 試作 |
 | [web-threejs](web-threejs/README.md) | Mesh2Motionのマネキン（66骨、指あり） | Mesh2Motionのクリップ9件を選別（Quaternius由来2件は原典確認済み） | 速度駆動in-place、位相同期した速度ブレンド、足IKなし（対照実験） | 試作 |
 | [unity-humanoid](unity-humanoid/README.md) | QuaterniusのSuperhero Female / Male（+女性0.75倍変種） | Quaternius UAL1のUnity向けFBX 43クリップ（in-place版とroot motion版） | Animator状態機械＋Blend Tree、駆動3条件、Foot IK 3条件（横比較） | 試作 |
