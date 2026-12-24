@@ -45,12 +45,26 @@ var _scenario: Array = []
 var _phase_index := -1
 var _phase_time := 0.0
 var _metrics: Dictionary = {}
-var _foot_prev := {"l": Vector3.ZERO, "r": Vector3.ZERO}
-var _foot_slip_samples: Array[float] = []
-var _foot_y_min := 99.0
-var _foot_y_max := 0.0
-var _response_start := -1.0
-var _response_time := -1.0
+# docs/evaluation.mdの共通定義による計測
+var _eval := {}
+var _skeleton: Skeleton3D
+var _ankle_left := -1
+var _ankle_right := -1
+var _h0_samples: Array[float] = []
+var _h0 := -1.0
+var _slip_samples: Array[float] = []
+var _prev_feet: Array[Vector3] = []
+var _phase_start_elapsed := 0.0
+var _steady_start_pos := Vector3.ZERO
+var _steady_start_time := -1.0
+var _delay50 := -1.0
+var _delay90 := -1.0
+var _stop_start_pos := Vector3.ZERO
+var _stop_still_time := 0.0
+var _stop_done_time := -1.0
+var _stop_done_pos := Vector3.ZERO
+var _turn_target := Vector3.ZERO
+var _turn_done_time := -1.0
 var _elapsed := 0.0
 
 
@@ -72,9 +86,33 @@ func _ready() -> void:
 	_camera = Camera3D.new()
 	_camera.fov = 50.0
 	add_child(_camera)
+	_skeleton = _find_skeleton(_character)
+	if _skeleton:
+		_ankle_left = _skeleton.find_bone("foot.l")
+		_ankle_right = _skeleton.find_bone("foot.r")
 	_build_hud()
+	_hud.visible = not _preview
 	if _replay:
 		_start_scenario()
+
+
+func _find_skeleton(node: Node) -> Skeleton3D:
+	if node is Skeleton3D:
+		return node
+	for child in node.get_children():
+		var found := _find_skeleton(child)
+		if found:
+			return found
+	return null
+
+
+func _ankle_positions() -> Array[Vector3]:
+	if not _skeleton or _ankle_left < 0 or _ankle_right < 0:
+		return []
+	return [
+		_skeleton.global_transform * _skeleton.get_bone_global_pose(_ankle_left).origin,
+		_skeleton.global_transform * _skeleton.get_bone_global_pose(_ankle_right).origin,
+	]
 
 
 func _build_environment() -> void:
@@ -265,14 +303,14 @@ func _update_input() -> void:
 
 
 func _update_camera() -> void:
-	var target: Vector3 = _character.global_position + Vector3(0, 1.2, 0)
+	var target: Vector3 = _character.global_position + Vector3(0, 1.1, 0)
 	if _eval_camera != "":
-		# 評価用: 方向は固定し、位置だけ追従する。
-		var offset := Vector3(6.5, 1.6, 0)
+		# docs/evaluation.mdの共通カメラ。方向は固定し、位置だけ追従する。
+		var offset := Vector3(5.5, 0.5, 0)
 		if _eval_camera == "front":
-			offset = Vector3(0, 1.6, -6.5)
+			offset = Vector3(0, 0.5, -5.5)
 		elif _eval_camera == "diag":
-			offset = Vector3(4.6, 2.2, 4.6)
+			offset = Vector3(3.9, 1.3, 3.9)
 		_camera.global_position = target + offset
 		_camera.look_at(target)
 		return
@@ -335,15 +373,25 @@ func _start_scenario() -> void:
 		{"name": "転倒", "gallery": 11},
 	]
 	if _preview:
+		# 代表カット用。待機、歩行、走行、停止、90度方向転換、坂、階段。
 		_scenario = [
 			{"name": "待機", "duration": 1.0},
-			{"name": "歩行", "to": Vector3(0, 0, 2),
-				"speed": _character.WALK_SPEED, "measure": "walk"},
-			{"name": "走行", "to": Vector3(0, 0, -6),
-				"speed": _character.RUN_SPEED, "measure": "run"},
-			{"name": "減速停止", "duration": 1.5},
-			{"name": "椅子座り", "gallery": 0},
-			{"name": "手振り", "gallery": 4},
+			{"name": "歩行", "to": Vector3(0, 0, -2), "speed": _character.WALK_SPEED,
+				"duration": 3.0},
+			{"name": "走行", "to": Vector3(0, 0, -14), "speed": _character.RUN_SPEED,
+				"duration": 3.0},
+			{"name": "停止", "duration": 1.5},
+			{"name": "転換前進", "to": Vector3(0, 0, -8),
+				"speed": _character.WALK_SPEED, "duration": 1.5},
+			{"name": "90度転換", "to": Vector3(4, 0, -8),
+				"speed": _character.WALK_SPEED, "duration": 2.5},
+			{"name": "坂", "teleport": Vector3(-5, 0.1, -4), "yaw": PI,
+				"to": Vector3(-5, 0, -12), "speed": _character.WALK_SPEED,
+				"duration": 3.0},
+			{"name": "階段", "teleport": Vector3(-5, 0.1, -15.2), "yaw": PI,
+				"to": Vector3(-5, 0, -19.5), "speed": _character.WALK_SPEED,
+				"duration": 3.0},
+			{"name": "待機", "duration": 1.0},
 		]
 	_metrics = {"phases": []}
 	_next_phase()
@@ -371,9 +419,21 @@ func _next_phase() -> void:
 		_character.jump()
 	elif not phase.has("to"):
 		_character.stop()
-	if phase.get("measure", "") == "walk":
-		_response_start = _elapsed
-		_response_time = -1.0
+	_phase_start_elapsed = _elapsed
+	_slip_samples.clear()
+	_prev_feet.clear()
+	_steady_start_time = -1.0
+	_delay50 = -1.0
+	_delay90 = -1.0
+	_stop_start_pos = _character.global_position
+	_stop_still_time = 0.0
+	_stop_done_time = -1.0
+	_turn_done_time = -1.0
+	_turn_target = Vector3.ZERO
+	if phase["name"] == "90度転換":
+		_turn_target = Vector3(1, 0, 0)
+	elif phase["name"] == "180度転換":
+		_turn_target = Vector3(-1, 0, 0)
 
 
 func _update_scenario(delta: float) -> void:
@@ -381,9 +441,7 @@ func _update_scenario(delta: float) -> void:
 		return
 	_phase_time += delta
 	var phase: Dictionary = _scenario[_phase_index]
-	if _response_start >= 0.0 and _response_time < 0.0 and \
-			_character.horizontal_speed() >= _character.WALK_SPEED * 0.9:
-		_response_time = _elapsed - _response_start
+	_sample_eval(delta, phase)
 	var done := false
 	if phase.has("gallery"):
 		done = not _character.is_busy() and _phase_time > 0.5
@@ -391,13 +449,15 @@ func _update_scenario(delta: float) -> void:
 		var target: Vector3 = phase["to"]
 		var to_target := target - _character.global_position
 		to_target.y = 0.0
-		if to_target.length() < 0.35 or _phase_time > 30.0:
+		if to_target.length() < 0.35 or _phase_time > 30.0 or \
+				(phase.has("duration") and _phase_time >= phase["duration"]):
 			done = true
 		else:
 			_character.set_move(to_target, phase["speed"])
 	elif _phase_time >= phase.get("duration", 1.0):
 		done = true
 	if done:
+		_record_eval(phase)
 		_metrics["phases"].append({
 			"name": phase["name"],
 			"seconds": snappedf(_phase_time, 0.01),
@@ -407,40 +467,110 @@ func _update_scenario(delta: float) -> void:
 		_next_phase()
 
 
-func _sample_foot_slip(delta: float) -> void:
-	# 平坦面を定常移動している間だけ、接地に近い足の水平速度を集める。
+func _sample_foot_slip(_delta: float) -> void:
+	pass # 計測は_sample_evalで行う
+
+
+func _median(values: Array[float]) -> float:
+	if values.is_empty():
+		return -1.0
+	var sorted := values.duplicate()
+	sorted.sort()
+	return sorted[sorted.size() / 2]
+
+
+func _sample_eval(delta: float, phase: Dictionary) -> void:
+	var feet := _ankle_positions()
 	var speed: float = _character.horizontal_speed()
-	var measuring: bool = _replay and _phase_index >= 0 and \
-		_phase_index < _scenario.size() and \
-		_scenario[_phase_index].get("measure", "") != ""
-	for side in ["l", "r"]:
-		var pos: Vector3 = _character.foot_position(side)
-		if measuring and speed > 0.5:
-			_foot_y_min = minf(_foot_y_min, pos.y)
-			_foot_y_max = maxf(_foot_y_max, pos.y)
-		if measuring and delta > 0.0 and speed > 0.5:
-			var foot_velocity: Vector3 = (pos - _foot_prev[side]) / delta
-			if pos.y < 0.06 and absf(foot_velocity.y) < 0.15:
-				_foot_slip_samples.append(
-					Vector2(foot_velocity.x, foot_velocity.z).length())
-		_foot_prev[side] = pos
+	var measure: String = phase.get("measure", "")
+	if phase["name"] == "待機" and _phase_time > 0.5 and feet.size() == 2:
+		_h0_samples.append(feet[0].y)
+		_h0_samples.append(feet[1].y)
+	if measure in ["walk", "run"]:
+		var target: float = phase["speed"]
+		if _phase_time <= delta and speed >= target * 0.5:
+			_delay50 = -2.0 # 開始時点で到達済み。応答として測らない
+		if _delay50 == -1.0 and speed >= target * 0.5:
+			_delay50 = _phase_time
+		if _delay90 < 0.0 and speed >= target * 0.9:
+			_delay90 = _phase_time
+		if _steady_start_time < 0.0 and _phase_time >= 1.0:
+			_steady_start_time = _phase_time
+			_steady_start_pos = _character.global_position
+		if _phase_time > 1.0 and _h0 >= 0.0 and _character.is_on_floor() \
+				and absf(speed - target) <= target * 0.05 \
+				and feet.size() == 2 and _prev_feet.size() == 2 and delta > 0.0:
+			for i in 2:
+				var v: Vector3 = (feet[i] - _prev_feet[i]) / delta
+				if feet[i].y <= _h0 + 0.03:
+					_slip_samples.append(Vector2(v.x, v.z).length())
+	if phase["name"] == "減速停止" and _stop_done_time < 0.0:
+		if speed < 0.05:
+			_stop_still_time += delta
+			if _stop_still_time >= 0.25:
+				_stop_done_time = _phase_time - 0.25
+				_stop_done_pos = _character.global_position
+		else:
+			_stop_still_time = 0.0
+	if _turn_target != Vector3.ZERO and _turn_done_time < 0.0:
+		var forward := _character.global_transform.basis.z
+		forward.y = 0.0
+		if forward.normalized().angle_to(_turn_target) < deg_to_rad(10.0):
+			_turn_done_time = _phase_time
+	_prev_feet = feet
+
+
+func _record_eval(phase: Dictionary) -> void:
+	if _preview:
+		return
+	if phase["name"] == "待機" and _h0 < 0.0 and not _h0_samples.is_empty():
+		_h0 = _median(_h0_samples)
+		_eval["h0_m"] = snappedf(_h0, 0.001)
+		return
+	var measure: String = phase.get("measure", "")
+	if measure in ["walk", "run"]:
+		var target: float = phase["speed"]
+		var steady_time := _phase_time - _steady_start_time
+		var actual := Vector2(
+			_character.global_position.x - _steady_start_pos.x,
+			_character.global_position.z - _steady_start_pos.z).length() / steady_time
+		var entry := {
+			"target_speed_mps": target,
+			"actual_speed_mps": snappedf(actual, 0.001),
+			"speed_error_pct": snappedf((actual - target) / target * 100.0, 0.1),
+			"response_t50_s": snappedf(_delay50, 0.001) if _delay50 >= 0.0 else null,
+			"response_t90_s": snappedf(_delay90, 0.001) if _delay90 >= 0.0 else null,
+			"slip_samples": _slip_samples.size(),
+		}
+		if _slip_samples.size() >= 100:
+			var sorted := _slip_samples.duplicate()
+			sorted.sort()
+			entry["slip_median_mps"] = snappedf(sorted[sorted.size() / 2], 0.001)
+			entry["slip_p90_mps"] = snappedf(sorted[int(sorted.size() * 0.9)], 0.001)
+			entry["slip_ratio"] = snappedf(sorted[sorted.size() / 2] / actual, 0.001)
+		_eval[measure] = entry
+	elif phase["name"] == "減速停止":
+		if _stop_done_time >= 0.0:
+			_eval["stop_from_run"] = {
+				"time_s": snappedf(_stop_done_time, 0.001),
+				"distance_m": snappedf(Vector2(
+					_stop_done_pos.x - _stop_start_pos.x,
+					_stop_done_pos.z - _stop_start_pos.z).length(), 0.001),
+			}
+		else:
+			_eval["stop_from_run"] = null
+	elif phase["name"] == "90度転換":
+		_eval["turn90_s"] = snappedf(_turn_done_time, 0.001) \
+			if _turn_done_time >= 0.0 else null
+	elif phase["name"] == "180度転換":
+		_eval["turn180_s"] = snappedf(_turn_done_time, 0.001) \
+			if _turn_done_time >= 0.0 else null
 
 
 func _finish_scenario() -> void:
-	var slip_mean := 0.0
-	var slip_max := 0.0
-	if not _foot_slip_samples.is_empty():
-		var total := 0.0
-		for sample in _foot_slip_samples:
-			total += sample
-			slip_max = maxf(slip_max, sample)
-		slip_mean = total / _foot_slip_samples.size()
-	_metrics["foot_slip_mean_mps"] = snappedf(slip_mean, 0.001)
-	_metrics["foot_slip_max_mps"] = snappedf(slip_max, 0.001)
-	_metrics["foot_slip_samples"] = _foot_slip_samples.size()
-	_metrics["foot_y_range"] = [snappedf(_foot_y_min, 0.001),
-		snappedf(_foot_y_max, 0.001)]
-	_metrics["response_to_walk_90pct_s"] = snappedf(_response_time, 0.01)
 	_metrics["total_seconds"] = snappedf(_elapsed, 0.01)
 	print("KAYKIT_REPLAY_SUMMARY ", JSON.stringify(_metrics))
+	if not _preview:
+		_eval["implementation"] = "godot-kaykit"
+		print("EVAL_SUMMARY ", JSON.stringify(_eval))
 	get_tree().quit(0)

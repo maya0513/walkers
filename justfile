@@ -71,21 +71,41 @@ check-godot-kaykit:
 demo-godot-kaykit:
     {{godot}} --path godot-kaykit
 
-# godot-kaykitの代表カットを側面から録画してpreviewsへ置く
+# godot-kaykitの共通定義による計測を行いreports/replay.jsonへ保存する
+measure-godot-kaykit:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p godot-kaykit/reports
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-kaykit -- --replay > "$out"
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-kaykit/reports/replay.json
+    cat godot-kaykit/reports/replay.json
+
+# godot-kaykitの代表カットを3カメラ・通常速度と0.5倍速で録画する
 record-godot-kaykit:
     #!/usr/bin/env bash
     set -euo pipefail
-    frames=$(mktemp -d)
-    trap 'rm -rf "$frames"' EXIT
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
-    timeout 180 {{godot}} --display-driver wayland --rendering-driver opengl3 \
-        --write-movie "$frames/frame.png" --fixed-fps 30 \
-        --path godot-kaykit -- --preview --camera=side
-    ffmpeg -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
-        -vf scale=960:-2 -c:v libx264 -pix_fmt yuv420p \
-        godot-kaykit/previews/godot-kaykit-side.mp4
-    cp "$frames/frame00000180.png" godot-kaykit/previews/godot-kaykit-side.png
+    mkdir -p godot-kaykit/previews
+    for cam in front side diag; do
+        frames=$(mktemp -d)
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver opengl3 \
+            --write-movie "$frames/frame.png" --fixed-fps 60 --resolution 1280x720 \
+            --path godot-kaykit -- --preview --camera="$cam"
+        ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-kaykit/previews/godot-kaykit-$cam-1x.mp4"
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-kaykit/previews/godot-kaykit-$cam-0.5x.mp4"
+        if [ "$cam" = side ]; then
+            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.png" \
+                -vf "scale=960:540" godot-kaykit/previews/godot-kaykit-side.png
+        fi
+        rm -rf "$frames"
+    done
 
 # godot-mesh2motionの入力再生スモーク（計測要約を表示する）
 check-godot-mesh2motion:
@@ -95,21 +115,41 @@ check-godot-mesh2motion:
 demo-godot-mesh2motion:
     {{godot}} --path godot-mesh2motion
 
-# godot-mesh2motionの代表カットを側面から録画してpreviewsへ置く
+# godot-mesh2motionの共通定義による計測を行いreports/replay.jsonへ保存する
+measure-godot-mesh2motion:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p godot-mesh2motion/reports
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-mesh2motion -- --replay > "$out"
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-mesh2motion/reports/replay.json
+    cat godot-mesh2motion/reports/replay.json
+
+# godot-mesh2motionの代表カットを3カメラ・通常速度と0.5倍速で録画する
 record-godot-mesh2motion:
     #!/usr/bin/env bash
     set -euo pipefail
-    frames=$(mktemp -d)
-    trap 'rm -rf "$frames"' EXIT
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
-    timeout 180 {{godot}} --display-driver wayland --rendering-driver vulkan \
-        --fixed-fps 30 --path godot-mesh2motion \
-        -- --preview --camera=side --capture="$frames"
-    ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
-        -vf scale=960:-2 -c:v libx264 -pix_fmt yuv420p \
-        godot-mesh2motion/previews/godot-mesh2motion-side.mp4
-    cp "$frames/frame00000180.png" godot-mesh2motion/previews/godot-mesh2motion-side.png
+    mkdir -p godot-mesh2motion/previews
+    for cam in front side diag; do
+        frames=$(mktemp -d)
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 --path godot-mesh2motion \
+            -- --preview --camera="$cam" --capture="$frames"
+        ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-mesh2motion/previews/godot-mesh2motion-$cam-1x.mp4"
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-mesh2motion/previews/godot-mesh2motion-$cam-0.5x.mp4"
+        if [ "$cam" = side ]; then
+            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.png" \
+                -vf "scale=960:540" godot-mesh2motion/previews/godot-mesh2motion-side.png
+        fi
+        rm -rf "$frames"
+    done
 
 # リンク確認と一括検査をまとめて実行する
 check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion

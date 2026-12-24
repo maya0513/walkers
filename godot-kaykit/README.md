@@ -73,8 +73,10 @@ Rig_Large、FBX版は入れていません。同梱セットの中にも、死�
 `just check-godot-kaykit` で共通シナリオを入力再生し、計測要約を
 表示します。シナリオと計測の規約は
 [../docs/evaluation.md](../docs/evaluation.md) にあります。
-録画は `just record-godot-kaykit` で側面から撮り、
-`previews/` へ代表カットを置きます。最終判定は目で行い、数値は
+録画は `just record-godot-kaykit` で正面・側面・斜めの3カメラ×
+通常速度と0.5倍速を撮り、`previews/` へ代表カットを置きます。
+計測は `just measure-godot-kaykit` で `reports/replay.json` へ
+保存します。最終判定は目で行い、数値は
 判断材料として [reports/summary.md](reports/summary.md) に記録します。
 
 ## 素材とライセンス
