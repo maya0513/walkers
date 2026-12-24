@@ -2,6 +2,7 @@ extends CharacterBody3D
 ## MPFB生成の体をMesh2Motionクリップで動かすキャラクター。
 ## 入力とカメラは持たず、方向と目標速度だけを受け取る。
 
+const HairSway := preload("res://character/hair_sway.gd")
 const BODY_IDS := ["male_adult", "female_adult", "male_muscular",
 		"female_heavy", "female_elderly", "male_slim"]
 const BODY_HEIGHTS := {
@@ -34,6 +35,12 @@ var _src_rest_local := {}  # クリップ側骨格のローカル静止回転（
 ## 静止姿勢差補正の方式。"off" は直接適用、"absolute" はクリップ側の
 ## ローカル回転に合わせる、"twist" は骨軸まわりのねじれだけを補正する。
 var rest_fix_mode := "twist"
+## 髪の揺れ物。通常起動では有効、入力再生・代表カット・ギャラリーでは
+## ベースラインを変えないため無効にする（demo側で設定する）。
+var hair_sway_enabled := true
+var hair_stiffness_scale := 1.0
+var hair_drag_override := -1.0
+var _hair := {}
 var _twist_q := {}  # 骨名 -> ねじれ補正クォータニオン
 var _gallery_until := -1.0
 var _air_time := 0.0
@@ -77,6 +84,10 @@ func set_body(id: String) -> void:
 	_body.rotation.y = PI
 	add_child(_body)
 	_skeleton = _body.find_child("Skeleton3D", true, false)
+	_hair = {}
+	if hair_sway_enabled:
+		_hair = HairSway.setup(_skeleton, id, hair_stiffness_scale,
+				hair_drag_override)
 	_compute_rest_fix()
 	var skel_path := String(_body.get_path_to(_skeleton))
 	_player = AnimationPlayer.new()
@@ -133,6 +144,7 @@ func jump() -> void:
 
 
 func play_gallery(clip_name: String) -> void:
+	reset_hair_sway()
 	if _clips.has(clip_name):
 		gallery_clip = clip_name
 		_play(clip_name, 0.2)
@@ -332,3 +344,23 @@ func _add_missing_rotation_tracks(anim: Animation, skel_path: String,
 		var track := anim.add_track(Animation.TYPE_ROTATION_3D)
 		anim.track_set_path(track, NodePath(skel_path + ":" + bone))
 		anim.rotation_track_insert_key(track, 0.0, value.normalized())
+
+
+# --- 髪の揺れ物 ---------------------------------------------------------------
+
+func has_hair_sway() -> bool:
+	return not _hair.is_empty()
+
+
+func set_hair_sway_active(on: bool) -> void:
+	if _hair.is_empty():
+		return
+	var sim: SpringBoneSimulator3D = _hair["sim"]
+	sim.active = on
+	if on:
+		sim.reset()
+
+
+func reset_hair_sway() -> void:
+	if not _hair.is_empty():
+		(_hair["sim"] as SpringBoneSimulator3D).reset()

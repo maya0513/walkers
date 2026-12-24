@@ -296,6 +296,62 @@ record-godot-mpfb:
     rm -rf "$frames"
     rm -f godot-mpfb/previews/*.png.import
 
+# godot-mpfbの髪の揺れ物をON/OFF撮影して画像差分をreports/spring.jsonへ保存する
+measure-godot-mpfb-spring:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-mpfb/reports
+    {{godot}} --headless --import --path godot-mpfb > /dev/null 2>&1
+    out=$(mktemp)
+    echo "{" > "$out"
+    first=1
+    for body in female_adult female_heavy female_elderly male_adult; do
+        on=$(mktemp -d); off=$(mktemp -d)
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 --path godot-mpfb -- --spring --body="$body" \
+            --capture="$on" --capture-stride=5 > "$on.log" 2>&1
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 --path godot-mpfb -- --spring --spring=off \
+            --body="$body" --capture="$off" --capture-stride=5 > "$off.log" 2>&1
+        traj_on=$(grep '^SPRING_SUMMARY ' "$on.log" | sed 's/^SPRING_SUMMARY //')
+        traj_off=$(grep '^SPRING_SUMMARY ' "$off.log" | sed 's/^SPRING_SUMMARY //')
+        diff=$(python3 godot-mpfb/tools/spring_report.py "$on" "$off" 5)
+        if [ $first -eq 0 ]; then echo "," >> "$out"; fi
+        first=0
+        printf '  "%s": {"on": %s, "off": %s, "diff": %s}' \
+            "$body" "$traj_on" "$traj_off" "$diff" >> "$out"
+        rm -rf "$on" "$off" "$on.log" "$off.log"
+    done
+    echo "" >> "$out"
+    echo "}" >> "$out"
+    python3 -m json.tool "$out" > godot-mpfb/reports/spring.json
+    rm -f "$out"
+    cat godot-mpfb/reports/spring.json
+
+# godot-mpfbの髪の揺れ物のON/OFF録画（ポニーテールとボブ）
+record-godot-mpfb-spring:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-mpfb/previews
+    {{godot}} --headless --import --path godot-mpfb > /dev/null 2>&1
+    for spec in "female_adult on" "female_adult off" "female_heavy on"; do
+        set -- $spec
+        frames=$(mktemp -d)
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 --path godot-mpfb -- --spring --spring="$2" \
+            --body="$1" --capture="$frames" --capture-stride=2
+        ffmpeg -nostdin -y -loglevel error -framerate 30 \
+            -i "$frames/frame%08d.png" -vf "scale=960:540" \
+            -c:v libx264 -crf 32 -pix_fmt yuv420p -movflags +faststart \
+            "godot-mpfb/previews/godot-mpfb-spring-$1-$2.mp4"
+        rm -rf "$frames"
+    done
+    rm -f godot-mpfb/previews/*.png.import
+
 # godot-accadの入力再生スモーク（計測要約を表示する）
 check-godot-accad:
     {{godot}} --headless --fixed-fps 60 --path godot-accad -- --replay

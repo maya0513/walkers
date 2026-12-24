@@ -1,7 +1,8 @@
 extends Node3D
 ## 評価コース兼デモ。手動操作、入力再生（--replay）、
 ## 代表カット撮影（--preview --camera=front|side|diag --capture=<dir>）、
-## ギャラリー撮影（--gallery --capture=<dir>）。
+## ギャラリー撮影（--gallery --capture=<dir>）、
+## 髪の揺れ物シナリオ（--spring [--spring=off] [--capture=<dir>]）。
 ## 撮影はSubViewportを強制描画してフレーム保存するため、画面の提示に依存しない。
 
 const CharacterScene := preload("res://character/character.tscn")
@@ -17,6 +18,9 @@ var camera: Camera3D
 var mode := "manual"
 var body_id := "female_adult"
 var rest_fix_mode := "twist"
+var spring_on := true
+var spring_stiffness := 1.0
+var spring_drag := -1.0
 var cam_yaw := 0.0
 var gallery_idx := 0
 
@@ -49,6 +53,14 @@ func _ready() -> void:
 			mode = "gallery"
 		elif a == "--pose-probe":
 			mode = "pose_probe"
+		elif a == "--spring":
+			mode = "spring"
+		elif a.begins_with("--spring="):
+			spring_on = a.trim_prefix("--spring=") != "off"
+		elif a.begins_with("--spring-stiffness="):
+			spring_stiffness = float(a.trim_prefix("--spring-stiffness="))
+		elif a.begins_with("--spring-drag="):
+			spring_drag = float(a.trim_prefix("--spring-drag="))
 		elif a.begins_with("--camera="):
 			preview_cam = a.trim_prefix("--camera=")
 		elif a.begins_with("--capture="):
@@ -61,14 +73,18 @@ func _ready() -> void:
 			rest_fix_mode = a.trim_prefix("--rest-fix=")
 	if mode == "pose_probe":
 		_run_pose_probe()
-	elif mode in ["preview", "gallery"]:
+	elif mode in ["preview", "gallery"] or (mode == "spring"
+			and capture_dir != ""):
 		_setup_capture()
 	else:
 		_build_course(self)
 		character = CharacterScene.instantiate()
 		character.body_id = body_id
 		character.rest_fix_mode = rest_fix_mode
+		_apply_spring_setting()
 		add_child(character)
+		if mode == "spring":
+			_start_spring_scenario()
 		_reset_character()
 		camera = Camera3D.new()
 		add_child(camera)
@@ -238,6 +254,11 @@ func _physics_process(delta: float) -> void:
 	frame += 1
 	if mode == "pose_probe":
 		_run_pose_probe()
+	elif mode == "spring":
+		_spring_step()
+		if capture_dir != "":
+			return
+		return
 	elif mode in ["preview", "gallery"]:
 		_preview_step()
 		return
@@ -392,6 +413,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_4: character.set_body("female_heavy")
 			KEY_5: character.set_body("female_elderly")
 			KEY_6: character.set_body("male_slim")
+			KEY_H:
+				spring_on = not spring_on
+				character.set_hair_sway_active(spring_on)
 			KEY_T:
 				rest_fix_mode = "off" if rest_fix_mode != "off" else "twist"
 				character.rest_fix_mode = rest_fix_mode
@@ -418,6 +442,7 @@ func _setup_capture() -> void:
 	character = CharacterScene.instantiate()
 	character.body_id = body_id
 	character.rest_fix_mode = rest_fix_mode
+	_apply_spring_setting()
 	world_root.add_child(character)
 	_reset_character()
 	camera = Camera3D.new()
@@ -429,7 +454,15 @@ func _setup_capture() -> void:
 		capture_dir = "res://demo/output/" + mode
 	DirAccess.make_dir_recursive_absolute(capture_dir if capture_dir.begins_with("/")
 			else ProjectSettings.globalize_path(capture_dir))
-	if mode == "gallery":
+	if mode == "spring":
+		preview_cam = "diag"
+		gallery_label = Label.new()
+		gallery_label.position = Vector2(16, 12)
+		gallery_label.add_theme_font_size_override("font_size", 28)
+		gallery_label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+		viewport.add_child(gallery_label)
+		_start_spring_scenario()
+	elif mode == "gallery":
 		preview_cam = "diag"
 		gallery_label = Label.new()
 		gallery_label.position = Vector2(16, 12)
@@ -457,7 +490,8 @@ func _setup_capture() -> void:
 			{"name": "stairs", "frames": 600, "dir": Vector3(1, 0, 0),
 					"speed": character.walk_speed(), "until_x_above": 10.1},
 		]
-	_apply_preview_segment()
+	if mode != "spring":
+		_apply_preview_segment()
 
 
 func _apply_preview_segment() -> void:
@@ -497,7 +531,9 @@ func _preview_step() -> void:
 
 
 func _process(_delta: float) -> void:
-	if mode not in ["preview", "gallery"]:
+	if mode not in ["preview", "gallery", "spring"]:
+		return
+	if capture_dir == "":
 		return
 	var target := character.global_position + Vector3(0, 1.1, 0)
 	var offset := Vector3(0, 0.5, -5.5)
@@ -505,6 +541,10 @@ func _process(_delta: float) -> void:
 		offset = Vector3(5.5, 0.5, 0)
 	elif preview_cam == "diag":
 		offset = Vector3(3.9, 1.3, 3.9)
+	if mode == "spring":
+		# 髪が見える距離まで寄せる（背面斜め）
+		target = character.global_position + Vector3(0, 1.25, 0)
+		offset = Vector3(2.2, 0.9, 2.6)
 	camera.global_position = target + offset
 	camera.look_at(target)
 	if capture_dir != "" and frame >= next_capture_frame:
@@ -585,6 +625,7 @@ func _probe_pose(clip_name: String, phase: float) -> Dictionary:
 func _run_pose_probe() -> void:
 	character = CharacterScene.instantiate()
 	character.rest_fix_mode = rest_fix_mode
+	character.hair_sway_enabled = false
 	add_child(character)
 	var result := {"rest_fix_mode": rest_fix_mode}
 	for id in character.BODY_IDS:
@@ -607,4 +648,93 @@ func _run_pose_probe() -> void:
 				entry["poses"][clip_name][str(phase)] = _probe_pose(clip_name, phase)
 		result[id] = entry
 	print("POSE_PROBE " + JSON.stringify(result))
+	get_tree().quit()
+
+
+# --- 髪の揺れ物シナリオ -------------------------------------------------------
+# 待機→歩行→走行→停止→90度転換→180度転換→ジャンプ→しゃがみを
+# 同一入力で再生し、本体軌跡を測る。揺れの量はON/OFF撮影の
+# 画像差分（tools/spring_report.py）で測る。SpringBoneの結果は
+# 骨姿勢ゲッターに反映されず描画側にしか現れないため。
+# --spring=off では髪骨自体を作らないため、現行と同一の対照になる。
+
+var spring_segments: Array = []
+var spring_idx := 0
+var spring_frame := 0
+var spring_trajectory: Array = []
+
+
+func _apply_spring_setting() -> void:
+	# 通常起動と揺れ物シナリオだけ有効。入力再生・代表カット・
+	# ギャラリーはベースラインを変えないため無効にする。
+	character.hair_sway_enabled = spring_on and mode in ["manual", "spring"]
+	character.hair_stiffness_scale = spring_stiffness
+	character.hair_drag_override = spring_drag
+
+
+func _start_spring_scenario() -> void:
+	_reset_character()
+	character.reset_hair_sway()
+	spring_segments = [
+		{"name": "idle", "frames": 120, "dir": Vector3.ZERO, "speed": 0.0},
+		{"name": "walk", "frames": 240, "dir": Vector3(0, 0, -1),
+			"speed": character.walk_speed()},
+		{"name": "run", "frames": 240, "dir": Vector3(0, 0, -1),
+			"speed": character.run_speed()},
+		{"name": "stop", "frames": 180, "dir": Vector3.ZERO, "speed": 0.0},
+		{"name": "turn90", "frames": 180, "dir": Vector3(1, 0, 0),
+			"speed": character.walk_speed()},
+		{"name": "turn180", "frames": 180, "dir": Vector3(-1, 0, 0),
+			"speed": character.walk_speed()},
+		{"name": "jump", "frames": 180, "dir": Vector3.ZERO, "speed": 0.0,
+			"jump": true},
+		{"name": "crouch", "frames": 120, "dir": Vector3.ZERO, "speed": 0.0,
+			"crouch": true},
+	]
+	spring_idx = 0
+	_enter_spring_segment()
+
+
+func _enter_spring_segment() -> void:
+	if spring_idx >= spring_segments.size():
+		_finish_spring_scenario()
+		return
+	var seg: Dictionary = spring_segments[spring_idx]
+	spring_frame = 0
+	character.input_direction = seg["dir"]
+	character.target_speed = seg["speed"]
+	character.crouching = seg.get("crouch", false)
+	if seg.get("crouch", false):
+		character.stop_gallery()
+	if seg.get("jump", false):
+		character.jump()
+	if gallery_label:
+		gallery_label.text = seg["name"] + (" spring on" if spring_on
+				else " spring off")
+	print("SEGMENT ", seg["name"], " frame=", frame)
+
+
+func _spring_step() -> void:
+	if spring_idx >= spring_segments.size():
+		return
+	var seg: Dictionary = spring_segments[spring_idx]
+	spring_frame += 1
+	# 着地クリップの期限は実時間で切れるため、固定フレーム進行では
+	# 区間いっぱい再生するよう無効化する（撮影の決定性のため）
+	if seg["name"] == "jump" and character.gallery_clip != "":
+		character._gallery_until = INF
+	if spring_frame >= int(seg["frames"]):
+		spring_trajectory.append({"segment": seg["name"],
+			"pos": _vec(character.global_position),
+			"yaw": snappedf(character.rotation.y, 0.0001)})
+		spring_idx += 1
+		_enter_spring_segment()
+
+
+func _finish_spring_scenario() -> void:
+	var out := {"body": body_id, "spring_on": spring_on,
+		"stiffness_scale": spring_stiffness, "drag": spring_drag,
+		"has_hair_sway": character.has_hair_sway(),
+		"trajectory": spring_trajectory}
+	print("SPRING_SUMMARY " + JSON.stringify(out))
 	get_tree().quit()
