@@ -10,6 +10,7 @@
 | [godot-100style](godot-100style/README.md) | MIT | CC0 1.0（形状・ウェイト） | CC BY 4.0（100STYLE由来、クレジット必須） | [godot-100style/THIRD_PARTY.md](godot-100style/THIRD_PARTY.md) |
 | [godot-kaykit](godot-kaykit/README.md) | MIT | CC0 1.0 | CC0 1.0 | [godot-kaykit/THIRD_PARTY.md](godot-kaykit/THIRD_PARTY.md) |
 | [godot-mesh2motion](godot-mesh2motion/README.md) | MIT | CC0 1.0 | CC0 1.0 | [godot-mesh2motion/THIRD_PARTY.md](godot-mesh2motion/THIRD_PARTY.md) |
+| [godot-rocketbox](godot-rocketbox/README.md) | MIT | MIT（Rocketbox） | CC0 1.0（Mesh2Motion） | [godot-rocketbox/THIRD_PARTY.md](godot-rocketbox/THIRD_PARTY.md) |
 
 ## 参考元
 
@@ -21,6 +22,8 @@
 | Fukuchiらの公開歩行・走行計測データ（[Figshare](https://doi.org/10.6084/m9.figshare.5722711)） | docs | [歩容の読み物](docs/gait_reference.md) の独立集計の統計のみ | CC BY 4.0 |
 | [KayKit Character Animations](https://kaylousberg.itch.io/kaykit-character-animations)（Kay Lousberg） | godot-kaykit | Rig_Mediumの4セットを原本のまま同梱。表示スケールとループ指定は実行時 | CC0 1.0 |
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-mesh2motion | マネキンと選別クリップ53件を同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
+| [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)（Microsoft） | godot-rocketbox | 完成体3体をGLBへ変換して同梱。付属モーションは使わない | MIT |
+| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-rocketbox | 選別クリップ30件を解凍して同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
 | 歩容の研究論文・運動指導資料・映像 | docs | 観察と説明のための参考。同梱せず、[歩容の読み物](docs/gait_reference.md) からリンク | 各権利者 |
 | [Godot Engine](https://godotengine.org/) 4.8 / [Blender](https://www.blender.org/) 5.3.1 | godot-100style | 実行エンジンと制作ツール。配布物へバイナリは含めない | MIT / GPL（ツールのみ） |
 

@@ -151,11 +151,55 @@ record-godot-mesh2motion:
         rm -rf "$frames"
     done
 
+# godot-rocketboxの入力再生スモーク（計測要約を表示する）
+check-godot-rocketbox:
+    {{godot}} --headless --fixed-fps 60 --path godot-rocketbox -- --replay
+
+# godot-rocketboxのデモを起動する
+demo-godot-rocketbox:
+    {{godot}} --path godot-rocketbox
+
+# godot-rocketboxの共通定義による計測を行いreports/replay.jsonへ保存する
+measure-godot-rocketbox:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p godot-rocketbox/reports
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-rocketbox -- --replay > "$out"
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-rocketbox/reports/replay.json
+    cat godot-rocketbox/reports/replay.json
+
+# godot-rocketboxの代表カットを3カメラ・通常速度と0.5倍速で録画する
+record-godot-rocketbox:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-rocketbox/previews
+    for cam in front side diag; do
+        frames=$(mktemp -d)
+        timeout 400 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --resolution 960x540 \
+            --path godot-rocketbox -- --preview --camera="$cam" --capture="$frames"
+        ffmpeg -nostdin -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 960x540 -framerate 60 -i "$frames/frame%08d.raw" \
+            -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-rocketbox/previews/godot-rocketbox-$cam-1x.mp4"
+        ffmpeg -nostdin -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 960x540 -framerate 30 -i "$frames/frame%08d.raw" \
+            -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-rocketbox/previews/godot-rocketbox-$cam-0.5x.mp4"
+        if [ "$cam" = side ]; then
+            ffmpeg -nostdin -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 960x540 -i "$frames/frame00000180.raw" \
+                -vf "scale=960:540" -frames:v 1 godot-rocketbox/previews/godot-rocketbox-side.png
+        fi
+        rm -rf "$frames"
+    done
+
 # リンク確認と一括検査をまとめて実行する
-check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion
+check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox
 
-# 3実装すべての共通定義による計測をまとめて実行する
-measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion
+# 全実装の共通定義による計測をまとめて実行する
+measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox
 
-# 3実装すべての代表カット録画をまとめて実行する
-record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion
+# 全実装の代表カット録画をまとめて実行する
+record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox
