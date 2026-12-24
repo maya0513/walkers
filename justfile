@@ -4,9 +4,10 @@ blender := env_var_or_default("BLENDER", "/opt/blender/5.3.1/blender")
 default:
     @just --list
 
-# 実装一覧（project.godotを持つ直下ディレクトリ）
+# 実装一覧（project.godotを持つ直下ディレクトリとweb実装）
 implementations:
     @for d in */project.godot; do echo "${d%/project.godot}"; done
+    @for d in web-*/package.json; do echo "${d%/package.json}"; done
 
 # 開発ツールの版を表示する
 versions:
@@ -427,11 +428,44 @@ record-godot-motion-matching:
     done
     rm -f godot-motion-matching/previews/*.png.import
 
+# web-threejsの依存を取得する（npm ci）
+setup-web-threejs:
+    cd web-threejs && mise exec -- npm ci --no-audit --no-fund
+
+# web-threejsの入力再生スモーク（Nodeで計測要約を表示する）
+check-web-threejs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -d web-threejs/node_modules ]; then
+        echo "web-threejs/node_modules がありません。just setup-web-threejs を実行してください" >&2
+        exit 1
+    fi
+    cd web-threejs && mise exec -- node tools/measure.mjs
+
+# web-threejsのデモを起動する（静的サーバ）
+demo-web-threejs:
+    cd web-threejs && mise exec -- node tools/serve.mjs
+
+# web-threejsの共通定義による計測を行いreports/replay.jsonへ保存する
+measure-web-threejs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p web-threejs/reports
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    (cd web-threejs && timeout 180 mise exec -- node tools/measure.mjs) > "$out"
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > web-threejs/reports/replay.json
+    cat web-threejs/reports/replay.json
+
+# web-threejsの代表カット（3カメラ・通常速度と0.5倍速）を録画する
+record-web-threejs:
+    cd web-threejs && timeout 1800 mise exec -- node tools/record.mjs
+
 # リンク確認と一括検査をまとめて実行する
-check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox check-godot-mpfb check-godot-accad check-godot-body-swap check-godot-motion-matching
+check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox check-godot-mpfb check-godot-accad check-godot-body-swap check-godot-motion-matching check-web-threejs
 
 # 全実装の共通定義による計測をまとめて実行する
-measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb measure-godot-accad measure-godot-body-swap measure-godot-motion-matching
+measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb measure-godot-accad measure-godot-body-swap measure-godot-motion-matching measure-web-threejs
 
 # 全実装の録画（代表カット。ギャラリー録画がある実装はそれも含む）をまとめて実行する
 # 二次モーションのON/OFF同一シナリオ録画と、表情の近距離録画。
@@ -458,4 +492,4 @@ record-godot-body-swap-secondary:
     record godot-body-swap-rocketbox-facial-face-on --secondary-face --body=rocketbox-facial
     record godot-body-swap-rocketbox-facial-face-off --secondary-face --secondary=off --body=rocketbox-facial
 
-record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap record-godot-motion-matching
+record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap record-godot-motion-matching record-web-threejs

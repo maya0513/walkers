@@ -21,6 +21,7 @@
 | [godot-accad](godot-accad/README.md) | ACCADの22骨に一致するカプセル型マネキン | ACCADの収録モーション42クリップを選別 | 速度駆動in-place、方向転換・発進・停止は専用クリップのroot軌跡で駆動 | 試作 |
 | [godot-body-swap](godot-body-swap/README.md) | Mesh2Motionマネキン・Rocketbox成人女性・MPFB生成成人女性の3体切替 | Mesh2Motionの手付けクリップ69件（3体共通） | godot-mesh2motionの制御を移植し、同じ制御定数で体だけ差し替え | 試作 |
 | [godot-motion-matching](godot-motion-matching/README.md) | ACCADの22骨に一致するカプセル型マネキン | ACCAD Female1の移動系40クリップと左右反転版 | モーションマッチング（10Hz検索、慣性化）と対照用の状態機械 | 試作 |
+| [web-threejs](web-threejs/README.md) | Mesh2Motionのマネキン（66骨、指あり） | Mesh2Motionのクリップ9件を選別（Quaternius由来2件は原典確認済み） | 速度駆動in-place、位相同期した速度ブレンド、足IKなし（対照実験） | 試作 |
 
 使い方は各実装のREADMEにあります。
 
@@ -56,6 +57,9 @@ just demo-godot-accad        # godot-accadのデモ起動
 just demo-godot-mpfb        # godot-mpfbのデモ起動
 just demo-godot-body-swap   # godot-body-swapのデモ起動
 just demo-godot-motion-matching # godot-motion-matchingのデモ起動
+just setup-web-threejs       # web-threejsの依存を取得する
+just check-web-threejs       # web-threejsの入力再生スモーク
+just demo-web-threejs        # web-threejsのデモ起動（静的サーバ）
 ```
 
 ## ライセンス
@@ -67,6 +71,7 @@ CC BY 4.0です。`godot-kaykit` と `godot-mesh2motion` の素材はCC0です�
 `godot-mpfb` の体とモーションはCC0です。
 `godot-accad` のモーションはCC BY 3.0（ACCAD）、体は自作です。
 `godot-body-swap` は上記の体の組み合わせで、体はCC0とMIT（Rocketbox）、
-モーションはCC0です。`godot-motion-matching` のモーションはCC BY 3.0（ACCAD）、体は自作です。詳細は
+モーションはCC0です。`godot-motion-matching` のモーションはCC BY 3.0（ACCAD）、体は自作です。
+`web-threejs` の素材はCC0、three.jsはMITです。詳細は
 [THIRD_PARTY.md](THIRD_PARTY.md) と各実装の `THIRD_PARTY.md` を
 参照してください。

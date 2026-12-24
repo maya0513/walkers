@@ -15,6 +15,7 @@
 | [godot-accad](godot-accad/README.md) | MIT | 自作（カプセル型マネキン） | CC BY 3.0（ACCAD、クレジット必須） | [godot-accad/THIRD_PARTY.md](godot-accad/THIRD_PARTY.md) |
 | [godot-body-swap](godot-body-swap/README.md) | MIT | CC0 1.0（Mesh2Motion、MPFB生成）とMIT（Rocketbox） | CC0 1.0（Mesh2Motion、Quaternius由来16件を含む） | [godot-body-swap/THIRD_PARTY.md](godot-body-swap/THIRD_PARTY.md) |
 | [godot-motion-matching](godot-motion-matching/README.md) | MIT | 自作（カプセル型マネキン） | CC BY 3.0（ACCAD、クレジット必須） | [godot-motion-matching/THIRD_PARTY.md](godot-motion-matching/THIRD_PARTY.md) |
+| [web-threejs](web-threejs/README.md) | MIT | CC0 1.0（Mesh2Motion） | CC0 1.0（Mesh2Motion、Quaternius由来2件を含む） | [web-threejs/THIRD_PARTY.md](web-threejs/THIRD_PARTY.md) |
 
 ## 参考元
 
@@ -33,6 +34,8 @@
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-mpfb | 選別クリップ36件を解凍して同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
 | [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)（Ohio State University） | godot-accad | Female1のBVHから42クリップを選別し、トリムとin-place化をして同梱 | CC BY 3.0 |
 | [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)（Ohio State University） | godot-motion-matching | Female1の移動系40クリップを変換し、左右反転版と合わせてデータベースとして同梱 | CC BY 3.0 |
+| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | web-threejs | マネキンと選別クリップ9件を原本のまま同梱。モーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
+| [three.js](https://threejs.org/) | web-threejs | 実行エンジン。npmで版を固定し、同梱しない | MIT |
 | 歩容の研究論文・運動指導資料・映像 | docs | 観察と説明のための参考。同梱せず、[歩容の読み物](docs/gait_reference.md) からリンク | 各権利者 |
 | [Godot Engine](https://godotengine.org/) 4.8 / [Blender](https://www.blender.org/) 5.3.1 | godot-100style | 実行エンジンと制作ツール。配布物へバイナリは含めない | MIT / GPL（ツールのみ） |
 
