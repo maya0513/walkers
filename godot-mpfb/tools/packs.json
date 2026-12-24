@@ -1,0 +1,57 @@
+{
+    "mesh2motion": {
+        "commit": "342da14956893dab0d2a4687588c2ce09f423e01",
+        "exclude_tags": [
+            "quaternius",
+            "motion-capture"
+        ],
+        "license": "CC0 1.0\uff08\u30a2\u30fc\u30c8\u7d20\u6750\uff09",
+        "repository": "https://github.com/Mesh2Motion/mesh2motion-app"
+    },
+    "mpfb": {
+        "commit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+        "license_assets": "CC0 1.0\uff08\u30d0\u30f3\u30c9\u30eb\u8cc7\u7523\uff09",
+        "license_code": "GPL-3.0-or-later\uff08\u30c4\u30fc\u30eb\u306e\u307f\u3002\u30b3\u30fc\u30c9\u306f\u30ea\u30dd\u30b8\u30c8\u30ea\u3078\u5165\u308c\u306a\u3044\uff09",
+        "repository": "https://github.com/makehumancommunity/mpfb2",
+        "version": "2.0.18"
+    },
+    "note": "CC0\u3068\u78ba\u8a8d\u3067\u304d\u305f\u30d1\u30c3\u30af\u3060\u3051\u3092\u8a31\u53ef\u30ea\u30b9\u30c8\u306b\u8f09\u305b\u308b\u3002CC-BY\u30d1\u30c3\u30af\u306f\u4f7f\u308f\u306a\u3044\u3002",
+    "packs": [
+        {
+            "file": "makehuman_system_assets_cc0.zip",
+            "id": "makehuman_system_assets",
+            "license": "CC0 1.0",
+            "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+            "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip"
+        },
+        {
+            "file": "shirts01_cc0.zip",
+            "id": "shirts01",
+            "license": "CC0 1.0",
+            "sha256": "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3",
+            "url": "https://files.makehumancommunity.org/asset_packs/shirts01/shirts01_cc0.zip"
+        },
+        {
+            "file": "pants01_cc0.zip",
+            "id": "pants01",
+            "license": "CC0 1.0",
+            "sha256": "e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9",
+            "url": "https://files.makehumancommunity.org/asset_packs/pants01/pants01_cc0.zip"
+        },
+        {
+            "file": "shoes01_cc0.zip",
+            "id": "shoes01",
+            "license": "CC0 1.0",
+            "sha256": "ded3f70428505eabbf1f6d7b5f61196a7366ef20757103d276ad0ed336c35ada",
+            "url": "https://files.makehumancommunity.org/asset_packs/shoes01/shoes01_cc0.zip"
+        },
+        {
+            "file": "hair01_cc0.zip",
+            "id": "hair01",
+            "license": "CC0 1.0",
+            "sha256": "49445d69848a313ec41a9970f6a0fe4bcf925c9f1c6ef40a76f119c2e07940c9",
+            "url": "https://files.makehumancommunity.org/asset_packs/hair01/hair01_cc0.zip"
+        }
+    ],
+    "schema": 1
+}

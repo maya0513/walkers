@@ -1,0 +1,162 @@
+{
+  "bodies": [
+    {
+      "clothes": [
+        "male_casualsuit01.mhclo",
+        "shoes01.mhclo"
+      ],
+      "hair": "short02.mhclo",
+      "id": "male_adult",
+      "label_ja": "成人男性（標準）",
+      "macros": {
+        "age": 0.5,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "gender": 1.0,
+        "height": 0.52,
+        "muscle": 0.5,
+        "proportions": 0.5,
+        "race": {
+          "african": 0.0,
+          "asian": 0.0,
+          "caucasian": 1.0
+        },
+        "weight": 0.5
+      },
+      "skin": "young_caucasian_male.mhmat",
+      "target_height_m": 1.75
+    },
+    {
+      "clothes": [
+        "female_casualsuit01.mhclo",
+        "shoes02.mhclo"
+      ],
+      "hair": "ponytail01.mhclo",
+      "id": "female_adult",
+      "label_ja": "成人女性（標準）",
+      "macros": {
+        "age": 0.5,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "gender": 0.0,
+        "height": 0.6,
+        "muscle": 0.45,
+        "proportions": 0.5,
+        "race": {
+          "african": 0.0,
+          "asian": 1.0,
+          "caucasian": 0.0
+        },
+        "weight": 0.45
+      },
+      "skin": "young_asian_female.mhmat",
+      "target_height_m": 1.62
+    },
+    {
+      "clothes": [
+        "male_casualsuit03.mhclo",
+        "shoes03.mhclo"
+      ],
+      "hair": "short03.mhclo",
+      "id": "male_muscular",
+      "label_ja": "筋肉質男性",
+      "macros": {
+        "age": 0.45,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "gender": 1.0,
+        "height": 0.55,
+        "muscle": 0.95,
+        "proportions": 0.5,
+        "race": {
+          "african": 1.0,
+          "asian": 0.0,
+          "caucasian": 0.0
+        },
+        "weight": 0.6
+      },
+      "skin": "young_african_male.mhmat",
+      "target_height_m": 1.78
+    },
+    {
+      "clothes": [
+        "female_casualsuit02.mhclo",
+        "shoes04.mhclo"
+      ],
+      "hair": "bob01.mhclo",
+      "id": "female_heavy",
+      "label_ja": "体重のある女性",
+      "macros": {
+        "age": 0.55,
+        "cupsize": 0.6,
+        "firmness": 0.4,
+        "gender": 0.0,
+        "height": 0.48,
+        "muscle": 0.3,
+        "proportions": 0.5,
+        "race": {
+          "african": 0.0,
+          "asian": 0.0,
+          "caucasian": 1.0
+        },
+        "weight": 0.95
+      },
+      "skin": "middleage_caucasian_female.mhmat",
+      "target_height_m": 1.6
+    },
+    {
+      "clothes": [
+        "female_elegantsuit01.mhclo",
+        "shoes05.mhclo"
+      ],
+      "hair": "bob02.mhclo",
+      "id": "female_elderly",
+      "label_ja": "高齢女性",
+      "macros": {
+        "age": 0.95,
+        "cupsize": 0.5,
+        "firmness": 0.3,
+        "gender": 0.0,
+        "height": 0.45,
+        "muscle": 0.35,
+        "proportions": 0.5,
+        "race": {
+          "african": 0.0,
+          "asian": 0.0,
+          "caucasian": 1.0
+        },
+        "weight": 0.45
+      },
+      "skin": "old_caucasian_female.mhmat",
+      "target_height_m": 1.55
+    },
+    {
+      "clothes": [
+        "male_casualsuit05.mhclo",
+        "shoes06.mhclo"
+      ],
+      "hair": "short04.mhclo",
+      "id": "male_slim",
+      "label_ja": "細身男性",
+      "macros": {
+        "age": 0.45,
+        "cupsize": 0.5,
+        "firmness": 0.5,
+        "gender": 1.0,
+        "height": 0.68,
+        "muscle": 0.25,
+        "proportions": 0.5,
+        "race": {
+          "african": 0.0,
+          "asian": 1.0,
+          "caucasian": 0.0
+        },
+        "weight": 0.15
+      },
+      "skin": "young_asian_male.mhmat",
+      "target_height_m": 1.8
+    }
+  ],
+  "rig": "game_engine",
+  "schema": 1
+}

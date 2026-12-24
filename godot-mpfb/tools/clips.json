@@ -1,0 +1,185 @@
+{
+    "clips": [
+        {
+            "loop": true,
+            "name": "Idle_Subtle",
+            "role": "idle"
+        },
+        {
+            "loop": true,
+            "name": "Walk_Relaxed",
+            "role": "walk"
+        },
+        {
+            "loop": true,
+            "name": "Walk_Female",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Run_Female",
+            "role": "run"
+        },
+        {
+            "loop": true,
+            "name": "Walk_Backwards",
+            "role": "backwards"
+        },
+        {
+            "loop": true,
+            "name": "Strafe_left",
+            "role": "strafe_left"
+        },
+        {
+            "loop": true,
+            "name": "Strafe_right",
+            "role": "strafe_right"
+        },
+        {
+            "loop": false,
+            "name": "Jump_2",
+            "role": "jump"
+        },
+        {
+            "loop": true,
+            "name": "Freefall",
+            "role": "fall"
+        },
+        {
+            "loop": false,
+            "name": "Land_Three_Point",
+            "role": "land"
+        },
+        {
+            "loop": false,
+            "name": "Kneel",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Zombie_Idle_Crouch",
+            "role": "crouch"
+        },
+        {
+            "loop": true,
+            "name": "Sit_Ground_Idle",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Sleeping",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Pick Up",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Open Door",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Rope Pull",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Throw Object",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Clapping",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Greeting",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Head Nod",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Idle Listening",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Crawl",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Swim_2",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Climb Ladder",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Climb Wall",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Kick Front",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Dance_Arm_Pump",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Death_B",
+            "role": "gallery"
+        },
+        {
+            "loop": false,
+            "name": "Zombie_Rise",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Hammering",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Chop_Wood",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Guitar_Playing",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Meditate",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Pushup",
+            "role": "gallery"
+        },
+        {
+            "loop": true,
+            "name": "Sitting Writing",
+            "role": "gallery"
+        }
+    ],
+    "schema": 1
+}
