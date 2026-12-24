@@ -28,7 +28,7 @@ const DECELERATION := 10.0
 const TURN_RATE := deg_to_rad(360.0)
 const ANKLE_HEIGHT := 0.119
 const VISUAL_Y := -0.07
-const HEAD_PITCH_DEG := 5.0
+var head_pitch_deg := 20.0
 const PUSH_FORWARD_OFFSET := 0.13
 const REQUEST_MAX_SPEED := 0.3
 const REQUEST_TIMEOUT := 3.0
@@ -389,6 +389,8 @@ func _build_body() -> void:
 	_body_instance = scene.instantiate()
 	_body_instance.name = "Body"
 	_body_instance.position.y = VISUAL_Y
+	# Rocketbox体は+Z向きのため、進行方向（-Z）へ180度回す
+	_body_instance.rotation.y = PI
 	add_child(_body_instance)
 	_skeleton = _body_instance.find_child("Skeleton3D", true, false)
 	if _skeleton == null:
@@ -561,7 +563,7 @@ func _sample_mm_pose(clip_index: int, frame_f: float) -> Array:
 	var head := _skeleton.find_bone("Head")
 	if head >= 0:
 		quats[head] = (quats[head] * Quaternion(Vector3.RIGHT,
-				deg_to_rad(HEAD_PITCH_DEG))).normalized()
+				deg_to_rad(head_pitch_deg))).normalized()
 	# 骨盤位置: 左右・前後は0.5倍、上下は中心まわり1.25倍（体専用調整）
 	# Hips骨の静止位置は原点で、骨盤の高さはアニメーション側が持つ。
 	# 中心高さは待機時の足首高さがANKLE_HEIGHTに合うよう較正した。
@@ -730,7 +732,7 @@ func _update_ik_targets() -> void:
 			var target: Vector3 = _foot_lock_pos[i]
 			target.y = position.y + ANKLE_HEIGHT
 			# 固定が古くなりすぎたら現在位置へ寄せる
-			if Vector2(target.x - feet[i].x, target.z - feet[i].z).length() > 0.35:
+			if Vector2(target.x - feet[i].x, target.z - feet[i].z).length() > 0.12:
 				_foot_lock_pos[i] = feet[i]
 				target = feet[i]
 				target.y = position.y + ANKLE_HEIGHT
@@ -745,7 +747,7 @@ func _update_ik_targets() -> void:
 	var hand_active := hand_ik_enabled and posture == "push" and _transition == ""
 	for i in 2:
 		if hand_active:
-			var side := 0.22 if i == 0 else -0.22
+			var side := -0.22 if i == 0 else 0.22
 			var crate_forward := Vector3(-sin(push_crate_yaw), 0, -cos(push_crate_yaw))
 			var crate_right := Vector3(cos(push_crate_yaw), 0, -sin(push_crate_yaw))
 			_hand_targets[i].global_position = push_crate_pos \
@@ -775,8 +777,10 @@ func _fk_local() -> Array:
 
 
 func _world_to_local(world: Vector3) -> Vector3:
+	# 体が180度回っているため、骨格空間ではx・zを反転する
 	var basis := Basis(Vector3.UP, facing_yaw)
-	return basis.inverse() * (world - position) - Vector3(0, VISUAL_Y, 0)
+	var local: Vector3 = basis.inverse() * (world - position) - Vector3(0, VISUAL_Y, 0)
+	return Vector3(-local.x, local.y, -local.z)
 
 
 func _ccd(chain: Array, target_local: Vector3, strength: float, iterations := 4) -> void:
@@ -830,11 +834,11 @@ func _apply_ccd_ik() -> void:
 				_foot_lock_active[i] = true
 			var target: Vector3 = _foot_lock_pos[i]
 			target.y = position.y + ANKLE_HEIGHT
-			if Vector2(target.x - feet[i].x, target.z - feet[i].z).length() > 0.35:
+			if Vector2(target.x - feet[i].x, target.z - feet[i].z).length() > 0.12:
 				_foot_lock_pos[i] = feet[i]
 				target = feet[i]
 				target.y = position.y + ANKLE_HEIGHT
-			_ccd(leg_chains[i], _world_to_local(target), 0.5)
+			_ccd(leg_chains[i], _world_to_local(target), 0.4)
 		else:
 			_foot_lock_active[i] = false
 	var hand_active := hand_ik_enabled and posture == "push" and _transition == ""
@@ -844,7 +848,7 @@ func _apply_ccd_ik() -> void:
 				[_skeleton.find_bone("RightUpperArm"),
 				_skeleton.find_bone("RightLowerArm"), _skeleton.find_bone("RightHand")]]
 		for i in 2:
-			var side := 0.22 if i == 0 else -0.22
+			var side := -0.22 if i == 0 else 0.22
 			var crate_forward := Vector3(-sin(push_crate_yaw), 0, -cos(push_crate_yaw))
 			var crate_right := Vector3(cos(push_crate_yaw), 0, -sin(push_crate_yaw))
 			var target := push_crate_pos - crate_forward * 0.30 \

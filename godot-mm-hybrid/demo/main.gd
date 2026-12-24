@@ -43,6 +43,8 @@ func _ready() -> void:
 	_character.mode = _args.get("mode", "hybrid")
 	if _args.has("foot-ik"):
 		_character.foot_ik_enabled = _args["foot-ik"] != "off"
+	if _args.has("head-pitch"):
+		_character.head_pitch_deg = float(_args["head-pitch"])
 	if _args.has("threads"):
 		_character.search_threads = int(_args["threads"])
 	_character.setup()
@@ -104,7 +106,7 @@ func _build_scene() -> void:
 	_label.add_theme_constant_override("shadow_offset_x", 2)
 	_label.add_theme_constant_override("shadow_offset_y", 2)
 	_label.visible = false
-	add_child(_label)
+	_viewport.add_child(_label)
 
 
 func _box(parent: Node3D, pos: Vector3, size: Vector3, color: Color, rot_z := 0.0) -> MeshInstance3D:
@@ -331,13 +333,15 @@ func _apply_script_action(segment: Dictionary) -> void:
 			_character.request_stand()
 		"push_on":
 			var forward := Vector3(-sin(_character.facing_yaw), 0, -cos(_character.facing_yaw))
-			_crate_pos = _character.position + forward * 0.60 + Vector3(0, 0.3, 0)
+			_crate_pos = _character.position + forward * 0.75 + Vector3(0, 0.3, 0)
 			_crate_yaw = _character.facing_yaw
 			_crate.position = _crate_pos
 			_character.request_push(_crate_pos, _crate_yaw)
 		"push_off":
 			_character.stop_push()
 		"carry_on":
+			_crate_pos += Vector3(2.5, 0, 0)
+			_crate.position = _crate_pos
 			_character.request_carry()
 		"carry_off":
 			_character.drop_carry()
@@ -429,7 +433,8 @@ func _foot_slip(frames: Array, h0: float, target_speed: float) -> Dictionary:
 			var ankle: Vector3 = frame[key]
 			if ankle.y <= h0 + 0.03:
 				var prev: Vector3 = frames[i - 1][key]
-				samples.append(Vector2(ankle.x - prev.x, ankle.z - prev.z).length() / DT)
+				var slip := Vector2(ankle.x - prev.x, ankle.z - prev.z).length() / DT
+				samples.append(slip)
 	if samples.size() < 100:
 		return {"status": "計測不能（サンプル不足）", "samples": samples.size()}
 	return {"median": _median(samples), "p90": _percentile(samples, 0.9),
@@ -560,7 +565,7 @@ func _daily_metrics(records: Dictionary) -> Dictionary:
 		var forward := Vector3(-sin(cyaw), 0, -cos(cyaw))
 		var right := Vector3(cos(cyaw), 0, -sin(cyaw))
 		for i in 2:
-			var side := 0.22 if i == 0 else -0.22
+			var side := -0.22 if i == 0 else 0.22
 			var target := crate - forward * 0.30 + right * side + Vector3(0, 0.45, 0)
 			var wrist: Vector3 = frame["wrist_l"] if i == 0 else frame["wrist_r"]
 			hand_errors.append(wrist.distance_to(target))
