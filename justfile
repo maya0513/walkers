@@ -27,6 +27,42 @@ check-godot-100style:
 demo:
     {{godot}} --path godot-100style
 
+# godot-100styleの共通定義による計測を行いreports/replay.jsonへ保存する
+measure-godot-100style:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p godot-100style/reports
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-100style -- --replay > "$out"
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-100style/reports/replay.json
+    cat godot-100style/reports/replay.json
+
+# godot-100styleの代表カットを3カメラ・通常速度と0.5倍速で録画する
+record-godot-100style:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-100style/previews
+    for cam in front side diag; do
+        frames=$(mktemp -d)
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --write-movie "$frames/frame.png" --fixed-fps 60 --resolution 1280x720 \
+            --path godot-100style -- --preview --camera="$cam"
+        ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-100style/previews/godot-100style-$cam-1x.mp4"
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-100style/previews/godot-100style-$cam-0.5x.mp4"
+        if [ "$cam" = side ]; then
+            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.png" \
+                -vf "scale=960:540" godot-100style/previews/godot-100style-side.png
+        fi
+        rm -rf "$frames"
+    done
+
 # godot-kaykitの入力再生スモーク（計測要約を表示する）
 check-godot-kaykit:
     {{godot}} --headless --fixed-fps 60 --path godot-kaykit -- --replay

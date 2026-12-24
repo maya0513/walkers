@@ -1,7 +1,9 @@
 extends Node3D
 ## 評価コース兼デモ。地形生成、プレイヤー入力、カメラ、
-## 入力再生（--replay）と最小限の計測を持つ。キャラクター本体は
-## input_direction と target_speed だけを受け取る。
+## 入力再生（--replay）、代表カット用シナリオ（--preview、
+## --camera=front|side|diag）と、docs/evaluation.mdの共通定義による
+## 計測を持つ。キャラクター本体は input_direction と
+## target_speed だけを受け取る。
 
 const CharacterScene := preload("res://character/character.tscn")
 const WALK := 0.912
@@ -15,7 +17,9 @@ var _foot_left := -1
 var _foot_right := -1
 
 var _replay := false
+var _preview := false
 var _record := false
+var _preview_camera := "side"
 var _segments: Array[Dictionary] = []
 var _segment_index := -1
 var _segment_frame := 0
@@ -28,20 +32,32 @@ var _cam_pitch := -0.35
 var _cam_distance := 5.0
 var _dragging := false
 
-# 計測（区間ごと）
-var _slide_samples: Array[float] = []
+# 計測（docs/evaluation.mdの共通定義）
+var _eval := {}
+var _h0_samples: Array[float] = []
+var _h0 := -1.0
+var _slip_samples: Array[float] = []
 var _prev_feet: Array[Vector3] = []
-var _foot_min_y := INF
 var _seg_start_pos := Vector3.ZERO
+var _steady_start_pos := Vector3.ZERO
 var _delay50 := -1
 var _delay90 := -1
+var _stop_start_pos := Vector3.ZERO
+var _stop_still_frames := 0
+var _stop_done_frame := -1
+var _stop_done_pos := Vector3.ZERO
+var _turn_done_frame := -1
 var _csv: FileAccess
 
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	_replay = "--replay" in args
+	_replay = "--replay" in args or "--preview" in args
+	_preview = "--preview" in args
 	_record = "--record" in args
+	for arg in args:
+		if arg.begins_with("--camera="):
+			_preview_camera = arg.trim_prefix("--camera=")
 	_build_course()
 	_character = CharacterScene.instantiate()
 	add_child(_character)
@@ -61,8 +77,9 @@ func _ready() -> void:
 	_label.add_theme_constant_override("shadow_offset_x", 1)
 	_label.add_theme_constant_override("shadow_offset_y", 1)
 	layer.add_child(_label)
+	_label.visible = not _preview
 	if _replay:
-		_segments = _make_segments()
+		_segments = _make_preview_segments() if _preview else _make_segments()
 		if _record:
 			DirAccess.make_dir_recursive_absolute("res://demo/output")
 			_csv = FileAccess.open("res://demo/output/replay.csv", FileAccess.WRITE)
@@ -91,17 +108,17 @@ func _make_segments() -> Array[Dictionary]:
 	var left := Vector3(-1, 0, 0)
 	var none := Vector3.ZERO
 	return [
-		{"name": "idle", "frames": 120, "pos": Vector3(0, 0.1, 6), "dir": none, "speed": 0.0, "cam": "side"},
-		{"name": "walk", "frames": 240, "dir": fwd, "speed": WALK, "cam": "side"},
-		{"name": "jog", "frames": 240, "dir": fwd, "speed": JOG, "cam": "side"},
-		{"name": "stop", "frames": 150, "dir": none, "speed": 0.0, "cam": "side"},
+		{"name": "idle", "key": "idle", "frames": 120, "pos": Vector3(0, 0.1, 6), "dir": none, "speed": 0.0, "cam": "side"},
+		{"name": "walk", "key": "walk", "frames": 360, "dir": fwd, "speed": WALK, "cam": "side"},
+		{"name": "jog", "key": "run", "frames": 360, "dir": fwd, "speed": JOG, "cam": "side"},
+		{"name": "stop", "key": "stop", "frames": 150, "dir": none, "speed": 0.0, "cam": "side"},
 		{"name": "idle_short", "frames": 18, "pos": Vector3(0, 0.1, 6), "dir": none, "speed": 0.0, "cam": "side"},
 		{"name": "walk_start_a", "frames": 180, "dir": fwd, "speed": WALK, "cam": "side"},
 		{"name": "idle_long", "frames": 102, "pos": Vector3(0, 0.1, 6), "dir": none, "speed": 0.0, "cam": "side"},
 		{"name": "walk_start_b", "frames": 180, "dir": fwd, "speed": WALK, "cam": "side"},
 		{"name": "turn90_a", "frames": 150, "pos": Vector3(10, 0.1, 4), "dir": fwd, "speed": WALK, "cam": "diag"},
-		{"name": "turn90_b", "frames": 180, "dir": right, "speed": WALK, "cam": "diag"},
-		{"name": "turn180", "frames": 240, "dir": left, "speed": WALK, "cam": "diag"},
+		{"name": "turn90_b", "key": "turn90", "frames": 180, "dir": right, "speed": WALK, "cam": "diag"},
+		{"name": "turn180", "key": "turn180", "frames": 240, "dir": left, "speed": WALK, "cam": "diag"},
 		{"name": "slope_up", "frames": 420, "pos": Vector3(-10, 0.1, 6), "dir": fwd, "speed": WALK, "cam": "side"},
 		{"name": "slope_down", "frames": 420, "dir": back, "speed": WALK, "cam": "side"},
 		{"name": "stairs_up", "frames": 300, "pos": Vector3(-18, 0.1, 3.5), "dir": fwd, "speed": WALK, "cam": "side"},
@@ -111,17 +128,40 @@ func _make_segments() -> Array[Dictionary]:
 	]
 
 
+func _make_preview_segments() -> Array[Dictionary]:
+	# 代表カット用。待機、歩行、走行、停止、90度方向転換、坂、階段。
+	var fwd := Vector3(0, 0, -1)
+	var right := Vector3(1, 0, 0)
+	var none := Vector3.ZERO
+	return [
+		{"name": "idle", "frames": 60, "pos": Vector3(0, 0.1, 6), "dir": none, "speed": 0.0, "cam": "side"},
+		{"name": "walk", "frames": 180, "dir": fwd, "speed": WALK, "cam": "side"},
+		{"name": "jog", "frames": 180, "dir": fwd, "speed": JOG, "cam": "side"},
+		{"name": "stop", "frames": 90, "dir": none, "speed": 0.0, "cam": "side"},
+		{"name": "turn_fwd", "frames": 90, "dir": fwd, "speed": WALK, "cam": "side"},
+		{"name": "turn90", "frames": 150, "dir": right, "speed": WALK, "cam": "side"},
+		{"name": "slope_up", "frames": 180, "pos": Vector3(-10, 0.1, 6), "dir": fwd, "speed": WALK, "cam": "side"},
+		{"name": "stairs_up", "frames": 180, "pos": Vector3(-18, 0.1, 3.5), "dir": fwd, "speed": WALK, "cam": "side"},
+		{"name": "idle_end", "frames": 60, "dir": none, "speed": 0.0, "cam": "side"},
+	]
+
+
 func _next_segment() -> void:
 	if _segment_index >= 0:
 		_report_segment(_segments[_segment_index])
 	_segment_index += 1
 	_segment_frame = 0
-	_slide_samples.clear()
+	_slip_samples.clear()
 	_prev_feet.clear()
-	_foot_min_y = INF
 	_delay50 = -1
 	_delay90 = -1
+	_stop_still_frames = 0
+	_stop_done_frame = -1
+	_turn_done_frame = -1
 	if _segment_index >= _segments.size():
+		if not _preview:
+			_eval["implementation"] = "godot-100style"
+			print("EVAL_SUMMARY ", JSON.stringify(_eval))
 		print("REPLAY_DONE frames=", _frame)
 		if _csv:
 			_csv.close()
@@ -133,6 +173,7 @@ func _next_segment() -> void:
 		_character.velocity = Vector3.ZERO
 		_character.rotation.y = atan2(_heading.x, _heading.z)
 	_seg_start_pos = _character.global_position
+	_stop_start_pos = _character.global_position
 	_cam_mode = seg["cam"]
 
 
@@ -196,8 +237,17 @@ func _unhandled_input(event: InputEvent) -> void:
 # --- カメラと表示 ---
 
 func _update_camera() -> void:
-	var target := _character.global_position + Vector3(0, 1.0, 0)
-	if _replay:
+	var target := _character.global_position + Vector3(0, 1.1, 0)
+	if _preview:
+		# docs/evaluation.mdの共通カメラ。平滑化なしの剛体追従。
+		var offset := Vector3(5.5, 0.5, 0)
+		if _preview_camera == "front":
+			offset = Vector3(0, 0.5, -5.5)
+		elif _preview_camera == "diag":
+			offset = Vector3(3.9, 1.3, 3.9)
+		_camera.global_position = target + offset
+		_camera.look_at(target)
+	elif _replay:
 		# 平滑化なしの剛体追従。加速遅延や足滑りをカメラで隠さない。
 		var right := _heading.cross(Vector3.UP).normalized()
 		var offset: Vector3
@@ -233,19 +283,41 @@ func _sample_metrics() -> void:
 	var feet: Array[Vector3] = [_foot_pos(_foot_left), _foot_pos(_foot_right)]
 	var speed: float = _character.horizontal_speed()
 	var seg := _segments[_segment_index] if _segment_index < _segments.size() else {}
+	var key: String = seg.get("key", "")
 	var target: float = seg.get("speed", 0.0)
-	if target > 0.0:
-		if _delay50 < 0 and speed >= target * 0.5:
+	if key == "idle" and _segment_frame > 30:
+		_h0_samples.append(feet[0].y)
+		_h0_samples.append(feet[1].y)
+	if key in ["walk", "run"]:
+		if _segment_frame <= 1 and speed >= target * 0.5:
+			_delay50 = -2 # 開始時点で到達済み。応答として測らない
+		if _delay50 == -1 and speed >= target * 0.5:
 			_delay50 = _segment_frame
 		if _delay90 < 0 and speed >= target * 0.9:
 			_delay90 = _segment_frame
-	if _prev_feet.size() == 2 and _character.is_on_floor() and target > 0.0 and speed > target * 0.9:
-		for i in 2:
-			var dy: float = feet[i].y - _character.global_position.y
-			_foot_min_y = minf(_foot_min_y, dy)
-			if dy < 0.12:
-				var d: Vector3 = feet[i] - _prev_feet[i]
-				_slide_samples.append(Vector2(d.x, d.z).length() * 60.0)
+		if _segment_frame == 60:
+			_steady_start_pos = _character.global_position
+		if _segment_frame > 60 and _h0 >= 0.0 and _character.is_on_floor() \
+				and absf(speed - target) <= target * 0.05 \
+				and _prev_feet.size() == 2:
+			for i in 2:
+				var v: Vector3 = (feet[i] - _prev_feet[i]) * 60.0
+				if feet[i].y <= _h0 + 0.03 and absf(v.y) <= 0.5:
+					_slip_samples.append(Vector2(v.x, v.z).length())
+	if key == "stop" and _stop_done_frame < 0:
+		if speed < 0.05:
+			_stop_still_frames += 1
+			if _stop_still_frames >= 15:
+				_stop_done_frame = _segment_frame - 14
+				_stop_done_pos = _character.global_position
+		else:
+			_stop_still_frames = 0
+	if key in ["turn90", "turn180"] and _turn_done_frame < 0:
+		var forward := _character.global_transform.basis.z
+		forward.y = 0.0
+		var dir: Vector3 = seg["dir"]
+		if forward.normalized().angle_to(dir) < deg_to_rad(10.0):
+			_turn_done_frame = _segment_frame
 	_prev_feet = feet
 	if _csv and not seg.is_empty():
 		_csv.store_line("%d,%s,%.3f,%.3f,%.3f,%.3f,%.1f,%.3f,%.3f" % [_frame, seg["name"],
@@ -254,18 +326,57 @@ func _sample_metrics() -> void:
 				rad_to_deg(_character.rotation.y), feet[0].y, feet[1].y])
 
 
+func _median(values: Array[float]) -> float:
+	if values.is_empty():
+		return -1.0
+	var sorted := values.duplicate()
+	sorted.sort()
+	return sorted[sorted.size() / 2]
+
+
 func _report_segment(seg: Dictionary) -> void:
 	var dist := _character.global_position.distance_to(_seg_start_pos)
-	var line := "SEGMENT %s frames=%d dist=%.2fm" % [seg["name"], seg["frames"], dist]
-	if _delay50 >= 0:
-		line += " delay50=%dms delay90=%dms" % [_delay50 * 1000 / 60, _delay90 * 1000 / 60]
-	if seg["name"] in ["walk", "jog"] and _slide_samples.size() > 30:
-		var sorted := _slide_samples.duplicate()
-		sorted.sort()
-		var median: float = sorted[sorted.size() / 2]
-		var p90: float = sorted[int(sorted.size() * 0.9)]
-		line += " slide_median=%.3f slide_p90=%.3f foot_min_y=%.3f" % [median, p90, _foot_min_y]
-	print(line)
+	print("SEGMENT %s frames=%d dist=%.2fm" % [seg["name"], seg["frames"], dist])
+	if _preview:
+		return
+	var key: String = seg.get("key", "")
+	if key == "idle" and not _h0_samples.is_empty():
+		_h0 = _median(_h0_samples)
+		_eval["h0_m"] = snappedf(_h0, 0.001)
+	elif key in ["walk", "run"]:
+		var target: float = seg["speed"]
+		var steady_time := (int(seg["frames"]) - 60) / 60.0
+		var actual := Vector2(
+			_character.global_position.x - _steady_start_pos.x,
+			_character.global_position.z - _steady_start_pos.z).length() / steady_time
+		var entry := {
+			"target_speed_mps": target,
+			"actual_speed_mps": snappedf(actual, 0.001),
+			"speed_error_pct": snappedf((actual - target) / target * 100.0, 0.1),
+			"response_t50_s": snappedf(_delay50 / 60.0, 0.001) if _delay50 >= 0 else null,
+			"response_t90_s": snappedf(_delay90 / 60.0, 0.001) if _delay90 >= 0 else null,
+			"slip_samples": _slip_samples.size(),
+		}
+		if _slip_samples.size() >= 100:
+			var sorted := _slip_samples.duplicate()
+			sorted.sort()
+			entry["slip_median_mps"] = snappedf(sorted[sorted.size() / 2], 0.001)
+			entry["slip_p90_mps"] = snappedf(sorted[int(sorted.size() * 0.9)], 0.001)
+			entry["slip_ratio"] = snappedf(sorted[sorted.size() / 2] / actual, 0.001)
+		_eval[key] = entry
+	elif key == "stop":
+		if _stop_done_frame >= 0:
+			_eval["stop_from_run"] = {
+				"time_s": snappedf(_stop_done_frame / 60.0, 0.001),
+				"distance_m": snappedf(Vector2(
+					_stop_done_pos.x - _stop_start_pos.x,
+					_stop_done_pos.z - _stop_start_pos.z).length(), 0.001),
+			}
+		else:
+			_eval["stop_from_run"] = null
+	elif key in ["turn90", "turn180"]:
+		_eval[key + "_s"] = snappedf(_turn_done_frame / 60.0, 0.001) \
+			if _turn_done_frame >= 0 else null
 
 
 # --- コース生成 ---

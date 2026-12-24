@@ -4,7 +4,7 @@
 制御は速度駆動のin-place方式で、Idle、Walk、Jogを実速度でブレンドします。
 発進・停止・旋回クリップ、足IK、接地固定は使いません。
 
-![デモ](previews/demo.png)
+![デモ](previews/godot-100style-side.png)
 
 ## 起動
 
@@ -14,6 +14,8 @@ Godot 4.8で `project.godot` を開いてF5を押すと、評価コース兼デ�
 ```sh
 just demo                   # デモ起動
 just check-godot-100style   # 入力再生スモーク（計測要約を表示）
+just measure-godot-100style # 共通定義による計測をreportsへ保存
+just record-godot-100style  # 代表カットを3カメラ・2速度で録画
 ```
 
 操作は、WASDまたは矢印キーでカメラ基準の自由方向移動、Shiftで走行、
@@ -36,18 +38,13 @@ just check-godot-100style   # 入力再生スモーク（計測要約を表示�
 ## 入力再生と録画
 
 デモは、待機、歩行、走行、停止、方向転換、坂、階段、落下を
-物理フレーム単位の区間表で再生できます。区間ごとに移動距離、応答遅延、
-定常歩行・走行の足滑り中央値などを表示します。数値は補助であり、
+物理フレーム単位の区間表で再生できます。計測は
+[評価の共通定義](../docs/evaluation.md)に従い、結果は
+[reports/summary.md](reports/summary.md)にあります。数値は補助であり、
 動きの合否は録画の目視で判断します。
 
-```sh
-# ヘッドレスで再生し、計測要約を表示する
-godot --headless --fixed-fps 60 --path . -- --replay
-
-# 録画する（demo/output/replay.avi と replay.csv ができる）
-godot --display-driver wayland --rendering-driver vulkan --path . --write-movie demo/output/replay.avi \
-  --fixed-fps 60 --resolution 1280x720 -- --replay --record
-```
+代表カットは `previews/` に、正面・側面・斜めの3カメラ×
+通常速度と0.5倍速であります。
 
 ## 対応する動作
 
