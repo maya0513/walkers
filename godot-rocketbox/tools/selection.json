@@ -1,0 +1,41 @@
+{
+  "rocketbox_commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "mesh2motion_commit": "342da14956893dab0d2a4687588c2ce09f423e01",
+  "bodies": [
+    {"id": "female_adult_07", "name": "Female_Adult_07", "path": "Assets/Avatars/Adults/Female_Adult_07", "label": "成人女性（普段着）"},
+    {"id": "male_adult_04", "name": "Male_Adult_04", "path": "Assets/Avatars/Adults/Male_Adult_04", "label": "成人男性（普段着）"},
+    {"id": "medical_female_01", "name": "Medical_Female_01", "path": "Assets/Avatars/Professions/Medical_Female_01", "label": "医療職の女性（職業服）"}
+  ],
+  "clips": [
+    {"name": "Idle_Subtle", "file": "idle-subtle", "loop": true},
+    {"name": "Idle_Listening", "file": "idle-listening", "loop": true},
+    {"name": "Walk_Relaxed", "file": "walk-relaxed", "loop": true},
+    {"name": "Walk_Female", "file": "walk-female", "loop": true},
+    {"name": "Run_Female", "file": "run-female", "loop": true},
+    {"name": "Walk_Backwards", "file": "walk-backwards", "loop": true},
+    {"name": "Strafe_Left", "file": "strafe-left", "loop": true},
+    {"name": "Strafe_Right", "file": "strafe-right", "loop": true},
+    {"name": "Jump_2", "file": "jump-2", "loop": false},
+    {"name": "Freefall", "file": "freefall", "loop": true},
+    {"name": "Land_Three_Point", "file": "land-three-point", "loop": false},
+    {"name": "Kneel", "file": "kneel", "loop": false},
+    {"name": "Pick_Up", "file": "pick-up", "loop": false},
+    {"name": "Open_Door", "file": "open-door", "loop": false},
+    {"name": "Rope_Pull", "file": "rope-pull", "loop": true},
+    {"name": "Greeting", "file": "greeting", "loop": false},
+    {"name": "Clapping", "file": "clapping", "loop": true},
+    {"name": "Head_Nod", "file": "head-nod", "loop": false},
+    {"name": "Sit_Ground_Idle", "file": "sit-ground-idle", "loop": true},
+    {"name": "Sitting_Writing", "file": "sitting-writing", "loop": true},
+    {"name": "Sleeping", "file": "sleeping", "loop": true},
+    {"name": "Knock", "file": "knock", "loop": false},
+    {"name": "Throw_Object", "file": "throw-ball", "loop": false},
+    {"name": "Crawl", "file": "crawl", "loop": true},
+    {"name": "Swim_2", "file": "swim-2", "loop": true},
+    {"name": "Climb_Ladder", "file": "climb-ladder", "loop": true},
+    {"name": "Kick_Front", "file": "kick-front", "loop": false},
+    {"name": "Dance_Arm_Pump", "file": "dance-arm-pump", "loop": true},
+    {"name": "Death_B", "file": "death-b", "loop": false},
+    {"name": "Zombie_Rise", "file": "zombie-rise", "loop": false}
+  ]
+}

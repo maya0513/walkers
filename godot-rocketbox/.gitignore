@@ -1,0 +1,4 @@
+.godot/
+cache/
+node_modules/
+demo/output/
