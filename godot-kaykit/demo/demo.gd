@@ -7,6 +7,9 @@ extends Node3D
 ## 右ドラッグ 視点回転、ホイール 距離。
 ## 引数: --replay で共通シナリオを入力再生し、計測要約を表示して終了する。
 ## --camera=side|front|diag で評価用カメラ（方向固定、位置追従）にする。
+## --gallery で日常動作12項目を順に再生する（計測はしない）。
+## --capture=<dir> でSubViewportの映像を連番PNGへ保存する
+## （--capture-stride=<n> でnフレームごとに1枚）。
 
 const CHARACTER_SCENE := preload("res://character/character.tscn")
 
@@ -41,6 +44,13 @@ var _gallery_index := 0
 var _eval_camera := "" # "", "side", "front", "diag"
 var _replay := false
 var _preview := false
+var _gallery := false
+var _capture_dir := ""
+var _capture_stride := 1
+var _capture_frame := 0
+var _capture_count := 0
+var _capture_viewport: SubViewport
+var _gallery_label: Label
 var _scenario: Array = []
 var _phase_index := -1
 var _phase_time := 0.0
@@ -75,8 +85,16 @@ func _ready() -> void:
 		elif arg == "--preview":
 			_replay = true
 			_preview = true
+		elif arg == "--gallery":
+			_replay = true
+			_gallery = true
 		elif arg.begins_with("--camera="):
 			_eval_camera = arg.trim_prefix("--camera=")
+		elif arg.begins_with("--capture-stride="):
+			_capture_stride = maxi(1,
+				int(arg.trim_prefix("--capture-stride=")))
+		elif arg.begins_with("--capture="):
+			_capture_dir = arg.trim_prefix("--capture=")
 	_build_environment()
 	_build_course()
 	_character = CHARACTER_SCENE.instantiate()
@@ -85,13 +103,17 @@ func _ready() -> void:
 	add_child(_character)
 	_camera = Camera3D.new()
 	_camera.fov = 50.0
-	add_child(_camera)
+	if _capture_dir != "":
+		_build_capture()
+		_capture_viewport.add_child(_camera)
+	else:
+		add_child(_camera)
 	_skeleton = _find_skeleton(_character)
 	if _skeleton:
 		_ankle_left = _skeleton.find_bone("foot.l")
 		_ankle_right = _skeleton.find_bone("foot.r")
 	_build_hud()
-	_hud.visible = not _preview
+	_hud.visible = not _preview and not _gallery
 	if _replay:
 		_start_scenario()
 
@@ -216,6 +238,46 @@ func _build_hud() -> void:
 	layer.add_child(_hud)
 
 
+# 画面ロック中でも撮れるよう、撮影はSubViewportの強制描画で行う。
+# ワールドはメインと共有し、撮影用カメラと動作名ラベルだけを中に入れる。
+func _build_capture() -> void:
+	DirAccess.make_dir_recursive_absolute(_capture_dir)
+	_capture_viewport = SubViewport.new()
+	_capture_viewport.size = Vector2i(1280, 720)
+	_capture_viewport.render_target_update_mode = \
+		SubViewport.UPDATE_ALWAYS
+	add_child(_capture_viewport)
+	var layer := CanvasLayer.new()
+	_capture_viewport.add_child(layer)
+	_gallery_label = Label.new()
+	_gallery_label.position = Vector2(24, 18)
+	_gallery_label.add_theme_font_size_override("font_size", 32)
+	_gallery_label.add_theme_color_override("font_color", Color.WHITE)
+	_gallery_label.add_theme_color_override("font_shadow_color",
+		Color.BLACK)
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color(0, 0, 0, 0.45)
+	background.content_margin_left = 14.0
+	background.content_margin_right = 14.0
+	background.content_margin_top = 6.0
+	background.content_margin_bottom = 6.0
+	_gallery_label.add_theme_stylebox_override("normal", background)
+	_gallery_label.visible = _gallery
+	layer.add_child(_gallery_label)
+
+
+func _capture_image() -> void:
+	if _capture_dir == "":
+		return
+	if _capture_frame % _capture_stride == 0:
+		RenderingServer.force_draw(false)
+		var image := _capture_viewport.get_texture().get_image()
+		_capture_count += 1
+		image.save_png(_capture_dir.path_join(
+			"frame%08d.png" % _capture_count))
+	_capture_frame += 1
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _replay:
 		return
@@ -246,14 +308,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			_play_gallery(_gallery_index)
 
 
-func _play_gallery(index: int) -> void:
+func _stage_gallery(index: int) -> void:
 	var item: Array = GALLERY[index]
 	_character.position = item[2] + Vector3(0, 0.05, 0)
 	_character.rotation.y = deg_to_rad(item[3])
 	_character.velocity = Vector3.ZERO
+
+
+func _play_gallery_sequence(index: int) -> void:
+	var item: Array = GALLERY[index]
 	var forward := Vector3(sin(_character.rotation.y), 0,
 		cos(_character.rotation.y))
 	_character.play_sequence(item[1], forward * item[4])
+
+
+func _play_gallery(index: int) -> void:
+	_stage_gallery(index)
+	_play_gallery_sequence(index)
 
 
 func _physics_process(delta: float) -> void:
@@ -265,6 +336,7 @@ func _physics_process(delta: float) -> void:
 	_update_camera()
 	_update_hud()
 	_sample_foot_slip(delta)
+	_capture_image()
 
 
 func _update_input() -> void:
@@ -311,6 +383,10 @@ func _update_camera() -> void:
 			offset = Vector3(0, 0.5, -5.5)
 		elif _eval_camera == "diag":
 			offset = Vector3(3.9, 1.3, 3.9)
+			if _gallery:
+				# 静止した日常動作は正面寄り斜めから見る。
+				# 距離・高さ・注視点は代表カットと同じ。
+				offset = Vector3(3.9, 1.3, -3.9)
 		_camera.global_position = target + offset
 		_camera.look_at(target)
 		return
@@ -393,6 +469,20 @@ func _start_scenario() -> void:
 				"duration": 3.0},
 			{"name": "待機", "duration": 1.0},
 		]
+	elif _gallery:
+		# 日常動作12項目。各項目の前に待機0.4秒（ラベルと開始姿勢の
+		# 提示）、後に0.25秒（区切り）を置く。転倒は倒れた姿勢で
+		# 終えるため末尾の区切りを置かない。
+		_scenario = []
+		for i in GALLERY.size():
+			_scenario.append({"name": GALLERY[i][0],
+				"gallery_stage": i, "gallery_index": i,
+				"duration": 0.4})
+			_scenario.append({"name": GALLERY[i][0],
+				"gallery": i, "gallery_index": i})
+			if i < GALLERY.size() - 1:
+				_scenario.append({"name": GALLERY[i][0],
+					"gallery_index": i, "duration": 0.25})
 	_metrics = {"phases": []}
 	_next_phase()
 
@@ -412,8 +502,17 @@ func _next_phase() -> void:
 	_character.set_facing_fixed(phase.get("fixed", false),
 		_character.rotation.y)
 	_character.set_crouch(phase.get("crouch", false))
-	if phase.has("gallery"):
-		_play_gallery(phase["gallery"])
+	if _gallery and _gallery_label and phase.has("gallery_index"):
+		_gallery_label.text = "%d/%d　%s" % [
+			phase["gallery_index"] + 1, GALLERY.size(), phase["name"]]
+	if phase.has("gallery_stage"):
+		_stage_gallery(phase["gallery_stage"])
+		_character.stop()
+	elif phase.has("gallery"):
+		if _gallery:
+			_play_gallery_sequence(phase["gallery"])
+		else:
+			_play_gallery(phase["gallery"])
 	elif phase.has("jump"):
 		_character.stop()
 		_character.jump()
@@ -521,7 +620,7 @@ func _sample_eval(delta: float, phase: Dictionary) -> void:
 
 
 func _record_eval(phase: Dictionary) -> void:
-	if _preview:
+	if _preview or _gallery:
 		return
 	if phase["name"] == "待機" and _h0 < 0.0 and not _h0_samples.is_empty():
 		_h0 = _median(_h0_samples)
@@ -569,8 +668,9 @@ func _record_eval(phase: Dictionary) -> void:
 
 func _finish_scenario() -> void:
 	_metrics["total_seconds"] = snappedf(_elapsed, 0.01)
-	print("KAYKIT_REPLAY_SUMMARY ", JSON.stringify(_metrics))
-	if not _preview:
+	if not _gallery:
+		print("KAYKIT_REPLAY_SUMMARY ", JSON.stringify(_metrics))
+	if not _preview and not _gallery:
 		_eval["implementation"] = "godot-kaykit"
 		print("EVAL_SUMMARY ", JSON.stringify(_eval))
 	get_tree().quit(0)

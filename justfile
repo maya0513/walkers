@@ -84,8 +84,8 @@ measure-godot-kaykit:
     grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-kaykit/reports/replay.json
     cat godot-kaykit/reports/replay.json
 
-# godot-kaykitの代表カットを3カメラ・通常速度と0.5倍速で録画する
-record-godot-kaykit:
+# godot-kaykitの代表カットとギャラリー録画を録画する
+record-godot-kaykit: record-gallery-godot-kaykit
     #!/usr/bin/env bash
     set -euo pipefail
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
@@ -108,6 +108,23 @@ record-godot-kaykit:
         fi
         rm -rf "$frames"
     done
+
+# godot-kaykitの日常動作ギャラリーを斜め・通常速度で録画する
+record-gallery-godot-kaykit:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-kaykit/previews
+    frames=$(mktemp -d)
+    trap 'rm -rf "$frames"' EXIT
+    timeout 300 {{godot}} --display-driver wayland --rendering-driver opengl3 \
+        --fixed-fps 60 --resolution 1280x720 \
+        --path godot-kaykit -- --gallery --camera=diag \
+        --capture="$frames" --capture-stride=2
+    ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+        -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+        -movflags +faststart "godot-kaykit/previews/godot-kaykit-gallery-diag-1x.mp4"
 
 # godot-mesh2motionの入力再生スモーク（計測要約を表示する）
 check-godot-mesh2motion:
