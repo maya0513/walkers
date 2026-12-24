@@ -26,7 +26,7 @@ Microsoft Rocketboxの完成体（服・髪込み、80骨）に、Mesh2Motionの
 just demo-godot-rocketbox     # デモ起動
 just check-godot-rocketbox    # 入力再生スモーク
 just measure-godot-rocketbox  # 計測してreports/replay.jsonへ保存
-just record-godot-rocketbox   # 代表カット録画
+just record-godot-rocketbox   # 代表カットとギャラリー録画
 ```
 
 デモの操作はWASD移動、Shiftで走る、Spaceで跳ぶ、Fで向き固定、
@@ -52,11 +52,16 @@ Q/Eでカメラ、1/2/3で体の切り替え、Gで日常・拡張動作の
 - `character/` — キャラクター本体。入力とカメラは持ちません。
 - `demo/` — 評価コース兼デモ。`--replay` で入力再生と計測、
   `--preview --camera=front|side|diag` で代表カット撮影、
+  `--gallery` でギャラリー録画の撮影、
   `--shots` で体とギャラリーの静止画撮影をします。
 - `assets/bodies/` — 変換済みの体GLBとBoneMap。
 - `assets/animations/` — 変換済みクリップGLBとBoneMap。
 - `tools/` — 素材の取得・変換スクリプトと選別表 `selection.json`。
-- `reports/` — 計測結果。`previews/` — 代表カット録画と静止画。
+- `reports/` — 計測結果。
+- `previews/` — 代表カット（front・side・diag、各通常速度と
+  0.5倍速）、日常・拡張動作20件のギャラリー録画
+  `godot-rocketbox-gallery-diag-1x.mp4`、側面静止画
+  `godot-rocketbox-side.png`。
 
 素材の再取得と再変換は次の順です。取得物は `cache/` に入り、
 リポジトリには含めません。
