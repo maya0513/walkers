@@ -48,16 +48,16 @@ with zipfile.ZipFile(D/'godot-100style-addon.zip','w',zipfile.ZIP_DEFLATED,compr
  for p in files(R/'addons/godot_100style'):z.write(p,p.relative_to(R))
  for n in ['LICENSE','docs/integration.md']:
   z.write(R/n,n)
- z.writestr('README.ja.md','''# godot-100style Godot部品
+ z.writestr('README.md','''# godot-100style Godot部品
 
 Godot 4.8 / 内蔵Jolt / 物理60Hz。addons/godot_100style/全体をコピーし、gray_humanoid.tscnを配置してください。
 入力・カメラはゲーム側から接続します。[APIと導入](docs/integration.md)を参照してください。
 モデルCC0、全15動作CC BY 4.0、コードMIT。[素材クレジット](addons/godot_100style/assets/CREDITS.md)と同梱ライセンスをゲームに含めてください。
 編集元・デモ・ギャラリー・再生成ツールは godot-100style-project.zip にあります。
 ''')
- z.writestr('README.md','Godot 4.8 / Jolt / 60 Hz. Copy addons/godot_100style/ and instantiate gray_humanoid.tscn. See docs/integration.md. Motion CC BY 4.0: include assets/CREDITS.md in your game credits.\n')
+ z.writestr('README.md','Godot 4.8 / 内蔵Jolt / 物理60Hz。addons/godot_100style/全体をコピーし、gray_humanoid.tscnを配置してください。詳しいAPIは docs/integration.md にあります。動作はCC BY 4.0です。assets/CREDITS.md をゲームのクレジットへ含めてください。\n')
 
-root_files=['README.md','README.ja.md','LICENSE','THIRD_PARTY.md','project.godot','export_presets.cfg','.gitignore']
+root_files=['README.md','LICENSE','THIRD_PARTY.md','project.godot','export_presets.cfg','.gitignore']
 with zipfile.ZipFile(D/'godot-100style-project.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  for n in root_files:z.write(R/n,Path('godot-100style')/n)
  for n in ['addons','demo','source','docs','previews','reports','tools','tests']:

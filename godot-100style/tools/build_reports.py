@@ -139,7 +139,7 @@ lines+=['','平地の貫通1cm以下、坂・階段2cm以下、支持中の滑�
  f"- **51 GIF / 45パノラマ**。全{preview['gif_frames_decoded']} GIFフレームを復号し、全視点にモデルが写ること、17姿勢・寸法、SHA-256、ローカルリンク、JavaScript構文、埋込みJSONの一致を検査。[previews_validation.json](previews_validation.json)。",
  '- 歩行・ジョグの低速GIFは60Hzで描画した元フレームから25fpsへ符号化。GIFの実時間は1/100秒へ丸め、単発動作のみ末尾0.5秒を保持します。実際の再生時間は一覧JSONへ記録しています。',
  '- ブラウザーのURL安全ポリシーがローカルHTMLを開く操作を拒否したため、ブラウザー表示・ボタン操作の自動確認は未実施です。上記のファイル・画像・構文検査と、目視した姿勢列を確認記録とします。', '',
- '数値検査だけで自然さを合格扱いにはしていません。[歩行・ジョグの見方と実装対応](../docs/gait_reference.ja.md)、[目視確認記録](VISUAL_REVIEW.md)、[オフラインギャラリー](../previews/index.html)から形と流れを確認できます。','']
+ '数値検査だけで自然さを合格扱いにはしていません。[歩行・ジョグの見方と実装対応](../docs/gait_reference.md)、[目視確認記録](VISUAL_REVIEW.md)、[オフラインギャラリー](../previews/index.html)から形と流れを確認できます。','']
 (R/'reports/VALIDATION.md').write_text('\n'.join(lines))
 (R/'reports/README.md').write_text('# 確認記録\n\n[検証結果](VALIDATION.md) / [今回の修正](BUG_FIXES.md) / [検査手順](../docs/validation.md) / [目視確認](VISUAL_REVIEW.md) / [元素材との比較](SOURCE_COMPARISON.md) / [確認動画](runtime_demo.mp4) / [ギャラリー](../previews/index.html)\n')
 print('REPORTS BUILT / measured evidence, source comparisons, validation summary')
