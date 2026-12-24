@@ -177,23 +177,25 @@ record-godot-rocketbox:
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
     mkdir -p godot-rocketbox/previews
+    {{godot}} --headless --import --path godot-rocketbox > /dev/null 2>&1
     for cam in front side diag; do
         frames=$(mktemp -d)
         timeout 400 {{godot}} --display-driver wayland --rendering-driver vulkan \
-            --resolution 960x540 \
+            --fixed-fps 60 \
             --path godot-rocketbox -- --preview --camera="$cam" --capture="$frames"
-        ffmpeg -nostdin -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 960x540 -framerate 60 -i "$frames/frame%08d.raw" \
+        ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
             -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
             -movflags +faststart "godot-rocketbox/previews/godot-rocketbox-$cam-1x.mp4"
-        ffmpeg -nostdin -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 960x540 -framerate 30 -i "$frames/frame%08d.raw" \
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
             -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
             -movflags +faststart "godot-rocketbox/previews/godot-rocketbox-$cam-0.5x.mp4"
         if [ "$cam" = side ]; then
-            ffmpeg -nostdin -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 960x540 -i "$frames/frame00000180.raw" \
+            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.png" \
                 -vf "scale=960:540" -frames:v 1 godot-rocketbox/previews/godot-rocketbox-side.png
         fi
         rm -rf "$frames"
     done
+    rm -f godot-rocketbox/previews/*.png.import
 
 # リンク確認と一括検査をまとめて実行する
 check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox

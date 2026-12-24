@@ -36,7 +36,6 @@ var capture_index := 0
 var capture_enabled := false
 var shot_queue: Array = []
 var shot_frame := 0
-var last_captured_frame := -1
 
 # 計測
 var metrics := {}
@@ -94,11 +93,8 @@ func _ready() -> void:
 			capture_dir = "res://demo/output/preview-" + camera_kind
 		DirAccess.make_dir_recursive_absolute(capture_dir if capture_dir.begins_with("/") else ProjectSettings.globalize_path(capture_dir))
 		if capture_enabled:
-			# 撮影は実時間描画で物理フレームごとに拾う。時間を遅くして取りこぼしを防ぐ。
-			Engine.time_scale = 0.2
-			Engine.physics_ticks_per_second = 12
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-			Engine.max_fps = 30
+			# 撮影は--fixed-fps 60で物理フレームごとに拾う。
+			Engine.max_physics_steps_per_frame = 2
 		segments = _preview_segments()
 		_next_segment()
 	elif mode == "shots":
@@ -106,10 +102,7 @@ func _ready() -> void:
 			capture_dir = "res://demo/output/shots"
 		DirAccess.make_dir_recursive_absolute(capture_dir if capture_dir.begins_with("/") else ProjectSettings.globalize_path(capture_dir))
 		if capture_enabled:
-			Engine.time_scale = 0.2
-			Engine.physics_ticks_per_second = 12
-			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-			Engine.max_fps = 30
+			Engine.max_physics_steps_per_frame = 2
 		_build_shot_queue()
 
 
@@ -405,16 +398,11 @@ func _write_summary() -> void:
 func _process(_delta: float) -> void:
 	if mode == "preview":
 		_update_preview_camera()
-		if capture_enabled and frame != last_captured_frame:
-			last_captured_frame = frame
-			viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
-			await RenderingServer.frame_post_draw
-			var path := capture_dir.path_join("frame%08d.raw" % capture_index)
+		if capture_enabled and frame > capture_index:
+			# 画面の提示に依存せず、SubViewportを強制描画して保存する。
+			RenderingServer.force_draw(false)
 			var img := viewport.get_texture().get_image()
-			img.convert(Image.FORMAT_RGB8)
-			var f := FileAccess.open(path, FileAccess.WRITE)
-			f.store_buffer(img.get_data())
-			f.close()
+			img.save_png(capture_dir.path_join("frame%08d.png" % capture_index))
 			capture_index += 1
 	elif mode == "shots":
 		camera_kind = "diag"
@@ -510,7 +498,9 @@ func _shots_step() -> void:
 	if shot_frame == 45:
 		print("SHOT ", metrics["current_shot"])
 		if capture_enabled:
-			await RenderingServer.frame_post_draw
+			camera_kind = "diag"
+			_update_preview_camera()
+			RenderingServer.force_draw(false)
 			var path := capture_dir.path_join(String(metrics["current_shot"]) + ".png")
 			viewport.get_texture().get_image().save_png(path)
 		_next_shot()
