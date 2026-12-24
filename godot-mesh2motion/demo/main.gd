@@ -3,9 +3,11 @@ extends Node3D
 ## 通常起動ではWASDで操作できる。計測は補助で、最終判定は録画を目で見る。
 ##
 ## 操作: WASD/矢印=移動、Shift=走行、Space=ジャンプ、F=向き固定の切替、
-## Tab=日常・拡張動作の再生、右ドラッグ=視点、ホイール=距離、R=初期位置。
+## Tab=日常・拡張動作の再生、I=足IKの切替、右ドラッグ=視点、
+## ホイール=距離、R=初期位置。
 ## 引数: --replay で入力再生と計測、--preview で録画用シナリオ、
-## --camera=side|front|diag で録画カメラの方向。
+## --camera=side|front|diag で録画カメラの方向、
+## --foot-ik=off|position|full で足IKのモード。
 
 const CharacterScene := preload("res://character/character.tscn")
 const CharacterScript := preload("res://character/character.gd")
@@ -21,6 +23,7 @@ var gallery_clips: Array[String] = []
 
 var mode := "play"  # play / replay / preview
 var preview_camera := "side"
+var foot_ik_arg := ""  # off / position / full。空ならキャラクターの既定
 var capture_dir := ""
 var capture_count := 0
 var physics_ticks := 0
@@ -50,6 +53,9 @@ var _stop_done_pos := Vector3.ZERO
 var _turn_target := Vector3.ZERO
 var _turn_done_time := -1.0
 var _elapsed := 0.0
+# 足IK試行の補助計測（坂・階段での足裏と地面の距離・角度誤差）
+var _ground_errors: Array[float] = []
+var _sole_angle_errors: Array[float] = []
 
 
 func _ready() -> void:
@@ -63,9 +69,18 @@ func _ready() -> void:
 			mode = "preview"
 		elif arg.begins_with("--camera="):
 			preview_camera = arg.trim_prefix("--camera=")
+		elif arg.begins_with("--foot-ik="):
+			foot_ik_arg = arg.trim_prefix("--foot-ik=")
 	_build_course()
 	character = CharacterScene.instantiate()
 	add_child(character)
+	match foot_ik_arg:
+		"off":
+			character.foot_ik_mode = CharacterScript.FootIKMode.OFF
+		"position":
+			character.foot_ik_mode = CharacterScript.FootIKMode.POSITION
+		"full":
+			character.foot_ik_mode = CharacterScript.FootIKMode.FULL
 	camera = Camera3D.new()
 	camera.fov = 50.0
 	add_child(camera)
@@ -161,7 +176,8 @@ func _update_hud() -> void:
 	if mode != "play":
 		hud.text = phase_name
 		return
-	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / Tab 日常・拡張動作 / R 初期位置"
+	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / Tab 日常・拡張動作 / I 足IK / R 初期位置"
+	hud.text += "\n足IK: " + ["off", "position", "full"][character.foot_ik_mode]
 	if character.heading_fixed:
 		hud.text += "\n向き固定モード"
 
@@ -190,6 +206,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				gallery_index = (gallery_index + 1) % gallery_clips.size()
 				character.play_single(gallery_clips[gallery_index])
 				hud.text = gallery_clips[gallery_index]
+			KEY_I:
+				character.foot_ik_mode = (character.foot_ik_mode + 1) % 3
+				_update_hud()
 			KEY_R:
 				character.global_position = Vector3.ZERO
 				character.velocity = Vector3.ZERO
@@ -302,6 +321,8 @@ func _run_timeline(delta: float) -> void:
 		phase_name = timeline[timeline_index]["name"]
 		_phase_start_pos = character.global_position
 		_slip_samples.clear()
+		_ground_errors.clear()
+		_sole_angle_errors.clear()
 		_prev_feet.clear()
 		_steady_start_time = -1.0
 		_delay50 = -1.0
@@ -361,12 +382,44 @@ func _measure_slip(delta: float) -> void:
 				_stop_done_pos = character.global_position
 		else:
 			_stop_still_time = 0.0
+	if phase_name in ["坂と段差", "階段"] and timeline_time > 0.5 \
+			and character.is_on_floor():
+		_measure_ground(feet)
 	if _turn_target != Vector3.ZERO and _turn_done_time < 0.0:
 		var forward: Vector3 = character.get_node("Visual").global_transform.basis.z
 		forward.y = 0.0
 		if forward.normalized().angle_to(_turn_target) < deg_to_rad(10.0):
 			_turn_done_time = timeline_time
 	_prev_feet = feet
+
+
+# 足IK試行の補助計測。接地らしい足について、足首高さと地面の距離誤差と、
+# 足裏法線が地面法線からずれる角度を集める。共通定義の指標ではなく、
+# 足IKの前後比較専用。階段の地面は斜面状の当たり判定を指す。
+func _measure_ground(feet: Array[Vector3]) -> void:
+	var sole_normals: Array[Vector3] = character.sole_world_normals()
+	var space := get_world_3d().direct_space_state
+	for i in 2:
+		var query := PhysicsRayQueryParameters3D.create(
+				feet[i] + Vector3.UP * 0.4, feet[i] - Vector3.UP * 0.6)
+		query.exclude = [character.get_rid()]
+		var hit := space.intersect_ray(query)
+		if hit.is_empty():
+			continue
+		var error: float = feet[i].y - (hit["position"].y + 0.098)
+		if absf(error) > 0.06:
+			continue  # 遊脚は数えない
+		_ground_errors.append(error)
+		var angle := rad_to_deg(sole_normals[i].angle_to(hit["normal"]))
+		_sole_angle_errors.append(angle)
+
+
+func _percentile(values: Array[float], ratio: float) -> float:
+	if values.is_empty():
+		return -1.0
+	var sorted := values.duplicate()
+	sorted.sort()
+	return sorted[mini(int(sorted.size() * ratio), sorted.size() - 1)]
 
 
 func _record_phase() -> void:
@@ -423,6 +476,27 @@ func _record_phase() -> void:
 	elif phase_name == "方向転換180度":
 		_eval["turn180_s"] = snappedf(_turn_done_time, 0.001) \
 			if _turn_done_time >= 0.0 else null
+	elif phase_name in ["坂と段差", "階段"]:
+		var key := "slope" if phase_name == "坂と段差" else "stairs"
+		if not _eval.has("foot_ik"):
+			_eval["foot_ik"] = {}
+		_eval["foot_ik"][key] = {
+			"samples": _ground_errors.size(),
+			"ground_error_median_m": snappedf(_median(_ground_errors), 0.001),
+			"ground_error_abs_p90_m": snappedf(
+					_percentile(_abs_values(_ground_errors), 0.9), 0.001),
+			"sole_angle_median_deg": snappedf(
+					_median(_sole_angle_errors), 0.1),
+			"sole_angle_p90_deg": snappedf(
+					_percentile(_sole_angle_errors, 0.9), 0.1),
+		}
+
+
+func _abs_values(values: Array[float]) -> Array[float]:
+	var out: Array[float] = []
+	for value in values:
+		out.append(absf(value))
+	return out
 
 
 func _finish() -> void:
@@ -430,6 +504,9 @@ func _finish() -> void:
 		print(JSON.stringify({"implementation": "godot-mesh2motion",
 				"phases": metrics}, "  "))
 		_eval["implementation"] = "godot-mesh2motion"
+		if not _eval.has("foot_ik"):
+			_eval["foot_ik"] = {}
+		_eval["foot_ik"]["mode"] = ["off", "position", "full"][character.foot_ik_mode]
 		print("EVAL_SUMMARY ", JSON.stringify(_eval))
 	get_tree().quit()
 

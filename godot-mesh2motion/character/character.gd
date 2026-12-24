@@ -8,8 +8,15 @@ extends CharacterBody3D
 ##
 ## 速度の目安はクリップの自然速度推定（reports/metrics.md）に合わせる。
 ## 歩行0.98m/s、走行2.74m/s、後退1.02m/s、横移動0.8m/s。
+##
+## 足IKは切り替え式で、接地した足の高さ（POSITION）と足裏角度（FULL）を
+## 地面へ合わせる。水平位置は変えない。詳細はfoot_ik_modifier.gd。
 
 signal single_finished(clip_name: String)
+
+enum FootIKMode { OFF, POSITION, FULL }
+
+const FootIKModifierScript := preload("res://character/foot_ik_modifier.gd")
 
 const WALK_SPEED := 0.98
 const RUN_SPEED := 2.74
@@ -25,12 +32,18 @@ var move_direction := Vector3.ZERO  # ワールド座標、水平成分のみ使
 var target_speed := 0.0
 var heading_fixed := false
 var fixed_facing := Vector3(0, 0, -1)
+var foot_ik_mode := FootIKMode.OFF
 
 var _playback: AnimationNodeStateMachinePlayback
 var _single_node: AnimationNodeAnimation
 var _single_timescale: AnimationNodeTimeScale
 var _single_name := ""
 var _skeleton: Skeleton3D
+# IK適用後の最終姿勢。foot_ik_modifier.gdが毎フレーム記録する。
+var _final_feet: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _final_balls: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _final_sole_normals: Array[Vector3] = [Vector3.UP, Vector3.UP]
+var _final_valid := false
 var _was_on_floor := true
 var _jump_single := false
 
@@ -38,6 +51,7 @@ var _jump_single := false
 func _ready() -> void:
 	_skeleton = $Visual/model/Armature/Skeleton3D
 	_build_animation()
+	_build_foot_ik()
 	_playback = $AnimationTree.get("parameters/playback")
 	$AnimationTree.animation_finished.connect(_on_animation_finished)
 
@@ -101,8 +115,62 @@ func _build_animation() -> void:
 		transition.xfade_time = 0.2
 		machine.add_transition(pair[0], pair[1], transition)
 	$AnimationTree.tree_root = machine
-	$AnimationTree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+	$AnimationTree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 	$AnimationTree.active = true
+
+
+# 足IKのノード群を組み立てる。モディファイアは子順に実行されるため、
+# 計測（PROBE）→左右のTwoBoneIK3D→左右の角度合わせ（ALIGN）の順に置く。
+func _build_foot_ik() -> void:
+	_skeleton.modifier_callback_mode_process = \
+			Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS
+	var holder := Node3D.new()
+	holder.name = "FootIK"
+	add_child(holder)
+	var targets: Array = []
+	var poles: Array = []
+	for side in ["Left", "Right"]:
+		var target := Node3D.new()
+		target.name = "Target" + side
+		holder.add_child(target)
+		targets.append(target)
+		var pole := Node3D.new()
+		pole.name = "Pole" + side
+		holder.add_child(pole)
+		poles.append(pole)
+	var probe = FootIKModifierScript.new()
+	probe.name = "FootIKProbe"
+	probe.role = FootIKModifierScript.Role.PROBE
+	probe.character = self
+	probe.targets = targets
+	probe.poles = poles
+	_skeleton.add_child(probe)
+	for i in 2:
+		var suffix := "l" if i == 0 else "r"
+		var ik := TwoBoneIK3D.new()
+		ik.name = "FootIK" + ("Left" if i == 0 else "Right")
+		ik.setting_count = 1
+		ik.set_root_bone_name(0, "thigh_" + suffix)
+		ik.set_middle_bone_name(0, "calf_" + suffix)
+		ik.set_end_bone_name(0, "foot_" + suffix)
+		ik.influence = 0.0
+		_skeleton.add_child(ik)
+		ik.set_target_node(0, ik.get_path_to(targets[i]))
+		ik.set_pole_node(0, ik.get_path_to(poles[i]))
+		probe.ik_nodes.append(ik)
+		probe.foot_bones.append(_skeleton.find_bone("foot_" + suffix))
+	for i in 2:
+		var suffix := "l" if i == 0 else "r"
+		var align = FootIKModifierScript.new()
+		align.name = "FootAlign" + ("Left" if i == 0 else "Right")
+		align.role = FootIKModifierScript.Role.ALIGN
+		align.character = self
+		align.align_bone = _skeleton.find_bone("foot_" + suffix)
+		align.align_index = i
+		align.ball_bone = _skeleton.find_bone("ball_" + suffix)
+		align.influence = 0.0
+		_skeleton.add_child(align)
+		probe.align_nodes.append(align)
 
 
 func _anim_node(clip_name: String) -> AnimationNodeAnimation:
@@ -138,8 +206,31 @@ func jump() -> void:
 
 
 func foot_world_positions() -> Array[Vector3]:
+	if _final_valid:
+		return _final_feet.duplicate()
+	return _bone_world_positions(["foot_l", "foot_r"])
+
+
+func ball_world_positions() -> Array[Vector3]:
+	if _final_valid:
+		return _final_balls.duplicate()
+	return _bone_world_positions(["ball_l", "ball_r"])
+
+
+# 足裏法線の近似。ball骨のZ軸が静止姿勢でほぼ真上を向く。
+func sole_world_normals() -> Array[Vector3]:
+	if _final_valid:
+		return _final_sole_normals.duplicate()
 	var out: Array[Vector3] = []
-	for bone_name in ["foot_l", "foot_r"]:
+	for bone_name in ["ball_l", "ball_r"]:
+		var pose := _skeleton.get_bone_global_pose(_skeleton.find_bone(bone_name))
+		out.append((_skeleton.global_transform.basis * pose.basis.z).normalized())
+	return out
+
+
+func _bone_world_positions(bone_names: Array) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for bone_name in bone_names:
 		var pose := _skeleton.get_bone_global_pose(_skeleton.find_bone(bone_name))
 		out.append(_skeleton.global_transform * pose.origin)
 	return out
