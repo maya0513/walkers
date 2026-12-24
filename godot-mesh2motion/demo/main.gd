@@ -1,0 +1,343 @@
+extends Node3D
+## 評価コース兼デモ。docs/evaluation.mdの共通シナリオを入力再生でき、
+## 通常起動ではWASDで操作できる。計測は補助で、最終判定は録画を目で見る。
+##
+## 操作: WASD/矢印=移動、Shift=走行、Space=ジャンプ、F=向き固定の切替、
+## Tab=日常・拡張動作の再生、右ドラッグ=視点、ホイール=距離、R=初期位置。
+## 引数: --replay で入力再生と計測、--preview で録画用シナリオ、
+## --camera=side|front|diag で録画カメラの方向。
+
+const CharacterScene := preload("res://character/character.tscn")
+const CharacterScript := preload("res://character/character.gd")
+
+var character: CharacterBody3D
+var camera: Camera3D
+var hud: Label
+var cam_yaw := 0.6
+var cam_pitch := 0.35
+var cam_distance := 5.0
+var gallery_index := -1
+var gallery_clips: Array[String] = []
+
+var mode := "play"  # play / replay / preview
+var preview_camera := "side"
+var timeline: Array = []
+var timeline_time := 0.0
+var timeline_index := -1
+var phase_name := ""
+var metrics := {}
+var _prev_feet: Array[Vector3] = []
+var _slip_samples: Array[float] = []
+var _phase_start_pos := Vector3.ZERO
+var _elapsed := 0.0
+
+
+func _ready() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg == "--replay":
+			mode = "replay"
+		elif arg == "--preview":
+			mode = "preview"
+		elif arg.begins_with("--camera="):
+			preview_camera = arg.trim_prefix("--camera=")
+	_build_course()
+	character = CharacterScene.instantiate()
+	add_child(character)
+	camera = Camera3D.new()
+	camera.fov = 50.0
+	add_child(camera)
+	hud = Label.new()
+	hud.position = Vector2(16, 12)
+	hud.add_theme_font_size_override("font_size", 20)
+	add_child(hud)
+	var metadata = JSON.parse_string(
+		FileAccess.get_file_as_string("res://assets/metadata.json"))
+	for clip in metadata["clips"]:
+		if clip["use"] == "ギャラリー":
+			gallery_clips.append(clip["file"].trim_suffix(".glb").replace("-", "_"))
+	if mode != "play":
+		_build_timeline()
+	_update_hud()
+
+
+func _material(color: Color) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	return mat
+
+
+func _add_box(pos: Vector3, size: Vector3, color: Color,
+		rotation_x := 0.0, collide := true) -> void:
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	box.material = _material(color)
+	mesh.mesh = box
+	mesh.position = pos
+	mesh.rotation.x = rotation_x
+	add_child(mesh)
+	if collide:
+		var body := StaticBody3D.new()
+		var shape := CollisionShape3D.new()
+		var shape_box := BoxShape3D.new()
+		shape_box.size = size
+		shape.shape = shape_box
+		body.add_child(shape)
+		body.position = pos
+		body.rotation.x = rotation_x
+		add_child(body)
+
+
+func _build_course() -> void:
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-50, -30, 0)
+	sun.shadow_enabled = true
+	add_child(sun)
+	var env := WorldEnvironment.new()
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color(0.55, 0.65, 0.75)
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.7, 0.72, 0.75)
+	environment.ambient_light_energy = 0.8
+	env.environment = environment
+	add_child(env)
+
+	_add_box(Vector3(0, -0.5, -20), Vector3(60, 1, 90), Color(0.45, 0.5, 0.45))
+	# 距離の目印（1m間隔の薄い線、5mごとに濃く）
+	for i in range(-30, 31):
+		var color := Color(0.3, 0.32, 0.3) if i % 5 == 0 else Color(0.52, 0.56, 0.52)
+		_add_box(Vector3(0, 0.005, i), Vector3(20, 0.01, 0.05), color, 0.0, false)
+	# 坂（x=10のレーン、-Z方向へ登る15度）
+	_add_box(Vector3(10, 0.65, -8), Vector3(4, 0.3, 6), Color(0.6, 0.55, 0.45),
+			deg_to_rad(15.0))
+	_add_box(Vector3(10, 1.45, -13.5), Vector3(4, 0.3, 5), Color(0.6, 0.55, 0.45))
+	# 階段（見た目は段、当たり判定は斜面）
+	for i in 6:
+		_add_box(Vector3(16, 0.09 + i * 0.18, -5.0 - i * 0.32),
+				Vector3(3, 0.18, 0.32), Color(0.55, 0.5, 0.5), 0.0, false)
+	_add_box(Vector3(16, 0.45, -5.8), Vector3(3, 0.2, 2.6), Color(0.55, 0.5, 0.5),
+			deg_to_rad(24.0))
+	_add_box(Vector3(16, 0.93, -8.5), Vector3(3, 0.2, 3), Color(0.55, 0.5, 0.5))
+	# 壁
+	_add_box(Vector3(-6, 1.0, -10), Vector3(4, 2, 0.3), Color(0.65, 0.45, 0.4))
+
+
+func _update_hud() -> void:
+	if mode != "play":
+		hud.text = phase_name
+		return
+	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / Tab 日常・拡張動作 / R 初期位置"
+	if character.heading_fixed:
+		hud.text += "\n向き固定モード"
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if mode != "play":
+		return
+	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		cam_yaw -= event.relative.x * 0.005
+		cam_pitch = clampf(cam_pitch + event.relative.y * 0.005, 0.05, 1.2)
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			cam_distance = maxf(2.0, cam_distance - 0.5)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			cam_distance = minf(12.0, cam_distance + 0.5)
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_SPACE:
+				character.jump()
+			KEY_F:
+				character.heading_fixed = not character.heading_fixed
+				character.fixed_facing = -camera.global_transform.basis.z
+				character.fixed_facing.y = 0
+				character.fixed_facing = character.fixed_facing.normalized()
+			KEY_TAB:
+				gallery_index = (gallery_index + 1) % gallery_clips.size()
+				character.play_single(gallery_clips[gallery_index])
+				hud.text = gallery_clips[gallery_index]
+			KEY_R:
+				character.global_position = Vector3.ZERO
+				character.velocity = Vector3.ZERO
+
+
+func _play_input() -> void:
+	var input := Vector2.ZERO
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		input.y -= 1
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		input.y += 1
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		input.x -= 1
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		input.x += 1
+	var forward := -camera.global_transform.basis.z
+	forward.y = 0
+	forward = forward.normalized()
+	var right := camera.global_transform.basis.x
+	right.y = 0
+	right = right.normalized()
+	character.move_direction = (right * input.x - forward * input.y)
+	var running := Input.is_key_pressed(KEY_SHIFT)
+	if character.heading_fixed:
+		character.target_speed = CharacterScript.BACK_SPEED if input.y > 0 \
+				else CharacterScript.WALK_SPEED
+		if input.x != 0 and input.y == 0:
+			character.target_speed = CharacterScript.STRAFE_SPEED
+	else:
+		character.target_speed = CharacterScript.RUN_SPEED if running \
+				else CharacterScript.WALK_SPEED
+
+
+func _phase(duration: float, name: String, action: Callable) -> void:
+	timeline.append({"duration": duration, "name": name, "action": action})
+
+
+func _move(dir: Vector3, speed: float, fixed := false) -> void:
+	character.heading_fixed = fixed
+	if fixed:
+		character.fixed_facing = Vector3(0, 0, -1)
+	character.move_direction = dir
+	character.target_speed = speed
+
+
+func _teleport(pos: Vector3) -> void:
+	character.global_position = pos
+	character.velocity = Vector3.ZERO
+	character.move_direction = Vector3.ZERO
+
+
+func _build_timeline() -> void:
+	var walk: float = CharacterScript.WALK_SPEED
+	var run: float = CharacterScript.RUN_SPEED
+	if mode == "preview":
+		_phase(1.5, "待機", func() -> void: _move(Vector3.ZERO, 0))
+		_phase(3.0, "歩行", func() -> void: _move(Vector3(0, 0, -1), walk))
+		_phase(3.0, "走行", func() -> void: _move(Vector3(0, 0, -1), run))
+		_phase(1.5, "停止", func() -> void: _move(Vector3.ZERO, 0))
+		_phase(2.0, "後退", func() -> void: _move(Vector3(0, 0, 1),
+				CharacterScript.BACK_SPEED, true))
+		_phase(2.0, "横移動", func() -> void: _move(Vector3(1, 0, 0),
+				CharacterScript.STRAFE_SPEED, true))
+		_phase(1.0, "ジャンプ", func() -> void:
+			_move(Vector3(0, 0, -1), walk)
+			character.jump())
+		_phase(1.5, "着地", func() -> void: _move(Vector3.ZERO, 0))
+		for clip in ["pick_up", "sit_ground_idle", "greeting", "crawl"]:
+			_phase(2.5, clip, func() -> void:
+				_move(Vector3.ZERO, 0)
+				character.play_single(clip))
+		return
+	# docs/evaluation.mdの共通シナリオ
+	_phase(5.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(4.0, "歩行", func() -> void: _move(Vector3(0, 0, -1), walk))
+	_phase(4.0, "走行", func() -> void: _move(Vector3(0, 0, -1), run))
+	_phase(2.0, "減速停止", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(2.0, "方向転換90度", func() -> void: _move(Vector3(1, 0, 0), walk))
+	_phase(2.0, "方向転換180度", func() -> void: _move(Vector3(-1, 0, 0), walk))
+	_phase(1.0, "停止", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(2.0, "後退（向き固定）", func() -> void: _move(Vector3(0, 0, 1),
+			CharacterScript.BACK_SPEED, true))
+	_phase(2.0, "横移動左（向き固定）", func() -> void: _move(Vector3(-1, 0, 0),
+			CharacterScript.STRAFE_SPEED, true))
+	_phase(2.0, "横移動右（向き固定）", func() -> void: _move(Vector3(1, 0, 0),
+			CharacterScript.STRAFE_SPEED, true))
+	_phase(0.5, "坂へ移動", func() -> void: _teleport(Vector3(10, 0, -3)))
+	_phase(4.0, "坂と段差", func() -> void: _move(Vector3(0, 0, -1), walk))
+	_phase(0.5, "階段へ移動", func() -> void: _teleport(Vector3(16, 0, -2.5)))
+	_phase(4.0, "階段", func() -> void: _move(Vector3(0, 0, -1), walk))
+	_phase(0.5, "平地へ移動", func() -> void: _teleport(Vector3(0, 0, 0)))
+	_phase(1.0, "ジャンプ", func() -> void:
+		_move(Vector3(0, 0, -1), walk)
+		character.jump())
+	_phase(2.0, "着地と停止", func() -> void: _move(Vector3.ZERO, 0))
+	_phase(3.0, "しゃがみ（該当なし、膝つきで代替表示）", func() -> void:
+		_move(Vector3.ZERO, 0)
+		character.play_single("kneel"))
+
+
+func _run_timeline(delta: float) -> void:
+	_elapsed += delta
+	timeline_time += delta
+	if timeline_index < 0 or timeline_time >= timeline[timeline_index]["duration"]:
+		if timeline_index >= 0:
+			_record_phase()
+		timeline_index += 1
+		timeline_time = 0.0
+		if timeline_index >= timeline.size():
+			_finish()
+			return
+		phase_name = timeline[timeline_index]["name"]
+		_phase_start_pos = character.global_position
+		_slip_samples.clear()
+		_prev_feet.clear()
+		timeline[timeline_index]["action"].call()
+		_update_hud()
+	_measure_slip(delta)
+
+
+func _measure_slip(delta: float) -> void:
+	if timeline_time < 0.5:
+		_prev_feet = character.foot_world_positions()
+		return
+	var feet: Array[Vector3] = character.foot_world_positions()
+	if _prev_feet.size() == feet.size() and delta > 0:
+		for i in feet.size():
+			var v: Vector3 = (feet[i] - _prev_feet[i]) / delta
+			if feet[i].y < 0.115 and absf(v.y) < 0.2 and character.is_on_floor():
+				v.y = 0
+				_slip_samples.append(v.length())
+	_prev_feet = feet
+
+
+func _record_phase() -> void:
+	var slip_median := 0.0
+	if not _slip_samples.is_empty():
+		var sorted := _slip_samples.duplicate()
+		sorted.sort()
+		slip_median = sorted[sorted.size() / 2]
+	if phase_name.ends_with("へ移動"):
+		return
+	metrics[phase_name] = {
+		"distance_m": snappedf(
+			(character.global_position - _phase_start_pos).length(), 0.01),
+		"end_position": [snappedf(character.global_position.x, 0.01),
+			snappedf(character.global_position.y, 0.01),
+			snappedf(character.global_position.z, 0.01)],
+		"foot_slip_median_mps": snappedf(slip_median, 0.001),
+		"slip_samples": _slip_samples.size(),
+		"slip_max_mps": snappedf(_slip_samples.max() if not _slip_samples.is_empty() else 0.0, 0.001),
+	}
+
+
+func _finish() -> void:
+	if mode == "replay":
+		print(JSON.stringify({"implementation": "godot-mesh2motion",
+				"phases": metrics}, "  "))
+	get_tree().quit()
+
+
+func _physics_process(delta: float) -> void:
+	if mode == "play":
+		_play_input()
+	else:
+		_run_timeline(delta)
+
+
+func _process(_delta: float) -> void:
+	var target: Vector3 = character.global_position + Vector3(0, 1.1, 0)
+	var offset := Vector3.ZERO
+	if mode == "preview":
+		match preview_camera:
+			"front":
+				offset = Vector3(0, 1.2, -5)
+			"diag":
+				offset = Vector3(3.5, 1.8, 3.5)
+			_:
+				offset = Vector3(5, 1.2, 0)
+		camera.global_position = target + offset
+	else:
+		offset = Vector3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch),
+				cos(cam_yaw) * cos(cam_pitch)) * cam_distance
+		camera.global_position = target + offset
+	camera.look_at(target)
