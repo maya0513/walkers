@@ -1,0 +1,1455 @@
+{
+ "format_version": 1,
+ "frame_rate": 30,
+ "frame_stride": 109,
+ "total_frames": 16214,
+ "total_seconds": 540.4661262000003,
+ "root_smooth_window_frames": 7,
+ "bones": [
+  {
+   "name": "Hips",
+   "parent": -1,
+   "offset": [
+    -0.106641,
+    0.993378,
+    -0.168111
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "ToSpine",
+   "parent": 0,
+   "offset": [
+    0.00010505499999999999,
+    0.0138907,
+    0.0713956
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "Spine",
+   "parent": 1,
+   "offset": [
+    -0.00010505499999999999,
+    0.1,
+    -0.01
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "Spine1",
+   "parent": 2,
+   "offset": [
+    -0.0,
+    0.12,
+    -0.0160637
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "Neck",
+   "parent": 3,
+   "offset": [
+    -0.0,
+    0.27,
+    -0.0226658
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "Head",
+   "parent": 4,
+   "offset": [
+    -0.0,
+    0.09,
+    -0.0212705
+   ],
+   "end_offset": [
+    -0.0,
+    0.11,
+    -0.02
+   ]
+  },
+  {
+   "name": "LeftShoulder",
+   "parent": 3,
+   "offset": [
+    -0.08,
+    0.196109,
+    -0.028645200000000003
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "LeftArm",
+   "parent": 6,
+   "offset": [
+    -0.12,
+    0.01,
+    -0.006810549999999999
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "LeftForeArm",
+   "parent": 7,
+   "offset": [
+    -0.19,
+    0.0,
+    0.015260800000000001
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "LeftHand",
+   "parent": 8,
+   "offset": [
+    -0.23,
+    0.0,
+    -0.0
+   ],
+   "end_offset": [
+    -0.1,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "RightShoulder",
+   "parent": 3,
+   "offset": [
+    0.08,
+    0.196109,
+    -0.028645200000000003
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "RightArm",
+   "parent": 10,
+   "offset": [
+    0.12,
+    0.01,
+    -0.006810549999999999
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "RightForeArm",
+   "parent": 11,
+   "offset": [
+    0.19,
+    0.0,
+    0.015260800000000001
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "RightHand",
+   "parent": 12,
+   "offset": [
+    0.23,
+    0.0,
+    -0.0
+   ],
+   "end_offset": [
+    0.1,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "LeftUpLeg",
+   "parent": 0,
+   "offset": [
+    -0.09,
+    -0.07172450000000001,
+    -0.0
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "LeftLeg",
+   "parent": 14,
+   "offset": [
+    -0.0,
+    -0.441113,
+    -0.0
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "LeftFoot",
+   "parent": 15,
+   "offset": [
+    -0.0,
+    -0.36182899999999996,
+    -0.0
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "LeftToeBase",
+   "parent": 16,
+   "offset": [
+    -0.0,
+    -0.0484184,
+    -0.13
+   ],
+   "end_offset": [
+    -0.0,
+    0.01,
+    -0.06
+   ]
+  },
+  {
+   "name": "RightUpLeg",
+   "parent": 0,
+   "offset": [
+    0.09,
+    -0.07172450000000001,
+    -0.0
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "RightLeg",
+   "parent": 18,
+   "offset": [
+    -0.0,
+    -0.440551,
+    -0.0
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "RightFoot",
+   "parent": 19,
+   "offset": [
+    -0.0,
+    -0.36146900000000004,
+    -0.0
+   ],
+   "end_offset": null
+  },
+  {
+   "name": "RightToeBase",
+   "parent": 20,
+   "offset": [
+    -0.0,
+    -0.0492256,
+    -0.13
+   ],
+   "end_offset": [
+    -0.0,
+    0.01,
+    -0.06
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "stand",
+   "source": "Female1_A01_Stand.bvh",
+   "category": "idle",
+   "mirrored": false,
+   "start_frame": 0,
+   "frame_count": 91,
+   "duration": 3.0333303000000003,
+   "yaw_delta_deg": 1.1466577735068801,
+   "median_root_speed": 0.008513554053049982,
+   "displacement": [
+    0.002842803636513982,
+    -0.01269273612333981
+   ]
+  },
+  {
+   "name": "stand_mirror",
+   "source": "Female1_A01_Stand.bvh",
+   "category": "idle",
+   "mirrored": true,
+   "start_frame": 91,
+   "frame_count": 91,
+   "duration": 3.0333303000000003,
+   "yaw_delta_deg": -1.1466577735068801,
+   "median_root_speed": 0.008513554053049982,
+   "displacement": [
+    -0.002842803636513982,
+    -0.01269273612333981
+   ]
+  },
+  {
+   "name": "sway",
+   "source": "Female1_A02_Sway.bvh",
+   "category": "idle",
+   "mirrored": false,
+   "start_frame": 182,
+   "frame_count": 362,
+   "duration": 12.066654600000001,
+   "yaw_delta_deg": 4.861963773709314,
+   "median_root_speed": 0.045879349827442,
+   "displacement": [
+    0.015843099337454963,
+    0.012061894434272339
+   ]
+  },
+  {
+   "name": "sway_mirror",
+   "source": "Female1_A02_Sway.bvh",
+   "category": "idle",
+   "mirrored": true,
+   "start_frame": 544,
+   "frame_count": 362,
+   "duration": 12.066654600000001,
+   "yaw_delta_deg": -4.861963773709314,
+   "median_root_speed": 0.045879349827442,
+   "displacement": [
+    -0.015843099337454963,
+    0.012061894434272339
+   ]
+  },
+  {
+   "name": "swing",
+   "source": "Female1_A03_Swing.bvh",
+   "category": "idle",
+   "mirrored": false,
+   "start_frame": 906,
+   "frame_count": 436,
+   "duration": 14.533318800000002,
+   "yaw_delta_deg": 2.2414554187635387,
+   "median_root_speed": 0.05337671632934733,
+   "displacement": [
+    0.01648888741705185,
+    -0.007669489833765327
+   ]
+  },
+  {
+   "name": "swing_mirror",
+   "source": "Female1_A03_Swing.bvh",
+   "category": "idle",
+   "mirrored": true,
+   "start_frame": 1342,
+   "frame_count": 436,
+   "duration": 14.533318800000002,
+   "yaw_delta_deg": -2.2414554187635387,
+   "median_root_speed": 0.05337671632934733,
+   "displacement": [
+    -0.01648888741705185,
+    -0.007669489833765327
+   ]
+  },
+  {
+   "name": "look",
+   "source": "Female1_A04_Look.bvh",
+   "category": "idle",
+   "mirrored": false,
+   "start_frame": 1778,
+   "frame_count": 639,
+   "duration": 21.2999787,
+   "yaw_delta_deg": -0.8176075933326445,
+   "median_root_speed": 0.009535665313956741,
+   "displacement": [
+    0.0025667311674051024,
+    -0.014936897046056488
+   ]
+  },
+  {
+   "name": "look_mirror",
+   "source": "Female1_A04_Look.bvh",
+   "category": "idle",
+   "mirrored": true,
+   "start_frame": 2417,
+   "frame_count": 639,
+   "duration": 21.2999787,
+   "yaw_delta_deg": 0.8176075933326445,
+   "median_root_speed": 0.009535665313956741,
+   "displacement": [
+    -0.0025667311674051024,
+    -0.014936897046056488
+   ]
+  },
+  {
+   "name": "stand_to_walk",
+   "source": "Female1_B01_StandToWalk.bvh",
+   "category": "start",
+   "mirrored": false,
+   "start_frame": 3056,
+   "frame_count": 188,
+   "duration": 6.266660400000001,
+   "yaw_delta_deg": 0.8232751302133395,
+   "median_root_speed": 0.6968863456474582,
+   "displacement": [
+    0.398188890020032,
+    -3.6241678030505358
+   ]
+  },
+  {
+   "name": "stand_to_walk_mirror",
+   "source": "Female1_B01_StandToWalk.bvh",
+   "category": "start",
+   "mirrored": true,
+   "start_frame": 3244,
+   "frame_count": 188,
+   "duration": 6.266660400000001,
+   "yaw_delta_deg": -0.8232751302133395,
+   "median_root_speed": 0.6968863456474582,
+   "displacement": [
+    -0.398188890020032,
+    -3.6241678030505358
+   ]
+  },
+  {
+   "name": "walk_to_stand",
+   "source": "Female1_B02_WalkToStand.bvh",
+   "category": "stop",
+   "mirrored": false,
+   "start_frame": 3432,
+   "frame_count": 166,
+   "duration": 5.5333278,
+   "yaw_delta_deg": -14.715754339535717,
+   "median_root_speed": 0.77836616425413,
+   "displacement": [
+    0.461674090950838,
+    -3.42499148761119
+   ]
+  },
+  {
+   "name": "walk_to_stand_mirror",
+   "source": "Female1_B02_WalkToStand.bvh",
+   "category": "stop",
+   "mirrored": true,
+   "start_frame": 3598,
+   "frame_count": 166,
+   "duration": 5.5333278,
+   "yaw_delta_deg": 14.715754339535717,
+   "median_root_speed": 0.77836616425413,
+   "displacement": [
+    -0.461674090950838,
+    -3.42499148761119
+   ]
+  },
+  {
+   "name": "walk_to_stand_2",
+   "source": "Female1_B02_WalkToStandT2.bvh",
+   "category": "stop",
+   "mirrored": false,
+   "start_frame": 3764,
+   "frame_count": 148,
+   "duration": 4.933328400000001,
+   "yaw_delta_deg": 0.5229121846320134,
+   "median_root_speed": 0.774874313798358,
+   "displacement": [
+    -0.3767258586629854,
+    -3.289145422561393
+   ]
+  },
+  {
+   "name": "walk_to_stand_2_mirror",
+   "source": "Female1_B02_WalkToStandT2.bvh",
+   "category": "stop",
+   "mirrored": true,
+   "start_frame": 3912,
+   "frame_count": 148,
+   "duration": 4.933328400000001,
+   "yaw_delta_deg": -0.5229121846320134,
+   "median_root_speed": 0.774874313798358,
+   "displacement": [
+    0.3767258586629854,
+    -3.289145422561393
+   ]
+  },
+  {
+   "name": "walk",
+   "source": "Female1_B03_Walk1.bvh",
+   "category": "walk",
+   "mirrored": false,
+   "start_frame": 4060,
+   "frame_count": 230,
+   "duration": 7.666659000000001,
+   "yaw_delta_deg": 2.102906857359008,
+   "median_root_speed": 1.065646240588405,
+   "displacement": [
+    0.6289312475519009,
+    -7.961118971279044
+   ]
+  },
+  {
+   "name": "walk_mirror",
+   "source": "Female1_B03_Walk1.bvh",
+   "category": "walk",
+   "mirrored": true,
+   "start_frame": 4290,
+   "frame_count": 230,
+   "duration": 7.666659000000001,
+   "yaw_delta_deg": -2.102906857359008,
+   "median_root_speed": 1.065646240588405,
+   "displacement": [
+    -0.6289312475519009,
+    -7.961118971279044
+   ]
+  },
+  {
+   "name": "stand_to_walk_back",
+   "source": "Female1_B04_StandToWalkBack.bvh",
+   "category": "start",
+   "mirrored": false,
+   "start_frame": 4520,
+   "frame_count": 221,
+   "duration": 7.366659300000001,
+   "yaw_delta_deg": 4.96748250928624,
+   "median_root_speed": 0.5522539311497199,
+   "displacement": [
+    -0.004494762527598936,
+    3.5031162457312757
+   ]
+  },
+  {
+   "name": "stand_to_walk_back_mirror",
+   "source": "Female1_B04_StandToWalkBack.bvh",
+   "category": "start",
+   "mirrored": true,
+   "start_frame": 4741,
+   "frame_count": 221,
+   "duration": 7.366659300000001,
+   "yaw_delta_deg": -4.96748250928624,
+   "median_root_speed": 0.5522539311497199,
+   "displacement": [
+    0.004494762527598936,
+    3.5031162457312757
+   ]
+  },
+  {
+   "name": "walk_backwards",
+   "source": "Female1_B05_WalkBackwards.bvh",
+   "category": "backward",
+   "mirrored": false,
+   "start_frame": 4962,
+   "frame_count": 347,
+   "duration": 11.566655100000002,
+   "yaw_delta_deg": 10.0925384351447,
+   "median_root_speed": 0.7904541669787484,
+   "displacement": [
+    0.6098731545421647,
+    8.207889273246893
+   ]
+  },
+  {
+   "name": "walk_backwards_mirror",
+   "source": "Female1_B05_WalkBackwards.bvh",
+   "category": "backward",
+   "mirrored": true,
+   "start_frame": 5309,
+   "frame_count": 347,
+   "duration": 11.566655100000002,
+   "yaw_delta_deg": -10.0925384351447,
+   "median_root_speed": 0.7904541669787484,
+   "displacement": [
+    -0.6098731545421647,
+    8.207889273246893
+   ]
+  },
+  {
+   "name": "walk_backwards_to_stand",
+   "source": "Female1_B06_WalkBackwardsToStand.bvh",
+   "category": "stop",
+   "mirrored": false,
+   "start_frame": 5656,
+   "frame_count": 246,
+   "duration": 8.199991800000001,
+   "yaw_delta_deg": 3.4191435288369183,
+   "median_root_speed": 0.49996720411862033,
+   "displacement": [
+    0.28627175703068614,
+    3.409391377178016
+   ]
+  },
+  {
+   "name": "walk_backwards_to_stand_mirror",
+   "source": "Female1_B06_WalkBackwardsToStand.bvh",
+   "category": "stop",
+   "mirrored": true,
+   "start_frame": 5902,
+   "frame_count": 246,
+   "duration": 8.199991800000001,
+   "yaw_delta_deg": -3.4191435288369183,
+   "median_root_speed": 0.49996720411862033,
+   "displacement": [
+    -0.28627175703068614,
+    3.409391377178016
+   ]
+  },
+  {
+   "name": "walk_backwards_turn_forwards",
+   "source": "Female1_B07_WalkBackwardsTurnForwards.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 6148,
+   "frame_count": 261,
+   "duration": 8.6999913,
+   "yaw_delta_deg": 181.8424263483059,
+   "median_root_speed": 0.954740808639475,
+   "displacement": [
+    0.7673937846779704,
+    7.878803181217478
+   ]
+  },
+  {
+   "name": "walk_backwards_turn_forwards_mirror",
+   "source": "Female1_B07_WalkBackwardsTurnForwards.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 6409,
+   "frame_count": 261,
+   "duration": 8.6999913,
+   "yaw_delta_deg": -181.8424263483059,
+   "median_root_speed": 0.954740808639475,
+   "displacement": [
+    -0.7673937846779704,
+    7.878803181217478
+   ]
+  },
+  {
+   "name": "walk_backwards_stop_forwards",
+   "source": "Female1_B08_WalkBackwardsStopForwards.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 6670,
+   "frame_count": 321,
+   "duration": 10.6999893,
+   "yaw_delta_deg": -1.976207420091994,
+   "median_root_speed": 0.7800235440163679,
+   "displacement": [
+    -0.0877308653592466,
+    0.5077973390237308
+   ]
+  },
+  {
+   "name": "walk_backwards_stop_forwards_mirror",
+   "source": "Female1_B08_WalkBackwardsStopForwards.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 6991,
+   "frame_count": 321,
+   "duration": 10.6999893,
+   "yaw_delta_deg": 1.976207420091994,
+   "median_root_speed": 0.7800235440163679,
+   "displacement": [
+    0.0877308653592466,
+    0.5077973390237308
+   ]
+  },
+  {
+   "name": "walk_turn_left_90",
+   "source": "Female1_B09_WalkTurnLeft90.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 7312,
+   "frame_count": 214,
+   "duration": 7.133326200000001,
+   "yaw_delta_deg": 103.34466908095213,
+   "median_root_speed": 0.918267887110477,
+   "displacement": [
+    -3.1184609506721954,
+    -2.796272073914965
+   ]
+  },
+  {
+   "name": "walk_turn_left_90_mirror",
+   "source": "Female1_B09_WalkTurnLeft90.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 7526,
+   "frame_count": 214,
+   "duration": 7.133326200000001,
+   "yaw_delta_deg": -103.34466908095213,
+   "median_root_speed": 0.918267887110477,
+   "displacement": [
+    3.1184609506721954,
+    -2.796272073914965
+   ]
+  },
+  {
+   "name": "walk_turn_left_45",
+   "source": "Female1_B10_WalkTurnLeft45.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 7740,
+   "frame_count": 231,
+   "duration": 7.699992300000001,
+   "yaw_delta_deg": 42.740453301035735,
+   "median_root_speed": 1.005384292353104,
+   "displacement": [
+    -2.6613633204370823,
+    -6.0565646344431405
+   ]
+  },
+  {
+   "name": "walk_turn_left_45_mirror",
+   "source": "Female1_B10_WalkTurnLeft45.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 7971,
+   "frame_count": 231,
+   "duration": 7.699992300000001,
+   "yaw_delta_deg": -42.740453301035735,
+   "median_root_speed": 1.005384292353104,
+   "displacement": [
+    2.6613633204370823,
+    -6.0565646344431405
+   ]
+  },
+  {
+   "name": "walk_turn_left_135",
+   "source": "Female1_B11_WalkTurnLeft135.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 8202,
+   "frame_count": 246,
+   "duration": 8.199991800000001,
+   "yaw_delta_deg": 145.96791287960627,
+   "median_root_speed": 0.9509144357031487,
+   "displacement": [
+    -2.3516124245983168,
+    -0.8741342358736397
+   ]
+  },
+  {
+   "name": "walk_turn_left_135_mirror",
+   "source": "Female1_B11_WalkTurnLeft135.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 8448,
+   "frame_count": 246,
+   "duration": 8.199991800000001,
+   "yaw_delta_deg": -145.96791287960627,
+   "median_root_speed": 0.9509144357031487,
+   "displacement": [
+    2.3516124245983168,
+    -0.8741342358736397
+   ]
+  },
+  {
+   "name": "walk_turn_right_90",
+   "source": "Female1_B12_WalkTurnRight90.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 8694,
+   "frame_count": 234,
+   "duration": 7.799992200000001,
+   "yaw_delta_deg": -101.42585098589349,
+   "median_root_speed": 0.976517748648705,
+   "displacement": [
+    4.274321147108885,
+    -2.975941352254442
+   ]
+  },
+  {
+   "name": "walk_turn_right_90_mirror",
+   "source": "Female1_B12_WalkTurnRight90.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 8928,
+   "frame_count": 234,
+   "duration": 7.799992200000001,
+   "yaw_delta_deg": 101.42585098589349,
+   "median_root_speed": 0.976517748648705,
+   "displacement": [
+    -4.274321147108885,
+    -2.975941352254442
+   ]
+  },
+  {
+   "name": "walk_turn_right_45",
+   "source": "Female1_B13_WalkTurnRight45.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 9162,
+   "frame_count": 250,
+   "duration": 8.333325,
+   "yaw_delta_deg": -55.21059274105009,
+   "median_root_speed": 1.0691338858577732,
+   "displacement": [
+    3.897945349064783,
+    -6.278322605521365
+   ]
+  },
+  {
+   "name": "walk_turn_right_45_mirror",
+   "source": "Female1_B13_WalkTurnRight45.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 9412,
+   "frame_count": 250,
+   "duration": 8.333325,
+   "yaw_delta_deg": 55.21059274105009,
+   "median_root_speed": 1.0691338858577732,
+   "displacement": [
+    -3.897945349064783,
+    -6.278322605521365
+   ]
+  },
+  {
+   "name": "walk_turn_right_135",
+   "source": "Female1_B14_WalkTurnRight135.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 9662,
+   "frame_count": 270,
+   "duration": 8.999991000000001,
+   "yaw_delta_deg": -134.12707954255026,
+   "median_root_speed": 0.9926341666415173,
+   "displacement": [
+    3.3618350133164627,
+    -0.4346073759966902
+   ]
+  },
+  {
+   "name": "walk_turn_right_135_mirror",
+   "source": "Female1_B14_WalkTurnRight135.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 9932,
+   "frame_count": 270,
+   "duration": 8.999991000000001,
+   "yaw_delta_deg": 134.12707954255026,
+   "median_root_speed": 0.9926341666415173,
+   "displacement": [
+    -3.3618350133164627,
+    -0.4346073759966902
+   ]
+  },
+  {
+   "name": "walk_turn_around_180",
+   "source": "Female1_B15_WalkTurnAround180.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 10202,
+   "frame_count": 319,
+   "duration": 10.6333227,
+   "yaw_delta_deg": 182.7009070439683,
+   "median_root_speed": 0.8751110435330398,
+   "displacement": [
+    -0.04251728503541989,
+    0.08353493693788616
+   ]
+  },
+  {
+   "name": "walk_turn_around_180_mirror",
+   "source": "Female1_B15_WalkTurnAround180.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 10521,
+   "frame_count": 319,
+   "duration": 10.6333227,
+   "yaw_delta_deg": -182.7009070439683,
+   "median_root_speed": 0.8751110435330398,
+   "displacement": [
+    0.04251728503541989,
+    0.08353493693788616
+   ]
+  },
+  {
+   "name": "walk_turn_change_direction",
+   "source": "Female1_B16_WalkTurnChangeDirection.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 10840,
+   "frame_count": 326,
+   "duration": 10.8666558,
+   "yaw_delta_deg": -89.57006614660926,
+   "median_root_speed": 0.845154903935894,
+   "displacement": [
+    4.04755641874277,
+    -3.60161818658778
+   ]
+  },
+  {
+   "name": "walk_turn_change_direction_mirror",
+   "source": "Female1_B16_WalkTurnChangeDirection.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 11166,
+   "frame_count": 326,
+   "duration": 10.8666558,
+   "yaw_delta_deg": 89.57006614660926,
+   "median_root_speed": 0.845154903935894,
+   "displacement": [
+    -4.04755641874277,
+    -3.60161818658778
+   ]
+  },
+  {
+   "name": "side_step_left",
+   "source": "Female1_B22_SideStepLeft.bvh",
+   "category": "side",
+   "mirrored": false,
+   "start_frame": 11492,
+   "frame_count": 266,
+   "duration": 8.8666578,
+   "yaw_delta_deg": 34.33159210676882,
+   "median_root_speed": 0.7712105139828395,
+   "displacement": [
+    -5.194402949565125,
+    1.8792981489322986
+   ]
+  },
+  {
+   "name": "side_step_left_mirror",
+   "source": "Female1_B22_SideStepLeft.bvh",
+   "category": "side",
+   "mirrored": true,
+   "start_frame": 11758,
+   "frame_count": 266,
+   "duration": 8.8666578,
+   "yaw_delta_deg": -34.33159210676882,
+   "median_root_speed": 0.7712105139828395,
+   "displacement": [
+    5.194402949565125,
+    1.8792981489322986
+   ]
+  },
+  {
+   "name": "side_step_right",
+   "source": "Female1_B23_SideStepRight.bvh",
+   "category": "side",
+   "mirrored": false,
+   "start_frame": 12024,
+   "frame_count": 251,
+   "duration": 8.366658300000001,
+   "yaw_delta_deg": -10.0504294679425,
+   "median_root_speed": 0.9161369652362026,
+   "displacement": [
+    6.681405289635617,
+    0.5287522901231361
+   ]
+  },
+  {
+   "name": "side_step_right_mirror",
+   "source": "Female1_B23_SideStepRight.bvh",
+   "category": "side",
+   "mirrored": true,
+   "start_frame": 12275,
+   "frame_count": 251,
+   "duration": 8.366658300000001,
+   "yaw_delta_deg": 10.0504294679425,
+   "median_root_speed": 0.9161369652362026,
+   "displacement": [
+    -6.681405289635617,
+    0.5287522901231361
+   ]
+  },
+  {
+   "name": "run_to_stand",
+   "source": "Female1_C02_RunToStand.bvh",
+   "category": "stop",
+   "mirrored": false,
+   "start_frame": 12526,
+   "frame_count": 150,
+   "duration": 4.999995,
+   "yaw_delta_deg": -1.1451161562776797,
+   "median_root_speed": 0.13798240836079148,
+   "displacement": [
+    0.004003717603860757,
+    -4.03283298421242
+   ]
+  },
+  {
+   "name": "run_to_stand_mirror",
+   "source": "Female1_C02_RunToStand.bvh",
+   "category": "stop",
+   "mirrored": true,
+   "start_frame": 12676,
+   "frame_count": 150,
+   "duration": 4.999995,
+   "yaw_delta_deg": 1.1451161562776797,
+   "median_root_speed": 0.13798240836079148,
+   "displacement": [
+    -0.004003717603860757,
+    -4.03283298421242
+   ]
+  },
+  {
+   "name": "run",
+   "source": "Female1_C03_Run.bvh",
+   "category": "run",
+   "mirrored": false,
+   "start_frame": 12826,
+   "frame_count": 36,
+   "duration": 1.1999988000000001,
+   "yaw_delta_deg": 16.818421565910356,
+   "median_root_speed": 4.585268861536631,
+   "displacement": [
+    -0.64702680031874,
+    -4.9418999449269805
+   ]
+  },
+  {
+   "name": "run_mirror",
+   "source": "Female1_C03_Run.bvh",
+   "category": "run",
+   "mirrored": true,
+   "start_frame": 12862,
+   "frame_count": 36,
+   "duration": 1.1999988000000001,
+   "yaw_delta_deg": -16.818421565910356,
+   "median_root_speed": 4.585268861536631,
+   "displacement": [
+    0.64702680031874,
+    -4.9418999449269805
+   ]
+  },
+  {
+   "name": "run_to_walk",
+   "source": "Female1_C04_RunToWalk1.bvh",
+   "category": "transition",
+   "mirrored": false,
+   "start_frame": 12898,
+   "frame_count": 99,
+   "duration": 3.2999967000000003,
+   "yaw_delta_deg": -3.974578107215473,
+   "median_root_speed": 1.1998190414716596,
+   "displacement": [
+    0.4189339308262996,
+    -5.344000832878156
+   ]
+  },
+  {
+   "name": "run_to_walk_mirror",
+   "source": "Female1_C04_RunToWalk1.bvh",
+   "category": "transition",
+   "mirrored": true,
+   "start_frame": 12997,
+   "frame_count": 99,
+   "duration": 3.2999967000000003,
+   "yaw_delta_deg": 3.974578107215473,
+   "median_root_speed": 1.1998190414716596,
+   "displacement": [
+    -0.4189339308262996,
+    -5.344000832878156
+   ]
+  },
+  {
+   "name": "walk_to_run",
+   "source": "Female1_C05_WalkToRun.bvh",
+   "category": "transition",
+   "mirrored": false,
+   "start_frame": 13096,
+   "frame_count": 156,
+   "duration": 5.199994800000001,
+   "yaw_delta_deg": 20.923323517608875,
+   "median_root_speed": 1.088319380807981,
+   "displacement": [
+    -0.3429911394957501,
+    -6.96255780197478
+   ]
+  },
+  {
+   "name": "walk_to_run_mirror",
+   "source": "Female1_C05_WalkToRun.bvh",
+   "category": "transition",
+   "mirrored": true,
+   "start_frame": 13252,
+   "frame_count": 156,
+   "duration": 5.199994800000001,
+   "yaw_delta_deg": -20.923323517608875,
+   "median_root_speed": 1.088319380807981,
+   "displacement": [
+    0.3429911394957501,
+    -6.96255780197478
+   ]
+  },
+  {
+   "name": "stand_to_run_backwards",
+   "source": "Female1_C06_StandToRunBackwards.bvh",
+   "category": "start",
+   "mirrored": false,
+   "start_frame": 13408,
+   "frame_count": 225,
+   "duration": 7.4999925,
+   "yaw_delta_deg": 0.15408830646783975,
+   "median_root_speed": 0.08539795404458417,
+   "displacement": [
+    -0.06366449989129519,
+    6.449096494317319
+   ]
+  },
+  {
+   "name": "stand_to_run_backwards_mirror",
+   "source": "Female1_C06_StandToRunBackwards.bvh",
+   "category": "start",
+   "mirrored": true,
+   "start_frame": 13633,
+   "frame_count": 225,
+   "duration": 7.4999925,
+   "yaw_delta_deg": -0.15408830646783975,
+   "median_root_speed": 0.08539795404458417,
+   "displacement": [
+    0.06366449989129519,
+    6.449096494317319
+   ]
+  },
+  {
+   "name": "run_backwards",
+   "source": "Female1_C07_RunBackwards.bvh",
+   "category": "backward",
+   "mirrored": false,
+   "start_frame": 13858,
+   "frame_count": 94,
+   "duration": 3.1333302000000005,
+   "yaw_delta_deg": -3.251007765400116,
+   "median_root_speed": 2.7185425471361846,
+   "displacement": [
+    -1.539043327016651,
+    7.812658517911604
+   ]
+  },
+  {
+   "name": "run_backwards_mirror",
+   "source": "Female1_C07_RunBackwards.bvh",
+   "category": "backward",
+   "mirrored": true,
+   "start_frame": 13952,
+   "frame_count": 94,
+   "duration": 3.1333302000000005,
+   "yaw_delta_deg": 3.251007765400116,
+   "median_root_speed": 2.7185425471361846,
+   "displacement": [
+    1.539043327016651,
+    7.812658517911604
+   ]
+  },
+  {
+   "name": "run_backwards_to_stand",
+   "source": "Female1_C08_RunBackwardsToStand.bvh",
+   "category": "stop",
+   "mirrored": false,
+   "start_frame": 14046,
+   "frame_count": 117,
+   "duration": 3.8999961000000005,
+   "yaw_delta_deg": -7.872136140470309,
+   "median_root_speed": 1.801322572971101,
+   "displacement": [
+    -0.44545788423996147,
+    6.062246659747911
+   ]
+  },
+  {
+   "name": "run_backwards_to_stand_mirror",
+   "source": "Female1_C08_RunBackwardsToStand.bvh",
+   "category": "stop",
+   "mirrored": true,
+   "start_frame": 14163,
+   "frame_count": 117,
+   "duration": 3.8999961000000005,
+   "yaw_delta_deg": 7.872136140470309,
+   "median_root_speed": 1.801322572971101,
+   "displacement": [
+    0.44545788423996147,
+    6.062246659747911
+   ]
+  },
+  {
+   "name": "run_backwards_turn_forward",
+   "source": "Female1_C09_RunBackwardsTurnRunForward.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 14280,
+   "frame_count": 60,
+   "duration": 1.9999980000000002,
+   "yaw_delta_deg": -167.6581361004814,
+   "median_root_speed": 2.986378556137236,
+   "displacement": [
+    -0.39481200714866294,
+    5.804243532945746
+   ]
+  },
+  {
+   "name": "run_backwards_turn_forward_mirror",
+   "source": "Female1_C09_RunBackwardsTurnRunForward.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 14340,
+   "frame_count": 60,
+   "duration": 1.9999980000000002,
+   "yaw_delta_deg": 167.6581361004814,
+   "median_root_speed": 2.986378556137236,
+   "displacement": [
+    0.39481200714866294,
+    5.804243532945746
+   ]
+  },
+  {
+   "name": "run_backwards_stop_forward",
+   "source": "Female1_C10_RunBackwardsStopRunForward.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 14400,
+   "frame_count": 153,
+   "duration": 5.0999949,
+   "yaw_delta_deg": 4.701115402213219,
+   "median_root_speed": 2.5508969743176624,
+   "displacement": [
+    0.2841448046031718,
+    -0.09819371965418476
+   ]
+  },
+  {
+   "name": "run_backwards_stop_forward_mirror",
+   "source": "Female1_C10_RunBackwardsStopRunForward.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 14553,
+   "frame_count": 153,
+   "duration": 5.0999949,
+   "yaw_delta_deg": -4.701115402213219,
+   "median_root_speed": 2.5508969743176624,
+   "displacement": [
+    -0.2841448046031718,
+    -0.09819371965418476
+   ]
+  },
+  {
+   "name": "run_turn_left_90",
+   "source": "Female1_C11_RunTurnLeft90.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 14706,
+   "frame_count": 64,
+   "duration": 2.1333312,
+   "yaw_delta_deg": 78.5225769954803,
+   "median_root_speed": 2.4696442133588405,
+   "displacement": [
+    -1.468212424114638,
+    -3.960910463047572
+   ]
+  },
+  {
+   "name": "run_turn_left_90_mirror",
+   "source": "Female1_C11_RunTurnLeft90.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 14770,
+   "frame_count": 64,
+   "duration": 2.1333312,
+   "yaw_delta_deg": -78.5225769954803,
+   "median_root_speed": 2.4696442133588405,
+   "displacement": [
+    1.468212424114638,
+    -3.960910463047572
+   ]
+  },
+  {
+   "name": "run_turn_left_45",
+   "source": "Female1_C12_RunTurnLeft45.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 14834,
+   "frame_count": 76,
+   "duration": 2.5333308000000003,
+   "yaw_delta_deg": 40.34793659327167,
+   "median_root_speed": 2.959255434347548,
+   "displacement": [
+    -0.3869192385551343,
+    -6.233199203628883
+   ]
+  },
+  {
+   "name": "run_turn_left_45_mirror",
+   "source": "Female1_C12_RunTurnLeft45.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 14910,
+   "frame_count": 76,
+   "duration": 2.5333308000000003,
+   "yaw_delta_deg": -40.34793659327167,
+   "median_root_speed": 2.959255434347548,
+   "displacement": [
+    0.3869192385551343,
+    -6.233199203628883
+   ]
+  },
+  {
+   "name": "run_turn_left_135",
+   "source": "Female1_C13_RunTurnLeft135.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 14986,
+   "frame_count": 83,
+   "duration": 2.7666639,
+   "yaw_delta_deg": 144.72659068813527,
+   "median_root_speed": 2.2763138570496437,
+   "displacement": [
+    -2.437891729241212,
+    -0.15785147779886802
+   ]
+  },
+  {
+   "name": "run_turn_left_135_mirror",
+   "source": "Female1_C13_RunTurnLeft135.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 15069,
+   "frame_count": 83,
+   "duration": 2.7666639,
+   "yaw_delta_deg": -144.72659068813527,
+   "median_root_speed": 2.2763138570496437,
+   "displacement": [
+    2.437891729241212,
+    -0.15785147779886802
+   ]
+  },
+  {
+   "name": "run_turn_right_90",
+   "source": "Female1_C14_RunTurnRight90.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 15152,
+   "frame_count": 129,
+   "duration": 4.2999957,
+   "yaw_delta_deg": -93.28854133817273,
+   "median_root_speed": 1.9882543338713359,
+   "displacement": [
+    3.844100985441357,
+    -3.5984362268507213
+   ]
+  },
+  {
+   "name": "run_turn_right_90_mirror",
+   "source": "Female1_C14_RunTurnRight90.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 15281,
+   "frame_count": 129,
+   "duration": 4.2999957,
+   "yaw_delta_deg": 93.28854133817273,
+   "median_root_speed": 1.9882543338713359,
+   "displacement": [
+    -3.844100985441357,
+    -3.5984362268507213
+   ]
+  },
+  {
+   "name": "run_turn_right_45",
+   "source": "Female1_C15_RunTurnRight45.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 15410,
+   "frame_count": 64,
+   "duration": 2.1333312,
+   "yaw_delta_deg": -66.91641310201493,
+   "median_root_speed": 3.3664963497393656,
+   "displacement": [
+    4.22975326063575,
+    -4.829791544839081
+   ]
+  },
+  {
+   "name": "run_turn_right_45_mirror",
+   "source": "Female1_C15_RunTurnRight45.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 15474,
+   "frame_count": 64,
+   "duration": 2.1333312,
+   "yaw_delta_deg": 66.91641310201493,
+   "median_root_speed": 3.3664963497393656,
+   "displacement": [
+    -4.22975326063575,
+    -4.829791544839081
+   ]
+  },
+  {
+   "name": "run_turn_right_135",
+   "source": "Female1_C16_RunTurnRight135.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 15538,
+   "frame_count": 71,
+   "duration": 2.3666643,
+   "yaw_delta_deg": -135.46327361414717,
+   "median_root_speed": 2.3757024187455795,
+   "displacement": [
+    3.371028935073461,
+    0.07414647427720138
+   ]
+  },
+  {
+   "name": "run_turn_right_135_mirror",
+   "source": "Female1_C16_RunTurnRight135.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 15609,
+   "frame_count": 71,
+   "duration": 2.3666643,
+   "yaw_delta_deg": 135.46327361414717,
+   "median_root_speed": 2.3757024187455795,
+   "displacement": [
+    -3.371028935073461,
+    0.07414647427720138
+   ]
+  },
+  {
+   "name": "run_turn_around",
+   "source": "Female1_C17_RunTurnAround.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 15680,
+   "frame_count": 141,
+   "duration": 4.6999953,
+   "yaw_delta_deg": 178.84934351606893,
+   "median_root_speed": 3.2476384676917474,
+   "displacement": [
+    -0.0673848252490144,
+    -0.621925188940484
+   ]
+  },
+  {
+   "name": "run_turn_around_mirror",
+   "source": "Female1_C17_RunTurnAround.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 15821,
+   "frame_count": 141,
+   "duration": 4.6999953,
+   "yaw_delta_deg": -178.84934351606893,
+   "median_root_speed": 3.2476384676917474,
+   "displacement": [
+    0.0673848252490144,
+    -0.621925188940484
+   ]
+  },
+  {
+   "name": "run_change_direction",
+   "source": "Female1_C18_RunChangeDirection.bvh",
+   "category": "turn",
+   "mirrored": false,
+   "start_frame": 15962,
+   "frame_count": 126,
+   "duration": 4.199995800000001,
+   "yaw_delta_deg": 137.51367336491597,
+   "median_root_speed": 1.811017876718297,
+   "displacement": [
+    -3.6712357488920224,
+    -1.7334411740562432
+   ]
+  },
+  {
+   "name": "run_change_direction_mirror",
+   "source": "Female1_C18_RunChangeDirection.bvh",
+   "category": "turn",
+   "mirrored": true,
+   "start_frame": 16088,
+   "frame_count": 126,
+   "duration": 4.199995800000001,
+   "yaw_delta_deg": -137.51367336491597,
+   "median_root_speed": 1.811017876718297,
+   "displacement": [
+    3.6712357488920224,
+    -1.7334411740562432
+   ]
+  }
+ ],
+ "database_sha256": "4702e08ad1da854a1ba199d42dcd4187b46fbd888c91c9c1bc9261822a4235e2",
+ "source_archive": "Female1_bvh.zip",
+ "source_sha256": "84543297a24fe9900449675837b5b7758c5208d0f56b699d10a3eb362a46530a"
+}
