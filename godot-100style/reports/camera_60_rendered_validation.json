@@ -57,7 +57,7 @@
 		"stairs_actually_climbed": {
 			"details": {
 				"final_height_m": 1.60338795185089,
-				"step_m": 0.204793095588684
+				"step_m": 0.204793334007263
 			},
 			"pass": true
 		},
@@ -74,15 +74,15 @@
 			"pass": true
 		}
 	},
-	"controller_sha256": "b99bb04005610d1a10221efac074efcd6b6d60e1919821428968d171df5f7a75",
-	"display": "X11",
+	"controller_sha256": "cbf428f9e27f7e03d96b0aa69a170d3cd7ebddc9ad218c9249b30d19413b9485",
+	"display": "Wayland",
 	"failures": [],
 	"fps": 60,
 	"grounding_sha256": "6021139f6de89fa24bb3050e064f85469684e064dfc2c85b20f3c5ec3419f031",
 	"physics_hz": 60,
-	"project_sha256": "35d8b738d97ca5c80ee98fa57d1e7e5794e48fa8d85396c391e202ed7085eab5",
+	"project_sha256": "278c535b57b33f4d08ce1bdb467cf1e59a3d25bdd483d9bc77b80b78850744c7",
 	"renderer": "gl_compatibility",
 	"scope": "Native interpolated transforms; camera-relative body reference, collision, terrain and reset. Frame second differences measure tick judder, not total animation motion or GPU stalls.",
 	"status": "pass",
-	"test_sha256": "190a336bcb6df3d6dc69fa76bf980ffb3d9db3f7419dd553b15955abfb57bbcd"
+	"test_sha256": "eaea3b67d702156d8160de880590db9bc19542ad50a0936f589e3e4f4f47cb17"
 }

@@ -2488,8 +2488,8 @@
     "files": [
       {
         "file": "reports/runtime_demo.mp4",
-        "bytes": 6708344,
-        "sha256": "39b9d8f0ae5d436d7cf8c56526dd02e9250b4af63eeedc25b74d87c34c55ef87",
+        "bytes": 6032870,
+        "sha256": "35bbfbc1137e9cce64b11e6f3505fffb58f58d048b0a54296c012d14652e2410",
         "media": {
           "programs": [],
           "stream_groups": [],
@@ -2507,8 +2507,8 @@
       },
       {
         "file": "previews/runtime.gif",
-        "bytes": 5070955,
-        "sha256": "911a116a4213ac016aab0c9b1d29e6874478438fed9237cf79f5aecb4ee1d480",
+        "bytes": 6294243,
+        "sha256": "dbe2fa05840bd6e2b2cc85ed651ab7b239f5d6b40001c5af1be23970fdcb4b48",
         "media": {
           "programs": [],
           "stream_groups": [],
@@ -2526,15 +2526,15 @@
       },
       {
         "file": "previews/demo.png",
-        "bytes": 176596,
-        "sha256": "cd991ed7d7de0d9e40d55a5798718b41a8e2dade2df5c812674af2de9c6da4a3",
+        "bytes": 235845,
+        "sha256": "63b3437239a30826995b75d7367d3c136930645a229cba1b290fe0dca0376da2",
         "media": {
           "programs": [],
           "stream_groups": [],
           "streams": [
             {
-              "width": 1280,
-              "height": 800,
+              "width": 1600,
+              "height": 1000,
               "r_frame_rate": "25/1"
             }
           ],

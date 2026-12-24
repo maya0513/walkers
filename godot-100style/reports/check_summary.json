@@ -10,259 +10,259 @@
       "name": "import",
       "pass": true,
       "exit_code": 0,
-      "seconds": 13.186,
+      "seconds": 5.022,
       "log": ".cache/checks/import.stdout"
     },
     {
       "name": "parse_addons_godot_100style_character.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.471,
+      "seconds": 0.314,
       "log": ".cache/checks/parse_addons_godot_100style_character.gd.stdout"
     },
     {
       "name": "parse_addons_godot_100style_foot_targets.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.427,
+      "seconds": 0.215,
       "log": ".cache/checks/parse_addons_godot_100style_foot_targets.gd.stdout"
     },
     {
       "name": "parse_addons_godot_100style_locomotion_config.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.351,
+      "seconds": 0.213,
       "log": ".cache/checks/parse_addons_godot_100style_locomotion_config.gd.stdout"
     },
     {
       "name": "parse_addons_godot_100style_third_party_stairs_character_stairs_character.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.375,
+      "seconds": 0.214,
       "log": ".cache/checks/parse_addons_godot_100style_third_party_stairs_character_stairs_character.gd.stdout"
     },
     {
       "name": "parse_demo_main.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.606,
+      "seconds": 0.314,
       "log": ".cache/checks/parse_demo_main.gd.stdout"
     },
     {
       "name": "parse_demo_orbit_camera.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.434,
+      "seconds": 0.215,
       "log": ".cache/checks/parse_demo_orbit_camera.gd.stdout"
     },
     {
       "name": "parse_demo_player_input.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.529,
+      "seconds": 0.309,
       "log": ".cache/checks/parse_demo_player_input.gd.stdout"
     },
     {
       "name": "parse_demo_stage.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.423,
+      "seconds": 0.215,
       "log": ".cache/checks/parse_demo_stage.gd.stdout"
     },
     {
       "name": "parse_tests_camera.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.495,
+      "seconds": 0.308,
       "log": ".cache/checks/parse_tests_camera.gd.stdout"
     },
     {
       "name": "parse_tests_interaction.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.345,
+      "seconds": 0.309,
       "log": ".cache/checks/parse_tests_interaction.gd.stdout"
     },
     {
       "name": "parse_tests_locomotion.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.472,
+      "seconds": 0.324,
       "log": ".cache/checks/parse_tests_locomotion.gd.stdout"
     },
     {
       "name": "parse_tests_portable.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.367,
+      "seconds": 0.462,
       "log": ".cache/checks/parse_tests_portable.gd.stdout"
     },
     {
       "name": "parse_tests_regression.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.347,
+      "seconds": 0.618,
       "log": ".cache/checks/parse_tests_regression.gd.stdout"
     },
     {
       "name": "parse_tests_smoke.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.5,
+      "seconds": 0.509,
       "log": ".cache/checks/parse_tests_smoke.gd.stdout"
     },
     {
       "name": "parse_tests_turn_stability.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.52,
+      "seconds": 0.493,
       "log": ".cache/checks/parse_tests_turn_stability.gd.stdout"
     },
     {
       "name": "parse_tools_analyze_asset.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.427,
+      "seconds": 0.511,
       "log": ".cache/checks/parse_tools_analyze_asset.gd.stdout"
     },
     {
       "name": "parse_tools_bake_character.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.359,
+      "seconds": 0.535,
       "log": ".cache/checks/parse_tools_bake_character.gd.stdout"
     },
     {
       "name": "parse_tools_capture_startup.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.422,
+      "seconds": 0.416,
       "log": ".cache/checks/parse_tools_capture_startup.gd.stdout"
     },
     {
       "name": "parse_tools_configure_imports.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.375,
+      "seconds": 0.481,
       "log": ".cache/checks/parse_tools_configure_imports.gd.stdout"
     },
     {
       "name": "parse_tools_ground_asset.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.355,
+      "seconds": 0.492,
       "log": ".cache/checks/parse_tools_ground_asset.gd.stdout"
     },
     {
       "name": "parse_tools_record_demo.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.473,
+      "seconds": 0.526,
       "log": ".cache/checks/parse_tools_record_demo.gd.stdout"
     },
     {
       "name": "parse_tools_render_previews.gd",
       "pass": true,
       "exit_code": 0,
-      "seconds": 0.368,
+      "seconds": 0.504,
       "log": ".cache/checks/parse_tools_render_previews.gd.stdout"
     },
     {
       "name": "pose_contract",
       "pass": true,
       "exit_code": 0,
-      "seconds": 21.851,
+      "seconds": 22.515,
       "log": ".cache/checks/pose_contract.stdout"
     },
     {
       "name": "bilateral_asset",
       "pass": true,
       "exit_code": 0,
-      "seconds": 26.503,
+      "seconds": 26.195,
       "log": ".cache/checks/bilateral_asset.stdout"
     },
     {
       "name": "editable_asset",
       "pass": true,
       "exit_code": 0,
-      "seconds": 3.062,
+      "seconds": 3.067,
       "log": ".cache/checks/editable_asset.stdout"
     },
     {
       "name": "camera_30",
       "pass": true,
       "exit_code": 0,
-      "seconds": 1.341,
+      "seconds": 1.43,
       "log": ".cache/checks/camera_30.stdout"
     },
     {
       "name": "camera_60",
       "pass": true,
       "exit_code": 0,
-      "seconds": 1.34,
+      "seconds": 1.43,
       "log": ".cache/checks/camera_60.stdout"
     },
     {
       "name": "camera_75",
       "pass": true,
       "exit_code": 0,
-      "seconds": 1.336,
+      "seconds": 1.429,
       "log": ".cache/checks/camera_75.stdout"
     },
     {
       "name": "camera_120",
       "pass": true,
       "exit_code": 0,
-      "seconds": 1.243,
+      "seconds": 1.451,
       "log": ".cache/checks/camera_120.stdout"
     },
     {
       "name": "camera_144",
       "pass": true,
       "exit_code": 0,
-      "seconds": 1.255,
+      "seconds": 1.827,
       "log": ".cache/checks/camera_144.stdout"
     },
     {
       "name": "interaction",
       "pass": true,
       "exit_code": 0,
-      "seconds": 5.953,
+      "seconds": 6.626,
       "log": ".cache/checks/interaction.stdout"
     },
     {
       "name": "locomotion",
       "pass": true,
       "exit_code": 0,
-      "seconds": 19.032,
+      "seconds": 19.468,
       "log": ".cache/checks/locomotion.stdout"
     },
     {
       "name": "turn_stability",
       "pass": true,
       "exit_code": 0,
-      "seconds": 2.396,
+      "seconds": 2.265,
       "log": ".cache/checks/turn_stability.stdout"
     },
     {
       "name": "terrain",
       "pass": true,
       "exit_code": 0,
-      "seconds": 14.093,
+      "seconds": 14.458,
       "log": ".cache/checks/terrain.stdout"
     },
     {
       "name": "portable",
       "pass": true,
       "exit_code": 0,
-      "seconds": 5.758,
+      "seconds": 5.946,
       "log": ".cache/checks/portable.stdout"
     },
     {
       "name": "export",
       "pass": true,
       "exit_code": 0,
-      "seconds": 6.231,
+      "seconds": 6.326,
       "log": ".cache/checks/export.stdout"
     }
   ],
@@ -292,7 +292,7 @@
     "tools/build_reports.py": "15b56e26c164727d81a0baff810bd5eb2c1e28d62076b442058f6743523b0eb8",
     "tools/capture_startup.gd": "860abfd9c5a63d4751954bbaaf0ff9b77ec00f07a732f862e28480ea54231c7b",
     "tools/check.py": "e40b36a0cd65603ac1e9daa2642eb88bada3bd03ded5919d3d0024f48ba70c39",
-    "tools/check_camera.py": "73b630fb9afd5e83faa951acc4549c86a223edf60848c86f0864eaeeec6fc536",
+    "tools/check_camera.py": "6b1aa3b22f3a01fc95450c4be3b3e80aeaeca8596585cf8c305665e7304b2048",
     "tools/check_previews.py": "5356ffebe1452aac73103f474622844888bc393533c656153df35f36c05df075",
     "tools/configure_imports.gd": "4fcc6de9efd59bd09e68d0453e7add1354532ef10e71e00644e2357662f6e824",
     "tools/encode_previews.py": "0b801bee27f3c520a2f052e49b9097c9389589ed74d8a6e154aaf060043b36f1",

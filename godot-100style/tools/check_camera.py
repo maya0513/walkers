@@ -21,6 +21,8 @@ for fps in a.fps:
     args = [a.godot, '--path', str(R), '--audio-driver', 'Dummy', '--fixed-fps', str(fps),
             '--log-file', str(log.with_suffix('.log')), '--script', 'tests/camera.gd']
     args[1:1] = ['--rendering-method', 'gl_compatibility'] if a.rendered else ['--headless']
+    if a.rendered and os.environ.get('WAYLAND_DISPLAY') and not os.environ.get('DISPLAY'):
+        args[1:1] = ['--display-driver', 'wayland']
     result = subprocess.run(args+['--', str(fps)], cwd=R, env=env, text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
     log.with_suffix('.stdout').write_text(result.stdout)
