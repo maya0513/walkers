@@ -27,5 +27,29 @@ check-godot-100style:
 demo:
     {{godot}} --path godot-100style
 
+# godot-kaykitの入力再生スモーク（計測要約を表示する）
+check-godot-kaykit:
+    {{godot}} --headless --fixed-fps 60 --path godot-kaykit -- --replay
+
+# godot-kaykitのデモを起動する
+demo-godot-kaykit:
+    {{godot}} --path godot-kaykit
+
+# godot-kaykitの代表カットを側面から録画してpreviewsへ置く
+record-godot-kaykit:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    frames=$(mktemp -d)
+    trap 'rm -rf "$frames"' EXIT
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    timeout 180 {{godot}} --display-driver wayland --rendering-driver opengl3 \
+        --write-movie "$frames/frame.png" --fixed-fps 30 \
+        --path godot-kaykit -- --preview --camera=side
+    ffmpeg -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+        -vf scale=960:-2 -c:v libx264 -pix_fmt yuv420p \
+        godot-kaykit/previews/godot-kaykit-side.mp4
+    cp "$frames/frame00000180.png" godot-kaykit/previews/godot-kaykit-side.png
+
 # リンク確認と一括検査をまとめて実行する
-check: check-links check-godot-100style
+check: check-links check-godot-100style check-godot-kaykit
