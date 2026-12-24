@@ -96,6 +96,12 @@ var metrics := {}
 var _eval := {}
 var _prev_feet: Array[Vector3] = []
 var _slip_samples: Array[float] = []
+# 足滑りの原因切り分け用補助計測。共通定義の主指標とは別に、符号付き
+# 成分、左右別、高さ帯別、閾値感度、つま先速度、IK適用前の足首速度、
+# 骨盤上下動、膝屈曲を集める。採用判定には使わない。
+var _diag := {}
+var _prev_balls: Array[Vector3] = []
+var _prev_anim_feet: Array[Vector3] = []
 var _h0_samples: Array[float] = []
 var _h0 := -1.0
 var _phase_start_pos := Vector3.ZERO
@@ -706,6 +712,13 @@ func _run_timeline(delta: float) -> void:
 		phase_name = timeline[timeline_index]["name"]
 		_phase_start_pos = character.global_position
 		_slip_samples.clear()
+		_diag = {"fwd": [], "lat": [], "vert": [], "foot0": [], "foot1": [],
+				"band10": [], "band20": [], "band30": [],
+				"thr10": [], "thr20": [], "thr50": [], "ball": [],
+				"anim": [], "pelvis_y": [], "pelvis_fwd_vel": [],
+				"knee0": [], "knee1": [], "contact_frames": [0, 0]}
+		_prev_balls.clear()
+		_prev_anim_feet.clear()
 		_ankle_lift_max = 0.0
 		_ground_errors.clear()
 		_sole_angle_errors.clear()
@@ -773,6 +786,7 @@ func _measure_slip(delta: float) -> void:
 		if timeline_time > 1.0 and _h0 >= 0.0 and character.is_on_floor() \
 				and absf(speed - target) <= target * 0.05 \
 				and feet.size() == 2 and _prev_feet.size() == 2 and delta > 0.0:
+			_measure_slip_diag(feet, delta)
 			for i in 2:
 				var v: Vector3 = (feet[i] - _prev_feet[i]) / delta
 				if feet[i].y <= _h0 + 0.03:
@@ -799,6 +813,48 @@ func _measure_slip(delta: float) -> void:
 		if _turn_done_time < 0.0 or timeline_time <= _turn_done_time + 0.2:
 			_measure_turn(feet, forward, delta)
 	_prev_feet = feet
+
+
+# 足滑りの補助計測。移動方向は-Z固定の区間だけが対象（歩行・走行）。
+func _measure_slip_diag(feet: Array[Vector3], delta: float) -> void:
+	var balls: Array[Vector3] = character.ball_world_positions()
+	var anim_feet: Array[Vector3] = character.anim_foot_world_positions()
+	for i in 2:
+		var v: Vector3 = (feet[i] - _prev_feet[i]) / delta
+		var mag := Vector2(v.x, v.z).length()
+		var lift: float = feet[i].y - _h0
+		if lift <= 0.01:
+			_diag["thr10"].append(mag)
+		if lift <= 0.02:
+			_diag["thr20"].append(mag)
+		if lift <= 0.05:
+			_diag["thr50"].append(mag)
+		if lift <= 0.03:
+			_diag["contact_frames"][i] += 1
+			_diag["fwd"].append(-v.z)
+			_diag["lat"].append(absf(v.x))
+			_diag["vert"].append(absf(v.y))
+			_diag["foot%d" % i].append(mag)
+			if lift <= 0.01:
+				_diag["band10"].append(mag)
+			elif lift <= 0.02:
+				_diag["band20"].append(mag)
+			else:
+				_diag["band30"].append(mag)
+			if _prev_balls.size() == 2:
+				var bv: Vector3 = (balls[i] - _prev_balls[i]) / delta
+				_diag["ball"].append(Vector2(bv.x, bv.z).length())
+			if _prev_anim_feet.size() == 2:
+				var av: Vector3 = (anim_feet[i] - _prev_anim_feet[i]) / delta
+				_diag["anim"].append(Vector2(av.x, av.z).length())
+		var joints: Array[Vector3] = character.leg_joint_positions(i)
+		var thigh_dir: Vector3 = (joints[1] - joints[0]).normalized()
+		var calf_dir: Vector3 = (joints[2] - joints[1]).normalized()
+		_diag["knee%d" % i].append(rad_to_deg(thigh_dir.angle_to(calf_dir)))
+	var pelvis: Vector3 = character.pelvis_world_position()
+	_diag["pelvis_y"].append(pelvis.y)
+	_prev_balls = balls
+	_prev_anim_feet = anim_feet
 
 
 # 転換区間の補助計測。接地判定は足滑りと同じ高さ基準を使う。
@@ -875,6 +931,38 @@ func _percentile(values: Array[float], ratio: float) -> float:
 	return sorted[mini(int(sorted.size() * ratio), sorted.size() - 1)]
 
 
+func _diag_stats(values: Array) -> Dictionary:
+	var floats: Array[float] = []
+	for value in values:
+		floats.append(value)
+	if floats.is_empty():
+		return {"samples": 0}
+	return {"median": snappedf(_median(floats), 0.001),
+			"p90": snappedf(_percentile(floats, 0.9), 0.001),
+			"samples": floats.size()}
+
+
+func _slip_diag_summary() -> Dictionary:
+	var out := {}
+	for key in ["fwd", "lat", "vert", "foot0", "foot1", "band10", "band20",
+			"band30", "thr10", "thr20", "thr50", "ball", "anim",
+			"knee0", "knee1"]:
+		out[key] = _diag_stats(_diag.get(key, []))
+	var pelvis_y: Array = _diag.get("pelvis_y", [])
+	if not pelvis_y.is_empty():
+		out["pelvis_y_range_m"] = snappedf(pelvis_y.max() - pelvis_y.min(), 0.001)
+		out["pelvis_y_median_m"] = snappedf(_median(_to_floats(pelvis_y)), 0.001)
+	out["contact_frames"] = _diag.get("contact_frames", [0, 0])
+	return out
+
+
+func _to_floats(values: Array) -> Array[float]:
+	var out: Array[float] = []
+	for value in values:
+		out.append(value)
+	return out
+
+
 func _record_phase() -> void:
 	if phase_name.ends_with("へ移動"):
 		return
@@ -920,6 +1008,7 @@ func _record_phase() -> void:
 			"slip_samples": _slip_samples.size(),
 			"ankle_lift_max_m": snappedf(_ankle_lift_max, 0.001),
 		}
+		entry["slip_diag"] = _slip_diag_summary()
 		if _slip_samples.size() >= 100:
 			var sorted := _slip_samples.duplicate()
 			sorted.sort()

@@ -126,6 +126,13 @@ func _probe() -> void:
 		feet.append(skeleton.global_transform * pose.origin)
 		var ball_pose := skeleton.get_bone_global_pose(ball_bones[i])
 		balls.append(skeleton.global_transform * ball_pose.origin)
+	# IK適用前の位置を記録する（足滑りの原因切り分け用）。
+	var anim_feet: Array = character.get("_anim_feet")
+	var anim_balls: Array = character.get("_anim_balls")
+	for i in 2:
+		anim_feet[i] = feet[i]
+		anim_balls[i] = balls[i]
+	character.set("_anim_valid", true)
 
 	# 接地らしさと地面情報を先に集める。LOCKの開始判定に両足分が要る。
 	var contacts := [0.0, 0.0]

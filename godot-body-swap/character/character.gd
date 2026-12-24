@@ -54,6 +54,7 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.098, "sole_axis": Vector3.BACK,
 		"height": 1.83,
 		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
+		"pelvis": "pelvis",
 		"bones": [["thigh_l", "calf_l", "foot_l", "ball_l"],
 				["thigh_r", "calf_r", "foot_r", "ball_r"]],
 	},
@@ -64,6 +65,7 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": -0.07, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
 		"loco_scale": 1.0, "head_pitch_deg": 5.0, "push_forward_offset": 0.13,
+		"pelvis": "Hips",
 		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
 				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
 	},
@@ -74,6 +76,7 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
 		"loco_scale": 1.0, "head_pitch_deg": 5.0, "push_forward_offset": 0.13,
+		"pelvis": "Hips",
 		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
 				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
 	},
@@ -84,6 +87,7 @@ const BODIES := {
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.096, "sole_axis": Vector3.BACK,
 		"height": 1.62,
 		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
+		"pelvis": "pelvis",
 		"bones": [["thigh_l", "calf_l", "foot_l", "ball_l"],
 				["thigh_r", "calf_r", "foot_r", "ball_r"]],
 	},
@@ -154,6 +158,11 @@ var _final_feet: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _final_balls: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _final_sole_normals: Array[Vector3] = [Vector3.UP, Vector3.UP]
 var _final_valid := false
+# 足IK適用前（アニメーション本来）の足首・つま先位置。foot_ik_modifier.gdの
+# PROBEが記録し、足滑りの原因切り分け（IK前後の比較）に使う。
+var _anim_feet: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _anim_balls: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _anim_valid := false
 var _was_on_floor := true
 var _jump_single := false
 var _decouple_active := false
@@ -636,6 +645,27 @@ func foot_world_positions() -> Array[Vector3]:
 		return _final_feet.duplicate()
 	return _bone_world_positions([BODIES[body_id]["bones"][0][2],
 			BODIES[body_id]["bones"][1][2]])
+
+
+func anim_foot_world_positions() -> Array[Vector3]:
+	if _anim_valid:
+		return _anim_feet.duplicate()
+	return foot_world_positions()
+
+
+func bone_world_position(bone_name: String) -> Vector3:
+	var pose := _skeleton.get_bone_global_pose(_skeleton.find_bone(bone_name))
+	return _skeleton.global_transform * pose.origin
+
+
+func pelvis_world_position() -> Vector3:
+	return bone_world_position(BODIES[body_id]["pelvis"])
+
+
+func leg_joint_positions(side: int) -> Array[Vector3]:
+	var bones: Array = BODIES[body_id]["bones"][side]
+	return [bone_world_position(bones[0]), bone_world_position(bones[1]),
+			bone_world_position(bones[2])]
 
 
 func ball_world_positions() -> Array[Vector3]:
