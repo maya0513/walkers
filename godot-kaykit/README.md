@@ -75,6 +75,14 @@ Rig_Large、FBX版は入れていません。同梱セットの中にも、死�
 [../docs/evaluation.md](../docs/evaluation.md) にあります。
 録画は `just record-godot-kaykit` で正面・側面・斜めの3カメラ×
 通常速度と0.5倍速を撮り、`previews/` へ代表カットを置きます。
+日常動作12項目（椅子座り、床座り、横になる、拾う、手振り、歓声、
+投げる、使う、腕立て伏せ、腹筋、這う、転倒）は、動作名ラベル付きの
+ギャラリー録画 `previews/godot-kaykit-gallery-diag-1x.mp4`
+（斜め・通常速度、約50秒）を別に用意しています。ギャラリーだけの
+再生成は `just record-gallery-godot-kaykit` で、撮影はSubViewportの
+強制描画で行います。静止した日常動作を見るため、カメラは代表カットと
+同じ距離・高さ・注視点で正面寄り斜め（対象から (+3.9, +1.3, -3.9)m）
+に置いています。
 計測は `just measure-godot-kaykit` で `reports/replay.json` へ
 保存します。最終判定は目で行い、数値は
 判断材料として [reports/summary.md](reports/summary.md) に記録します。
