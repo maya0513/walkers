@@ -219,9 +219,9 @@ measure-godot-mpfb:
     set -euo pipefail
     mkdir -p godot-mpfb/reports
     out=$(mktemp)
-    trap rm -f  EXIT
+    trap 'rm -f "$out"' EXIT
     timeout 600 {{godot}} --headless --fixed-fps 60 --path godot-mpfb -- --replay-all > "$out"
-    grep ^EVAL_SUMMARY  "$out" | sed s/^EVAL_SUMMARY // > godot-mpfb/reports/replay.json
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-mpfb/reports/replay.json
     cat godot-mpfb/reports/replay.json
 
 # godot-mpfbの代表カット（3カメラ・通常速度と0.5倍速）とギャラリーを録画する
