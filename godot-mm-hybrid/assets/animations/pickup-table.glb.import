@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bgc1gb8rg2hch"
-path="res://.godot/imported/pickup-table.glb-6aac2cccc2749559f0323bfb76a3ec74.scn"
+path="res://.godot/imported/pickup-table.glb-5d71c89d2b174a17955beeae76651876.scn"
 
 [deps]
 
 source_file="res://assets/animations/pickup-table.glb"
-dest_files=["res://.godot/imported/pickup-table.glb-6aac2cccc2749559f0323bfb76a3ec74.scn"]
+dest_files=["res://.godot/imported/pickup-table.glb-5d71c89d2b174a17955beeae76651876.scn"]
 
 [params]
 

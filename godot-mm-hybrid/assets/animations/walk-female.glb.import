@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxb0s50trjfjc"
-path="res://.godot/imported/walk-female.glb-b714f4f7d8007d08553aec2b53b84c63.scn"
+path="res://.godot/imported/walk-female.glb-a1104522b9f36271d3f7f5482316a84e.scn"
 
 [deps]
 
 source_file="res://assets/animations/walk-female.glb"
-dest_files=["res://.godot/imported/walk-female.glb-b714f4f7d8007d08553aec2b53b84c63.scn"]
+dest_files=["res://.godot/imported/walk-female.glb-a1104522b9f36271d3f7f5482316a84e.scn"]
 
 [params]
 

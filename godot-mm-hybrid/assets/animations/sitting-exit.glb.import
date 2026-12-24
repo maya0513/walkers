@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c5qg8wl4ark6v"
-path="res://.godot/imported/sitting-exit.glb-129b8733234ba960afc40867825e5b1d.scn"
+path="res://.godot/imported/sitting-exit.glb-8dfc2a157327b5541d2dcd0d1e917239.scn"
 
 [deps]
 
 source_file="res://assets/animations/sitting-exit.glb"
-dest_files=["res://.godot/imported/sitting-exit.glb-129b8733234ba960afc40867825e5b1d.scn"]
+dest_files=["res://.godot/imported/sitting-exit.glb-8dfc2a157327b5541d2dcd0d1e917239.scn"]
 
 [params]
 

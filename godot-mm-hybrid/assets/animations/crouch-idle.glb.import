@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://djustrxqsu4tj"
-path="res://.godot/imported/crouch-idle.glb-c1ca1b795060ba8643b45d41dd5dbd32.scn"
+path="res://.godot/imported/crouch-idle.glb-48611082432b7c6161ee5f2e47649ba9.scn"
 
 [deps]
 
 source_file="res://assets/animations/crouch-idle.glb"
-dest_files=["res://.godot/imported/crouch-idle.glb-c1ca1b795060ba8643b45d41dd5dbd32.scn"]
+dest_files=["res://.godot/imported/crouch-idle.glb-48611082432b7c6161ee5f2e47649ba9.scn"]
 
 [params]
 

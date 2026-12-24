@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cv71hcixrj3xh"
-path="res://.godot/imported/run-female.glb-64b1113d855c069d42a606a36be0f959.scn"
+path="res://.godot/imported/run-female.glb-cb61cd6d1008c6b1d9b75919ec8b7bc6.scn"
 
 [deps]
 
 source_file="res://assets/animations/run-female.glb"
-dest_files=["res://.godot/imported/run-female.glb-64b1113d855c069d42a606a36be0f959.scn"]
+dest_files=["res://.godot/imported/run-female.glb-cb61cd6d1008c6b1d9b75919ec8b7bc6.scn"]
 
 [params]
 

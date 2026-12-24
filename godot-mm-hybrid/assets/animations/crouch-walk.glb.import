@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://kk7qjovav6ew"
-path="res://.godot/imported/crouch-walk.glb-909aa75afdb0b93374f6c881b45698b4.scn"
+path="res://.godot/imported/crouch-walk.glb-08ca6e4a23c7f7c94606be7aaf4c4706.scn"
 
 [deps]
 
 source_file="res://assets/animations/crouch-walk.glb"
-dest_files=["res://.godot/imported/crouch-walk.glb-909aa75afdb0b93374f6c881b45698b4.scn"]
+dest_files=["res://.godot/imported/crouch-walk.glb-08ca6e4a23c7f7c94606be7aaf4c4706.scn"]
 
 [params]
 

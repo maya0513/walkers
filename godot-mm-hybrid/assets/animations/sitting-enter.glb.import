@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://507wle423a7t"
-path="res://.godot/imported/sitting-enter.glb-c4bb2807da3753c5e545e102523b36fb.scn"
+path="res://.godot/imported/sitting-enter.glb-4595081b569bc6f971ca255431b73c5f.scn"
 
 [deps]
 
 source_file="res://assets/animations/sitting-enter.glb"
-dest_files=["res://.godot/imported/sitting-enter.glb-c4bb2807da3753c5e545e102523b36fb.scn"]
+dest_files=["res://.godot/imported/sitting-enter.glb-4595081b569bc6f971ca255431b73c5f.scn"]
 
 [params]
 

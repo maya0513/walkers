@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c26t31rkeksrp"
-path="res://.godot/imported/sitting-idle.glb-183f7fda4fadba71d65e718d5449f1dd.scn"
+path="res://.godot/imported/sitting-idle.glb-a1baabf659b97d96b6cf439d9b732f7e.scn"
 
 [deps]
 
 source_file="res://assets/animations/sitting-idle.glb"
-dest_files=["res://.godot/imported/sitting-idle.glb-183f7fda4fadba71d65e718d5449f1dd.scn"]
+dest_files=["res://.godot/imported/sitting-idle.glb-a1baabf659b97d96b6cf439d9b732f7e.scn"]
 
 [params]
 

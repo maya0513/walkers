@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://djr1qesdbmqoj"
-path="res://.godot/imported/sitting-talking.glb-a76a6234c8f985ffadf19822b2a677ed.scn"
+path="res://.godot/imported/sitting-talking.glb-f5ecd84930f8e770a27f22a36b2efa18.scn"
 
 [deps]
 
 source_file="res://assets/animations/sitting-talking.glb"
-dest_files=["res://.godot/imported/sitting-talking.glb-a76a6234c8f985ffadf19822b2a677ed.scn"]
+dest_files=["res://.godot/imported/sitting-talking.glb-f5ecd84930f8e770a27f22a36b2efa18.scn"]
 
 [params]
 

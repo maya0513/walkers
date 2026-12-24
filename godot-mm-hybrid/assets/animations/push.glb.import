@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cgjqb4qcm2kyx"
-path="res://.godot/imported/push.glb-55937b335d0ed5e7bc2e22af5372f466.scn"
+path="res://.godot/imported/push.glb-6e713c3daca31786a52c17a993ce520b.scn"
 
 [deps]
 
 source_file="res://assets/animations/push.glb"
-dest_files=["res://.godot/imported/push.glb-55937b335d0ed5e7bc2e22af5372f466.scn"]
+dest_files=["res://.godot/imported/push.glb-6e713c3daca31786a52c17a993ce520b.scn"]
 
 [params]
 
