@@ -1,40 +1,40 @@
-# Walkers — 人型ロコモーションの実装比較
+# Walkers — 人型モデルの実装実験
 
-Godot 4 / Blender で再利用できる人型ロコモーションを、複数の実装を並べて
-比較しながら開発するプロジェクトです。
+歩行等の基本的な動作ができる人型モデルを、オープンソースの素材と
+ツールに頼りながら、様々な実装パターンで試すプロジェクトです。
+ゲーム作りに問題なく使える品質を目標に、日常的な動作を優先します。
 
 **[English → README.md](README.md)** ·
 **[素材とライセンスの索引 → THIRD_PARTY.md](THIRD_PARTY.md)**
 
 ## 実装一覧
 
-| 実装 | 旧名 | 方式 | 状態 |
-|---|---|---|---|
-| [`godot-100style/`](godot-100style/README.ja.md) | `walkers2` | 収録モーション（100STYLE）を灰色マネキンへリターゲットし、Godot標準のAnimationTree＋Root Motion＋TwoBoneIK3Dで動かす | アドオンとして配布できる完成度。一括検査は全件通過 |
+実装はリポジトリ直下に並べ、名前は `<engine>-<主素材または方式>` の
+形にします。各実装は自己完結しており、共通の文書は
+[`docs/`](docs/evaluation.ja.md) にあります。
 
-各実装は自己完結したGodotプロジェクトです。Godot **4.8** で各実装の
-`project.godot` を開いて **F5** を押すとデモが起動します。編集用の
-Blenderデータ（Blender **5.3.1**）は各実装の `source/` に、再利用部品は
-各実装の `addons/` にあり、ゲーム側へは同じ `res://addons/...` の位置へ
-コピーします。新しい実装は `implementations/` の下に並べます。
+| 実装 | 体 | モーション | 制御 | status |
+|---|---|---|---|---|
+| [`godot-100style/`](godot-100style/README.ja.md) | MakeHuman / MPFB の灰色マネキン（成人男性、約1.78m） | 100STYLE の収録モーション15クリップ | Godot標準のAnimationTree、Root Motion、TwoBoneIK3D | 基準 |
+
+`godot-100style` は Godot **4.8** で `project.godot` を開いて **F5** を
+押すとデモが起動します。編集用のBlenderデータ（Blender **5.3.1**）は
+実装の `source/` に、再利用部品は `addons/godot_100style/` にあり、
+ゲーム側へは同じ `res://addons/godot_100style/` の位置へコピーします。
+
+## 共通の文書
+
+- [評価](docs/evaluation.ja.md) — 共通シナリオ、撮影・計測の規約、動作の範囲
+- [自然な歩行と、ゆったりしたジョギングを読む](docs/gait_reference.ja.md) — 歩容の読み物と参考文献
+- [規約](docs/conventions.ja.md) — 命名、実装の追加、素材台帳、生成物の扱い
 
 ## 参考元とライセンス
 
-何が自作で、何がオープン素材由来で、何が参考のみかは実装ごとに違います。
-要約は [`THIRD_PARTY.md`](THIRD_PARTY.md)、素材・版・ハッシュの詳細は
-各実装の `THIRD_PARTY.md` を参照してください。
+何が自作で、何がオープン素材由来で、何が参考のみかは実装ごとに
+違います。要約は [`THIRD_PARTY.md`](THIRD_PARTY.md)、素材・版・
+ハッシュの詳細は各実装の `THIRD_PARTY.md` を参照してください。
 
-| 参考元 | procedural | captured-motion | ライセンス |
-|---|---|---|---|
-| MakeHuman / MPFB のコア人体・リグ・ウェイト | 人体の土台素材 | 人体の土台素材 | CC0 1.0 |
-| Quaternius Universal Animation Library | 参考原本を `source/third_party/` に保持。現行モーションのカーブは新規制作 | 指の静的ポーズのみ | CC0 1.0 |
-| 100STYLE Dataset（Mason、Starke、Komura） | 比較のみ。モーションデータは取り込んでいない | 15動作の収録元 | CC BY 4.0 |
-| Fukuchiらの公開歩行計測データ | 独立比較の統計のみ | — | CC BY 4.0 |
-| Stairs Character（Andicraft） | — | 段差移動の部品、無改変で同梱 | MIT |
-| 歩容の文献・映像 | 参考のみ。同梱せずリンク | 参考のみ。同梱せずリンク | 各権利者 |
-| Godot / Blender | エンジンと制作ツール | エンジンと制作ツール | MIT / GPL（ツールのみ） |
-
-コードは両実装ともMITです。proceduralのキャラクターとモーションはCC0、
-captured-motionは形状がCC0・モーションがCC BY 4.0のため、使うゲームには
-`godot-100style/addons/godot_100style/assets/CREDITS.md` の
-クレジットを残してください。
+コードはMITです。`godot-100style` のモデル形状はCC0、100STYLE由来の
+モーションはCC BY 4.0のため、使うゲームには
+`godot-100style/addons/godot_100style/assets/CREDITS.md` のクレジットを
+残してください。

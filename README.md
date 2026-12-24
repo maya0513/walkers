@@ -1,42 +1,43 @@
-# Walkers
+# Walkers — humanoid model experiments
 
-Reusable humanoid locomotion for Godot 4 / Blender, developed as several
-implementations side by side so their approaches can be compared.
+Experiments toward a humanoid model that can perform basic movements
+such as walking, built by trying different implementation patterns on
+top of open-source assets and tools. The goal is quality that works
+in a game without trouble, with everyday movements first.
 
-**[日本語ガイド → README.ja.md](README.ja.md)** ·
-**[Licenses and provenance index → THIRD_PARTY.md](THIRD_PARTY.md)**
+**[日本語 → README.ja.md](README.ja.md)** ·
+**[Asset and license index → THIRD_PARTY.md](THIRD_PARTY.md)**
 
 ## Implementations
 
-| Implementation | Former name | Approach | Status |
-|---|---|---|---|
-| [`godot-100style/`](godot-100style/README.md) | `walkers2` | Captured motions (100STYLE) retargeted onto a gray mannequin, using Godot's AnimationTree root motion and TwoBoneIK3D | Complete enough to ship as an addon; full check suite passes |
+Implementations sit at the repository root, named
+`<engine>-<main asset or approach>`. Each one is self-contained;
+shared documents live in [`docs/`](docs/evaluation.ja.md).
 
-Each implementation is a self-contained Godot project. Open its
-`project.godot` in Godot **4.8** and press **F5** to run its demo.
-Editable Blender sources (Blender **5.3.1**) live in each implementation's
-`source/` directory, and the reusable component of each is its `addons/`
-folder, copied to the same `res://addons/...` location in a game project.
-New implementations go in as siblings under `implementations/`.
+| Implementation | Body | Motion | Control | Status |
+|---|---|---|---|---|
+| [`godot-100style/`](godot-100style/README.md) | Gray mannequin from MakeHuman / MPFB (adult male, about 1.78 m) | 15 captured clips from 100STYLE | Godot's built-in AnimationTree, Root Motion, and TwoBoneIK3D | Baseline |
 
-## Reference sources and licenses
+Open `godot-100style/project.godot` in Godot **4.8** and press **F5**
+to run the demo. Editable Blender data (Blender **5.3.1**) is in the
+implementation's `source/`, and the reusable part is in
+`addons/godot_100style/`, copied into a game at the same
+`res://addons/godot_100style/` location.
 
-What is self-made, what comes from open assets, and what is reference-only
-differs per implementation. The summary is in
-[`THIRD_PARTY.md`](THIRD_PARTY.md); the full record of materials, versions,
-and hashes is each implementation's own `THIRD_PARTY.md`.
+## Shared documents
 
-| Source | Procedural | Captured-motion | License |
-|---|---|---|---|
-| MakeHuman / MPFB core body, rig, weights | Base body material | Base body material | CC0 1.0 |
-| Quaternius Universal Animation Library | Reference originals kept in `source/third_party/`; current motion curves authored anew | Finger pose only | CC0 1.0 |
-| 100STYLE Dataset (Mason, Starke, Komura) | Comparison only; no motion data imported | Source of the 15 captured motions | CC BY 4.0 |
-| Fukuchi et al. public gait dataset | Independent comparison statistics only | — | CC BY 4.0 |
-| Stairs Character (Andicraft) | — | Stair traversal component, unmodified | MIT |
-| Gait literature and videos | Reference only, linked not bundled | Reference only, linked not bundled | Respective owners |
-| Godot / Blender | Engine and authoring tool | Engine and authoring tool | MIT / GPL (tools only) |
+- [Evaluation](docs/evaluation.ja.md) — shared scenario, recording and measurement rules, movement scope (Japanese)
+- [Reading natural walking and easy jogging](docs/gait_reference.ja.md) — gait notes and references (Japanese)
+- [Conventions](docs/conventions.ja.md) — naming, adding implementations, asset ledger, generated files (Japanese)
 
-Code in both implementations is MIT. Procedural character and motion assets
-are CC0; captured-motion geometry is CC0 and its motions are CC BY 4.0, so
-the credit in `godot-100style/addons/godot_100style/assets/CREDITS.md`
-must stay with any game using it.
+## Sources and licenses
+
+What is original, what comes from open assets, and what is reference
+only differs per implementation. See [`THIRD_PARTY.md`](THIRD_PARTY.md)
+for the summary and each implementation's `THIRD_PARTY.md` for asset,
+version, and hash details.
+
+The code is MIT. In `godot-100style` the model shape is CC0 and the
+100STYLE-derived motion is CC BY 4.0, so keep the credit in
+`godot-100style/addons/godot_100style/assets/CREDITS.md` in any game
+that uses it.
