@@ -1,6 +1,6 @@
 # 素材・ツール・ライセンス
 
-godot-100style実装の来歴の正本です。全体の索引は[リポジトリのTHIRD_PARTY.md](../THIRD_PARTY.md)、実装一覧は[README.ja.md](../README.ja.md)を参照してください。対象バージョンはGodot 4.8 / Blender 5.3.1です。
+godot-100style実装の来歴の正本です。全体の索引は[リポジトリのTHIRD_PARTY.md](../THIRD_PARTY.md)、実装一覧は[README.ja.md](../README.md)を参照してください。対象バージョンはGodot 4.8 / Blender 5.3.1です。
 
 コードは[MIT](LICENSE)、モデルの形状・ウェイトはCC0、100STYLE由来の15動作はCC BY 4.0です。CC0のモデルへCC BYの動作を収録しているため、完成GLBを利用する場合もモーションの作者・配布元・ライセンス・加工表示を残してください。[そのまま使えるクレジット](addons/godot_100style/assets/CREDITS.md)とライセンス全文を同梱しています。
 

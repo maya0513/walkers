@@ -1,43 +1,47 @@
-# Walkers — humanoid model experiments
+# Walkers
 
-Experiments toward a humanoid model that can perform basic movements
-such as walking, built by trying different implementation patterns on
-top of open-source assets and tools. The goal is quality that works
-in a game without trouble, with everyday movements first.
+歩行等の基本的な動作ができる人型モデルを、オープンソースの素材と
+ツールを使って様々な実装パターンで試す、個人的な実験プロジェクトです。
+ゲーム作りに問題なく使える品質を目標に、日常的な動作を優先します。
+有料の素材とツールは使いません。
 
-**[日本語 → README.ja.md](README.ja.md)** ·
-**[Asset and license index → THIRD_PARTY.md](THIRD_PARTY.md)**
+## 実装
 
-## Implementations
+実装はリポジトリ直下に置き、名前は `<engine>-<主素材または方式>` の
+形にします。各実装は自己完結しており、共通の文書は `docs/` にあります。
+配置と命名の規約は [docs/conventions.md](docs/conventions.md) にあります。
 
-Implementations sit at the repository root, named
-`<engine>-<main asset or approach>`. Each one is self-contained;
-shared documents live in [`docs/`](docs/evaluation.ja.md).
-
-| Implementation | Body | Motion | Control | Status |
+| 実装 | 体 | モーション | 制御 | status |
 |---|---|---|---|---|
-| [`godot-100style/`](godot-100style/README.md) | Gray mannequin from MakeHuman / MPFB (adult male, about 1.78 m) | 15 captured clips from 100STYLE | Godot's built-in AnimationTree, Root Motion, and TwoBoneIK3D | Baseline |
+| [godot-100style](godot-100style/README.md) | MakeHuman / MPFB の灰色マネキン | 100STYLE の収録モーション15クリップ | Godot標準のAnimationTree、Root Motion、TwoBoneIK3D | 試作 |
 
-Open `godot-100style/project.godot` in Godot **4.8** and press **F5**
-to run the demo. Editable Blender data (Blender **5.3.1**) is in the
-implementation's `source/`, and the reusable part is in
-`addons/godot_100style/`, copied into a game at the same
-`res://addons/godot_100style/` location.
+`godot-100style` は現状のままではゲーム開発に使える品質ではなく、
+引き算で素直に実装し直す予定です。現在の使い方は
+[godot-100style/README.md](godot-100style/README.md) にあります。
 
-## Shared documents
+## 文書
 
-- [Evaluation](docs/evaluation.ja.md) — shared scenario, recording and measurement rules, movement scope (Japanese)
-- [Reading natural walking and easy jogging](docs/gait_reference.ja.md) — gait notes and references (Japanese)
-- [Conventions](docs/conventions.ja.md) — naming, adding implementations, asset ledger, generated files (Japanese)
+- [評価](docs/evaluation.md) — 共通シナリオ、撮影・計測の規約、動作の範囲
+- [歩容の読み物](docs/gait_reference.md) — 自然な歩行と軽いジョギングの見方、参考文献
+- [規約](docs/conventions.md) — 命名、実装の追加、素材台帳、生成物の扱い
+- [素材とライセンスの索引](THIRD_PARTY.md)
 
-## Sources and licenses
+## 開発
 
-What is original, what comes from open assets, and what is reference
-only differs per implementation. See [`THIRD_PARTY.md`](THIRD_PARTY.md)
-for the summary and each implementation's `THIRD_PARTY.md` for asset,
-version, and hash details.
+タスクランナーは `just` です。`just --list` でレシピを表示します。
+`just` の版は `mise.toml` で固定しています。GodotとBlenderは
+システム導入を使います。
 
-The code is MIT. In `godot-100style` the model shape is CC0 and the
-100STYLE-derived motion is CC BY 4.0, so keep the credit in
-`godot-100style/addons/godot_100style/assets/CREDITS.md` in any game
-that uses it.
+```sh
+just implementations        # 実装一覧
+just check-links            # 相対リンク切れの確認
+just check-godot-100style   # godot-100styleの一括検査
+just demo                   # godot-100styleのデモ起動
+```
+
+## ライセンス
+
+コードはMITです。素材のライセンスは実装ごとに違います。
+`godot-100style` のモデル形状はCC0、100STYLE由来のモーションは
+CC BY 4.0です。詳細は [THIRD_PARTY.md](THIRD_PARTY.md) と
+各実装の `THIRD_PARTY.md` を参照してください。
