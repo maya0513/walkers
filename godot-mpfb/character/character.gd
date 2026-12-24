@@ -33,7 +33,8 @@ var _src_rest_pos := {}  # クリップ側骨格の静止位置（骨名 -> Vect
 var _src_rest_local := {}  # クリップ側骨格のローカル静止回転（骨名 -> Quaternion）
 ## 静止姿勢差補正の方式。"off" は直接適用、"absolute" はクリップ側の
 ## ローカル回転に合わせる、"twist" は骨軸まわりのねじれだけを補正する。
-var rest_fix_mode := "off"
+var rest_fix_mode := "twist"
+var _twist_q := {}  # 骨名 -> ねじれ補正クォータニオン
 var _gallery_until := -1.0
 var _air_time := 0.0
 var _jumped := false
@@ -76,16 +77,28 @@ func set_body(id: String) -> void:
 	_body.rotation.y = PI
 	add_child(_body)
 	_skeleton = _body.find_child("Skeleton3D", true, false)
+	_compute_rest_fix()
 	var skel_path := String(_body.get_path_to(_skeleton))
 	_player = AnimationPlayer.new()
 	_body.add_child(_player)
 	var lib := AnimationLibrary.new()
 	for clip_name in _clips:
 		var anim: Animation = _clips[clip_name]["anim"].duplicate()
-		for i in anim.get_track_count():
+		var rotated := {}
+		for i in range(anim.get_track_count() - 1, -1, -1):
 			var p := String(anim.track_get_path(i))
 			var bone := p.get_slice(":", 1)
+			if rest_fix_mode != "off" and _skeleton.find_bone(bone) < 0:
+				# 体に無い骨（root、leaf骨）へのトラックは適用先が無い
+				anim.remove_track(i)
+				continue
 			anim.track_set_path(i, NodePath(skel_path + ":" + bone))
+			if anim.track_get_type(i) == Animation.TYPE_ROTATION_3D:
+				rotated[bone] = true
+			if rest_fix_mode != "off":
+				_fix_track(anim, i, bone)
+		if rest_fix_mode != "off":
+			_add_missing_rotation_tracks(anim, skel_path, rotated)
 		anim.loop_mode = Animation.LOOP_LINEAR if _clips[clip_name]["loop"] \
 				else Animation.LOOP_NONE
 		lib.add_animation(clip_name, anim)
@@ -256,3 +269,66 @@ func sample_bone_position(clip_name: String, phase: float, bone: String) -> Vect
 		return Vector3.ZERO
 	var world := _skeleton.global_transform * _skeleton.get_bone_global_pose(idx).origin
 	return global_transform.affine_inverse() * world
+
+
+# --- 静止姿勢差補正 -----------------------------------------------------------
+# 体の静止姿勢（Aポーズ寄り、骨ロールがクリップ側と違う）とクリップ側
+# 骨格の静止姿勢（Tポーズ）の差が、直接適用では腕の後方伸展や肉の
+# ねじれとして出る。読み込み時にアニメーションキーへ補正を焼き込む。
+
+func _compute_rest_fix() -> void:
+	_twist_q.clear()
+	for bi in _skeleton.get_bone_count():
+		var bone := _skeleton.get_bone_name(bi)
+		if not _src_rest.has(bone):
+			continue
+		var gb: Basis = _skeleton.get_bone_global_rest(bi).basis.orthonormalized()
+		var gc: Basis = _src_rest[bone]
+		var align := Basis(Quaternion(gb.y.normalized(), gc.y.normalized()))
+		var residual := (align * gb).inverse() * gc
+		var twist := atan2(residual.z.x, residual.x.x)
+		_twist_q[bone] = Quaternion(Vector3.UP, -twist)
+
+
+func _fix_track(anim: Animation, track: int, bone: String) -> void:
+	if anim.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+		return
+	if rest_fix_mode == "absolute":
+		# キーはクリップ側のローカル回転そのものなので、そのまま使う。
+		# 差が出るのは回転トラックが無い骨（体の静止回転が残る）だけ。
+		return
+	# twist: 全域姿勢が G * Q_bone になるようローカルキーを直す
+	var idx := _skeleton.find_bone(bone)
+	var parent := _skeleton.get_bone_parent(idx)
+	var q_parent := Quaternion.IDENTITY
+	if parent >= 0:
+		q_parent = _twist_q.get(_skeleton.get_bone_name(parent),
+				Quaternion.IDENTITY)
+	var q_bone: Quaternion = _twist_q.get(bone, Quaternion.IDENTITY)
+	for k in anim.track_get_key_count(track):
+		var pose: Quaternion = anim.track_get_key_value(track, k)
+		var fixed := q_parent.inverse() * pose * q_bone
+		anim.track_set_key_value(track, k, fixed.normalized())
+
+
+## 回転トラックが無い骨へ、クリップ側の静止回転のトラックを足す。
+## 取り込み時に不変トラックが除去されるため、直接適用ではその骨だけ
+## 体の静止回転が残り、鎖骨や脊柱で腕・胴体の向きがずれる。
+func _add_missing_rotation_tracks(anim: Animation, skel_path: String,
+		rotated: Dictionary) -> void:
+	for bi in _skeleton.get_bone_count():
+		var bone := _skeleton.get_bone_name(bi)
+		if rotated.has(bone) or not _src_rest_local.has(bone):
+			continue
+		var value: Quaternion = _src_rest_local[bone]
+		if rest_fix_mode == "twist":
+			var parent := _skeleton.get_bone_parent(bi)
+			var q_parent := Quaternion.IDENTITY
+			if parent >= 0:
+				q_parent = _twist_q.get(_skeleton.get_bone_name(parent),
+						Quaternion.IDENTITY)
+			var q_bone: Quaternion = _twist_q.get(bone, Quaternion.IDENTITY)
+			value = q_parent.inverse() * value * q_bone
+		var track := anim.add_track(Animation.TYPE_ROTATION_3D)
+		anim.track_set_path(track, NodePath(skel_path + ":" + bone))
+		anim.rotation_track_insert_key(track, 0.0, value.normalized())

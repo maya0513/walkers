@@ -16,7 +16,7 @@ var character: CharacterBody3D
 var camera: Camera3D
 var mode := "manual"
 var body_id := "female_adult"
-var rest_fix_mode := "off"
+var rest_fix_mode := "twist"
 var cam_yaw := 0.0
 var gallery_idx := 0
 
@@ -392,6 +392,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_4: character.set_body("female_heavy")
 			KEY_5: character.set_body("female_elderly")
 			KEY_6: character.set_body("male_slim")
+			KEY_T:
+				rest_fix_mode = "off" if rest_fix_mode != "off" else "twist"
+				character.rest_fix_mode = rest_fix_mode
+				character.set_body(character.body_id)
 
 
 # --- 代表カット・ギャラリー撮影 ---------------------------------------------
