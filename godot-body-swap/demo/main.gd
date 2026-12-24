@@ -46,6 +46,7 @@ var push_crate: MeshInstance3D
 var gallery_label: Label3D
 var capture_dir := ""
 var capture_count := 0
+var capture_stride := 1
 var physics_ticks := 0
 var capturing := false
 var capture_viewport: SubViewport
@@ -97,6 +98,8 @@ func _ready() -> void:
 		elif arg.begins_with("--capture="):
 			capture_dir = arg.trim_prefix("--capture=")
 			mode = "preview"
+		elif arg.begins_with("--capture-stride="):
+			capture_stride = maxi(1, arg.trim_prefix("--capture-stride=").to_int())
 		elif arg.begins_with("--camera="):
 			preview_camera = arg.trim_prefix("--camera=")
 		elif arg.begins_with("--foot-ik="):
@@ -832,7 +835,7 @@ func _process(_delta: float) -> void:
 				cos(cam_yaw) * cos(cam_pitch)) * cam_distance
 		camera.global_position = target + offset
 	camera.look_at(target)
-	if capture_dir != "" and physics_ticks > capture_count and not capturing:
+	if capture_dir != "" and physics_ticks > capture_count * capture_stride and not capturing:
 		capturing = true
 		capture_camera.global_transform = camera.global_transform
 		RenderingServer.force_draw(false)

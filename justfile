@@ -321,11 +321,71 @@ record-godot-accad:
     rm -rf "$frames"
     rm -f godot-accad/previews/*.png.import
 
+# godot-body-swapの入力再生スモーク（3体分、計測要約を表示する）
+check-godot-body-swap:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for body in mesh2motion rocketbox mpfb; do
+        timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-body-swap -- --replay --body="$body"
+    done
+
+# godot-body-swapのデモを起動する（キー1/2/3で体を切り替える）
+demo-godot-body-swap:
+    {{godot}} --path godot-body-swap
+
+# godot-body-swapの共通定義による計測を3体分行いreports/replay-<体>.jsonへ保存する
+measure-godot-body-swap:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p godot-body-swap/reports
+    for body in mesh2motion rocketbox mpfb; do
+        out=$(mktemp)
+        timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-body-swap -- --replay --body="$body" > "$out"
+        grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > "godot-body-swap/reports/replay-$body.json"
+        rm -f "$out"
+        cat "godot-body-swap/reports/replay-$body.json"
+    done
+
+# godot-body-swapの代表カットとギャラリーを3体分録画する（体ごとに3カメラ・通常速度と0.5倍速、ギャラリーは斜め・通常速度）
+record-godot-body-swap:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-body-swap/previews
+    for body in mesh2motion rocketbox mpfb; do
+        for cam in front side diag; do
+            frames=$(mktemp -d)
+            timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+                --fixed-fps 60 --path godot-body-swap \
+                -- --preview --camera="$cam" --body="$body" --capture="$frames"
+            ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
+                -vf "scale=960:540,fps=30" -c:v libx264 -crf 32 -pix_fmt yuv420p \
+                -movflags +faststart "godot-body-swap/previews/godot-body-swap-$body-$cam-1x.mp4"
+            ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+                -vf "scale=960:540" -c:v libx264 -crf 32 -pix_fmt yuv420p \
+                -movflags +faststart "godot-body-swap/previews/godot-body-swap-$body-$cam-0.5x.mp4"
+            if [ "$cam" = side ]; then
+                ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.png" \
+                    -vf "scale=960:540" "godot-body-swap/previews/godot-body-swap-$body-side.png"
+            fi
+            rm -rf "$frames"
+        done
+        frames=$(mktemp -d)
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 --path godot-body-swap \
+            -- --gallery --camera=diag --body="$body" --capture="$frames" --capture-stride=2
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 32 -pix_fmt yuv420p \
+            -movflags +faststart "godot-body-swap/previews/godot-body-swap-$body-gallery-diag-1x.mp4"
+        rm -rf "$frames"
+    done
+
 # リンク確認と一括検査をまとめて実行する
-check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox check-godot-mpfb check-godot-accad
+check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox check-godot-mpfb check-godot-accad check-godot-body-swap
 
 # 全実装の共通定義による計測をまとめて実行する
-measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb measure-godot-accad
+measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb measure-godot-accad measure-godot-body-swap
 
 # 全実装の録画（代表カット。ギャラリー録画がある実装はそれも含む）をまとめて実行する
-record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad
+record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap
