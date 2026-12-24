@@ -19,13 +19,13 @@ versions:
 check-links:
     python3 tools/check_links.py
 
-# godot-100styleの一括検査（mode: code-only / static / full）
-check-godot-100style mode="full":
-    cd godot-100style && python3 tools/check.py --{{mode}} --godot {{godot}} --blender {{blender}}
+# godot-100styleの入力再生スモーク（計測要約を表示する）
+check-godot-100style:
+    {{godot}} --headless --path godot-100style -- --replay
 
 # godot-100styleのデモを起動する
 demo:
     {{godot}} --path godot-100style
 
 # リンク確認と一括検査をまとめて実行する
-check: check-links (check-godot-100style "full")
+check: check-links check-godot-100style

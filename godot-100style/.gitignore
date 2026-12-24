@@ -2,4 +2,4 @@
 .cache/
 __pycache__/
 *.blend1
-dist/
+demo/output/
