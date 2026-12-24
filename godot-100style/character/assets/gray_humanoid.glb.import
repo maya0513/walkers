@@ -8,7 +8,7 @@ path="res://.godot/imported/gray_humanoid.glb-a43ffecbd636b8c3617fe7bf35a1edc9.s
 
 [deps]
 
-source_file="res://addons/godot_100style/assets/gray_humanoid.glb"
+source_file="res://character/assets/gray_humanoid.glb"
 dest_files=["res://.godot/imported/gray_humanoid.glb-a43ffecbd636b8c3617fe7bf35a1edc9.scn"]
 
 [params]
