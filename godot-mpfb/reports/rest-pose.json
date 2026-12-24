@@ -1,0 +1,1352 @@
+{
+  "female_adult": {
+    "pelvis_rest_height_m": 0.854,
+    "poses": {
+      "Idle_Subtle": {
+        "0.0": {
+          "elbow_angle_deg": 17.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.444,
+          "hand_height_m": 1.16,
+          "pelvis_height_m": 0.882,
+          "trunk_pitch_deg": -4.1
+        },
+        "0.25": {
+          "elbow_angle_deg": 22.2,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.441,
+          "hand_height_m": 1.158,
+          "pelvis_height_m": 0.876,
+          "trunk_pitch_deg": -4.1
+        },
+        "0.5": {
+          "elbow_angle_deg": 24.7,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.439,
+          "hand_height_m": 1.158,
+          "pelvis_height_m": 0.874,
+          "trunk_pitch_deg": -4.1
+        },
+        "0.75": {
+          "elbow_angle_deg": 21.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.441,
+          "hand_height_m": 1.158,
+          "pelvis_height_m": 0.877,
+          "trunk_pitch_deg": -4.1
+        }
+      },
+      "Pick Up": {
+        "0.0": {
+          "elbow_angle_deg": 29.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.473,
+          "hand_height_m": 1.245,
+          "pelvis_height_m": 0.903,
+          "trunk_pitch_deg": -3.6
+        },
+        "0.25": {
+          "elbow_angle_deg": 33.6,
+          "finger_curl_deg": 1.5,
+          "foot_yaw_deg": -27.6,
+          "hand_behind_shoulder_m": 0.362,
+          "hand_height_m": 0.656,
+          "pelvis_height_m": 0.532,
+          "trunk_pitch_deg": 42.9
+        },
+        "0.5": {
+          "elbow_angle_deg": 31.1,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -29.9,
+          "hand_behind_shoulder_m": 0.358,
+          "hand_height_m": 0.646,
+          "pelvis_height_m": 0.514,
+          "trunk_pitch_deg": 40.9
+        },
+        "0.75": {
+          "elbow_angle_deg": 76.5,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.179,
+          "hand_height_m": 1.087,
+          "pelvis_height_m": 0.879,
+          "trunk_pitch_deg": -8.5
+        }
+      },
+      "Sitting Writing": {
+        "0.0": {
+          "elbow_angle_deg": 44.3,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.138,
+          "hand_height_m": 0.722,
+          "pelvis_height_m": 0.514,
+          "trunk_pitch_deg": 1.3
+        },
+        "0.25": {
+          "elbow_angle_deg": 45.6,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.139,
+          "hand_height_m": 0.724,
+          "pelvis_height_m": 0.514,
+          "trunk_pitch_deg": 1.3
+        },
+        "0.5": {
+          "elbow_angle_deg": 47.8,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.136,
+          "hand_height_m": 0.722,
+          "pelvis_height_m": 0.514,
+          "trunk_pitch_deg": 1.3
+        },
+        "0.75": {
+          "elbow_angle_deg": 52.0,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.125,
+          "hand_height_m": 0.721,
+          "pelvis_height_m": 0.514,
+          "trunk_pitch_deg": 1.3
+        }
+      },
+      "Walk_Relaxed": {
+        "0.0": {
+          "elbow_angle_deg": 51.1,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.006,
+          "hand_height_m": 0.936,
+          "pelvis_height_m": 0.855,
+          "trunk_pitch_deg": 0.0
+        },
+        "0.25": {
+          "elbow_angle_deg": 34.7,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.01,
+          "hand_height_m": 0.913,
+          "pelvis_height_m": 0.87,
+          "trunk_pitch_deg": 0.0
+        },
+        "0.5": {
+          "elbow_angle_deg": 50.8,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -5.9,
+          "hand_behind_shoulder_m": -0.007,
+          "hand_height_m": 0.935,
+          "pelvis_height_m": 0.856,
+          "trunk_pitch_deg": 0.0
+        },
+        "0.75": {
+          "elbow_angle_deg": 35.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.01,
+          "hand_height_m": 0.915,
+          "pelvis_height_m": 0.871,
+          "trunk_pitch_deg": -0.1
+        }
+      }
+    },
+    "rest": {
+      "ball_l": {
+        "swing_deg": 5.4,
+        "total_deg": 127.0,
+        "twist_deg": 127.0
+      },
+      "calf_l": {
+        "swing_deg": 7.4,
+        "total_deg": 7.5,
+        "twist_deg": 1.3
+      },
+      "clavicle_l": {
+        "swing_deg": 41.7,
+        "total_deg": 96.5,
+        "twist_deg": -89.1
+      },
+      "foot_l": {
+        "swing_deg": 3.2,
+        "total_deg": 8.1,
+        "twist_deg": -7.4
+      },
+      "hand_l": {
+        "swing_deg": 71.1,
+        "total_deg": 73.6,
+        "twist_deg": -20.4
+      },
+      "head": {
+        "swing_deg": 6.5,
+        "total_deg": 6.5,
+        "twist_deg": 0.0
+      },
+      "lowerarm_l": {
+        "swing_deg": 57.5,
+        "total_deg": 61.8,
+        "twist_deg": 23.7
+      },
+      "neck_01": {
+        "swing_deg": 6.2,
+        "total_deg": 6.2,
+        "twist_deg": 0.0
+      },
+      "pelvis": {
+        "swing_deg": 46.2,
+        "total_deg": 46.2,
+        "twist_deg": 0.0
+      },
+      "spine_01": {
+        "swing_deg": 11.5,
+        "total_deg": 11.5,
+        "twist_deg": 0.0
+      },
+      "spine_03": {
+        "swing_deg": 12.8,
+        "total_deg": 12.8,
+        "twist_deg": 0.0
+      },
+      "thigh_l": {
+        "swing_deg": 5.7,
+        "total_deg": 27.7,
+        "twist_deg": 27.1
+      },
+      "upperarm_l": {
+        "swing_deg": 47.3,
+        "total_deg": 47.4,
+        "twist_deg": 1.8
+      }
+    },
+    "source_pelvis_rest_height_m": 0.917
+  },
+  "female_elderly": {
+    "pelvis_rest_height_m": 0.819,
+    "poses": {
+      "Idle_Subtle": {
+        "0.0": {
+          "elbow_angle_deg": 17.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.1,
+          "hand_behind_shoulder_m": 0.439,
+          "hand_height_m": 1.16,
+          "pelvis_height_m": 0.885,
+          "trunk_pitch_deg": -1.6
+        },
+        "0.25": {
+          "elbow_angle_deg": 22.2,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.1,
+          "hand_behind_shoulder_m": 0.436,
+          "hand_height_m": 1.158,
+          "pelvis_height_m": 0.879,
+          "trunk_pitch_deg": -1.6
+        },
+        "0.5": {
+          "elbow_angle_deg": 24.7,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.1,
+          "hand_behind_shoulder_m": 0.434,
+          "hand_height_m": 1.158,
+          "pelvis_height_m": 0.877,
+          "trunk_pitch_deg": -1.6
+        },
+        "0.75": {
+          "elbow_angle_deg": 21.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.1,
+          "hand_behind_shoulder_m": 0.436,
+          "hand_height_m": 1.158,
+          "pelvis_height_m": 0.88,
+          "trunk_pitch_deg": -1.6
+        }
+      },
+      "Pick Up": {
+        "0.0": {
+          "elbow_angle_deg": 29.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -11.9,
+          "hand_behind_shoulder_m": 0.466,
+          "hand_height_m": 1.233,
+          "pelvis_height_m": 0.906,
+          "trunk_pitch_deg": -2.1
+        },
+        "0.25": {
+          "elbow_angle_deg": 33.6,
+          "finger_curl_deg": 1.5,
+          "foot_yaw_deg": -27.5,
+          "hand_behind_shoulder_m": 0.367,
+          "hand_height_m": 0.644,
+          "pelvis_height_m": 0.534,
+          "trunk_pitch_deg": 44.3
+        },
+        "0.5": {
+          "elbow_angle_deg": 31.1,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -29.8,
+          "hand_behind_shoulder_m": 0.362,
+          "hand_height_m": 0.634,
+          "pelvis_height_m": 0.516,
+          "trunk_pitch_deg": 42.3
+        },
+        "0.75": {
+          "elbow_angle_deg": 76.5,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -11.9,
+          "hand_behind_shoulder_m": 0.169,
+          "hand_height_m": 1.083,
+          "pelvis_height_m": 0.882,
+          "trunk_pitch_deg": -6.9
+        }
+      },
+      "Sitting Writing": {
+        "0.0": {
+          "elbow_angle_deg": 44.3,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.144,
+          "hand_height_m": 0.723,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 2.8
+        },
+        "0.25": {
+          "elbow_angle_deg": 45.6,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.146,
+          "hand_height_m": 0.725,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 2.8
+        },
+        "0.5": {
+          "elbow_angle_deg": 47.8,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.143,
+          "hand_height_m": 0.723,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 2.8
+        },
+        "0.75": {
+          "elbow_angle_deg": 52.0,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.131,
+          "hand_height_m": 0.722,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 2.8
+        }
+      },
+      "Walk_Relaxed": {
+        "0.0": {
+          "elbow_angle_deg": 51.1,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.01,
+          "hand_height_m": 0.939,
+          "pelvis_height_m": 0.858,
+          "trunk_pitch_deg": 1.5
+        },
+        "0.25": {
+          "elbow_angle_deg": 34.7,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -5.9,
+          "hand_behind_shoulder_m": -0.014,
+          "hand_height_m": 0.916,
+          "pelvis_height_m": 0.874,
+          "trunk_pitch_deg": 1.5
+        },
+        "0.5": {
+          "elbow_angle_deg": 50.8,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -5.9,
+          "hand_behind_shoulder_m": -0.011,
+          "hand_height_m": 0.938,
+          "pelvis_height_m": 0.859,
+          "trunk_pitch_deg": 1.6
+        },
+        "0.75": {
+          "elbow_angle_deg": 35.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.014,
+          "hand_height_m": 0.918,
+          "pelvis_height_m": 0.874,
+          "trunk_pitch_deg": 1.5
+        }
+      }
+    },
+    "rest": {
+      "ball_l": {
+        "swing_deg": 6.0,
+        "total_deg": 140.2,
+        "twist_deg": 140.1
+      },
+      "calf_l": {
+        "swing_deg": 10.7,
+        "total_deg": 11.1,
+        "twist_deg": -3.0
+      },
+      "clavicle_l": {
+        "swing_deg": 42.7,
+        "total_deg": 97.5,
+        "twist_deg": -89.8
+      },
+      "foot_l": {
+        "swing_deg": 5.5,
+        "total_deg": 15.6,
+        "twist_deg": 14.6
+      },
+      "hand_l": {
+        "swing_deg": 72.3,
+        "total_deg": 74.5,
+        "twist_deg": -19.7
+      },
+      "head": {
+        "swing_deg": 8.3,
+        "total_deg": 8.3,
+        "twist_deg": 0.0
+      },
+      "lowerarm_l": {
+        "swing_deg": 57.0,
+        "total_deg": 60.2,
+        "twist_deg": 20.4
+      },
+      "neck_01": {
+        "swing_deg": 8.3,
+        "total_deg": 8.3,
+        "twist_deg": 0.0
+      },
+      "pelvis": {
+        "swing_deg": 46.8,
+        "total_deg": 46.8,
+        "twist_deg": 0.0
+      },
+      "spine_01": {
+        "swing_deg": 10.0,
+        "total_deg": 10.0,
+        "twist_deg": 0.0
+      },
+      "spine_03": {
+        "swing_deg": 16.3,
+        "total_deg": 16.3,
+        "twist_deg": 0.0
+      },
+      "thigh_l": {
+        "swing_deg": 4.9,
+        "total_deg": 28.4,
+        "twist_deg": 28.0
+      },
+      "upperarm_l": {
+        "swing_deg": 44.7,
+        "total_deg": 44.7,
+        "twist_deg": -0.1
+      }
+    },
+    "source_pelvis_rest_height_m": 0.917
+  },
+  "female_heavy": {
+    "pelvis_rest_height_m": 0.833,
+    "poses": {
+      "Idle_Subtle": {
+        "0.0": {
+          "elbow_angle_deg": 17.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.445,
+          "hand_height_m": 1.169,
+          "pelvis_height_m": 0.884,
+          "trunk_pitch_deg": -4.0
+        },
+        "0.25": {
+          "elbow_angle_deg": 22.2,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.442,
+          "hand_height_m": 1.167,
+          "pelvis_height_m": 0.879,
+          "trunk_pitch_deg": -4.0
+        },
+        "0.5": {
+          "elbow_angle_deg": 24.7,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.44,
+          "hand_height_m": 1.167,
+          "pelvis_height_m": 0.876,
+          "trunk_pitch_deg": -4.0
+        },
+        "0.75": {
+          "elbow_angle_deg": 21.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.442,
+          "hand_height_m": 1.167,
+          "pelvis_height_m": 0.88,
+          "trunk_pitch_deg": -4.0
+        }
+      },
+      "Pick Up": {
+        "0.0": {
+          "elbow_angle_deg": 29.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.472,
+          "hand_height_m": 1.254,
+          "pelvis_height_m": 0.905,
+          "trunk_pitch_deg": -3.5
+        },
+        "0.25": {
+          "elbow_angle_deg": 33.6,
+          "finger_curl_deg": 1.5,
+          "foot_yaw_deg": -27.6,
+          "hand_behind_shoulder_m": 0.364,
+          "hand_height_m": 0.661,
+          "pelvis_height_m": 0.534,
+          "trunk_pitch_deg": 43.0
+        },
+        "0.5": {
+          "elbow_angle_deg": 31.1,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -29.9,
+          "hand_behind_shoulder_m": 0.359,
+          "hand_height_m": 0.651,
+          "pelvis_height_m": 0.516,
+          "trunk_pitch_deg": 41.0
+        },
+        "0.75": {
+          "elbow_angle_deg": 76.5,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.18,
+          "hand_height_m": 1.092,
+          "pelvis_height_m": 0.881,
+          "trunk_pitch_deg": -8.4
+        }
+      },
+      "Sitting Writing": {
+        "0.0": {
+          "elbow_angle_deg": 44.3,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.136,
+          "hand_height_m": 0.725,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 1.5
+        },
+        "0.25": {
+          "elbow_angle_deg": 45.6,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.138,
+          "hand_height_m": 0.727,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 1.5
+        },
+        "0.5": {
+          "elbow_angle_deg": 47.8,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.135,
+          "hand_height_m": 0.725,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 1.5
+        },
+        "0.75": {
+          "elbow_angle_deg": 52.0,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.124,
+          "hand_height_m": 0.724,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 1.5
+        }
+      },
+      "Walk_Relaxed": {
+        "0.0": {
+          "elbow_angle_deg": 51.1,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.006,
+          "hand_height_m": 0.939,
+          "pelvis_height_m": 0.858,
+          "trunk_pitch_deg": 0.1
+        },
+        "0.25": {
+          "elbow_angle_deg": 34.7,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.01,
+          "hand_height_m": 0.917,
+          "pelvis_height_m": 0.873,
+          "trunk_pitch_deg": 0.1
+        },
+        "0.5": {
+          "elbow_angle_deg": 50.8,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -5.9,
+          "hand_behind_shoulder_m": -0.007,
+          "hand_height_m": 0.939,
+          "pelvis_height_m": 0.858,
+          "trunk_pitch_deg": 0.1
+        },
+        "0.75": {
+          "elbow_angle_deg": 35.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.01,
+          "hand_height_m": 0.919,
+          "pelvis_height_m": 0.873,
+          "trunk_pitch_deg": 0.1
+        }
+      }
+    },
+    "rest": {
+      "ball_l": {
+        "swing_deg": 5.5,
+        "total_deg": 127.9,
+        "twist_deg": 127.9
+      },
+      "calf_l": {
+        "swing_deg": 8.0,
+        "total_deg": 8.0,
+        "twist_deg": 0.6
+      },
+      "clavicle_l": {
+        "swing_deg": 41.1,
+        "total_deg": 96.7,
+        "twist_deg": -89.5
+      },
+      "foot_l": {
+        "swing_deg": 2.7,
+        "total_deg": 5.4,
+        "twist_deg": -4.7
+      },
+      "hand_l": {
+        "swing_deg": 70.3,
+        "total_deg": 73.6,
+        "twist_deg": -23.2
+      },
+      "head": {
+        "swing_deg": 7.5,
+        "total_deg": 7.5,
+        "twist_deg": 0.0
+      },
+      "lowerarm_l": {
+        "swing_deg": 57.3,
+        "total_deg": 61.4,
+        "twist_deg": 23.2
+      },
+      "neck_01": {
+        "swing_deg": 8.0,
+        "total_deg": 8.0,
+        "twist_deg": 0.0
+      },
+      "pelvis": {
+        "swing_deg": 46.5,
+        "total_deg": 46.5,
+        "twist_deg": 0.0
+      },
+      "spine_01": {
+        "swing_deg": 12.0,
+        "total_deg": 12.0,
+        "twist_deg": 0.0
+      },
+      "spine_03": {
+        "swing_deg": 12.9,
+        "total_deg": 12.9,
+        "twist_deg": 0.0
+      },
+      "thigh_l": {
+        "swing_deg": 6.3,
+        "total_deg": 27.2,
+        "twist_deg": 26.5
+      },
+      "upperarm_l": {
+        "swing_deg": 47.1,
+        "total_deg": 47.1,
+        "twist_deg": 1.5
+      }
+    },
+    "source_pelvis_rest_height_m": 0.917
+  },
+  "male_adult": {
+    "pelvis_rest_height_m": 0.947,
+    "poses": {
+      "Idle_Subtle": {
+        "0.0": {
+          "elbow_angle_deg": 17.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.499,
+          "hand_height_m": 1.155,
+          "pelvis_height_m": 0.883,
+          "trunk_pitch_deg": 1.2
+        },
+        "0.25": {
+          "elbow_angle_deg": 22.2,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.496,
+          "hand_height_m": 1.151,
+          "pelvis_height_m": 0.878,
+          "trunk_pitch_deg": 1.2
+        },
+        "0.5": {
+          "elbow_angle_deg": 24.7,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.493,
+          "hand_height_m": 1.151,
+          "pelvis_height_m": 0.875,
+          "trunk_pitch_deg": 1.2
+        },
+        "0.75": {
+          "elbow_angle_deg": 21.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.496,
+          "hand_height_m": 1.152,
+          "pelvis_height_m": 0.879,
+          "trunk_pitch_deg": 1.2
+        }
+      },
+      "Pick Up": {
+        "0.0": {
+          "elbow_angle_deg": 29.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.527,
+          "hand_height_m": 1.283,
+          "pelvis_height_m": 0.904,
+          "trunk_pitch_deg": 4.3
+        },
+        "0.25": {
+          "elbow_angle_deg": 33.6,
+          "finger_curl_deg": 1.5,
+          "foot_yaw_deg": -27.6,
+          "hand_behind_shoulder_m": 0.377,
+          "hand_height_m": 0.701,
+          "pelvis_height_m": 0.533,
+          "trunk_pitch_deg": 51.3
+        },
+        "0.5": {
+          "elbow_angle_deg": 31.1,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -29.9,
+          "hand_behind_shoulder_m": 0.371,
+          "hand_height_m": 0.685,
+          "pelvis_height_m": 0.515,
+          "trunk_pitch_deg": 49.3
+        },
+        "0.75": {
+          "elbow_angle_deg": 76.5,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.204,
+          "hand_height_m": 1.107,
+          "pelvis_height_m": 0.88,
+          "trunk_pitch_deg": -0.7
+        }
+      },
+      "Sitting Writing": {
+        "0.0": {
+          "elbow_angle_deg": 44.3,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.141,
+          "hand_height_m": 0.717,
+          "pelvis_height_m": 0.516,
+          "trunk_pitch_deg": 9.7
+        },
+        "0.25": {
+          "elbow_angle_deg": 45.6,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.143,
+          "hand_height_m": 0.72,
+          "pelvis_height_m": 0.516,
+          "trunk_pitch_deg": 9.7
+        },
+        "0.5": {
+          "elbow_angle_deg": 47.8,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.141,
+          "hand_height_m": 0.718,
+          "pelvis_height_m": 0.516,
+          "trunk_pitch_deg": 9.7
+        },
+        "0.75": {
+          "elbow_angle_deg": 52.0,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.13,
+          "hand_height_m": 0.717,
+          "pelvis_height_m": 0.516,
+          "trunk_pitch_deg": 9.7
+        }
+      },
+      "Walk_Relaxed": {
+        "0.0": {
+          "elbow_angle_deg": 51.1,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.028,
+          "hand_height_m": 0.895,
+          "pelvis_height_m": 0.857,
+          "trunk_pitch_deg": 8.0
+        },
+        "0.25": {
+          "elbow_angle_deg": 34.7,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.026,
+          "hand_height_m": 0.868,
+          "pelvis_height_m": 0.872,
+          "trunk_pitch_deg": 8.0
+        },
+        "0.5": {
+          "elbow_angle_deg": 50.8,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -5.9,
+          "hand_behind_shoulder_m": -0.029,
+          "hand_height_m": 0.894,
+          "pelvis_height_m": 0.857,
+          "trunk_pitch_deg": 8.0
+        },
+        "0.75": {
+          "elbow_angle_deg": 35.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.027,
+          "hand_height_m": 0.87,
+          "pelvis_height_m": 0.872,
+          "trunk_pitch_deg": 7.9
+        }
+      }
+    },
+    "rest": {
+      "ball_l": {
+        "swing_deg": 7.9,
+        "total_deg": 146.7,
+        "twist_deg": -146.6
+      },
+      "calf_l": {
+        "swing_deg": 9.3,
+        "total_deg": 9.3,
+        "twist_deg": 0.0
+      },
+      "clavicle_l": {
+        "swing_deg": 40.6,
+        "total_deg": 94.6,
+        "twist_deg": -87.4
+      },
+      "foot_l": {
+        "swing_deg": 1.2,
+        "total_deg": 1.3,
+        "twist_deg": 0.4
+      },
+      "hand_l": {
+        "swing_deg": 69.6,
+        "total_deg": 74.8,
+        "twist_deg": -29.3
+      },
+      "head": {
+        "swing_deg": 5.2,
+        "total_deg": 5.2,
+        "twist_deg": 0.0
+      },
+      "lowerarm_l": {
+        "swing_deg": 58.2,
+        "total_deg": 61.3,
+        "twist_deg": 20.4
+      },
+      "neck_01": {
+        "swing_deg": 10.3,
+        "total_deg": 10.3,
+        "twist_deg": 0.0
+      },
+      "pelvis": {
+        "swing_deg": 34.6,
+        "total_deg": 34.6,
+        "twist_deg": 0.0
+      },
+      "spine_01": {
+        "swing_deg": 0.7,
+        "total_deg": 0.7,
+        "twist_deg": 0.0
+      },
+      "spine_03": {
+        "swing_deg": 3.4,
+        "total_deg": 3.4,
+        "twist_deg": 0.0
+      },
+      "thigh_l": {
+        "swing_deg": 6.0,
+        "total_deg": 27.4,
+        "twist_deg": 26.7
+      },
+      "upperarm_l": {
+        "swing_deg": 48.6,
+        "total_deg": 48.7,
+        "twist_deg": 2.3
+      }
+    },
+    "source_pelvis_rest_height_m": 0.917
+  },
+  "male_muscular": {
+    "pelvis_rest_height_m": 0.962,
+    "poses": {
+      "Idle_Subtle": {
+        "0.0": {
+          "elbow_angle_deg": 17.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.524,
+          "hand_height_m": 1.159,
+          "pelvis_height_m": 0.884,
+          "trunk_pitch_deg": 2.2
+        },
+        "0.25": {
+          "elbow_angle_deg": 22.2,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.52,
+          "hand_height_m": 1.155,
+          "pelvis_height_m": 0.879,
+          "trunk_pitch_deg": 2.2
+        },
+        "0.5": {
+          "elbow_angle_deg": 24.7,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.517,
+          "hand_height_m": 1.154,
+          "pelvis_height_m": 0.876,
+          "trunk_pitch_deg": 2.2
+        },
+        "0.75": {
+          "elbow_angle_deg": 21.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.521,
+          "hand_height_m": 1.155,
+          "pelvis_height_m": 0.88,
+          "trunk_pitch_deg": 2.2
+        }
+      },
+      "Pick Up": {
+        "0.0": {
+          "elbow_angle_deg": 29.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.543,
+          "hand_height_m": 1.285,
+          "pelvis_height_m": 0.905,
+          "trunk_pitch_deg": 4.7
+        },
+        "0.25": {
+          "elbow_angle_deg": 33.6,
+          "finger_curl_deg": 1.5,
+          "foot_yaw_deg": -27.6,
+          "hand_behind_shoulder_m": 0.377,
+          "hand_height_m": 0.701,
+          "pelvis_height_m": 0.535,
+          "trunk_pitch_deg": 51.6
+        },
+        "0.5": {
+          "elbow_angle_deg": 31.1,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -29.9,
+          "hand_behind_shoulder_m": 0.369,
+          "hand_height_m": 0.684,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 49.6
+        },
+        "0.75": {
+          "elbow_angle_deg": 76.5,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.196,
+          "hand_height_m": 1.109,
+          "pelvis_height_m": 0.881,
+          "trunk_pitch_deg": -0.4
+        }
+      },
+      "Sitting Writing": {
+        "0.0": {
+          "elbow_angle_deg": 44.3,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.152,
+          "hand_height_m": 0.712,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        },
+        "0.25": {
+          "elbow_angle_deg": 45.6,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.155,
+          "hand_height_m": 0.715,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        },
+        "0.5": {
+          "elbow_angle_deg": 47.8,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.154,
+          "hand_height_m": 0.714,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        },
+        "0.75": {
+          "elbow_angle_deg": 52.0,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.142,
+          "hand_height_m": 0.713,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        }
+      },
+      "Walk_Relaxed": {
+        "0.0": {
+          "elbow_angle_deg": 51.1,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.038,
+          "hand_height_m": 0.877,
+          "pelvis_height_m": 0.858,
+          "trunk_pitch_deg": 8.3
+        },
+        "0.25": {
+          "elbow_angle_deg": 34.7,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.033,
+          "hand_height_m": 0.85,
+          "pelvis_height_m": 0.873,
+          "trunk_pitch_deg": 8.3
+        },
+        "0.5": {
+          "elbow_angle_deg": 50.8,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -5.9,
+          "hand_behind_shoulder_m": -0.038,
+          "hand_height_m": 0.877,
+          "pelvis_height_m": 0.859,
+          "trunk_pitch_deg": 8.3
+        },
+        "0.75": {
+          "elbow_angle_deg": 35.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.034,
+          "hand_height_m": 0.851,
+          "pelvis_height_m": 0.873,
+          "trunk_pitch_deg": 8.3
+        }
+      }
+    },
+    "rest": {
+      "ball_l": {
+        "swing_deg": 9.3,
+        "total_deg": 135.7,
+        "twist_deg": -135.5
+      },
+      "calf_l": {
+        "swing_deg": 9.8,
+        "total_deg": 9.8,
+        "twist_deg": -1.2
+      },
+      "clavicle_l": {
+        "swing_deg": 39.0,
+        "total_deg": 94.0,
+        "twist_deg": -87.3
+      },
+      "foot_l": {
+        "swing_deg": 2.3,
+        "total_deg": 4.9,
+        "twist_deg": -4.3
+      },
+      "hand_l": {
+        "swing_deg": 71.1,
+        "total_deg": 74.5,
+        "twist_deg": -23.8
+      },
+      "head": {
+        "swing_deg": 5.7,
+        "total_deg": 5.7,
+        "twist_deg": 0.0
+      },
+      "lowerarm_l": {
+        "swing_deg": 58.8,
+        "total_deg": 62.2,
+        "twist_deg": 21.4
+      },
+      "neck_01": {
+        "swing_deg": 9.5,
+        "total_deg": 9.5,
+        "twist_deg": 0.0
+      },
+      "pelvis": {
+        "swing_deg": 34.6,
+        "total_deg": 34.6,
+        "twist_deg": 0.0
+      },
+      "spine_01": {
+        "swing_deg": 0.6,
+        "total_deg": 0.6,
+        "twist_deg": 0.0
+      },
+      "spine_03": {
+        "swing_deg": 2.5,
+        "total_deg": 2.5,
+        "twist_deg": 0.0
+      },
+      "thigh_l": {
+        "swing_deg": 6.2,
+        "total_deg": 27.5,
+        "twist_deg": 26.8
+      },
+      "upperarm_l": {
+        "swing_deg": 48.6,
+        "total_deg": 48.6,
+        "twist_deg": 2.4
+      }
+    },
+    "source_pelvis_rest_height_m": 0.917
+  },
+  "male_slim": {
+    "pelvis_rest_height_m": 0.97,
+    "poses": {
+      "Idle_Subtle": {
+        "0.0": {
+          "elbow_angle_deg": 17.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.505,
+          "hand_height_m": 1.159,
+          "pelvis_height_m": 0.884,
+          "trunk_pitch_deg": 2.3
+        },
+        "0.25": {
+          "elbow_angle_deg": 22.2,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.501,
+          "hand_height_m": 1.156,
+          "pelvis_height_m": 0.879,
+          "trunk_pitch_deg": 2.3
+        },
+        "0.5": {
+          "elbow_angle_deg": 24.7,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.499,
+          "hand_height_m": 1.155,
+          "pelvis_height_m": 0.877,
+          "trunk_pitch_deg": 2.3
+        },
+        "0.75": {
+          "elbow_angle_deg": 21.0,
+          "finger_curl_deg": 64.4,
+          "foot_yaw_deg": -23.2,
+          "hand_behind_shoulder_m": 0.502,
+          "hand_height_m": 1.156,
+          "pelvis_height_m": 0.88,
+          "trunk_pitch_deg": 2.3
+        }
+      },
+      "Pick Up": {
+        "0.0": {
+          "elbow_angle_deg": 29.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.526,
+          "hand_height_m": 1.281,
+          "pelvis_height_m": 0.905,
+          "trunk_pitch_deg": 4.6
+        },
+        "0.25": {
+          "elbow_angle_deg": 33.6,
+          "finger_curl_deg": 1.5,
+          "foot_yaw_deg": -27.6,
+          "hand_behind_shoulder_m": 0.366,
+          "hand_height_m": 0.699,
+          "pelvis_height_m": 0.535,
+          "trunk_pitch_deg": 51.6
+        },
+        "0.5": {
+          "elbow_angle_deg": 31.1,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -29.9,
+          "hand_behind_shoulder_m": 0.36,
+          "hand_height_m": 0.684,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 49.6
+        },
+        "0.75": {
+          "elbow_angle_deg": 76.5,
+          "finger_curl_deg": 140.0,
+          "foot_yaw_deg": -12.0,
+          "hand_behind_shoulder_m": 0.196,
+          "hand_height_m": 1.109,
+          "pelvis_height_m": 0.881,
+          "trunk_pitch_deg": -0.4
+        }
+      },
+      "Sitting Writing": {
+        "0.0": {
+          "elbow_angle_deg": 44.3,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.147,
+          "hand_height_m": 0.718,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        },
+        "0.25": {
+          "elbow_angle_deg": 45.6,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.149,
+          "hand_height_m": 0.721,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        },
+        "0.5": {
+          "elbow_angle_deg": 47.8,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.147,
+          "hand_height_m": 0.72,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        },
+        "0.75": {
+          "elbow_angle_deg": 52.0,
+          "finger_curl_deg": 93.2,
+          "foot_yaw_deg": -8.0,
+          "hand_behind_shoulder_m": -0.136,
+          "hand_height_m": 0.719,
+          "pelvis_height_m": 0.517,
+          "trunk_pitch_deg": 10.0
+        }
+      },
+      "Walk_Relaxed": {
+        "0.0": {
+          "elbow_angle_deg": 51.1,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.029,
+          "hand_height_m": 0.894,
+          "pelvis_height_m": 0.858,
+          "trunk_pitch_deg": 8.3
+        },
+        "0.25": {
+          "elbow_angle_deg": 34.7,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.027,
+          "hand_height_m": 0.868,
+          "pelvis_height_m": 0.873,
+          "trunk_pitch_deg": 8.3
+        },
+        "0.5": {
+          "elbow_angle_deg": 50.8,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -5.9,
+          "hand_behind_shoulder_m": -0.03,
+          "hand_height_m": 0.893,
+          "pelvis_height_m": 0.859,
+          "trunk_pitch_deg": 8.3
+        },
+        "0.75": {
+          "elbow_angle_deg": 35.5,
+          "finger_curl_deg": 44.0,
+          "foot_yaw_deg": -6.0,
+          "hand_behind_shoulder_m": -0.028,
+          "hand_height_m": 0.869,
+          "pelvis_height_m": 0.873,
+          "trunk_pitch_deg": 8.2
+        }
+      }
+    },
+    "rest": {
+      "ball_l": {
+        "swing_deg": 6.5,
+        "total_deg": 168.2,
+        "twist_deg": -168.2
+      },
+      "calf_l": {
+        "swing_deg": 8.4,
+        "total_deg": 8.4,
+        "twist_deg": 0.2
+      },
+      "clavicle_l": {
+        "swing_deg": 39.6,
+        "total_deg": 93.9,
+        "twist_deg": -87.0
+      },
+      "foot_l": {
+        "swing_deg": 1.5,
+        "total_deg": 1.9,
+        "twist_deg": -1.1
+      },
+      "hand_l": {
+        "swing_deg": 71.8,
+        "total_deg": 74.6,
+        "twist_deg": -21.7
+      },
+      "head": {
+        "swing_deg": 10.2,
+        "total_deg": 10.2,
+        "twist_deg": 0.0
+      },
+      "lowerarm_l": {
+        "swing_deg": 58.3,
+        "total_deg": 61.6,
+        "twist_deg": 20.7
+      },
+      "neck_01": {
+        "swing_deg": 6.0,
+        "total_deg": 6.0,
+        "twist_deg": 0.0
+      },
+      "pelvis": {
+        "swing_deg": 34.2,
+        "total_deg": 34.2,
+        "twist_deg": 0.0
+      },
+      "spine_01": {
+        "swing_deg": 0.1,
+        "total_deg": 0.1,
+        "twist_deg": 0.0
+      },
+      "spine_03": {
+        "swing_deg": 2.8,
+        "total_deg": 2.8,
+        "twist_deg": 0.0
+      },
+      "thigh_l": {
+        "swing_deg": 5.6,
+        "total_deg": 27.8,
+        "twist_deg": 27.2
+      },
+      "upperarm_l": {
+        "swing_deg": 48.5,
+        "total_deg": 48.6,
+        "twist_deg": 2.6
+      }
+    },
+    "source_pelvis_rest_height_m": 0.917
+  }
+}

@@ -28,6 +28,12 @@ var _body: Node3D
 var _skeleton: Skeleton3D
 var _player: AnimationPlayer
 var _clips := {}  # name -> {anim, loop, role}
+var _src_rest := {}  # クリップ側骨格の静止姿勢（骨名 -> 全域Basis）
+var _src_rest_pos := {}  # クリップ側骨格の静止位置（骨名 -> Vector3）
+var _src_rest_local := {}  # クリップ側骨格のローカル静止回転（骨名 -> Quaternion）
+## 静止姿勢差補正の方式。"off" は直接適用、"absolute" はクリップ側の
+## ローカル回転に合わせる、"twist" は骨軸まわりのねじれだけを補正する。
+var rest_fix_mode := "off"
 var _gallery_until := -1.0
 var _air_time := 0.0
 var _jumped := false
@@ -46,6 +52,14 @@ func _load_clips() -> void:
 		var inst = scene.instantiate()
 		var src: AnimationPlayer = inst.find_child("AnimationPlayer", true, false)
 		var anim: Animation = src.get_animation(src.get_animation_list()[0]).duplicate()
+		if _src_rest.is_empty():
+			var src_skel: Skeleton3D = inst.find_child("Skeleton3D", true, false)
+			for bi in src_skel.get_bone_count():
+				var bname := src_skel.get_bone_name(bi)
+				_src_rest[bname] = src_skel.get_bone_global_rest(bi).basis.orthonormalized()
+				_src_rest_pos[bname] = src_skel.get_bone_global_rest(bi).origin
+				_src_rest_local[bname] = Quaternion(
+						src_skel.get_bone_rest(bi).basis.orthonormalized())
 		_clips[entry["name"]] = {"anim": anim, "loop": entry["loop"],
 				"role": entry["role"]}
 		inst.free()
@@ -204,3 +218,41 @@ func _play_locomotion(speed: float) -> void:
 	else:
 		_play("Run_Female", 0.2)
 		_player.speed_scale = clampf(speed / run_speed(), 0.7, 1.4)
+
+
+# --- 静止姿勢差の計測用 -------------------------------------------------------
+
+## 体側の静止姿勢（骨格空間での全域Basis）。無い骨は空のBasisを返す。
+func body_rest_basis(bone: String) -> Basis:
+	var idx := _skeleton.find_bone(bone)
+	if idx < 0:
+		return Basis()
+	return _skeleton.get_bone_global_rest(idx).basis.orthonormalized()
+
+
+## クリップ側骨格の静止姿勢（骨格空間での全域Basis）。
+func source_rest_basis(bone: String) -> Basis:
+	return _src_rest.get(bone, Basis())
+
+
+func body_rest_position(bone: String) -> Vector3:
+	var idx := _skeleton.find_bone(bone)
+	if idx < 0:
+		return Vector3.ZERO
+	return _skeleton.get_bone_global_rest(idx).origin
+
+
+func source_rest_position(bone: String) -> Vector3:
+	return _src_rest_pos.get(bone, Vector3.ZERO)
+
+
+## クリップを指定位相（0〜1）で止め、骨位置をキャラクター局所座標で返す。
+func sample_bone_position(clip_name: String, phase: float, bone: String) -> Vector3:
+	_player.play(clip_name)
+	_player.seek(phase * _player.current_animation_length, true)
+	_skeleton.force_update_all_bone_transforms()
+	var idx := _skeleton.find_bone(bone)
+	if idx < 0:
+		return Vector3.ZERO
+	var world := _skeleton.global_transform * _skeleton.get_bone_global_pose(idx).origin
+	return global_transform.affine_inverse() * world

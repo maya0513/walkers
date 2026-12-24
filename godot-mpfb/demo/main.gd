@@ -16,6 +16,7 @@ var character: CharacterBody3D
 var camera: Camera3D
 var mode := "manual"
 var body_id := "female_adult"
+var rest_fix_mode := "off"
 var cam_yaw := 0.0
 var gallery_idx := 0
 
@@ -46,6 +47,8 @@ func _ready() -> void:
 			mode = "preview"
 		elif a == "--gallery":
 			mode = "gallery"
+		elif a == "--pose-probe":
+			mode = "pose_probe"
 		elif a.begins_with("--camera="):
 			preview_cam = a.trim_prefix("--camera=")
 		elif a.begins_with("--capture="):
@@ -54,12 +57,17 @@ func _ready() -> void:
 			capture_stride = maxi(1, int(a.trim_prefix("--capture-stride=")))
 		elif a.begins_with("--body="):
 			body_id = a.trim_prefix("--body=")
-	if mode in ["preview", "gallery"]:
+		elif a.begins_with("--rest-fix="):
+			rest_fix_mode = a.trim_prefix("--rest-fix=")
+	if mode == "pose_probe":
+		_run_pose_probe()
+	elif mode in ["preview", "gallery"]:
 		_setup_capture()
 	else:
 		_build_course(self)
 		character = CharacterScene.instantiate()
 		character.body_id = body_id
+		character.rest_fix_mode = rest_fix_mode
 		add_child(character)
 		_reset_character()
 		camera = Camera3D.new()
@@ -228,7 +236,9 @@ func _vec(v: Vector3) -> Array:
 
 func _physics_process(delta: float) -> void:
 	frame += 1
-	if mode in ["preview", "gallery"]:
+	if mode == "pose_probe":
+		_run_pose_probe()
+	elif mode in ["preview", "gallery"]:
 		_preview_step()
 		return
 	if mode == "manual":
@@ -403,6 +413,7 @@ func _setup_capture() -> void:
 	_build_course(world_root)
 	character = CharacterScene.instantiate()
 	character.body_id = body_id
+	character.rest_fix_mode = rest_fix_mode
 	world_root.add_child(character)
 	_reset_character()
 	camera = Camera3D.new()
@@ -499,3 +510,97 @@ func _process(_delta: float) -> void:
 		img.save_png(capture_dir.path_join("frame%08d.png" % capture_index))
 		capture_index += 1
 		next_capture_frame = frame + capture_stride
+
+
+# --- 静止姿勢差の計測 ---------------------------------------------------------
+# 体の静止姿勢とクリップ側骨格の静止姿勢の差を、骨方向の差（swing）と
+# 骨軸まわりのねじれ（twist）に分けて測る。あわせて代表クリップの
+# 固定位相で手・肘・足・胴体・指の姿勢を測る。POSE_PROBE {json} を出す。
+
+const PROBE_BONES := ["pelvis", "spine_01", "spine_03", "neck_01", "head",
+		"clavicle_l", "upperarm_l", "lowerarm_l", "hand_l",
+		"thigh_l", "calf_l", "foot_l", "ball_l"]
+const PROBE_CLIPS := ["Idle_Subtle", "Walk_Relaxed", "Sitting Writing", "Pick Up"]
+
+
+func _rest_diff(body_basis: Basis, src_basis: Basis) -> Dictionary:
+	var yb := body_basis.y.normalized()
+	var yc := src_basis.y.normalized()
+	var swing := rad_to_deg(yb.angle_to(yc))
+	# 体の骨方向をクリップ側へ最短弧で合わせた残りがねじれになる
+	var align := Basis(Quaternion(yb, yc))
+	var residual := (align * body_basis).inverse() * src_basis
+	var twist := rad_to_deg(atan2(residual.z.x, residual.x.x))
+	var total := rad_to_deg(Quaternion(body_basis).angle_to(Quaternion(src_basis)))
+	return {"swing_deg": swing, "twist_deg": twist, "total_deg": total}
+
+
+func _angle_between(a: Vector3, b: Vector3) -> float:
+	if a.length() < 0.0001 or b.length() < 0.0001:
+		return 0.0
+	return rad_to_deg(a.normalized().angle_to(b.normalized()))
+
+
+func _probe_pose(clip_name: String, phase: float) -> Dictionary:
+	var pos := {}
+	for bone in ["pelvis", "neck_01", "upperarm_l", "lowerarm_l", "hand_l",
+			"upperarm_r", "lowerarm_r", "hand_r", "foot_l", "ball_l",
+			"foot_r", "ball_r"]:
+		pos[bone] = character.sample_bone_position(clip_name, phase, bone)
+	var out := {}
+	# 前方は -Z。手が肩より後ろにあると正になる
+	out["hand_behind_shoulder_m"] = snappedf(
+			(pos["hand_l"].z - pos["upperarm_l"].z
+			+ pos["hand_r"].z - pos["upperarm_r"].z) * 0.5, 0.001)
+	out["hand_height_m"] = snappedf((pos["hand_l"].y + pos["hand_r"].y) * 0.5, 0.001)
+	out["elbow_angle_deg"] = snappedf((_angle_between(
+			pos["lowerarm_l"] - pos["upperarm_l"], pos["hand_l"] - pos["lowerarm_l"])
+			+ _angle_between(pos["lowerarm_r"] - pos["upperarm_r"],
+			pos["hand_r"] - pos["lowerarm_r"])) * 0.5, 0.1)
+	# 足の向き（つま先方向の水平角）。体の前方 -Z が0度
+	var toe: Vector3 = pos["ball_l"] - pos["foot_l"]
+	out["foot_yaw_deg"] = snappedf(rad_to_deg(atan2(toe.x, -toe.z)), 0.1)
+	var trunk: Vector3 = pos["neck_01"] - pos["pelvis"]
+	out["trunk_pitch_deg"] = snappedf(rad_to_deg(atan2(-trunk.z, trunk.y)), 0.1)
+	out["pelvis_height_m"] = snappedf(pos["pelvis"].y, 0.001)
+	# 指の屈曲（人差し指・中指の関節角の合計、両手平均）
+	var curl := 0.0
+	for side in ["l", "r"]:
+		for finger in ["index", "middle"]:
+			var a: Vector3 = character.sample_bone_position(
+					clip_name, phase, finger + "_01_" + side)
+			var b: Vector3 = character.sample_bone_position(
+					clip_name, phase, finger + "_02_" + side)
+			var c: Vector3 = character.sample_bone_position(
+					clip_name, phase, finger + "_03_" + side)
+			curl += _angle_between(b - a, c - b)
+	out["finger_curl_deg"] = snappedf(curl * 0.5, 0.1)
+	return out
+
+
+func _run_pose_probe() -> void:
+	character = CharacterScene.instantiate()
+	character.rest_fix_mode = rest_fix_mode
+	add_child(character)
+	var result := {"rest_fix_mode": rest_fix_mode}
+	for id in character.BODY_IDS:
+		character.set_body(id)
+		var entry := {"rest": {}, "poses": {}}
+		for bone in PROBE_BONES:
+			var d := _rest_diff(character.body_rest_basis(bone),
+					character.source_rest_basis(bone))
+			entry["rest"][bone] = {
+				"swing_deg": snappedf(d["swing_deg"], 0.1),
+				"twist_deg": snappedf(d["twist_deg"], 0.1),
+				"total_deg": snappedf(d["total_deg"], 0.1)}
+		entry["pelvis_rest_height_m"] = snappedf(
+				character.body_rest_position("pelvis").y, 0.001)
+		entry["source_pelvis_rest_height_m"] = snappedf(
+				character.source_rest_position("pelvis").y, 0.001)
+		for clip_name in PROBE_CLIPS:
+			entry["poses"][clip_name] = {}
+			for phase in [0.0, 0.25, 0.5, 0.75]:
+				entry["poses"][clip_name][str(phase)] = _probe_pose(clip_name, phase)
+		result[id] = entry
+	print("POSE_PROBE " + JSON.stringify(result))
+	get_tree().quit()
