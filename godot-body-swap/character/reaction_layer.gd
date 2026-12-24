@@ -117,6 +117,7 @@ func setup(character: CharacterBody3D, skeleton: Skeleton3D,
 	_simulator = PhysicalBoneSimulator3D.new()
 	_simulator.name = "ReactionRagdoll"
 	_simulator.influence = 0.0
+	_simulator.active = false
 	skeleton.add_child(_simulator)
 	for role in profile:
 		var spec: Array = profile[role]
@@ -315,6 +316,7 @@ func _start_fall() -> void:
 	var inherit := Vector3(_character.velocity.x, 0, _character.velocity.z)
 	_character.velocity = Vector3.ZERO
 	_character.set_collision_enabled(false)
+	_simulator.active = true
 	_simulator.influence = 1.0
 	_simulator.physical_bones_start_simulation()
 	for role in _physical:
@@ -402,6 +404,7 @@ func _recover() -> void:
 	if _simulator:
 		_simulator.physical_bones_stop_simulation()
 		_simulator.influence = 0.0
+		_simulator.active = false
 	_character.set_collision_enabled(true)
 	_character.secondary.gaze_enabled = _saved_gaze
 	_character.secondary.hand_enabled = _saved_hand
