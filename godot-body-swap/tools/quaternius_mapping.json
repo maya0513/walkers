@@ -1,0 +1,904 @@
+{
+ "checked_date": "2026-12-25",
+ "method": "itch.io公式配布のStandard版zipを取得し、同梱GLB（root motionなし版）のアニメーション名一覧とMesh2Motion manifestのquaterniusタグ87件を突き合わせた。名前は_Loop/_Fwdの有無を正規化し、正規化で一致しないものは例外表で明示した。_RMはStandard版のroot motion版ファイルに含まれる同名クリップの変種として扱う。",
+ "packs": {
+  "UAL1": {
+   "name": "Universal Animation Library",
+   "url": "https://quaternius.itch.io/universal-animation-library",
+   "pack_page": "https://quaternius.com/packs/universalanimationlibrary.html",
+   "pack_page_sha256": "b18a21a752632d021c5811685befd2855508819f7732f64d59a11e67995f5d36",
+   "zip": "Universal Animation Library[Standard].zip",
+   "zip_sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+   "glb": "Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
+   "glb_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+   "license_txt_sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+   "standard_clip_count": 43
+  },
+  "UAL2": {
+   "name": "Universal Animation Library 2",
+   "url": "https://quaternius.itch.io/universal-animation-library-2",
+   "pack_page": "https://quaternius.com/packs/universalanimationlibrary2.html",
+   "pack_page_sha256": "3fed04d9aec2eb61e461ae1e054340e8598f834058ce9b1de9c8d3e82abce9e3",
+   "zip": "Universal Animation Library 2[Standard].zip",
+   "zip_sha256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68",
+   "glb": "Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb",
+   "glb_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+   "license_txt_sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+   "standard_clip_count": 43
+  }
+ },
+ "license": "CC0 1.0 Universal（Standard版同梱License.txtとパックページの表示）",
+ "summary": {
+  "quaternius_tagged": 87,
+  "confirmed": 86,
+  "unconfirmed": 1
+ },
+ "clips": [
+  {
+   "mesh2motion_name": "Spell_Simple_Enter",
+   "file": "spell-simple-enter.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Spell_Simple_Enter",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.5333,
+   "mesh2motion_duration_s": 0.625
+  },
+  {
+   "mesh2motion_name": "Spell_Simple_Exit",
+   "file": "spell-simple-exit.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Spell_Simple_Exit",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.4333,
+   "mesh2motion_duration_s": 0.5
+  },
+  {
+   "mesh2motion_name": "Spell_Simple_Idle",
+   "file": "spell-simple-idle.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Spell_Simple_Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.1,
+   "mesh2motion_duration_s": 2.625
+  },
+  {
+   "mesh2motion_name": "Spell_Simple_Shoot",
+   "file": "spell-simple-shoot.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Spell_Simple_Shoot",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.5,
+   "mesh2motion_duration_s": 0.5833
+  },
+  {
+   "mesh2motion_name": "Chest_Open",
+   "file": "chest-open.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Chest_Open",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3667,
+   "mesh2motion_duration_s": 1.3333
+  },
+  {
+   "mesh2motion_name": "Chop_Tree",
+   "file": "chop-tree.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "TreeChopping_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.9667,
+   "mesh2motion_duration_s": 0.9167
+  },
+  {
+   "mesh2motion_name": "Consume",
+   "file": "consume.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Consume",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.2917
+  },
+  {
+   "mesh2motion_name": "Farm_Harvest",
+   "file": "farm-harvest.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Farm_Harvest",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 2.2917
+  },
+  {
+   "mesh2motion_name": "Farm_PlantSeed",
+   "file": "farm-plantseed.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Farm_PlantSeed",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.7667,
+   "mesh2motion_duration_s": 2.75
+  },
+  {
+   "mesh2motion_name": "Farm_Watering",
+   "file": "farm-watering.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Farm_Watering",
+   "root_motion_variant": false,
+   "standard_duration_s": 3.8,
+   "mesh2motion_duration_s": 3.7917
+  },
+  {
+   "mesh2motion_name": "Fixing_Kneeling",
+   "file": "fixing-kneeling.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Fixing_Kneeling",
+   "root_motion_variant": false,
+   "standard_duration_s": 5.2,
+   "mesh2motion_duration_s": 6.4583
+  },
+  {
+   "mesh2motion_name": "Interact",
+   "file": "interact.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Interact",
+   "root_motion_variant": false,
+   "standard_duration_s": 2,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "PickUp_Table",
+   "file": "pickup-table.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "PickUp_Table",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.8333,
+   "mesh2motion_duration_s": 1
+  },
+  {
+   "mesh2motion_name": "Push",
+   "file": "push.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Push_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.6667,
+   "mesh2motion_duration_s": 3.2917
+  },
+  {
+   "mesh2motion_name": "Idle_Shield_Break",
+   "file": "idle-shield-break.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Idle_Shield_Break",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.0667,
+   "mesh2motion_duration_s": 1.0417
+  },
+  {
+   "mesh2motion_name": "Idle_Shield",
+   "file": "idle-shield.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Idle_Shield_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "Shield_OneShot",
+   "file": "shield-oneshot.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Shield_OneShot",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.8333,
+   "mesh2motion_duration_s": 0.7917
+  },
+  {
+   "mesh2motion_name": "Sword_Block",
+   "file": "sword-block.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Block",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.2333,
+   "mesh2motion_duration_s": 1.2083
+  },
+  {
+   "mesh2motion_name": "Idle_Sword",
+   "file": "idle-sword.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sword_Idle",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.6667,
+   "mesh2motion_duration_s": 2.0417
+  },
+  {
+   "mesh2motion_name": "Shield_Dash_RM",
+   "file": "shield-dash-rm.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Shield_Dash",
+   "root_motion_variant": true,
+   "standard_duration_s": 1.1,
+   "mesh2motion_duration_s": 1.0833
+  },
+  {
+   "mesh2motion_name": "Sword_Attack",
+   "file": "sword-attack.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sword_Attack",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.5333,
+   "mesh2motion_duration_s": 1.875
+  },
+  {
+   "mesh2motion_name": "Sword_Attack_RM",
+   "file": "sword-attack-rm.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sword_Attack",
+   "root_motion_variant": true,
+   "standard_duration_s": 1.5333,
+   "mesh2motion_duration_s": 1.9167
+  },
+  {
+   "mesh2motion_name": "Sword_Dash_RM",
+   "file": "sword-dash-rm.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Dash",
+   "root_motion_variant": true,
+   "standard_duration_s": 1.5667,
+   "mesh2motion_duration_s": 1.5833
+  },
+  {
+   "mesh2motion_name": "Sword_Regular_A_Rec",
+   "file": "sword-regular-a-rec.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Regular_A_Rec",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.9667,
+   "mesh2motion_duration_s": 0.9167
+  },
+  {
+   "mesh2motion_name": "Sword_Regular_A",
+   "file": "sword-regular-a.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Regular_A",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.4333,
+   "mesh2motion_duration_s": 0.4167
+  },
+  {
+   "mesh2motion_name": "Sword_Regular_B_Rec",
+   "file": "sword-regular-b-rec.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Regular_B_Rec",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.0333,
+   "mesh2motion_duration_s": 0.9583
+  },
+  {
+   "mesh2motion_name": "Sword_Regular_B",
+   "file": "sword-regular-b.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Regular_B",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.5333,
+   "mesh2motion_duration_s": 0.5417
+  },
+  {
+   "mesh2motion_name": "Sword_Regular_C",
+   "file": "sword-regular-c.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Regular_C",
+   "root_motion_variant": false,
+   "standard_duration_s": 2,
+   "mesh2motion_duration_s": 1.6667
+  },
+  {
+   "mesh2motion_name": "Sword_Regular_C_RM",
+   "file": "sword-regular-c-rm.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Regular_C",
+   "root_motion_variant": true,
+   "standard_duration_s": 2,
+   "mesh2motion_duration_s": 1.6667
+  },
+  {
+   "mesh2motion_name": "Sword_Regular_Combo",
+   "file": "sword-regular-combo.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Sword_Regular_Combo",
+   "root_motion_variant": false,
+   "standard_duration_s": 3,
+   "mesh2motion_duration_s": 2.9583
+  },
+  {
+   "mesh2motion_name": "OverhandThrow",
+   "file": "overhandthrow.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "OverhandThrow",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.2917
+  },
+  {
+   "mesh2motion_name": "Pistol_Aim_Down",
+   "file": "pistol-aim-down.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Pistol_Aim_Down",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.1667,
+   "mesh2motion_duration_s": 0.125
+  },
+  {
+   "mesh2motion_name": "Pistol_Aim_Neutral",
+   "file": "pistol-aim-neutral.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Pistol_Aim_Neutral",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.1667,
+   "mesh2motion_duration_s": 0.125
+  },
+  {
+   "mesh2motion_name": "Pistol_Aim_Up",
+   "file": "pistol-aim-up.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Pistol_Aim_Up",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.1667,
+   "mesh2motion_duration_s": 0.125
+  },
+  {
+   "mesh2motion_name": "Pistol_Idle",
+   "file": "pistol-idle.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Pistol_Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.6667,
+   "mesh2motion_duration_s": 2.0417
+  },
+  {
+   "mesh2motion_name": "Pistol_Reload_2",
+   "file": "pistol-reload-2.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Pistol_Reload",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.6667,
+   "mesh2motion_duration_s": 2.0417
+  },
+  {
+   "mesh2motion_name": "Pistol_Shoot",
+   "file": "pistol-shoot.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Pistol_Shoot",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.6333,
+   "mesh2motion_duration_s": 0.75
+  },
+  {
+   "mesh2motion_name": "Death_D",
+   "file": "death-d.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Death01",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.4,
+   "mesh2motion_duration_s": 2.1667
+  },
+  {
+   "mesh2motion_name": "Hit_Chest",
+   "file": "hit-chest.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Hit_Chest",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.3333,
+   "mesh2motion_duration_s": 0.375
+  },
+  {
+   "mesh2motion_name": "Hit_Head",
+   "file": "hit-head.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Hit_Head",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.4333,
+   "mesh2motion_duration_s": 0.5
+  },
+  {
+   "mesh2motion_name": "Hit_Knockback",
+   "file": "hit-knockback.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Hit_Knockback",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.8333,
+   "mesh2motion_duration_s": 0.7917
+  },
+  {
+   "mesh2motion_name": "Hit_Knockback_RM",
+   "file": "hit-knockback-rm.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Hit_Knockback",
+   "root_motion_variant": true,
+   "standard_duration_s": 0.8333,
+   "mesh2motion_duration_s": 0.625
+  },
+  {
+   "mesh2motion_name": "LayToIdle",
+   "file": "laytoidle.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "LayToIdle",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.5333,
+   "mesh2motion_duration_s": 1.5417
+  },
+  {
+   "mesh2motion_name": "Melee_Hook_Rec",
+   "file": "melee-hook-rec.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Melee_Hook_Rec",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.6,
+   "mesh2motion_duration_s": 0.5833
+  },
+  {
+   "mesh2motion_name": "Melee_Hook",
+   "file": "melee-hook.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Melee_Hook",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.4667,
+   "mesh2motion_duration_s": 0.4583
+  },
+  {
+   "mesh2motion_name": "Punch_Cross",
+   "file": "punch-cross.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Punch_Cross",
+   "root_motion_variant": false,
+   "standard_duration_s": 1,
+   "mesh2motion_duration_s": 1.2083
+  },
+  {
+   "mesh2motion_name": "Punch_Jab",
+   "file": "punch-jab.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Punch_Jab",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.8667,
+   "mesh2motion_duration_s": 1.0417
+  },
+  {
+   "mesh2motion_name": "Dance_Simple",
+   "file": "dance-simple.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Dance_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1,
+   "mesh2motion_duration_s": 1.2083
+  },
+  {
+   "mesh2motion_name": "Yes",
+   "file": "yes.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Yes",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "Crouch_Idle",
+   "file": "crouch-idle.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Crouch_Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.9333,
+   "mesh2motion_duration_s": 3.625
+  },
+  {
+   "mesh2motion_name": "Driving",
+   "file": "driving.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Driving_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.6667,
+   "mesh2motion_duration_s": 2
+  },
+  {
+   "mesh2motion_name": "Idle_A",
+   "file": "idle-a.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 3.0833
+  },
+  {
+   "mesh2motion_name": "Idle_FoldArms",
+   "file": "idle-foldarms.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Idle_FoldArms_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "Idle_Lantern",
+   "file": "idle-lantern.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Idle_Lantern_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "Idle_Rail_Call",
+   "file": "idle-rail-call.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Idle_Rail_Call",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "Idle_Rail",
+   "file": "idle-rail.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Idle_Rail_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "Idle_ShakeOff",
+   "file": "idle-shakeoff.glb",
+   "status": "未確認",
+   "reason": "Standard版に同名がなく、Idle_No_Loopとの同一性を確認できない"
+  },
+  {
+   "mesh2motion_name": "Idle_Talking",
+   "file": "idle-talking.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Idle_Talking_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.9333,
+   "mesh2motion_duration_s": 3.625
+  },
+  {
+   "mesh2motion_name": "Idle_TalkingPhone",
+   "file": "idle-talkingphone.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Idle_TalkingPhone_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.9333,
+   "mesh2motion_duration_s": 2.875
+  },
+  {
+   "mesh2motion_name": "Idle_Torch",
+   "file": "idle-torch.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Idle_Torch_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.2667,
+   "mesh2motion_duration_s": 1.5417
+  },
+  {
+   "mesh2motion_name": "Sitting_Enter",
+   "file": "sitting-enter.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sitting_Enter",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3,
+   "mesh2motion_duration_s": 1.625
+  },
+  {
+   "mesh2motion_name": "Sitting_Exit",
+   "file": "sitting-exit.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sitting_Exit",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.0333,
+   "mesh2motion_duration_s": 1.2917
+  },
+  {
+   "mesh2motion_name": "Sitting_Idle",
+   "file": "sitting-idle.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sitting_Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.6667,
+   "mesh2motion_duration_s": 2.0417
+  },
+  {
+   "mesh2motion_name": "Sitting_Talking",
+   "file": "sitting-talking.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sitting_Talking_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.9333,
+   "mesh2motion_duration_s": 3.625
+  },
+  {
+   "mesh2motion_name": "ClimbUp_1m_RM",
+   "file": "climbup-1m-rm.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "ClimbUp_1m",
+   "root_motion_variant": true,
+   "standard_duration_s": 0.6667,
+   "mesh2motion_duration_s": 0.625
+  },
+  {
+   "mesh2motion_name": "Crouch_Walk",
+   "file": "crouch-walk.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Crouch_Fwd_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2,
+   "mesh2motion_duration_s": 2.4583
+  },
+  {
+   "mesh2motion_name": "Jog",
+   "file": "jog.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Jog_Fwd_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.9333,
+   "mesh2motion_duration_s": 1.1667
+  },
+  {
+   "mesh2motion_name": "Jump_air",
+   "file": "jump-air.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Jump_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2.5,
+   "mesh2motion_duration_s": 3.0833
+  },
+  {
+   "mesh2motion_name": "Jump_Land",
+   "file": "jump-land.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Jump_Land",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.2667,
+   "mesh2motion_duration_s": 1.5833
+  },
+  {
+   "mesh2motion_name": "Jump_Start",
+   "file": "jump-start.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Jump_Start",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.6667
+  },
+  {
+   "mesh2motion_name": "NinjaJump_Idle",
+   "file": "ninjajump-idle.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "NinjaJump_Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2,
+   "mesh2motion_duration_s": 1.9583
+  },
+  {
+   "mesh2motion_name": "NinjaJump_Land",
+   "file": "ninjajump-land.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "NinjaJump_Land",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.2667,
+   "mesh2motion_duration_s": 1.25
+  },
+  {
+   "mesh2motion_name": "NinjaJump_Start",
+   "file": "ninjajump-start.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "NinjaJump_Start",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.9667,
+   "mesh2motion_duration_s": 0.9583
+  },
+  {
+   "mesh2motion_name": "Roll",
+   "file": "roll.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Roll",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.4667,
+   "mesh2motion_duration_s": 1.8333
+  },
+  {
+   "mesh2motion_name": "Roll_RM",
+   "file": "roll-rm.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Roll",
+   "root_motion_variant": true,
+   "standard_duration_s": 1.4667,
+   "mesh2motion_duration_s": 1.8333
+  },
+  {
+   "mesh2motion_name": "Slide_Exit",
+   "file": "slide-exit.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Slide_Exit",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.5,
+   "mesh2motion_duration_s": 0.5
+  },
+  {
+   "mesh2motion_name": "Slide_Start",
+   "file": "slide-start.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Slide_Start",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.8333,
+   "mesh2motion_duration_s": 0.7917
+  },
+  {
+   "mesh2motion_name": "Slide",
+   "file": "slide.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Slide_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2,
+   "mesh2motion_duration_s": 1.9583
+  },
+  {
+   "mesh2motion_name": "Sprint",
+   "file": "sprint.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Sprint_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 0.6667,
+   "mesh2motion_duration_s": 0.7917
+  },
+  {
+   "mesh2motion_name": "Swim_Fwd",
+   "file": "swim-fwd.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Swim_Fwd_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.625
+  },
+  {
+   "mesh2motion_name": "Swim_Idle",
+   "file": "swim-idle.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Swim_Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 3.3333,
+   "mesh2motion_duration_s": 4.125
+  },
+  {
+   "mesh2motion_name": "Walk_Carry",
+   "file": "walk-carry.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Walk_Carry_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 2,
+   "mesh2motion_duration_s": 1.9583
+  },
+  {
+   "mesh2motion_name": "Walk_Formal",
+   "file": "walk-formal.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Walk_Formal_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.625
+  },
+  {
+   "mesh2motion_name": "Walk",
+   "file": "walk.glb",
+   "status": "確認済み",
+   "pack": "UAL1",
+   "standard_name": "Walk_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.625
+  },
+  {
+   "mesh2motion_name": "Zombie_Idle",
+   "file": "zombie-idle-2.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Zombie_Idle_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.2917
+  },
+  {
+   "mesh2motion_name": "Zombie_Scratch",
+   "file": "zombie-scratch.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Zombie_Scratch",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.8,
+   "mesh2motion_duration_s": 1.75
+  },
+  {
+   "mesh2motion_name": "Zombie_Walk",
+   "file": "zombie-walk.glb",
+   "status": "確認済み",
+   "pack": "UAL2",
+   "standard_name": "Zombie_Walk_Fwd_Loop",
+   "root_motion_variant": false,
+   "standard_duration_s": 1.3333,
+   "mesh2motion_duration_s": 1.3333
+  }
+ ]
+}
