@@ -56,6 +56,16 @@ var _elapsed := 0.0
 # 足IK試行の補助計測（坂・階段での足裏と地面の距離・角度誤差）
 var _ground_errors: Array[float] = []
 var _sole_angle_errors: Array[float] = []
+# 方向転換試行の補助計測。転換区間で接地している足について、接地が
+# 続く区間ごとに足の向き（足首→つま先）の回転量の積分と水平移動経路を
+# 集める。共通定義の指標ではなく、転換方式の前後比較専用。
+var _turn_segments: Array = []  # {yaw_deg, path_m} の配列
+var _seg_yaw := [0.0, 0.0]
+var _seg_path := [0.0, 0.0]
+var _seg_frames := [0, 0]
+var _prev_foot_yaw := [0.0, 0.0]
+var _prev_contact := [false, false]
+var _pelvis_foot_diff_max := 0.0
 
 
 func _ready() -> void:
@@ -332,6 +342,12 @@ func _run_timeline(delta: float) -> void:
 		_stop_done_time = -1.0
 		_turn_done_time = -1.0
 		_turn_target = Vector3.ZERO
+		_turn_segments.clear()
+		_seg_yaw = [0.0, 0.0]
+		_seg_path = [0.0, 0.0]
+		_seg_frames = [0, 0]
+		_prev_contact = [false, false]
+		_pelvis_foot_diff_max = 0.0
 		if phase_name == "方向転換90度":
 			_turn_target = Vector3(1, 0, 0)
 		elif phase_name == "方向転換180度":
@@ -385,12 +401,61 @@ func _measure_slip(delta: float) -> void:
 	if phase_name in ["坂と段差", "階段"] and timeline_time > 0.5 \
 			and character.is_on_floor():
 		_measure_ground(feet)
-	if _turn_target != Vector3.ZERO and _turn_done_time < 0.0:
+	if _turn_target != Vector3.ZERO:
 		var forward: Vector3 = character.get_node("Visual").global_transform.basis.z
 		forward.y = 0.0
-		if forward.normalized().angle_to(_turn_target) < deg_to_rad(10.0):
+		forward = forward.normalized()
+		if _turn_done_time < 0.0 \
+				and forward.angle_to(_turn_target) < deg_to_rad(10.0):
 			_turn_done_time = timeline_time
+		# 補助計測は転換完了直後まで。完了後の直進歩行は数えない。
+		if _turn_done_time < 0.0 or timeline_time <= _turn_done_time + 0.2:
+			_measure_turn(feet, forward, delta)
 	_prev_feet = feet
+
+
+# 転換区間の補助計測。接地判定は足滑りと同じ高さ基準を使う。
+func _measure_turn(feet: Array[Vector3], forward: Vector3,
+		delta: float) -> void:
+	if _h0 < 0.0 or feet.size() != 2:
+		return
+	var balls: Array[Vector3] = character.ball_world_positions()
+	var visual_yaw := atan2(forward.x, forward.z)
+	for i in 2:
+		var dir := balls[i] - feet[i]
+		var foot_yaw := atan2(dir.x, dir.z)
+		# 高さだけでは遊脚の低空通過を接地と誤るため、足の水平速度も
+		# 見る。接地足はほぼ静止し、遊脚は体の2倍程度の速さで振れる。
+		var foot_speed := 0.0
+		if _prev_feet.size() == 2 and delta > 0.0:
+			foot_speed = Vector2(feet[i].x - _prev_feet[i].x,
+					feet[i].z - _prev_feet[i].z).length() / delta
+		var contact: bool = character.is_on_floor() \
+				and feet[i].y <= _h0 + 0.015 and foot_speed < 1.2
+		if contact:
+			_pelvis_foot_diff_max = maxf(_pelvis_foot_diff_max,
+					absf(angle_difference(visual_yaw, foot_yaw)))
+			if _prev_contact[i] and _prev_feet.size() == 2:
+				_seg_yaw[i] += absf(angle_difference(foot_yaw,
+						_prev_foot_yaw[i]))
+				_seg_path[i] += Vector2(feet[i].x - _prev_feet[i].x,
+						feet[i].z - _prev_feet[i].z).length()
+			_seg_frames[i] += 1
+		elif _prev_contact[i]:
+			_close_turn_segment(i)
+		_prev_contact[i] = contact
+		_prev_foot_yaw[i] = foot_yaw
+
+
+func _close_turn_segment(i: int) -> void:
+	if _seg_frames[i] >= 3:
+		_turn_segments.append({
+			"yaw_deg": rad_to_deg(_seg_yaw[i]),
+			"path_m": _seg_path[i],
+		})
+	_seg_yaw[i] = 0.0
+	_seg_path[i] = 0.0
+	_seg_frames[i] = 0
 
 
 # 足IK試行の補助計測。接地らしい足について、足首高さと地面の距離誤差と、
@@ -470,12 +535,29 @@ func _record_phase() -> void:
 			}
 		else:
 			_eval["stop_from_run"] = null
-	elif phase_name == "方向転換90度":
-		_eval["turn90_s"] = snappedf(_turn_done_time, 0.001) \
+	elif phase_name in ["方向転換90度", "方向転換180度"]:
+		var key := "turn90_s" if phase_name == "方向転換90度" else "turn180_s"
+		_eval[key] = snappedf(_turn_done_time, 0.001) \
 			if _turn_done_time >= 0.0 else null
-	elif phase_name == "方向転換180度":
-		_eval["turn180_s"] = snappedf(_turn_done_time, 0.001) \
-			if _turn_done_time >= 0.0 else null
+		for i in 2:
+			if _prev_contact[i]:
+				_close_turn_segment(i)
+		if not _eval.has("turn_aux"):
+			_eval["turn_aux"] = {}
+		var yaws: Array[float] = []
+		var paths: Array[float] = []
+		for segment in _turn_segments:
+			yaws.append(segment["yaw_deg"])
+			paths.append(segment["path_m"])
+		_eval["turn_aux"]["90" if key == "turn90_s" else "180"] = {
+			"segments": _turn_segments.size(),
+			"contact_yaw_median_deg": snappedf(_median(yaws), 0.1),
+			"contact_yaw_max_deg": snappedf(yaws.max() if not yaws.is_empty() \
+					else -1.0, 0.1),
+			"contact_path_median_m": snappedf(_median(paths), 0.001),
+			"pelvis_foot_diff_max_deg": snappedf(
+					rad_to_deg(_pelvis_foot_diff_max), 0.1),
+		}
 	elif phase_name in ["坂と段差", "階段"]:
 		var key := "slope" if phase_name == "坂と段差" else "stairs"
 		if not _eval.has("foot_ik"):
