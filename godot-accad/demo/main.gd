@@ -114,19 +114,19 @@ func _build_world(root: Node) -> void:
 	root.add_child(sun)
 	# 地面（2m間隔の目印付き）
 	_add_box(root, Vector3(0, -0.05, -20), Vector3(90, 0.1, 130), Color(0.55, 0.58, 0.55))
-	for i in range(-20, 21):
-		_add_box(root, Vector3(i * 2.0, 0.005, -20), Vector3(0.04, 0.01, 130), Color(0.42, 0.45, 0.42), false)
-	for i in range(-30, 21):
-		_add_box(root, Vector3(0, 0.005, i * 2.0), Vector3(90, 0.01, 0.04), Color(0.42, 0.45, 0.42), false)
+	for i in range(-10, 11):
+		_add_box(root, Vector3(i * 4.0, 0.005, -20), Vector3(0.04, 0.01, 130), Color(0.48, 0.51, 0.48), false)
+	for i in range(-15, 11):
+		_add_box(root, Vector3(0, 0.005, i * 4.0), Vector3(90, 0.01, 0.04), Color(0.48, 0.51, 0.48), false)
 	# 坂・台・階段（+X方向、高さ0.64m、z=-14）
-	var slope := _add_box(root, Vector3(4.8, 0.27, -14), Vector3(2.8, 0.12, 3.0), Color(0.62, 0.55, 0.45))
+	var slope := _add_box(root, Vector3(2.8, 0.27, -14), Vector3(2.8, 0.12, 3.0), Color(0.62, 0.55, 0.45))
 	slope.rotation.z = atan(0.25)
-	_add_box(root, Vector3(7.0, 0.32, -14), Vector3(1.8, 0.64, 3.0), Color(0.58, 0.52, 0.44))
+	_add_box(root, Vector3(5.0, 0.32, -14), Vector3(1.8, 0.64, 3.0), Color(0.58, 0.52, 0.44))
 	for i in range(4):
 		var h := 0.64 - 0.16 * (i + 1)
 		_add_box(
 			root,
-			Vector3(8.1 + i * 0.4, h / 2.0, -14),
+			Vector3(6.1 + i * 0.4, h / 2.0, -14),
 			Vector3(0.4, max(h, 0.02), 3.0),
 			Color(0.52, 0.48, 0.42)
 		)
@@ -289,12 +289,12 @@ func _replay_step(delta: float) -> void:
 			if phase_time >= 4.0:
 				_next_phase()
 		10:  # 坂の入口へ移動
-			if _steer_to(Vector3(-0.5, 0, -14), AccadCharacter.WALK_SPEED) or phase_time > 25.0:
+			if _steer_to(Vector3(-2.0, 0, -14), AccadCharacter.WALK_SPEED) or phase_time > 25.0:
 				_next_phase()
 		11:  # 坂・台・階段
-			_steer_to(Vector3(11.0, 0, -14), AccadCharacter.WALK_SPEED)
-			if character.global_position.x > 10.2 or phase_time > 22.0:
-				marks["stairs_done"] = character.global_position.x > 10.2
+			_steer_to(Vector3(9.0, 0, -14), AccadCharacter.WALK_SPEED)
+			if character.global_position.x > 8.2 or phase_time > 22.0:
+				marks["stairs_done"] = character.global_position.x > 8.2
 				_next_phase()
 		12:  # 停止
 			_set_intent(Vector3.ZERO, 0)
@@ -511,26 +511,26 @@ func _preview_step(_delta: float) -> void:
 	match phase:
 		0:
 			_set_intent(Vector3.ZERO, 0)
-			if phase_time >= 2.0:
+			if phase_time >= 1.5:
 				_next_phase()
 		1:
 			_set_intent(Vector3(0, 0, -1), AccadCharacter.WALK_SPEED)
-			if phase_time >= 5.0:
+			if phase_time >= 4.0:
 				_next_phase()
 		2:
 			_set_intent(Vector3(0, 0, -1), AccadCharacter.RUN_SPEED)
-			if phase_time >= 2.8:
+			if phase_time >= 2.2:
 				_next_phase()
 		3:
 			_set_intent(Vector3.ZERO, 0)
 			if phase_time >= 3.2:
 				_next_phase()
 		4:  # 90度転換して坂の入口へ
-			if _steer_to(Vector3(-0.5, 0, -14), AccadCharacter.WALK_SPEED) or phase_time > 25.0:
+			if _steer_to(Vector3(-2.0, 0, -14), AccadCharacter.WALK_SPEED) or phase_time > 25.0:
 				_next_phase()
 		5:  # 坂・台・階段
-			_steer_to(Vector3(11.0, 0, -14), AccadCharacter.WALK_SPEED)
-			if character.global_position.x > 10.5 or phase_time > 22.0:
+			_steer_to(Vector3(9.0, 0, -14), AccadCharacter.WALK_SPEED)
+			if character.global_position.x > 8.5 or phase_time > 22.0:
 				_next_phase()
 		6:
 			_set_intent(Vector3.ZERO, 0)
