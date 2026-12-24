@@ -1,1 +1,343 @@
-{"clips":[{"end":130,"file":"Female1_A02_Sway.bvh","label":"待機","mode":"loop","name":"idle","start":10},{"end":80,"file":"Female1_A01_Stand.bvh","label":"静止","mode":"loop","name":"stand","start":20},{"end":130,"file":"Female1_B03_Walk1.bvh","label":"歩行","mode":"loop","name":"walk","start":92},{"end":35,"file":"Female1_C03_Run.bvh","label":"走行","mode":"loop","name":"run","start":14},{"end":217,"file":"Female1_B05_WalkBackwards.bvh","label":"後退","mode":"loop","name":"walk_back","start":177},{"end":243,"file":"Female1_B22_SideStepLeft.bvh","label":"左横移動","mode":"loop","name":"side_left","start":201},{"end":190,"file":"Female1_B23_SideStepRight.bvh","label":"右横移動","mode":"loop","name":"side_right","start":150},{"end":86,"file":"Female1_B20_WalkWithBox.bvh","label":"運搬歩行","mode":"loop","name":"carry_walk","start":50},{"end":230,"file":"Female1_A11_CrawlForward.bvh","label":"這う","mode":"loop","name":"crawl","start":150},{"end":85,"file":"Female1_B01_StandToWalk.bvh","label":"発進（歩行）","mode":"root","name":"start_walk","start":30},{"end":140,"file":"Female1_B02_WalkToStand.bvh","label":"停止（歩行から）","mode":"root","name":"stop_walk","start":88},{"end":150,"file":"Female1_C05_WalkToRun.bvh","label":"歩行から走行","mode":"root","name":"walk_to_run","start":85},{"end":60,"file":"Female1_C04_RunToWalk1.bvh","label":"走行から歩行","mode":"root","name":"run_to_walk","start":0},{"end":75,"file":"Female1_C02_RunToStand.bvh","label":"停止（走行から）","mode":"root","name":"stop_run","start":0},{"end":150,"file":"Female1_B10_WalkTurnLeft45.bvh","label":"左45度転換","mode":"root","name":"turn_left_45","start":100},{"end":170,"file":"Female1_B13_WalkTurnRight45.bvh","label":"右45度転換","mode":"root","name":"turn_right_45","start":115},{"end":155,"file":"Female1_B09_WalkTurnLeft90.bvh","label":"左90度転換","mode":"root","name":"turn_left_90","start":95},{"end":160,"file":"Female1_B12_WalkTurnRight90.bvh","label":"右90度転換","mode":"root","name":"turn_right_90","start":100},{"end":170,"file":"Female1_B11_WalkTurnLeft135.bvh","label":"左135度転換","mode":"root","name":"turn_left_135","start":100},{"end":165,"file":"Female1_B14_WalkTurnRight135.bvh","label":"右135度転換","mode":"root","name":"turn_right_135","start":100},{"end":215,"file":"Female1_B15_WalkTurnAround180.bvh","label":"180度転換","mode":"root","name":"turn_180","start":120},{"end":60,"file":"Female1_C11_RunTurnLeft90.bvh","label":"走行左90度転換","mode":"root","name":"run_turn_left_90","start":8},{"end":125,"file":"Female1_C14_RunTurnRight90.bvh","label":"走行右90度転換","mode":"root","name":"run_turn_right_90","start":50},{"end":150,"file":"Female1_A05_PickUpBox.bvh","label":"箱を拾う","mode":"action","name":"pick_up","start":30},{"end":220,"file":"Female1_A06_LiftBox.bvh","label":"箱を持ち上げる","mode":"action","name":"lift_box","start":20},{"end":175,"file":"Female1_B21_PutDownBoxToWalk.bvh","label":"箱を置く","mode":"root","name":"put_down","start":70},{"end":175,"file":"Female1_B19_WalkToPickUpBox.bvh","label":"歩いて箱を拾う","mode":"root","name":"walk_to_pick_up","start":60},{"end":105,"file":"Female1_A07_Crouch.bvh","label":"しゃがむ","mode":"action","name":"crouch_down","start":35},{"end":105,"file":"Female1_A07_Crouch.bvh","label":"しゃがみから立つ","mode":"action","name":"crouch_up","reverse":true,"start":35},{"end":140,"file":"Female1_A07_Crouch.bvh","label":"しゃがみ待機","mode":"loop","name":"crouch_hold","start":105},{"end":185,"file":"Female1_A08_CrouchToLie.bvh","label":"横になる","mode":"action","name":"crouch_to_lie","start":0},{"end":200,"file":"Female1_A09_LieT2.bvh","label":"横たわる","mode":"loop","name":"lie","start":20},{"end":125,"file":"Female1_A10_LieToCrouch.bvh","label":"起き上がる","mode":"action","name":"lie_to_crouch","start":0},{"end":130,"file":"Female1_B17_WalkToHopToWalk1.bvh","label":"跳躍","mode":"root","name":"hop","start":55},{"end":130,"file":"Female1_B18_WalkToLeapToWalk.bvh","label":"跳び越え","mode":"root","name":"leap","start":40},{"end":360,"file":"Female1_D3_ConversationGestures.bvh","label":"話す待機","mode":"action","name":"talk","start":60},{"end":360,"file":"Female1_D2_Wait.bvh","label":"待つ","mode":"action","name":"wait","start":60},{"end":330,"file":"Female1_A04_Look.bvh","label":"見回す","mode":"action","name":"look","start":30},{"end":300,"file":"Female1_A03_Swing.bvh","label":"腕を振る","mode":"action","name":"swing","start":30},{"end":330,"file":"Female1_D1_Urban.bvh","label":"街での待機","mode":"action","name":"urban","start":30},{"end":130,"file":"Female1_A13_Skipping.bvh","label":"スキップ","mode":"root","name":"skip","start":60},{"end":135,"file":"Female1_D6_CartWheel.bvh","label":"側転","mode":"root","name":"cartwheel","start":10}],"source_zip":"Female1_bvh.zip","subject":"Female1"}
+{
+ "clips": [
+  {
+   "end": 130,
+   "file": "Female1_A02_Sway.bvh",
+   "label": "待機",
+   "mode": "loop",
+   "name": "idle",
+   "start": 10
+  },
+  {
+   "end": 80,
+   "file": "Female1_A01_Stand.bvh",
+   "label": "静止",
+   "mode": "loop",
+   "name": "stand",
+   "start": 20
+  },
+  {
+   "end": 130,
+   "file": "Female1_B03_Walk1.bvh",
+   "label": "歩行",
+   "mode": "loop",
+   "name": "walk",
+   "start": 92
+  },
+  {
+   "end": 35,
+   "file": "Female1_C03_Run.bvh",
+   "label": "走行",
+   "mode": "loop",
+   "name": "run",
+   "start": 14
+  },
+  {
+   "end": 217,
+   "file": "Female1_B05_WalkBackwards.bvh",
+   "label": "後退",
+   "mode": "loop",
+   "name": "walk_back",
+   "start": 177
+  },
+  {
+   "end": 243,
+   "file": "Female1_B22_SideStepLeft.bvh",
+   "label": "左横移動",
+   "mode": "loop",
+   "name": "side_left",
+   "start": 201
+  },
+  {
+   "end": 190,
+   "file": "Female1_B23_SideStepRight.bvh",
+   "label": "右横移動",
+   "mode": "loop",
+   "name": "side_right",
+   "start": 150
+  },
+  {
+   "end": 86,
+   "file": "Female1_B20_WalkWithBox.bvh",
+   "label": "運搬歩行",
+   "mode": "loop",
+   "name": "carry_walk",
+   "start": 50
+  },
+  {
+   "end": 260,
+   "file": "Female1_A11_CrawlForward.bvh",
+   "label": "這う",
+   "mode": "loop",
+   "name": "crawl",
+   "start": 200
+  },
+  {
+   "end": 85,
+   "file": "Female1_B01_StandToWalk.bvh",
+   "label": "発進（歩行）",
+   "mode": "root",
+   "name": "start_walk",
+   "start": 30
+  },
+  {
+   "end": 140,
+   "file": "Female1_B02_WalkToStand.bvh",
+   "label": "停止（歩行から）",
+   "mode": "root",
+   "name": "stop_walk",
+   "start": 88
+  },
+  {
+   "end": 150,
+   "file": "Female1_C05_WalkToRun.bvh",
+   "label": "歩行から走行",
+   "mode": "root",
+   "name": "walk_to_run",
+   "start": 85
+  },
+  {
+   "end": 60,
+   "file": "Female1_C04_RunToWalk1.bvh",
+   "label": "走行から歩行",
+   "mode": "root",
+   "name": "run_to_walk",
+   "start": 0
+  },
+  {
+   "end": 75,
+   "file": "Female1_C02_RunToStand.bvh",
+   "label": "停止（走行から）",
+   "mode": "root",
+   "name": "stop_run",
+   "start": 0
+  },
+  {
+   "end": 150,
+   "file": "Female1_B10_WalkTurnLeft45.bvh",
+   "label": "左45度転換",
+   "mode": "root",
+   "name": "turn_left_45",
+   "start": 100
+  },
+  {
+   "end": 162,
+   "file": "Female1_B13_WalkTurnRight45.bvh",
+   "label": "右45度転換",
+   "mode": "root",
+   "name": "turn_right_45",
+   "start": 115
+  },
+  {
+   "end": 155,
+   "file": "Female1_B09_WalkTurnLeft90.bvh",
+   "label": "左90度転換",
+   "mode": "root",
+   "name": "turn_left_90",
+   "start": 95
+  },
+  {
+   "end": 160,
+   "file": "Female1_B12_WalkTurnRight90.bvh",
+   "label": "右90度転換",
+   "mode": "root",
+   "name": "turn_right_90",
+   "start": 100
+  },
+  {
+   "end": 162,
+   "file": "Female1_B11_WalkTurnLeft135.bvh",
+   "label": "左135度転換",
+   "mode": "root",
+   "name": "turn_left_135",
+   "start": 100
+  },
+  {
+   "end": 165,
+   "file": "Female1_B14_WalkTurnRight135.bvh",
+   "label": "右135度転換",
+   "mode": "root",
+   "name": "turn_right_135",
+   "start": 100
+  },
+  {
+   "end": 215,
+   "file": "Female1_B15_WalkTurnAround180.bvh",
+   "label": "180度転換",
+   "mode": "root",
+   "name": "turn_180",
+   "start": 120
+  },
+  {
+   "end": 60,
+   "file": "Female1_C11_RunTurnLeft90.bvh",
+   "label": "走行左90度転換",
+   "mode": "root",
+   "name": "run_turn_left_90",
+   "start": 8
+  },
+  {
+   "end": 125,
+   "file": "Female1_C14_RunTurnRight90.bvh",
+   "label": "走行右90度転換",
+   "mode": "root",
+   "name": "run_turn_right_90",
+   "start": 50
+  },
+  {
+   "end": 150,
+   "file": "Female1_A05_PickUpBox.bvh",
+   "label": "箱を拾う",
+   "mode": "action",
+   "name": "pick_up",
+   "start": 30
+  },
+  {
+   "end": 220,
+   "file": "Female1_A06_LiftBox.bvh",
+   "label": "箱を持ち上げる",
+   "mode": "action",
+   "name": "lift_box",
+   "start": 20
+  },
+  {
+   "end": 175,
+   "file": "Female1_B21_PutDownBoxToWalk.bvh",
+   "label": "箱を置く",
+   "mode": "root",
+   "name": "put_down",
+   "start": 70
+  },
+  {
+   "end": 175,
+   "file": "Female1_B19_WalkToPickUpBox.bvh",
+   "label": "歩いて箱を拾う",
+   "mode": "root",
+   "name": "walk_to_pick_up",
+   "start": 60
+  },
+  {
+   "end": 105,
+   "file": "Female1_A07_Crouch.bvh",
+   "label": "しゃがむ",
+   "mode": "action",
+   "name": "crouch_down",
+   "start": 35
+  },
+  {
+   "end": 105,
+   "file": "Female1_A07_Crouch.bvh",
+   "label": "しゃがみから立つ",
+   "mode": "action",
+   "name": "crouch_up",
+   "reverse": true,
+   "start": 35
+  },
+  {
+   "end": 140,
+   "file": "Female1_A07_Crouch.bvh",
+   "label": "しゃがみ待機",
+   "mode": "loop",
+   "name": "crouch_hold",
+   "start": 105
+  },
+  {
+   "end": 185,
+   "file": "Female1_A08_CrouchToLie.bvh",
+   "label": "横になる",
+   "mode": "action",
+   "name": "crouch_to_lie",
+   "start": 0
+  },
+  {
+   "end": 200,
+   "file": "Female1_A09_LieT2.bvh",
+   "label": "横たわる",
+   "mode": "loop",
+   "name": "lie",
+   "start": 20
+  },
+  {
+   "end": 125,
+   "file": "Female1_A10_LieToCrouch.bvh",
+   "label": "起き上がる",
+   "mode": "action",
+   "name": "lie_to_crouch",
+   "start": 0
+  },
+  {
+   "end": 130,
+   "file": "Female1_B17_WalkToHopToWalk1.bvh",
+   "label": "跳躍",
+   "mode": "root",
+   "name": "hop",
+   "start": 55
+  },
+  {
+   "end": 130,
+   "file": "Female1_B18_WalkToLeapToWalk.bvh",
+   "label": "跳び越え",
+   "mode": "root",
+   "name": "leap",
+   "start": 40
+  },
+  {
+   "end": 360,
+   "file": "Female1_D3_ConversationGestures.bvh",
+   "label": "話す待機",
+   "mode": "action",
+   "name": "talk",
+   "start": 60
+  },
+  {
+   "end": 360,
+   "file": "Female1_D2_Wait.bvh",
+   "label": "待つ",
+   "mode": "action",
+   "name": "wait",
+   "start": 60
+  },
+  {
+   "end": 330,
+   "file": "Female1_A04_Look.bvh",
+   "label": "見回す",
+   "mode": "action",
+   "name": "look",
+   "start": 30
+  },
+  {
+   "end": 300,
+   "file": "Female1_A03_Swing.bvh",
+   "label": "腕を振る",
+   "mode": "action",
+   "name": "swing",
+   "start": 30
+  },
+  {
+   "end": 330,
+   "file": "Female1_D1_Urban.bvh",
+   "label": "街での待機",
+   "mode": "action",
+   "name": "urban",
+   "start": 30
+  },
+  {
+   "end": 130,
+   "file": "Female1_A13_Skipping.bvh",
+   "label": "スキップ",
+   "mode": "root",
+   "name": "skip",
+   "start": 60
+  },
+  {
+   "end": 135,
+   "file": "Female1_D6_CartWheel.bvh",
+   "label": "側転",
+   "mode": "root",
+   "name": "cartwheel",
+   "start": 10
+  }
+ ],
+ "source_zip": "Female1_bvh.zip",
+ "subject": "Female1"
+}

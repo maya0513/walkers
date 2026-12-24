@@ -541,7 +541,14 @@ def convert_clip(entry, joints, joint_index):
         "frames": [start, end],
         "mode": entry["mode"],
         "duration": round(duration, 4),
-        "natural_speed": round(dist / duration, 3) if duration else 0.0,
+        "natural_speed": round(
+            (math.hypot(trajectory[-1][1], trajectory[-1][2]) / duration)
+            if entry["mode"] == "loop"
+            else (dist / duration),
+            3,
+        )
+        if duration
+        else 0.0,
         "root_distance": round(dist, 3),
         "root_yaw_deg": round(math.degrees(trajectory[-1][3]), 1),
         "trajectory": trajectory,
