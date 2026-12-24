@@ -429,6 +429,60 @@ record-godot-motion-matching:
     done
     rm -f godot-motion-matching/previews/*.png.import
 
+# godot-mm-hybridの入力再生スモーク（3方式の計測要約を表示する）
+check-godot-mm-hybrid:
+    {{godot}} --headless --fixed-fps 60 --path godot-mm-hybrid -- --replay
+
+# godot-mm-hybridのデモを起動する（Tabで方式、Cでしゃがみ、Eで日常動作）
+demo-godot-mm-hybrid:
+    {{godot}} --path godot-mm-hybrid
+
+# godot-mm-hybridの計測を行いreports/replay.jsonへ保存する
+measure-godot-mm-hybrid:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p godot-mm-hybrid/reports
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    timeout 300 {{godot}} --headless --fixed-fps 60 --path godot-mm-hybrid -- --replay > "$out"
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-mm-hybrid/reports/replay.json
+    cat godot-mm-hybrid/reports/replay.json
+
+# godot-mm-hybridの代表カット（3カメラ・通常速度と0.5倍速）と日常動作ギャラリーを録画する
+record-godot-mm-hybrid:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-mm-hybrid/previews
+    {{godot}} --headless --import --path godot-mm-hybrid > /dev/null 2>&1
+    for cam in front side diag; do
+        frames=$(mktemp -d)
+        timeout 600 {{godot}} --display-driver wayland --rendering-driver vulkan \
+            --fixed-fps 60 \
+            --path godot-mm-hybrid -- --preview --camera="$cam" --capture="$frames"
+        ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.jpg" \
+            -vf "scale=960:540,fps=30" -c:v libx264 -crf 32 -pix_fmt yuv420p \
+            -movflags +faststart "godot-mm-hybrid/previews/godot-mm-hybrid-$cam-1x.mp4"
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.jpg" \
+            -vf "scale=960:540" -c:v libx264 -crf 32 -pix_fmt yuv420p \
+            -movflags +faststart "godot-mm-hybrid/previews/godot-mm-hybrid-$cam-0.5x.mp4"
+        if [ "$cam" = side ]; then
+            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.jpg" \
+                -vf "scale=960:540" -frames:v 1 godot-mm-hybrid/previews/godot-mm-hybrid-side.png
+        fi
+        rm -rf "$frames"
+    done
+    frames=$(mktemp -d)
+    timeout 600 {{godot}} --display-driver wayland --rendering-driver vulkan \
+        --fixed-fps 60 \
+        --path godot-mm-hybrid -- --gallery --camera=diag --capture="$frames"
+    ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.jpg" \
+        -vf "scale=960:540,fps=30" -c:v libx264 -crf 32 -pix_fmt yuv420p \
+        -movflags +faststart "godot-mm-hybrid/previews/godot-mm-hybrid-gallery-diag-1x.mp4"
+    rm -rf "$frames"
+    rm -f godot-mm-hybrid/previews/*.png.import
+
 # web-threejsの依存を取得する（npm ci）
 setup-web-threejs:
     cd web-threejs && mise exec -- npm ci --no-audit --no-fund
@@ -507,10 +561,10 @@ record-unity-humanoid:
     ffmpeg -y -v error -i .cache/frames-side/frame00000180.jpg previews/unity-humanoid-side.png
 
 # リンク確認と一括検査をまとめて実行する
-check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox check-godot-mpfb check-godot-accad check-godot-body-swap check-godot-motion-matching check-web-threejs
+check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox check-godot-mpfb check-godot-accad check-godot-body-swap check-godot-motion-matching check-godot-mm-hybrid check-web-threejs
 
 # 全実装の共通定義による計測をまとめて実行する
-measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb measure-godot-accad measure-godot-body-swap measure-godot-motion-matching measure-web-threejs
+measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion measure-godot-rocketbox measure-godot-mpfb measure-godot-accad measure-godot-body-swap measure-godot-motion-matching measure-godot-mm-hybrid measure-web-threejs
 
 # 全実装の録画（代表カット。ギャラリー録画がある実装はそれも含む）をまとめて実行する
 # 二次モーションのON/OFF同一シナリオ録画と、表情の近距離録画。
@@ -580,4 +634,4 @@ record-godot-body-swap-reaction:
     record godot-body-swap-rocketbox-reaction-anim --reaction-mode=anim
     record godot-body-swap-rocketbox-reaction-ragdoll --reaction-mode=ragdoll
 
-record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap record-godot-motion-matching record-web-threejs
+record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap record-godot-motion-matching record-godot-mm-hybrid record-web-threejs

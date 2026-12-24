@@ -15,6 +15,7 @@
 | [godot-accad](godot-accad/README.md) | MIT | 自作（カプセル型マネキン） | CC BY 3.0（ACCAD、クレジット必須） | [godot-accad/THIRD_PARTY.md](godot-accad/THIRD_PARTY.md) |
 | [godot-body-swap](godot-body-swap/README.md) | MIT | CC0 1.0（Mesh2Motion、MPFB生成）とMIT（Rocketbox） | CC0 1.0（Mesh2Motion、Quaternius由来16件を含む） | [godot-body-swap/THIRD_PARTY.md](godot-body-swap/THIRD_PARTY.md) |
 | [godot-motion-matching](godot-motion-matching/README.md) | MIT | 自作（カプセル型マネキン） | CC BY 3.0（ACCAD、クレジット必須） | [godot-motion-matching/THIRD_PARTY.md](godot-motion-matching/THIRD_PARTY.md) |
+| [godot-mm-hybrid](godot-mm-hybrid/README.md) | MIT | MIT（Rocketbox） | CC BY 3.0（ACCAD、クレジット必須）とCC0 1.0（日常動作） | [godot-mm-hybrid/THIRD_PARTY.md](godot-mm-hybrid/THIRD_PARTY.md) |
 | [web-threejs](web-threejs/README.md) | MIT | CC0 1.0（Mesh2Motion） | CC0 1.0（Mesh2Motion、Quaternius由来2件を含む） | [web-threejs/THIRD_PARTY.md](web-threejs/THIRD_PARTY.md) |
 | [unity-humanoid](unity-humanoid/README.md) | MIT | CC0 1.0（Quaternius Universal Base Characters） | CC0 1.0（Quaternius UAL1、再取得スクリプトで取得） | [unity-humanoid/THIRD_PARTY.md](unity-humanoid/THIRD_PARTY.md) |
 
@@ -35,6 +36,9 @@
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-mpfb | 選別クリップ36件を解凍して同梱。Quaternius由来とモーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
 | [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)（Ohio State University） | godot-accad | Female1のBVHから42クリップを選別し、トリムとin-place化をして同梱 | CC BY 3.0 |
 | [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)（Ohio State University） | godot-motion-matching | Female1の移動系40クリップを変換し、左右反転版と合わせてデータベースとして同梱 | CC BY 3.0 |
+| [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data)（Ohio State University） | godot-mm-hybrid | Female1の移動系40クリップを変換し、左右反転版と合わせてデータベースとして同梱。実行時にRocketbox骨格へリターゲット | CC BY 3.0 |
+| [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)（Microsoft） | godot-mm-hybrid | 成人女性1体をGLBへ変換して同梱。付属モーションは使わない | MIT |
+| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | godot-mm-hybrid | 日常動作クリップ12件を選別して同梱（Quaternius由来を含む） | CC0 1.0（アート素材） |
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)（Scott Petrovic） | web-threejs | マネキンと選別クリップ9件を原本のまま同梱。モーションキャプチャ由来は除外 | CC0 1.0（アート素材） |
 | [three.js](https://threejs.org/) | web-threejs | 実行エンジン。npmで版を固定し、同梱しない | MIT |
 | [Quaternius](https://quaternius.com/) | unity-humanoid | UAL1とUniversal Base CharactersのStandard版FBX。体は同梱、クリップFBXは再取得スクリプトで取得 | CC0 1.0 |
