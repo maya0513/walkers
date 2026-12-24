@@ -5,7 +5,9 @@ extends CharacterBody3D
 ## 制御とクリップはgodot-mesh2motion（コミット68bfd23時点）から
 ## 移植し、体差し替え層だけを追加した。体はMesh2Motionマネキン、
 ## Rocketbox成人女性、MPFB生成の成人女性の3種で、set_body()で
-## 切り替える。制御定数は体によらず同じ値を使う。
+## 切り替える。制御定数は体によらず同じ値を基準にし、体専用調整
+## （移動速度倍率、頭ピッチ補正、押す開始位置）はBODIESの設定で
+## 体ごとに持つ。調整の判定基準はREADMEに事前に固定する。
 ##
 ## 制御は速度ブレンドを核にし、移動（向き追従）／移動（向き固定）／
 ## 空中／単発動作に加え、日常動作の姿勢状態（しゃがみ、運搬、押す、
@@ -39,6 +41,11 @@ const ReactionLayerScript := preload("res://character/reaction_layer.gd")
 # 体ごとの設定。ankle_heightは待機時の足首高さh0の実測値で、
 # 足IKの目標高さと踏み替え目標に使う。yawとvisual_yは体の
 # 向きと原点の校正で、制御定数ではない。
+# loco_scaleは移動速度の体専用倍率（歩行・走行・後退・横移動・
+# しゃがみ・運搬に適用し、押す速度には適用しない）。目標速度と
+# ブレンド点を一緒に動かす。head_pitch_degは頭骨のピッチ補正で、
+# 正の値で顎を下げる。push_forward_offsetは押す開始位置を前方へ
+# 寄せる量（m）で、手IK目標の定義は変えない。
 const BODIES := {
 	"mesh2motion": {
 		"label": "Mesh2Motionマネキン",
@@ -46,6 +53,7 @@ const BODIES := {
 		"animations": "res://assets/animations/",
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.098, "sole_axis": Vector3.BACK,
 		"height": 1.83,
+		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
 		"bones": [["thigh_l", "calf_l", "foot_l", "ball_l"],
 				["thigh_r", "calf_r", "foot_r", "ball_r"]],
 	},
@@ -55,6 +63,7 @@ const BODIES := {
 		"animations": "res://assets/animations_retarget/",
 		"yaw": 0.0, "visual_y": -0.07, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
+		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
 		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
 				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
 	},
@@ -64,6 +73,7 @@ const BODIES := {
 		"animations": "res://assets/animations_retarget/",
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
+		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
 		"bones": [["LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes"],
 				["RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]],
 	},
@@ -73,6 +83,7 @@ const BODIES := {
 		"animations": "res://assets/animations/",
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.096, "sole_axis": Vector3.BACK,
 		"height": 1.62,
+		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
 		"bones": [["thigh_l", "calf_l", "foot_l", "ball_l"],
 				["thigh_r", "calf_r", "foot_r", "ball_r"]],
 	},
@@ -94,6 +105,12 @@ const GRAVITY := 9.8
 
 var body_id := "mesh2motion"
 var ankle_height := 0.098
+# 体専用調整の実効値。loco_scaleはBODIESの倍率に計測用の上書き
+# （--loco-scale、既定1.0）を掛けたもの。
+var loco_scale := 1.0
+var loco_scale_override := 1.0
+var head_pitch_deg := 0.0
+var push_forward_offset := 0.0
 var move_direction := Vector3.ZERO  # ワールド座標、水平成分のみ使う
 var target_speed := 0.0
 var heading_fixed := false
@@ -113,6 +130,8 @@ var _step_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _step_weights := [0.0, 0.0]
 var _step_yaw := 0.0
 
+var _loco_blend: AnimationNodeBlendSpace1D
+var _crouch_blend: AnimationNodeBlendSpace1D
 var _playback: AnimationNodeStateMachinePlayback
 var _single_node: AnimationNodeAnimation
 var _single_timescale: AnimationNodeTimeScale
@@ -207,6 +226,10 @@ func set_body(id: String) -> void:
 	body_id = id
 	var config: Dictionary = BODIES[id]
 	ankle_height = config["ankle_height"]
+	loco_scale = config["loco_scale"] * loco_scale_override
+	head_pitch_deg = config["head_pitch_deg"]
+	push_forward_offset = config["push_forward_offset"]
+	_apply_loco_scale()
 	$AnimationTree.active = false
 	if _body_instance:
 		$Visual.remove_child(_body_instance)
@@ -228,7 +251,7 @@ func set_body(id: String) -> void:
 	$AnimationTree.root_node = NodePath("../Visual/Body")
 	_load_library(config)
 	_build_foot_ik(config)
-	secondary.setup(self, _skeleton, _body_instance, id)
+	secondary.setup(self, _skeleton, _body_instance, id, head_pitch_deg)
 	reaction.setup(self, _skeleton, id)
 	posture = Posture.STAND
 	_transition = ""
@@ -243,6 +266,50 @@ func set_body(id: String) -> void:
 	_set_capsule(1.7)
 	$AnimationTree.active = true
 	_playback = $AnimationTree.get("parameters/playback")
+
+
+# 体専用の移動速度。基準定数（マネキンの自然速度）にloco_scaleを
+# 掛ける。押す速度は歩容の自然速度ではなくゲーム側の定数のため
+# 倍率を掛けない。加速・減速・旋回・ジャンプも絶対値のまま。
+func walk_speed() -> float:
+	return WALK_SPEED * loco_scale
+
+
+func run_speed() -> float:
+	return RUN_SPEED * loco_scale
+
+
+func back_speed() -> float:
+	return BACK_SPEED * loco_scale
+
+
+func strafe_speed() -> float:
+	return STRAFE_SPEED * loco_scale
+
+
+func crouch_speed() -> float:
+	return CROUCH_SPEED * loco_scale
+
+
+func carry_speed() -> float:
+	return CARRY_SPEED * loco_scale
+
+
+func push_speed() -> float:
+	return PUSH_SPEED
+
+
+# ブレンド点を体専用速度へ合わせる。目標速度だけを変えると歩行
+# クリップ単体ではなく待機とのブレンドを再生することになるため、
+# 目標速度とブレンド点は必ず一緒に動かす。
+func _apply_loco_scale() -> void:
+	if _loco_blend == null:
+		return
+	_loco_blend.max_space = run_speed()
+	_loco_blend.set_blend_point_position(1, walk_speed())
+	_loco_blend.set_blend_point_position(2, run_speed())
+	_crouch_blend.max_space = crouch_speed()
+	_crouch_blend.set_blend_point_position(1, crouch_speed())
 
 
 # クリップを読み、トラックの宛先を現在の体のスケルトンへ書き換える。
@@ -282,6 +349,7 @@ func _clip_key(file: String) -> String:
 
 func _build_animation_tree() -> void:
 	var loco := AnimationNodeBlendSpace1D.new()
+	_loco_blend = loco
 	loco.blend_mode = AnimationNodeBlendSpace1D.BLEND_MODE_INTERPOLATED
 	loco.sync = true
 	loco.min_space = 0.0
@@ -301,6 +369,7 @@ func _build_animation_tree() -> void:
 	fixed.add_blend_point(_anim_node("strafe_right"), Vector2(1, 0), -1, "strafe_right")
 
 	var crouch := AnimationNodeBlendSpace1D.new()
+	_crouch_blend = crouch
 	crouch.blend_mode = AnimationNodeBlendSpace1D.BLEND_MODE_INTERPOLATED
 	crouch.sync = true
 	crouch.min_space = 0.0
@@ -697,11 +766,11 @@ func _physics_process(delta: float) -> void:
 		var cap := target_speed
 		match posture:
 			Posture.CROUCH:
-				cap = minf(cap, CROUCH_SPEED)
+				cap = minf(cap, crouch_speed())
 			Posture.CARRY:
-				cap = minf(cap, CARRY_SPEED)
+				cap = minf(cap, carry_speed())
 			Posture.PUSH:
-				cap = minf(cap, PUSH_SPEED)
+				cap = minf(cap, push_speed())
 			Posture.SEATED:
 				cap = 0.0
 		desired = move_direction.normalized() * cap
@@ -794,13 +863,13 @@ func _physics_process(delta: float) -> void:
 	# 運搬と押すは静止用クリップがないため、速度比で再生速度を落とし、
 	# 停止時はその姿勢で止める。
 	$AnimationTree.set("parameters/carry/timescale/scale",
-			clampf(speed / CARRY_SPEED, 0.0, 1.2))
+			clampf(speed / carry_speed(), 0.0, 1.2))
 	$AnimationTree.set("parameters/push/timescale/scale",
-			clampf(speed / PUSH_SPEED, 0.0, 1.2))
+			clampf(speed / push_speed(), 0.0, 1.2))
 	# 向き固定モードでは、キャラクター局所座標の速度で2軸ブレンドする。
 	var local: Vector3 = $Visual.global_transform.basis.inverse() * Vector3(velocity.x, 0, velocity.z)
 	$AnimationTree.set("parameters/fixed/blend_position",
-			Vector2(local.x / STRAFE_SPEED, local.z / WALK_SPEED))
+			Vector2(local.x / strafe_speed(), local.z / walk_speed()))
 	_update_grip()
 
 

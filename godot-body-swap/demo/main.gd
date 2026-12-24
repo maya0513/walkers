@@ -21,7 +21,8 @@ extends Node3D
 ## --reaction で反応レイヤー（よろけ・転倒・起き上がり）の衝撃
 ## シナリオ、--reaction=on|off で反応レイヤーの有効・無効、
 ## --reaction-mode=anim|ragdoll で案A／案B、
-## --reaction-limit=N で衝撃条件数の上限（検査用）。
+## --reaction-limit=N で衝撃条件数の上限（検査用）、
+## --loco-scale=<倍率> で体専用移動速度倍率への計測用上書き。
 ## 反応レイヤーは通常起動と衝撃シナリオでは有効、入力再生と
 ## 代表カット・ギャラリー録画では既定で無効。
 ## 二次モーションは通常起動では有効、入力再生と代表カット・
@@ -53,6 +54,7 @@ var reaction_seq := false  # 反応レイヤーの衝撃シナリオ
 var reaction_arg := ""  # on / off。空ならモードごとの既定
 var reaction_mode_arg := "ragdoll"  # anim / ragdoll
 var reaction_limit := 0  # 0なら全条件
+var loco_scale_arg := 1.0  # 体専用倍率への計測用上書き
 var _reaction_conditions: Array = []
 var _reaction_index := -1
 var _reaction_phase := ""  # pre / wait / done
@@ -65,6 +67,10 @@ var gaze_marker: MeshInstance3D
 var _sec_hand_err: Array[float] = []
 var _sec_hand_pre_err: Array[float] = []
 var _sec_gaze_err: Array[float] = []
+var _sec_hand_err_by_phase := {}  # 区間名 -> 手誤差の配列
+var _push_reach_ratios: Array[float] = []  # 肩→握り目標距離/腕長
+var _head_pitch_samples := {}  # idle/walk/run -> 頭ピッチ角（度）
+var _ankle_lift_max := 0.0  # 歩行・走行区間の足首持ち上がり最大
 # 日常動作の小道具。椅子のアンカーは座る位置の足の原点で、座面中心は
 # 向きと反対へ約0.33mずれる（クリップの骨盤移動に合わせた配置）。
 const CHAIR_ANCHOR := Vector3(4, 0, -5.67)
@@ -160,9 +166,12 @@ func _ready() -> void:
 			reaction_limit = arg.trim_prefix("--reaction-limit=").to_int()
 		elif arg.begins_with("--reaction="):
 			reaction_arg = arg.trim_prefix("--reaction=")
+		elif arg.begins_with("--loco-scale="):
+			loco_scale_arg = arg.trim_prefix("--loco-scale=").to_float()
 	_build_course()
 	character = CharacterScene.instantiate()
 	character.body_id = body_arg
+	character.loco_scale_override = loco_scale_arg
 	add_child(character)
 	match foot_ik_arg:
 		"off":
@@ -439,6 +448,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # 近くの小道具に対する操作。椅子はアンカー近傍、箱は台の前、
 # 木箱は押す位置にいるときだけ受け付ける。自動接近はしない。
+# 押す開始位置。体専用調整で前方へ寄せる場合がある。手IK目標の
+# 定義（木箱の面に対する位置）は変えない。
+func _push_anchor() -> Vector3:
+	return PUSH_ANCHOR + Vector3(0, 0, -character.push_forward_offset)
+
+
 func _interact() -> void:
 	var pos := character.global_position
 	match character.posture:
@@ -454,7 +469,7 @@ func _interact() -> void:
 			elif pos.distance_to(CARRY_ANCHOR) < 0.8:
 				character.set_facing(Vector3(0, 0, -1))
 				character.start_carry()
-			elif pos.distance_to(PUSH_ANCHOR) < 0.8:
+			elif pos.distance_to(_push_anchor()) < 0.8:
 				character.set_facing(Vector3(0, 0, -1))
 				character.start_push()
 
@@ -478,13 +493,13 @@ func _play_input() -> void:
 	character.move_direction = (right * input.x - forward * input.y)
 	var running := Input.is_key_pressed(KEY_SHIFT)
 	if character.heading_fixed:
-		character.target_speed = CharacterScript.BACK_SPEED if input.y > 0 \
-				else CharacterScript.WALK_SPEED
+		character.target_speed = character.back_speed() if input.y > 0 \
+				else character.walk_speed()
 		if input.x != 0 and input.y == 0:
-			character.target_speed = CharacterScript.STRAFE_SPEED
+			character.target_speed = character.strafe_speed()
 	else:
-		character.target_speed = CharacterScript.RUN_SPEED if running \
-				else CharacterScript.WALK_SPEED
+		character.target_speed = character.run_speed() if running \
+				else character.walk_speed()
 
 
 func _phase(duration: float, name: String, action: Callable) -> void:
@@ -506,8 +521,8 @@ func _teleport(pos: Vector3) -> void:
 
 
 func _build_timeline() -> void:
-	var walk: float = CharacterScript.WALK_SPEED
-	var run: float = CharacterScript.RUN_SPEED
+	var walk: float = character.walk_speed()
+	var run: float = character.run_speed()
 	if mode == "preview" and idle_turn:
 		# 静止転換の確認用。向き固定で目標の向きだけを変える。
 		_phase(1.0, "待機", func() -> void:
@@ -554,11 +569,11 @@ func _build_timeline() -> void:
 	_phase(2.0, "方向転換180度", func() -> void: _move(Vector3(-1, 0, 0), walk))
 	_phase(1.0, "停止", func() -> void: _move(Vector3.ZERO, 0))
 	_phase(2.0, "後退（向き固定）", func() -> void: _move(Vector3(0, 0, 1),
-			CharacterScript.BACK_SPEED, true))
+			character.back_speed(), true))
 	_phase(2.0, "横移動左（向き固定）", func() -> void: _move(Vector3(-1, 0, 0),
-			CharacterScript.STRAFE_SPEED, true))
+			character.strafe_speed(), true))
 	_phase(2.0, "横移動右（向き固定）", func() -> void: _move(Vector3(1, 0, 0),
-			CharacterScript.STRAFE_SPEED, true))
+			character.strafe_speed(), true))
 	_phase(0.5, "坂へ移動", func() -> void: _teleport(Vector3(10, 0, -4.5)))
 	_phase(4.0, "坂と段差", func() -> void: _move(Vector3(0, 0, -1), walk))
 	_phase(0.5, "階段へ移動", func() -> void: _teleport(Vector3(16, 0, -3.8)))
@@ -579,7 +594,7 @@ func _build_daily_timeline() -> void:
 		_move(Vector3.ZERO, 0))
 	_phase(3.0, "しゃがみ移動", func() -> void:
 		character.set_crouch(true)
-		_move(Vector3(0, 0, -1), CharacterScript.CROUCH_SPEED))
+		_move(Vector3(0, 0, -1), character.crouch_speed()))
 	_phase(1.0, "しゃがみ解除", func() -> void:
 		character.set_crouch(false)
 		_move(Vector3.ZERO, 0))
@@ -589,7 +604,7 @@ func _build_daily_timeline() -> void:
 		_move(Vector3.ZERO, 0))
 	_phase(1.5, "拾う", func() -> void: character.start_carry())
 	_phase(4.0, "運搬歩行", func() -> void:
-		_move(Vector3(0, 0, 1), CharacterScript.CARRY_SPEED))
+		_move(Vector3(0, 0, 1), character.carry_speed()))
 	_phase(1.0, "運搬停止", func() -> void: _move(Vector3.ZERO, 0))
 	_phase(1.5, "置く", func() -> void: character.drop_carry())
 	_phase(0.5, "椅子へ移動", func() -> void:
@@ -597,7 +612,7 @@ func _build_daily_timeline() -> void:
 		character.set_facing(Vector3(0, 0, -1))
 		_move(Vector3.ZERO, 0))
 	_phase(1.55, "椅子へ歩行", func() -> void:
-		_move(Vector3(0, 0, -1), CharacterScript.WALK_SPEED))
+		_move(Vector3(0, 0, -1), character.walk_speed()))
 	_phase(1.5, "椅子の前で転換", func() -> void:
 		_move(Vector3.ZERO, 0, true)
 		character.fixed_facing = Vector3(0, 0, 1))
@@ -609,12 +624,12 @@ func _build_daily_timeline() -> void:
 		character.set_seated_talking(true))
 	_phase(2.0, "立つ", func() -> void: character.stand_up())
 	_phase(0.5, "木箱へ移動", func() -> void:
-		_teleport(PUSH_ANCHOR)
+		_teleport(_push_anchor())
 		character.set_facing(Vector3(0, 0, -1))
 		_move(Vector3.ZERO, 0))
 	_phase(0.5, "押す構え", func() -> void: character.start_push())
 	_phase(5.0, "押す", func() -> void:
-		_move(Vector3(0, 0, -1), CharacterScript.PUSH_SPEED))
+		_move(Vector3(0, 0, -1), character.push_speed()))
 	_phase(1.0, "押す解除", func() -> void:
 		character.stop_push()
 		_move(Vector3.ZERO, 0))
@@ -624,8 +639,8 @@ func _build_daily_timeline() -> void:
 
 # 二次モーションのシナリオ。視線対象は_physics_processで決める。
 func _build_secondary_timeline() -> void:
-	var walk: float = CharacterScript.WALK_SPEED
-	var run: float = CharacterScript.RUN_SPEED
+	var walk: float = character.walk_speed()
+	var run: float = character.run_speed()
 	_phase(3.0, "待機視線", func() -> void: _move(Vector3.ZERO, 0))
 	_phase(4.0, "歩行視線", func() -> void: _move(Vector3(0, 0, -1), walk))
 	_phase(3.0, "走行視線", func() -> void: _move(Vector3(0, 0, -1), run))
@@ -637,16 +652,16 @@ func _build_secondary_timeline() -> void:
 		_move(Vector3.ZERO, 0))
 	_phase(1.5, "拾う", func() -> void: character.start_carry())
 	_phase(4.0, "運搬歩行", func() -> void:
-		_move(Vector3(0, 0, 1), CharacterScript.CARRY_SPEED))
+		_move(Vector3(0, 0, 1), character.carry_speed()))
 	_phase(1.0, "運搬停止", func() -> void: _move(Vector3.ZERO, 0))
 	_phase(1.5, "置く", func() -> void: character.drop_carry())
 	_phase(0.5, "木箱へ移動", func() -> void:
-		_teleport(PUSH_ANCHOR)
+		_teleport(_push_anchor())
 		character.set_facing(Vector3(0, 0, -1))
 		_move(Vector3.ZERO, 0))
 	_phase(0.5, "押す構え", func() -> void: character.start_push())
 	_phase(5.0, "押す", func() -> void:
-		_move(Vector3(0, 0, -1), CharacterScript.PUSH_SPEED))
+		_move(Vector3(0, 0, -1), character.push_speed()))
 	_phase(1.0, "押す解除", func() -> void:
 		character.stop_push()
 		_move(Vector3.ZERO, 0))
@@ -691,6 +706,7 @@ func _run_timeline(delta: float) -> void:
 		phase_name = timeline[timeline_index]["name"]
 		_phase_start_pos = character.global_position
 		_slip_samples.clear()
+		_ankle_lift_max = 0.0
 		_ground_errors.clear()
 		_sole_angle_errors.clear()
 		_prev_feet.clear()
@@ -728,12 +744,20 @@ func _median(values: Array[float]) -> float:
 func _measure_slip(delta: float) -> void:
 	var feet: Array[Vector3] = character.foot_world_positions()
 	var speed := Vector2(character.velocity.x, character.velocity.z).length()
+	if phase_name in ["待機", "歩行", "走行"] \
+			and timeline_time > (0.5 if phase_name == "待機" else 1.0):
+		var pitch_key: String = {"待機": "idle", "歩行": "walk",
+				"走行": "run"}[phase_name]
+		if not _head_pitch_samples.has(pitch_key):
+			_head_pitch_samples[pitch_key] = []
+		_head_pitch_samples[pitch_key].append(rad_to_deg(asin(clampf(
+				character.secondary.head_forward.y, -1.0, 1.0))))
 	if phase_name == "待機" and timeline_time > 0.5 and feet.size() == 2:
 		_h0_samples.append(feet[0].y)
 		_h0_samples.append(feet[1].y)
 	if phase_name in ["歩行", "走行"]:
-		var target: float = CharacterScript.WALK_SPEED if phase_name == "歩行" \
-			else CharacterScript.RUN_SPEED
+		var target: float = character.walk_speed() if phase_name == "歩行" \
+			else character.run_speed()
 		if timeline_time <= delta and speed >= target * 0.5:
 			_delay50 = -2.0 # 開始時点で到達済み。応答として測らない
 		if _delay50 == -1.0 and speed >= target * 0.5:
@@ -743,6 +767,9 @@ func _measure_slip(delta: float) -> void:
 		if _steady_start_time < 0.0 and timeline_time >= 1.0:
 			_steady_start_time = timeline_time
 			_steady_start_pos = character.global_position
+		if timeline_time > 1.0 and _h0 >= 0.0 and feet.size() == 2:
+			_ankle_lift_max = maxf(_ankle_lift_max,
+					maxf(feet[0].y, feet[1].y) - _h0)
 		if timeline_time > 1.0 and _h0 >= 0.0 and character.is_on_floor() \
 				and absf(speed - target) <= target * 0.05 \
 				and feet.size() == 2 and _prev_feet.size() == 2 and delta > 0.0:
@@ -860,13 +887,26 @@ func _record_phase() -> void:
 	}
 	if mode != "replay":
 		return
+	if phase_name in ["待機", "歩行", "走行"]:
+		var pitch_key: String = {"待機": "idle", "歩行": "walk",
+				"走行": "run"}[phase_name]
+		var pitches: Array = _head_pitch_samples.get(pitch_key, [])
+		if not _eval.has("head_pitch_deg"):
+			_eval["head_pitch_deg"] = {}
+		var pitch_values: Array[float] = []
+		for value in pitches:
+			pitch_values.append(value)
+		_eval["head_pitch_deg"][pitch_key] = {
+			"median_deg": snappedf(_median(pitch_values), 0.1),
+			"samples": pitch_values.size(),
+		}
 	if phase_name == "待機" and _h0 < 0.0 and not _h0_samples.is_empty():
 		_h0 = _median(_h0_samples)
 		_eval["h0_m"] = snappedf(_h0, 0.001)
 	elif phase_name in ["歩行", "走行"]:
 		var key := "walk" if phase_name == "歩行" else "run"
-		var target: float = CharacterScript.WALK_SPEED if key == "walk" \
-			else CharacterScript.RUN_SPEED
+		var target: float = character.walk_speed() if key == "walk" \
+			else character.run_speed()
 		var steady_time := timeline_time - _steady_start_time
 		var actual := Vector2(
 			character.global_position.x - _steady_start_pos.x,
@@ -878,6 +918,7 @@ func _record_phase() -> void:
 			"response_t50_s": snappedf(_delay50, 0.001) if _delay50 >= 0.0 else null,
 			"response_t90_s": snappedf(_delay90, 0.001) if _delay90 >= 0.0 else null,
 			"slip_samples": _slip_samples.size(),
+			"ankle_lift_max_m": snappedf(_ankle_lift_max, 0.001),
 		}
 		if _slip_samples.size() >= 100:
 			var sorted := _slip_samples.duplicate()
@@ -951,6 +992,7 @@ func _finish() -> void:
 		if not _eval.has("foot_ik"):
 			_eval["foot_ik"] = {}
 		_eval["foot_ik"]["mode"] = ["off", "position", "full"][character.foot_ik_mode]
+		_eval["loco_scale"] = snappedf(character.loco_scale, 0.001)
 		_eval["turn_mode"] = ["off", "phase", "decouple", "lock", "step",
 				"combined"][character.turn_mode]
 		_eval["daily"] = {
@@ -974,6 +1016,16 @@ func _finish() -> void:
 
 func _secondary_summary() -> Dictionary:
 	var sec = character.secondary
+	var by_phase := {}
+	for phase in _sec_hand_err_by_phase:
+		var values: Array[float] = []
+		for value in _sec_hand_err_by_phase[phase]:
+			values.append(value)
+		by_phase[phase] = {
+			"median_m": snappedf(_median(values), 0.001),
+			"p90_m": snappedf(_percentile(values, 0.9), 0.001),
+			"samples": values.size(),
+		}
 	return {
 		"gaze_enabled": sec.gaze_enabled,
 		"hand_enabled": sec.hand_enabled,
@@ -988,6 +1040,12 @@ func _secondary_summary() -> Dictionary:
 		"hand_error_pre_median_m": snappedf(
 				_median(_sec_hand_pre_err), 0.001),
 		"hand_samples": _sec_hand_err.size(),
+		"hand_error_p90_m": snappedf(
+				_percentile(_sec_hand_err, 0.9), 0.001),
+		"hand_error_by_phase": by_phase,
+		"push_reach_ratio_median": snappedf(
+				_median(_push_reach_ratios), 0.001),
+		"push_reach_samples": _push_reach_ratios.size(),
 		"gaze_error_median_deg": snappedf(_median(_sec_gaze_err), 0.1),
 		"gaze_error_p90_deg": snappedf(
 				_percentile(_sec_gaze_err, 0.9), 0.1),
@@ -1059,11 +1117,18 @@ func _update_secondary(delta: float) -> void:
 		sec.gaze_has_target = false
 	# 補助計測。握り区間の手と目標の距離、視線の角度誤差を集める。
 	if sec.hand_weight_desired > 0.5 and timeline_time > 0.3:
+		if not _sec_hand_err_by_phase.has(phase_name):
+			_sec_hand_err_by_phase[phase_name] = []
 		for i in 2:
-			_sec_hand_err.append(
-					sec.hand_final[i].distance_to(sec.grip_targets[i]))
+			var hand_err: float = sec.hand_final[i].distance_to(
+					sec.grip_targets[i])
+			_sec_hand_err.append(hand_err)
+			_sec_hand_err_by_phase[phase_name].append(hand_err)
 			_sec_hand_pre_err.append(
 					sec.hand_pre[i].distance_to(sec.grip_targets[i]))
+			if phase_name == "押す" and sec.arm_lengths[i] > 0.0:
+				_push_reach_ratios.append(sec.shoulder_world[i].distance_to(
+						sec.grip_targets[i]) / sec.arm_lengths[i])
 	if sec.gaze_has_target and _elapsed > 1.0:
 		var error: float = sec.gaze_error_deg()
 		if error >= 0.0:
@@ -1210,7 +1275,7 @@ func _next_reaction_condition() -> void:
 	character.set_facing(Vector3(0, 0, -1))
 	character.velocity = Vector3.ZERO
 	if cond["moving"]:
-		_move(Vector3(0, 0, -1), CharacterScript.WALK_SPEED)
+		_move(Vector3(0, 0, -1), character.walk_speed())
 	else:
 		_move(Vector3.ZERO, 0)
 	phase_name = "%s %s %s %s" % [cond["dir"], cond["strength"],

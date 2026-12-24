@@ -537,6 +537,14 @@ record-godot-body-swap-secondary:
     record godot-body-swap-rocketbox-facial-face-on --secondary-face --body=rocketbox-facial
     record godot-body-swap-rocketbox-facial-face-off --secondary-face --secondary=off --body=rocketbox-facial
 
+# godot-body-swapの二次モーションシナリオを3体分計測する（録画なし、要約を表示）
+measure-godot-body-swap-secondary:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for body in mesh2motion rocketbox mpfb; do
+        timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-body-swap -- --secondary --body="$body" | grep '^EVAL_SUMMARY '
+    done
+
 # godot-body-swapの反応レイヤー衝撃シナリオを案A・案Bで計測しreports/reaction-<案>.jsonへ保存する
 measure-godot-body-swap-reaction:
     #!/usr/bin/env bash

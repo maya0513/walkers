@@ -5,12 +5,14 @@ extends SkeletonModifier3D
 ## TwoBoneIK3Dの目標と極を設定し、IK適用前の手位置を記録する。
 ## FINGER は手IKの後に実行され、指ポーズ（屈曲）を適用して、
 ## 最終的な手位置を記録する。RECORD は視線モディファイアの後に
-## 実行され、頭の向きを記録する。
+## 実行され、頭の向きを記録する。HEAD_PITCH は体専用調整の頭骨
+## ピッチ補正で、手IKと視線より前に実行され、二次モーションの
+## ON/OFFとは独立に常時有効である。
 ##
 ## 計測はこの記録を使う。物理フレームで骨姿勢を読むとアニメーション
 ## 適用前の姿勢になるためである（foot_ik_modifier.gdと同じ理由）。
 
-enum Role { HAND_PROBE, FINGER, RECORD }
+enum Role { HAND_PROBE, FINGER, RECORD, HEAD_PITCH }
 
 var role := Role.HAND_PROBE
 var manager: Node3D  # secondary_motion.gd
@@ -21,6 +23,7 @@ var poles: Array = []  # Node3D（左右）
 var arm_bones: Array = []  # [上腕, 前腕, 手] の骨番号（左右）
 var finger_bones: Array = []  # 指骨番号の配列（左右）
 var head_bone := -1
+var head_pitch_deg := 0.0  # 正の値で顎を下げる
 
 
 func _process_modification() -> void:
@@ -31,6 +34,8 @@ func _process_modification() -> void:
 			_finger()
 		Role.RECORD:
 			_record_head()
+		Role.HEAD_PITCH:
+			_head_pitch()
 
 
 func _bone_world(skeleton: Skeleton3D, bone: int) -> Vector3:
@@ -52,6 +57,7 @@ func _hand_probe() -> void:
 	var right := Vector3(facing.z, 0.0, -facing.x)
 	for i in 2:
 		var shoulder := _bone_world(skeleton, arm_bones[i][0])
+		manager.shoulder_world[i] = shoulder
 		var hand := _bone_world(skeleton, arm_bones[i][2])
 		manager.hand_pre[i] = hand
 		var target: Vector3 = manager.grip_targets[i]
@@ -89,6 +95,22 @@ func _finger() -> void:
 				skeleton.set_bone_global_pose(bone, pose)
 	for i in 2:
 		manager.hand_final[i] = _bone_world(skeleton, arm_bones[i][2])
+
+
+# 頭骨だけを体の左右軸まわりに回す。首骨は体によって鎖骨の親に
+# なるため回さず、腕・手・足には触れない。
+func _head_pitch() -> void:
+	if head_bone < 0 or absf(head_pitch_deg) < 0.001:
+		return
+	var skeleton := get_skeleton()
+	var left_world: Vector3 = character.get_node("Visual") \
+			.global_transform.basis.x
+	var axis := (skeleton.global_transform.basis.inverse() \
+			* left_world).normalized()
+	var pose := skeleton.get_bone_global_pose(head_bone)
+	pose.basis = Basis(Quaternion(axis, deg_to_rad(head_pitch_deg))) \
+			* pose.basis
+	skeleton.set_bone_global_pose(head_bone, pose)
 
 
 func _record_head() -> void:

@@ -138,6 +138,7 @@ var blink_override := -1.0
 # 計測用の記録（secondary_modifier.gdが書く）。
 var hand_pre: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var hand_final: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var shoulder_world: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var head_world := Vector3.ZERO
 var head_forward := Vector3(0, 0, 1)
 var arm_lengths := [0.0, 0.0]
@@ -156,7 +157,8 @@ var _blink_t := -1.0
 
 
 func setup(character: CharacterBody3D, skeleton: Skeleton3D,
-		body_instance: Node3D, body_id: String) -> void:
+		body_instance: Node3D, body_id: String,
+		head_pitch_deg := 0.0) -> void:
 	_character = character
 	_skeleton = skeleton
 	var profile_id: String = PROFILE_ALIASES.get(body_id, body_id)
@@ -173,6 +175,17 @@ func setup(character: CharacterBody3D, skeleton: Skeleton3D,
 	_gaze_modifiers.clear()
 	hand_weight = 0.0
 	hand_weight_desired = 0.0
+	# 体専用調整の頭ピッチ補正。手IKと視線より前に置き、補正後の
+	# 姿勢から視線が対象へ向けるようにする。補正量0の体では作らない。
+	if absf(head_pitch_deg) >= 0.001:
+		var pitch = ModifierScript.new()
+		pitch.name = "HeadPitch"
+		pitch.role = ModifierScript.Role.HEAD_PITCH
+		pitch.manager = self
+		pitch.character = character
+		pitch.head_bone = skeleton.find_bone(profile["head"])
+		pitch.head_pitch_deg = head_pitch_deg
+		skeleton.add_child(pitch)
 	_build_hand(profile)
 	_build_gaze(profile)
 	_build_face(body_instance)
