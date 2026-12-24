@@ -68,9 +68,9 @@ const FALL_CLIP_TIME := 1.6
 const HOLD_TIME := 0.5
 const GETUP_CLIP_TIME := 1.5417
 const RAGDOLL_MIN_TIME := 0.8
-const RAGDOLL_MAX_TIME := 4.0
+const RAGDOLL_MAX_TIME := 5.5
 const SETTLE_TIME := 0.3
-const INFLUENCE_FADE_TIME := 0.45
+const INFLUENCE_FADE_TIME := 0.8
 const FALL_THRESHOLD := 2.2
 
 var enabled := false
@@ -96,6 +96,7 @@ var _pose_class := ""
 var _prev_pelvis := Vector3.ZERO
 var _prev_valid := false
 var _pelvis_jump_max := 0.0
+var _pelvis_jump_t := 0.0
 var _min_bone_y := INF
 var _min_bone_name := ""
 var _min_bone_state := ""
@@ -103,6 +104,10 @@ var _fallen := false
 var _saved_gaze := true
 var _saved_hand := true
 var _clip_done := false
+var _getup_root_start := Vector3.ZERO
+var _getup_root_end := Vector3.ZERO
+var _getup_yaw_start := 0.0
+var _getup_yaw_end := 0.0
 
 
 func setup(character: CharacterBody3D, skeleton: Skeleton3D,
@@ -135,7 +140,7 @@ func setup(character: CharacterBody3D, skeleton: Skeleton3D,
 		pb.collision_mask = 1
 		pb.can_sleep = false
 		pb.linear_damp = 0.2
-		pb.angular_damp = 1.0
+		pb.angular_damp = 1.5
 		if role == "pelvis":
 			pb.joint_type = PhysicalBone3D.JOINT_TYPE_NONE
 		else:
@@ -239,9 +244,10 @@ func physics_update(delta: float) -> void:
 		if _prev_valid:
 			var jump: float = _record.pelvis_world.distance_to(_prev_pelvis)
 			# 跳ねは起き上がり接続時の遷移だけを測る。転倒中の
-			# 骨盤移動は落下そのものなので除く。
-			if state == State.GETUP:
-				_pelvis_jump_max = maxf(_pelvis_jump_max, jump)
+			# 骨盤移動と、ルート再配置直後の1フレームは除く。
+			if state == State.GETUP and _t > 0.05 and jump > _pelvis_jump_max:
+				_pelvis_jump_max = jump
+				_pelvis_jump_t = _t
 		_prev_pelvis = _record.pelvis_world
 		_prev_valid = true
 		if _record.min_bone_y < _min_bone_y:
@@ -284,9 +290,13 @@ func physics_update(delta: float) -> void:
 			if mode == Mode.RAGDOLL and _simulator:
 				# アニメーションのクロスフェードが起き上がり開始姿勢へ
 				# 寄るまで待ち、それから物理姿勢をフェードアウトする。
-				_simulator.influence = clampf(
-						1.0 - maxf(_t - 0.2, 0.0) / INFLUENCE_FADE_TIME,
-						0.0, 1.0)
+				var fade := clampf(
+						maxf(_t - 0.2, 0.0) / INFLUENCE_FADE_TIME, 0.0, 1.0)
+				var eased := fade * fade * (3.0 - 2.0 * fade)
+				_simulator.influence = 1.0 - eased
+				var root_pos := _getup_root_start.lerp(_getup_root_end, eased)
+				_character.global_position.x = root_pos.x
+				_character.global_position.z = root_pos.z
 				if _t >= 0.2 + INFLUENCE_FADE_TIME \
 						and _simulator.influence <= 0.0:
 					_simulator.physical_bones_stop_simulation()
@@ -338,11 +348,15 @@ func _start_fall() -> void:
 
 
 func _is_settled() -> bool:
-	for role in _physical:
+	# 静止判定は体幹と頭で見る。手足の小さな転がりで
+	# 起き上がりが遅れないようにするため。
+	for role in ["pelvis", "spine", "chest", "upper_chest", "head"]:
+		if not _physical.has(role):
+			continue
 		var pb: PhysicalBone3D = _physical[role]
-		if pb.linear_velocity.length() > 0.5:
+		if pb.linear_velocity.length() > 0.35:
 			return false
-		if pb.angular_velocity.length() > 1.2:
+		if pb.angular_velocity.length() > 0.8:
 			return false
 	return true
 
@@ -380,9 +394,12 @@ func _start_getup_ragdoll() -> void:
 		spine_dir = spine_dir.normalized()
 		facing = spine_dir if _pose_class == "prone" else -spine_dir
 	yaw = atan2(facing.x, facing.z)
-	# ルートはラグドール中に骨盤へ追従済みなので、ここでは
-	# 高さだけを合わせる。水平に動かすと骨格が1フレーム跳ぶ。
-	_character.global_position = Vector3(pelvis.x, 0.09, pelvis.z)
+	# ルートはラグドール中に骨盤へ追従済み。起き上がりクリップ
+	# 開始時の骨盤はルート後方0.26mにあるため、フェード中に
+	# ルートを前方へ寄せてアニメーションの骨盤を合わせる。
+	_getup_root_start = Vector3(pelvis.x, 0.09, pelvis.z)
+	_getup_root_end = _getup_root_start + facing * 0.26
+	_character.global_position = _getup_root_start
 	_character.get_node("Visual").rotation.y = yaw
 	_character.velocity = Vector3.ZERO
 	state = State.GETUP
@@ -393,7 +410,6 @@ func _start_getup_ragdoll() -> void:
 
 func _start_getup_anim() -> void:
 	_pose_class = "anim"
-	_character.global_position.y = 0.09
 	state = State.GETUP
 	_t = 0.0
 	_prev_valid = false
@@ -418,7 +434,9 @@ func _recover() -> void:
 		"pose_class": _pose_class,
 		"settle_timeout": _settle_timeout,
 		"pelvis_jump_max_m": snappedf(_pelvis_jump_max, 0.001),
+		"pelvis_jump_t_s": snappedf(_pelvis_jump_t, 0.001),
 		"min_bone_y_m": snappedf(_min_bone_y, 0.001),
 		"min_bone": _min_bone_name,
 		"min_bone_state": _min_bone_state,
+		"final_min_bone_y_m": snappedf(_record.min_bone_y, 0.001) if _record else -1.0,
 	}
