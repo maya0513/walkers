@@ -302,7 +302,7 @@ func _sample_metrics() -> void:
 				and _prev_feet.size() == 2:
 			for i in 2:
 				var v: Vector3 = (feet[i] - _prev_feet[i]) * 60.0
-				if feet[i].y <= _h0 + 0.03 and absf(v.y) <= 0.5:
+				if feet[i].y <= _h0 + 0.03:
 					_slip_samples.append(Vector2(v.x, v.z).length())
 	if key == "stop" and _stop_done_frame < 0:
 		if speed < 0.05:
