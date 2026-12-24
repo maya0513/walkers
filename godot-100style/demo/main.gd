@@ -140,7 +140,7 @@ func _make_preview_segments() -> Array[Dictionary]:
 		{"name": "stop", "frames": 90, "dir": none, "speed": 0.0, "cam": "side"},
 		{"name": "turn_fwd", "frames": 90, "dir": fwd, "speed": WALK, "cam": "side"},
 		{"name": "turn90", "frames": 150, "dir": right, "speed": WALK, "cam": "side"},
-		{"name": "slope_up", "frames": 180, "pos": Vector3(-10, 0.1, 6), "dir": fwd, "speed": WALK, "cam": "side"},
+		{"name": "slope_up", "frames": 180, "pos": Vector3(-10, 0.1, 4), "dir": fwd, "speed": WALK, "cam": "side"},
 		{"name": "stairs_up", "frames": 180, "pos": Vector3(-18, 0.1, 3.5), "dir": fwd, "speed": WALK, "cam": "side"},
 		{"name": "idle_end", "frames": 60, "dir": none, "speed": 0.0, "cam": "side"},
 	]
