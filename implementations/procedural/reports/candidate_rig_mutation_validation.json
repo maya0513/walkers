@@ -1,8 +1,0 @@
-{
-  "status": "pass",
-  "mutation": "double top-level node scale while all animation tracks and metadata remain unchanged",
-  "detected_failure": [
-    "global rig/rest/hierarchy"
-  ],
-  "scope": "regression guard behavior, not motion quality"
-}

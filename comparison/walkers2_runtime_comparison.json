@@ -1,7 +1,0 @@
-{
-  "status": "pass",
-  "scope": "reference copy only; existing smoke.gd actual InputMap forward hold and release under headless Godot4.7.2/60Hz, not an aesthetic or full terrain acceptance",
-  "glb_sha256": "fb0a4c16a0c4363d755e3fd75d20bd2fe1ab2f72c4732f5fb41f3da3f7f35f0d",
-  "log": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSTART Idle ROOT=Humanoid/Skeleton3D:Root SPEED=0.91178706551233/1.77907102582913\nTICK 0 StartWalkL pos=(0.0, 0.002556, 0.0) speed=(0.0, 0.0, 0.0) root=(0.0, 0.0, 0.0)\nTICK 30 StartWalkL pos=(-0.074869, 0.003379, -0.205103) speed=(-0.277054, 0.000221, -0.758994) root=(0.0, 0.0, 0.013466)\nTICK 60 StartWalkL pos=(-0.206947, 0.003367, -0.566933) speed=(-0.243389, 0.000108, -0.666768) root=(0.0, 0.0, 0.01183)\nTICK 90 Move pos=(-0.345935, 0.003354, -0.947692) speed=(-0.234486, 0.002022, -0.642378) root=(0.0, 0.0, 0.011397)\nTICK 120 Move pos=(-0.501608, 0.003388, -1.374162) speed=(-0.312651, -0.000003, -0.856512) root=(0.0, 0.0, 0.015196)\nTICK 150 Move pos=(-0.657934, 0.003388, -1.802417) speed=(-0.312653, -0.000001, -0.856512) root=(0.0, 0.0, 0.015196)\nTICK 180 Move pos=(-0.814259, 0.003388, -2.23067) speed=(-0.312649, 0.000001, -0.856504) root=(0.0, 0.0, 0.015196)\nTICK 210 Move pos=(-0.970585, 0.003388, -2.658924) speed=(-0.312653, 0.000004, -0.856519) root=(0.0, 0.0, 0.015197)\nSTOP Idle (-1.248569, 0.001497, -3.420462)\n",
-  "import_environment_limitation": "optional editor TCP socket services were denied in sandbox; normal headless runtime finished without script errors"
-}

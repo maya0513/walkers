@@ -14,4 +14,4 @@ Code MIT; geometry CC0; captured motions CC BY 4.0. See [credits and processing]
 
 ## Reference sources
 
-The 15 motions come from the 100STYLE Dataset (Mason, Starke, Komura; CC BY 4.0), retargeted and processed as recorded in [`THIRD_PARTY.md`](THIRD_PARTY.md). The body base material is MakeHuman / MPFB core assets (CC0), the finger pose is from Quaternius Universal Animation Library (CC0), and stair traversal uses Stairs Character (MIT, unmodified). The sibling procedural implementation's gait generation is not reused. Summary: the [repository index](../THIRD_PARTY.md).
+The 15 motions come from the 100STYLE Dataset (Mason, Starke, Komura; CC BY 4.0), retargeted and processed as recorded in [`THIRD_PARTY.md`](THIRD_PARTY.md). The body base material is MakeHuman / MPFB core assets (CC0), the finger pose is from Quaternius Universal Animation Library (CC0), and stair traversal uses Stairs Character (MIT, unmodified). Summary: the [repository index](../THIRD_PARTY.md).

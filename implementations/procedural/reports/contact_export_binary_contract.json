@@ -1,6 +1,0 @@
-{
-  "status": "pass",
-  "wrong_blender_version_rejected": true,
-  "stale_success_replaced_by_failure": true,
-  "rejection": "Contact roundtrip requires Blender 5.2.2: Blender 5.2.3 LTS"
-}

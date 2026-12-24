@@ -1,9 +1,0 @@
-{
-  "status": "pass",
-  "scope": "fresh generator datablocks; no motion acceptance",
-  "object_only_deletion_leaves_actions_negative_control": true,
-  "all_previous_owners_and_actions_removed": true,
-  "new_walk_action_name": "Walk",
-  "loaded_input_bytes_unchanged": true,
-  "generator_sha256": "ddc44e14575b7b955bcf69debcdcf8f28790372789add412be4d109f7645acdd"
-}

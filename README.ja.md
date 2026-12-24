@@ -10,7 +10,6 @@ Godot 4 / Blender で再利用できる人型ロコモーションを、複数�
 
 | 実装 | 旧名 | 方式 | 状態 |
 |---|---|---|---|
-| [`implementations/procedural/`](implementations/procedural/README.ja.md) | `walkers` | 歩容の自前生成。姿勢検索、歩幅・歩調の補正、足先の慣性補間、接地IKの連携。モーションはBlenderで編集可能 | 2026-12-22にround3-ac候補を作業ベースとして採用。gait失敗4件・blender失敗13件・遷移滑りが残り、品質検査はまだ全部は通っていない |
 | [`godot-100style/`](godot-100style/README.ja.md) | `walkers2` | 収録モーション（100STYLE）を灰色マネキンへリターゲットし、Godot標準のAnimationTree＋Root Motion＋TwoBoneIK3Dで動かす | アドオンとして配布できる完成度。一括検査は全件通過 |
 
 各実装は自己完結したGodotプロジェクトです。Godot **4.8** で各実装の
@@ -18,18 +17,6 @@ Godot 4 / Blender で再利用できる人型ロコモーションを、複数�
 Blenderデータ（Blender **5.3.1**）は各実装の `source/` に、再利用部品は
 各実装の `addons/` にあり、ゲーム側へは同じ `res://addons/...` の位置へ
 コピーします。新しい実装は `implementations/` の下に並べます。
-
-## 比較
-
-実装同士の比較と計測の記録は
-[`comparison/`](comparison/WALKERS2_COMPARISON.ja.md) にあります。
-再計測用スクリプトは `comparison/compare_locomotion_projects.py` です。
-
-自然な歩行・ジョギングの読み物と参考文献は、版が違うため実装ごとに
-残しています。
-[procedural版](implementations/procedural/docs/gait_reference.ja.md)と
-[captured-motion版](godot-100style/docs/gait_reference.ja.md)
-があります。
 
 ## 参考元とライセンス
 

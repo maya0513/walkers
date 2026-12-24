@@ -10,7 +10,6 @@ implementations side by side so their approaches can be compared.
 
 | Implementation | Former name | Approach | Status |
 |---|---|---|---|
-| [`implementations/procedural/`](implementations/procedural/README.md) | `walkers` | Self-generated gait: pose search, stride and cadence correction, foot inertialization, and grounding IK, with motions authored in Blender | Walking/jogging reconstruction in progress; motion-quality checks do not all pass yet |
 | [`godot-100style/`](godot-100style/README.md) | `walkers2` | Captured motions (100STYLE) retargeted onto a gray mannequin, using Godot's AnimationTree root motion and TwoBoneIK3D | Complete enough to ship as an addon; full check suite passes |
 
 Each implementation is a self-contained Godot project. Open its
@@ -19,18 +18,6 @@ Editable Blender sources (Blender **5.3.1**) live in each implementation's
 `source/` directory, and the reusable component of each is its `addons/`
 folder, copied to the same `res://addons/...` location in a game project.
 New implementations go in as siblings under `implementations/`.
-
-## Comparison
-
-Notes and measurements comparing the implementations live in
-[`comparison/`](comparison/WALKERS2_COMPARISON.ja.md), including the
-re-measurement script `comparison/compare_locomotion_projects.py`.
-
-Reading material on natural walking and jogging, with references, is kept
-per implementation because the two editions differ:
-[procedural edition](implementations/procedural/docs/gait_reference.ja.md)
-and
-[captured-motion edition](godot-100style/docs/gait_reference.ja.md).
 
 ## Reference sources and licenses
 

@@ -50,6 +50,4 @@ GLBにはメッシュ・53ボーン・15動作とRoot Motionを収録してい�
 
 [再生成手順](docs/rebuild.md)、[素材とライセンス](THIRD_PARTY.md)を同梱しています。実行コードはMIT、モデルはCC0、100STYLE由来の動作はCC BY 4.0です。[必要なクレジット](addons/godot_100style/assets/CREDITS.md)をゲーム等へ含めてください。
 
-同リポジトリの `implementations/procedural/`（旧 `maya0513/walkers`）の目指す操作体験・資料とギャラリーの構成・取得記録を参考にしました。その歩容生成・支持ソルバーは流用していません。
-
-参考元をまとめると、15動作は100STYLE Dataset（Mason、Starke、Komura。CC BY 4.0）の収録をリターゲット・加工したもので、人体の土台素材はMakeHuman / MPFBのコア素材（CC0）、指の静的ポーズはQuaternius Universal Animation Library（CC0）、段差移動はStairs Character（MIT、無改変）を使っています。隣のprocedural実装の歩容生成は流用していません。全体の索引は[リポジトリのTHIRD_PARTY.md](../THIRD_PARTY.md)にあります。
+参考元をまとめると、15動作は100STYLE Dataset（Mason、Starke、Komura。CC BY 4.0）の収録をリターゲット・加工したもので、人体の土台素材はMakeHuman / MPFBのコア素材（CC0）、指の静的ポーズはQuaternius Universal Animation Library（CC0）、段差移動はStairs Character（MIT、無改変）を使っています。全体の索引は[リポジトリのTHIRD_PARTY.md](../THIRD_PARTY.md)にあります。
