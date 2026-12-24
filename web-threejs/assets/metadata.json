@@ -1,0 +1,24 @@
+{
+  "source": "Mesh2Motion",
+  "repository": "https://github.com/Mesh2Motion/mesh2motion-app",
+  "commit": "342da14956893dab0d2a4687588c2ce09f423e01",
+  "retrieved": "2026-12-25",
+  "license": "CC0 1.0",
+  "manifest": {
+    "path": "static/assets/manifest.json",
+    "sha256": "a9fa1b1d2041c42bb3764cd18ff619e19d2d9bafaee0dbe3d49031546bab736e"
+  },
+  "files": [
+    {"path": "assets/model.glb", "source_path": "static/assets/human/model.glb", "bytes": 531504, "sha256": "bce15f56f0ca4daf4e085337b2412116ab18d3165cb51ea672d1cb9f1194b37f"},
+    {"path": "assets/LICENSE-CC0.md", "source_path": "LICENSE-CC0.MD", "bytes": 294, "sha256": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f"},
+    {"path": "assets/animations/idle-subtle.glb", "source_path": "static/assets/human/animations/idle-subtle.glb", "clip": "Idle_Subtle", "tags": ["idles"], "bytes": 60440, "sha256": "847e7940489504963800a04c5c25fdf29532b5f92064154c8a8cc87c74bdea30"},
+    {"path": "assets/animations/walk-female.glb", "source_path": "static/assets/human/animations/walk-female.glb", "clip": "Walk_Female", "tags": ["locomotion"], "bytes": 64944, "sha256": "af85db7f3cc5889c9b035d18283e5454479f2bcde3501b10b4c11832cba3250e"},
+    {"path": "assets/animations/run-female.glb", "source_path": "static/assets/human/animations/run-female.glb", "clip": "Run_Female", "tags": ["locomotion"], "bytes": 58912, "sha256": "24f4fbe93f6be857e77a517b3d2c1bc5f5c21b2c7dc11099658e2b4590c8752f"},
+    {"path": "assets/animations/walk-backwards.glb", "source_path": "static/assets/human/animations/walk-backwards.glb", "clip": "Walk_Backwards", "tags": ["locomotion"], "bytes": 60316, "sha256": "8bda5df89c58b1cd7d8b1b25e577db53f71f6f2ae1b49049a097f9b515caf985"},
+    {"path": "assets/animations/strafe-left.glb", "source_path": "static/assets/human/animations/strafe-left.glb", "clip": "Strafe_left", "tags": ["locomotion"], "bytes": 60008, "sha256": "e71951fcfe62e967f1e514df1f33b9b5691c92868aa3857667fbccd8d83f9148"},
+    {"path": "assets/animations/strafe-right.glb", "source_path": "static/assets/human/animations/strafe-right.glb", "clip": "Strafe_right", "tags": ["locomotion"], "bytes": 59876, "sha256": "a08aeaf5f88916b7c668a68e114ac3065ebd36098af4c0dc40cd12073d573713"},
+    {"path": "assets/animations/jump-2.glb", "source_path": "static/assets/human/animations/jump-2.glb", "clip": "Jump_2", "tags": ["locomotion"], "bytes": 60588, "sha256": "a76a0842d3f55e9da82a72fdec28e5f56a73311bdfe0b5ede364cc3eeae1d61b"},
+    {"path": "assets/animations/crouch-idle.glb", "source_path": "static/assets/human/animations/crouch-idle.glb", "clip": "Crouch_Idle", "tags": ["idles", "quaternius"], "bytes": 66396, "sha256": "3a34c46805ac98ceefdda1181d42b466172c6ae55d9c667c8f672cf9c79ba26f"},
+    {"path": "assets/animations/crouch-walk.glb", "source_path": "static/assets/human/animations/crouch-walk.glb", "clip": "Crouch_Walk", "tags": ["locomotion", "quaternius"], "bytes": 63560, "sha256": "2586c27cc4bc67b574ba35b5d95653493e6747a8f1275f65ad56a5ca8ba0ce4a"}
+  ]
+}
