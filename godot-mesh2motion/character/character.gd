@@ -101,7 +101,7 @@ func _build_animation() -> void:
 		transition.xfade_time = 0.2
 		machine.add_transition(pair[0], pair[1], transition)
 	$AnimationTree.tree_root = machine
-	$AnimationTree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	$AnimationTree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 	$AnimationTree.active = true
 
 

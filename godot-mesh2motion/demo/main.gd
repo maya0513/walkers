@@ -21,6 +21,12 @@ var gallery_clips: Array[String] = []
 
 var mode := "play"  # play / replay / preview
 var preview_camera := "side"
+var capture_dir := ""
+var capture_count := 0
+var physics_ticks := 0
+var capturing := false
+var capture_viewport: SubViewport
+var capture_camera: Camera3D
 var timeline: Array = []
 var timeline_time := 0.0
 var timeline_index := -1
@@ -37,6 +43,9 @@ func _ready() -> void:
 		if arg == "--replay":
 			mode = "replay"
 		elif arg == "--preview":
+			mode = "preview"
+		elif arg.begins_with("--capture="):
+			capture_dir = arg.trim_prefix("--capture=")
 			mode = "preview"
 		elif arg.begins_with("--camera="):
 			preview_camera = arg.trim_prefix("--camera=")
@@ -55,6 +64,16 @@ func _ready() -> void:
 	for clip in metadata["clips"]:
 		if clip["use"] == "ギャラリー":
 			gallery_clips.append(clip["file"].trim_suffix(".glb").replace("-", "_"))
+	if capture_dir != "":
+		Engine.max_physics_steps_per_frame = 2
+		capture_viewport = SubViewport.new()
+		capture_viewport.size = Vector2i(960, 540)
+		capture_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		add_child(capture_viewport)
+		capture_viewport.world_3d = get_world_3d()
+		capture_camera = Camera3D.new()
+		capture_camera.fov = 50.0
+		capture_viewport.add_child(capture_camera)
 	if mode != "play":
 		_build_timeline()
 	_update_hud()
@@ -318,6 +337,7 @@ func _finish() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	physics_ticks += 1
 	if mode == "play":
 		_play_input()
 	else:
@@ -341,3 +361,11 @@ func _process(_delta: float) -> void:
 				cos(cam_yaw) * cos(cam_pitch)) * cam_distance
 		camera.global_position = target + offset
 	camera.look_at(target)
+	if capture_dir != "" and physics_ticks / 2 > capture_count and not capturing:
+		capturing = true
+		capture_camera.global_transform = camera.global_transform
+		RenderingServer.force_draw(false)
+		var image := capture_viewport.get_texture().get_image()
+		image.save_png("%s/frame%08d.png" % [capture_dir, capture_count])
+		capture_count += 1
+		capturing = false
