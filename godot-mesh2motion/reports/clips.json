@@ -1433,5 +1433,454 @@
    0.0
   ],
   "foot_min_height_m": 0.0108
+ },
+ {
+  "file": "sitting-enter.glb",
+  "role": "椅子に座る遷移",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "着座状態の入り。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Sitting_Enter",
+  "tags": [
+   "idles",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 1.625,
+  "source_sha256": "7a149a9b939b53e2dfa767542b1770cb848b52ee741e7a6ea784a9bec19e5e51",
+  "asset_sha256": "08bd73c499041c03eb2e81fff6d890499632dc1662d95ebe55e9f3b1b737b5bb",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.2936,
+  "seam_pos_max_m": 0.4734,
+  "seam_vel_mean_mps": 0.175,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0144
+ },
+ {
+  "file": "sitting-exit.glb",
+  "role": "椅子から立つ遷移",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "着座状態の出。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Sitting_Exit",
+  "tags": [
+   "idles",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 1.2917,
+  "source_sha256": "0f4472c389cec362dd95356095282b09a6723ec38eae2c0c847aaf4618f92003",
+  "asset_sha256": "3f1321de66739eab30a8147a0ccdc5f07a1d96fddc09ec17f35158079c9f053d",
+  "natural_speed_mps": 0.002,
+  "seam_pos_mean_m": 0.2936,
+  "seam_pos_max_m": 0.4734,
+  "seam_vel_mean_mps": 0.244,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0144
+ },
+ {
+  "file": "sitting-idle.glb",
+  "role": "椅子に座る待機",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "着座状態。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Sitting_Idle",
+  "tags": [
+   "idles",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 2.0417,
+  "source_sha256": "f727f07d89165bba6baf07eaf93ddb0e68606845c20feaa239f9dac08aa2dc6e",
+  "asset_sha256": "7c509c1096c7e2fc2f31a083300c505239e643fdc4d14c8f601be5bb4ba5abba",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0,
+  "seam_pos_max_m": 0.0001,
+  "seam_vel_mean_mps": 0.003,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0146
+ },
+ {
+  "file": "sitting-talking.glb",
+  "role": "座って話す",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "着座状態の変種。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Sitting_Talking",
+  "tags": [
+   "idles",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 3.625,
+  "source_sha256": "281c7bef4e56386282a771d475c642fb4ebf06662afbbc13832eff06871bdca3",
+  "asset_sha256": "7f39f93d69f7ae2d712ae5e90dc5dd40a1a4fc0d1de95afad6fdef1a98264c1e",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0013,
+  "seam_pos_max_m": 0.0037,
+  "seam_vel_mean_mps": 0.107,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0145
+ },
+ {
+  "file": "crouch-idle.glb",
+  "role": "しゃがみ待機",
+  "layer": 1,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "しゃがみ状態。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Crouch_Idle",
+  "tags": [
+   "idles",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 3.625,
+  "source_sha256": "3a34c46805ac98ceefdda1181d42b466172c6ae55d9c667c8f672cf9c79ba26f",
+  "asset_sha256": "e7d712606bd9a8348e1dfb04c3251f118c324e0b76191dbd3443839843bb6af2",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0002,
+  "seam_pos_max_m": 0.0005,
+  "seam_vel_mean_mps": 0.018,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0136
+ },
+ {
+  "file": "crouch-walk.glb",
+  "role": "しゃがみ移動",
+  "layer": 1,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "しゃがみ状態。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Crouch_Walk",
+  "tags": [
+   "locomotion",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 2.4583,
+  "source_sha256": "2586c27cc4bc67b574ba35b5d95653493e6747a8f1275f65ad56a5ca8ba0ce4a",
+  "asset_sha256": "acac6b2d8eabe6c68c3d006f6d12d24e858980ffd7e6083e1cdb825680493856",
+  "natural_speed_mps": 0.562,
+  "seam_pos_mean_m": 0.0061,
+  "seam_pos_max_m": 0.0265,
+  "seam_vel_mean_mps": 0.148,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0126
+ },
+ {
+  "file": "walk-carry.glb",
+  "role": "運搬歩行",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "運搬状態。Quaternius UAL2 Standard確認済み",
+  "manifest_name": "Walk_Carry",
+  "tags": [
+   "locomotion",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 1.9583,
+  "source_sha256": "6e1c3261d8655016d26abf746c7b8a4e5a052e8dafe65dee0be9b0ec12251678",
+  "asset_sha256": "841217515e095f8b269857b173428a0f240db46b9c20851264d58ae334ad80b5",
+  "natural_speed_mps": 0.631,
+  "seam_pos_mean_m": 0.0168,
+  "seam_pos_max_m": 0.0373,
+  "seam_vel_mean_mps": 0.217,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0147
+ },
+ {
+  "file": "push.glb",
+  "role": "押す",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "押す状態。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Push",
+  "tags": [
+   "activities",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 3.2917,
+  "source_sha256": "8dd37dfe212f06a94cffbe29dd319f7030741b7892551a584ff687af8cb4e0c7",
+  "asset_sha256": "5ada41b1d9d3a1d33abc729a5ca804b89b41b90ed906713d93d55cc378063764",
+  "natural_speed_mps": 0.199,
+  "seam_pos_mean_m": 0.0018,
+  "seam_pos_max_m": 0.0111,
+  "seam_vel_mean_mps": 0.025,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0117
+ },
+ {
+  "file": "pickup-table.glb",
+  "role": "台から拾う",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "拾って運搬へ入る遷移。Quaternius UAL1 Standard確認済み",
+  "manifest_name": "PickUp_Table",
+  "tags": [
+   "activities",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 1,
+  "source_sha256": "e766b343577a3f6f12279e84feba804cdf1b0244a4a64015a90922b55777c322",
+  "asset_sha256": "5f452bcab1c28ba54d341161138fcfd61de4baee4d0fb6dd1b5aedc7c4f870fe",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0148,
+  "seam_pos_max_m": 0.0444,
+  "seam_vel_mean_mps": 1.075,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0144
+ },
+ {
+  "file": "idle-talking.glb",
+  "role": "話す待機",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Idle_Talking",
+  "tags": [
+   "idles",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 3.625,
+  "source_sha256": "d955f598b772c2de5832ed33178d7106e7f15251db1a0ca425626325fe6492c9",
+  "asset_sha256": "611487d99d66ed8b2d884e1358fed92dfb352986ff4ff8e633b00b94d38718c7",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0014,
+  "seam_pos_max_m": 0.0043,
+  "seam_vel_mean_mps": 0.112,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0148
+ },
+ {
+  "file": "interact.glb",
+  "role": "操作する",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "Quaternius UAL1 Standard確認済み",
+  "manifest_name": "Interact",
+  "tags": [
+   "activities",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 2.4583,
+  "source_sha256": "9091ffa013fccc28ad74284e689584ec4254dc0ac13e8e9c31884f9bce2b84f9",
+  "asset_sha256": "53031ba369d085380ff0ad28a03be88825b5deaa96bdaef6b05f590d3a1e56a6",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0005,
+  "seam_pos_max_m": 0.0016,
+  "seam_vel_mean_mps": 0.093,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0141
+ },
+ {
+  "file": "laytoidle.glb",
+  "role": "横たわりから起きる",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "Quaternius UAL2 Standard確認済み",
+  "manifest_name": "LayToIdle",
+  "tags": [
+   "combat",
+   "reactions",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 1.5417,
+  "source_sha256": "b6ea557995109f47b0e06ad2aa9c3e57aedbb1b19aef7540ad7e05fe23c03dc6",
+  "asset_sha256": "034d4b2783ab5df4cfa952711813de8ef99d747157f834d713f0f586f4e25d5b",
+  "natural_speed_mps": 0.76,
+  "seam_pos_mean_m": 0.8242,
+  "seam_pos_max_m": 1.8169,
+  "seam_vel_mean_mps": 0.653,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": -0.0188
+ },
+ {
+  "file": "idle-foldarms.glb",
+  "role": "腕組み待機",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": true,
+  "note": "Quaternius UAL2 Standard確認済み",
+  "manifest_name": "Idle_FoldArms",
+  "tags": [
+   "idles",
+   "quaternius"
+  ],
+  "loop_declared": true,
+  "root_motion_declared": false,
+  "duration_s": 2.4583,
+  "source_sha256": "cf2633678d94edad1b80cfcdc25c4b165bf7ec7141b1177b6f4951f4484efa51",
+  "asset_sha256": "b01deb4612fe46aa57ee4cb499b4b39888dd6230710ef2e2691217de0cdf7c89",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0005,
+  "seam_pos_max_m": 0.0009,
+  "seam_vel_mean_mps": 0.012,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0139
+ },
+ {
+  "file": "yes.glb",
+  "role": "うなずく（肯定）",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "Quaternius UAL2 Standard確認済み",
+  "manifest_name": "Yes",
+  "tags": [
+   "emotes",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 2.4583,
+  "source_sha256": "a059523bf92320a8a57224dfb1a8aafd558a0032432689bf7682f8035f35f4d1",
+  "asset_sha256": "d1c7af4a9d617b3d0c29e646930e4e58c66cccdcac3b9902cdb36695b8950566",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0004,
+  "seam_pos_max_m": 0.0009,
+  "seam_vel_mean_mps": 0.338,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.014
+ },
+ {
+  "file": "consume.glb",
+  "role": "食べる・飲む",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "Quaternius UAL2 Standard確認済み",
+  "manifest_name": "Consume",
+  "tags": [
+   "activities",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 1.2917,
+  "source_sha256": "93ff67295f91ade0954c02a23633d34668a18153f968e770d4541ca18b19b202",
+  "asset_sha256": "3877883c346612fbb13999b249f527315015e4ed6bd7922303a0b770e5107662",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0104,
+  "seam_pos_max_m": 0.0308,
+  "seam_vel_mean_mps": 0.89,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0143
+ },
+ {
+  "file": "chest-open.glb",
+  "role": "箱を開ける",
+  "layer": 2,
+  "use": "ギャラリー",
+  "loop": false,
+  "note": "Quaternius UAL2 Standard確認済み",
+  "manifest_name": "Chest_Open",
+  "tags": [
+   "activities",
+   "quaternius"
+  ],
+  "loop_declared": false,
+  "root_motion_declared": false,
+  "duration_s": 1.3333,
+  "source_sha256": "9114a135144c07b8755c3ac921f8ab31cc621d8881739169688a80c5d31bb0bc",
+  "asset_sha256": "8f49bd2e63076e44448bda94ca7c06d526ec605c1a990b2ce0fc4b9881d97c75",
+  "natural_speed_mps": 0.0,
+  "seam_pos_mean_m": 0.0034,
+  "seam_pos_max_m": 0.0104,
+  "seam_vel_mean_mps": 0.275,
+  "root_displacement_m": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "foot_min_height_m": 0.0143
  }
 ]

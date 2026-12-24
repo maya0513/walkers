@@ -1,7 +1,7 @@
 {
  "upstream_commit": "342da14956893dab0d2a4687588c2ce09f423e01",
  "excluded": {
-  "quaternius": "原典ライセンス表示が矛盾するため同梱しない",
+  "quaternius": "Standard版収録を確認できないものは同梱しない（tools/quaternius_mapping.json）。確認できた日常動作16件を選別",
   "motion-capture": "出自未確認のため同梱しない",
   "variations": "出自未確認のため使わない"
  },
@@ -429,6 +429,134 @@
    "use": "ギャラリー",
    "loop": false,
    "note": ""
+  },
+  {
+   "file": "sitting-enter.glb",
+   "role": "椅子に座る遷移",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "着座状態の入り。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "sitting-exit.glb",
+   "role": "椅子から立つ遷移",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "着座状態の出。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "sitting-idle.glb",
+   "role": "椅子に座る待機",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "着座状態。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "sitting-talking.glb",
+   "role": "座って話す",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "着座状態の変種。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "crouch-idle.glb",
+   "role": "しゃがみ待機",
+   "layer": 1,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "しゃがみ状態。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "crouch-walk.glb",
+   "role": "しゃがみ移動",
+   "layer": 1,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "しゃがみ状態。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "walk-carry.glb",
+   "role": "運搬歩行",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "運搬状態。Quaternius UAL2 Standard確認済み"
+  },
+  {
+   "file": "push.glb",
+   "role": "押す",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "押す状態。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "pickup-table.glb",
+   "role": "台から拾う",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "拾って運搬へ入る遷移。Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "idle-talking.glb",
+   "role": "話す待機",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "interact.glb",
+   "role": "操作する",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "Quaternius UAL1 Standard確認済み"
+  },
+  {
+   "file": "laytoidle.glb",
+   "role": "横たわりから起きる",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "Quaternius UAL2 Standard確認済み"
+  },
+  {
+   "file": "idle-foldarms.glb",
+   "role": "腕組み待機",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "Quaternius UAL2 Standard確認済み"
+  },
+  {
+   "file": "yes.glb",
+   "role": "うなずく（肯定）",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "Quaternius UAL2 Standard確認済み"
+  },
+  {
+   "file": "consume.glb",
+   "role": "食べる・飲む",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "Quaternius UAL2 Standard確認済み"
+  },
+  {
+   "file": "chest-open.glb",
+   "role": "箱を開ける",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "Quaternius UAL2 Standard確認済み"
   }
  ]
 }
