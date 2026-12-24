@@ -15,7 +15,7 @@ Godot 4.8で `project.godot` を開いてF5を押すと、評価コース兼デ�
 just demo                   # デモ起動
 just check-godot-100style   # 入力再生スモーク（計測要約を表示）
 just measure-godot-100style # 共通定義による計測をreportsへ保存
-just record-godot-100style  # 代表カットを3カメラ・2速度で録画
+just record-godot-100style  # 代表カットと動作ギャラリーを録画
 ```
 
 操作は、WASDまたは矢印キーでカメラ基準の自由方向移動、Shiftで走行、
@@ -45,6 +45,15 @@ just record-godot-100style  # 代表カットを3カメラ・2速度で録画
 
 代表カットは `previews/` に、正面・側面・斜めの3カメラ×
 通常速度と0.5倍速であります。
+
+動作ギャラリーは
+[previews/godot-100style-gallery-diag-1x.mp4](previews/godot-100style-gallery-diag-1x.mp4)
+にあります。斜めカメラ・通常速度で、所持クリップ15件
+（待機、歩行、走行、発進・停止の左右、旋回90度・180度の左右）を
+動作名ラベル付きで単体再生し、最後に制御による後退と横移動を
+見せます。発進・停止・旋回クリップは制御では使っていません。
+ジャンプ、しゃがみ、着席、第2層・第3層の動作は該当クリップが
+ありません。
 
 ## 対応する動作
 
