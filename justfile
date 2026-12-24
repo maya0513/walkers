@@ -1,5 +1,6 @@
 godot := env_var_or_default("GODOT", "/usr/local/bin/godot")
 blender := env_var_or_default("BLENDER", "/opt/blender/5.3.1/blender")
+unity := env_var_or_default("UNITY", env_var("HOME") + "/Unity/Hub/Editor/6000.6.4f1/Editor/Unity")
 
 default:
     @just --list
@@ -460,6 +461,50 @@ measure-web-threejs:
 # web-threejsの代表カット（3カメラ・通常速度と0.5倍速）を録画する
 record-web-threejs:
     cd web-threejs && timeout 1800 mise exec -- node tools/record.mjs
+
+# unity-humanoidの素材取得とプレイヤービルド（Unity EditorとPersonalライセンスが必要）
+setup-unity-humanoid:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd unity-humanoid
+    python3 tools/fetch_assets.py
+    timeout 900 "{{unity}}" -batchmode -nographics -projectPath . -executeMethod Build.Setup -logFile "$PWD/.cache/build.log"
+
+# unity-humanoidの入力再生スモーク（計測と集計。プレイヤーが無ければ先にビルドする）
+check-unity-humanoid: measure-unity-humanoid
+
+# unity-humanoidのデモを起動する（Unity Editor）
+demo-unity-humanoid:
+    "{{unity}}" -projectPath unity-humanoid
+
+# unity-humanoidの共通定義による計測を行いreports/replay.jsonへ保存する
+measure-unity-humanoid:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -x unity-humanoid/.cache/player/unity-humanoid ]; then
+        just setup-unity-humanoid
+    fi
+    cd unity-humanoid
+    timeout 300 ./.cache/player/unity-humanoid -batchmode -nographics -logFile "$PWD/.cache/measure.log" -mode measure -outdir "$PWD/.cache" >/dev/null 2>&1
+    grep -q REPLAY_DONE .cache/measure.log
+    python3 tools/aggregate.py
+
+# unity-humanoidの代表カット（3カメラ・通常速度と0.5倍速）を録画する
+record-unity-humanoid:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -x unity-humanoid/.cache/player/unity-humanoid ]; then
+        just setup-unity-humanoid
+    fi
+    cd unity-humanoid
+    timeout 600 env DISPLAY=:0 XAUTHORITY="$(ls /run/user/1000/.mutter-Xwaylandauth.* | head -1)" XDG_RUNTIME_DIR=/run/user/1000 ./.cache/player/unity-humanoid -batchmode -logFile "$PWD/.cache/preview.log" -mode preview -outdir "$PWD/.cache" >/dev/null 2>&1
+    grep -q REPLAY_DONE .cache/preview.log
+    for cam in front side diag; do
+        ffmpeg -y -v error -framerate 60 -i .cache/frames-$cam/frame%08d.jpg -c:v libx264 -pix_fmt yuv420p -crf 32 -preset medium previews/unity-humanoid-$cam-1x.mp4
+        ffmpeg -y -v error -framerate 30 -i .cache/frames-$cam/frame%08d.jpg -c:v libx264 -pix_fmt yuv420p -crf 32 -preset medium previews/unity-humanoid-$cam-0.5x.mp4
+    done
+    ffmpeg -y -v error -framerate 30 -i .cache/frames-diag/frame%08d.jpg -c:v libx264 -pix_fmt yuv420p -crf 35 -preset medium previews/unity-humanoid-diag-0.5x.mp4
+    ffmpeg -y -v error -i .cache/frames-side/frame00000180.jpg previews/unity-humanoid-side.png
 
 # リンク確認と一括検査をまとめて実行する
 check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion check-godot-rocketbox check-godot-mpfb check-godot-accad check-godot-body-swap check-godot-motion-matching check-web-threejs
