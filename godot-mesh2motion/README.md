@@ -19,10 +19,11 @@ Godot 4.8で `project.godot` を開いてF5を押すと評価コース兼デモ�
 | 右ドラッグ / ホイール | 視点回転 / 距離 |
 | R | 初期位置へ戻る |
 
-入力再生と計測は `just check-godot-mesh2motion`、代表カットの録画は
-`just record-godot-mesh2motion` です。録画は
-[previews/godot-mesh2motion-side.mp4](previews/godot-mesh2motion-side.mp4)
-にあります。
+入力再生は `just check-godot-mesh2motion`、共通定義による計測は
+`just measure-godot-mesh2motion`（結果は `reports/replay.json`、
+要約は [reports/summary.md](reports/summary.md)）、代表カットの
+録画は `just record-godot-mesh2motion` です。録画は正面・側面・
+斜めの3カメラ×通常速度と0.5倍速で `previews/` にあります。
 
 ## 方式
 

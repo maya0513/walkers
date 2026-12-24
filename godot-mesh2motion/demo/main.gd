@@ -32,9 +32,23 @@ var timeline_time := 0.0
 var timeline_index := -1
 var phase_name := ""
 var metrics := {}
+# docs/evaluation.mdの共通定義による計測
+var _eval := {}
 var _prev_feet: Array[Vector3] = []
 var _slip_samples: Array[float] = []
+var _h0_samples: Array[float] = []
+var _h0 := -1.0
 var _phase_start_pos := Vector3.ZERO
+var _steady_start_pos := Vector3.ZERO
+var _steady_start_time := -1.0
+var _delay50 := -1.0
+var _delay90 := -1.0
+var _stop_start_pos := Vector3.ZERO
+var _stop_still_time := 0.0
+var _stop_done_time := -1.0
+var _stop_done_pos := Vector3.ZERO
+var _turn_target := Vector3.ZERO
+var _turn_done_time := -1.0
 var _elapsed := 0.0
 
 
@@ -76,6 +90,7 @@ func _ready() -> void:
 		capture_viewport.add_child(capture_camera)
 	if mode != "play":
 		_build_timeline()
+	hud.visible = mode != "preview"
 	_update_hud()
 
 
@@ -230,27 +245,25 @@ func _build_timeline() -> void:
 	var walk: float = CharacterScript.WALK_SPEED
 	var run: float = CharacterScript.RUN_SPEED
 	if mode == "preview":
-		_phase(1.5, "待機", func() -> void: _move(Vector3.ZERO, 0))
+		# 代表カット用。待機、歩行、走行、停止、90度方向転換、坂、階段。
+		_phase(1.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
 		_phase(3.0, "歩行", func() -> void: _move(Vector3(0, 0, -1), walk))
 		_phase(3.0, "走行", func() -> void: _move(Vector3(0, 0, -1), run))
 		_phase(1.5, "停止", func() -> void: _move(Vector3.ZERO, 0))
-		_phase(2.0, "後退", func() -> void: _move(Vector3(0, 0, 1),
-				CharacterScript.BACK_SPEED, true))
-		_phase(2.0, "横移動", func() -> void: _move(Vector3(1, 0, 0),
-				CharacterScript.STRAFE_SPEED, true))
-		_phase(1.0, "ジャンプ", func() -> void:
-			_move(Vector3(0, 0, -1), walk)
-			character.jump())
-		_phase(1.5, "着地", func() -> void: _move(Vector3.ZERO, 0))
-		for clip in ["pick_up", "sit_ground_idle", "greeting", "crawl"]:
-			_phase(2.5, clip, func() -> void:
-				_move(Vector3.ZERO, 0)
-				character.play_single(clip))
+		_phase(1.5, "転換前進", func() -> void: _move(Vector3(0, 0, -1), walk))
+		_phase(2.5, "90度転換", func() -> void: _move(Vector3(1, 0, 0), walk))
+		_phase(3.0, "坂", func() -> void:
+			_teleport(Vector3(10, 0, -4.5))
+			_move(Vector3(0, 0, -1), walk))
+		_phase(3.0, "階段", func() -> void:
+			_teleport(Vector3(16, 0, -3.8))
+			_move(Vector3(0, 0, -1), walk))
+		_phase(1.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
 		return
 	# docs/evaluation.mdの共通シナリオ
 	_phase(5.0, "待機", func() -> void: _move(Vector3.ZERO, 0))
-	_phase(4.0, "歩行", func() -> void: _move(Vector3(0, 0, -1), walk))
-	_phase(4.0, "走行", func() -> void: _move(Vector3(0, 0, -1), run))
+	_phase(6.0, "歩行", func() -> void: _move(Vector3(0, 0, -1), walk))
+	_phase(6.0, "走行", func() -> void: _move(Vector3(0, 0, -1), run))
 	_phase(2.0, "減速停止", func() -> void: _move(Vector3.ZERO, 0))
 	_phase(2.0, "方向転換90度", func() -> void: _move(Vector3(1, 0, 0), walk))
 	_phase(2.0, "方向転換180度", func() -> void: _move(Vector3(-1, 0, 0), walk))
@@ -261,9 +274,9 @@ func _build_timeline() -> void:
 			CharacterScript.STRAFE_SPEED, true))
 	_phase(2.0, "横移動右（向き固定）", func() -> void: _move(Vector3(1, 0, 0),
 			CharacterScript.STRAFE_SPEED, true))
-	_phase(0.5, "坂へ移動", func() -> void: _teleport(Vector3(10, 0, -3)))
+	_phase(0.5, "坂へ移動", func() -> void: _teleport(Vector3(10, 0, -4.5)))
 	_phase(4.0, "坂と段差", func() -> void: _move(Vector3(0, 0, -1), walk))
-	_phase(0.5, "階段へ移動", func() -> void: _teleport(Vector3(16, 0, -2.5)))
+	_phase(0.5, "階段へ移動", func() -> void: _teleport(Vector3(16, 0, -3.8)))
 	_phase(4.0, "階段", func() -> void: _move(Vector3(0, 0, -1), walk))
 	_phase(0.5, "平地へ移動", func() -> void: _teleport(Vector3(0, 0, 0)))
 	_phase(1.0, "ジャンプ", func() -> void:
@@ -290,31 +303,73 @@ func _run_timeline(delta: float) -> void:
 		_phase_start_pos = character.global_position
 		_slip_samples.clear()
 		_prev_feet.clear()
+		_steady_start_time = -1.0
+		_delay50 = -1.0
+		_delay90 = -1.0
+		_stop_start_pos = character.global_position
+		_stop_still_time = 0.0
+		_stop_done_time = -1.0
+		_turn_done_time = -1.0
+		_turn_target = Vector3.ZERO
+		if phase_name == "方向転換90度":
+			_turn_target = Vector3(1, 0, 0)
+		elif phase_name == "方向転換180度":
+			_turn_target = Vector3(-1, 0, 0)
 		timeline[timeline_index]["action"].call()
 		_update_hud()
 	_measure_slip(delta)
 
 
+func _median(values: Array[float]) -> float:
+	if values.is_empty():
+		return -1.0
+	var sorted := values.duplicate()
+	sorted.sort()
+	return sorted[sorted.size() / 2]
+
+
 func _measure_slip(delta: float) -> void:
-	if timeline_time < 0.5:
-		_prev_feet = character.foot_world_positions()
-		return
 	var feet: Array[Vector3] = character.foot_world_positions()
-	if _prev_feet.size() == feet.size() and delta > 0:
-		for i in feet.size():
-			var v: Vector3 = (feet[i] - _prev_feet[i]) / delta
-			if feet[i].y < 0.115 and absf(v.y) < 0.2 and character.is_on_floor():
-				v.y = 0
-				_slip_samples.append(v.length())
+	var speed := Vector2(character.velocity.x, character.velocity.z).length()
+	if phase_name == "待機" and timeline_time > 0.5 and feet.size() == 2:
+		_h0_samples.append(feet[0].y)
+		_h0_samples.append(feet[1].y)
+	if phase_name in ["歩行", "走行"]:
+		var target: float = CharacterScript.WALK_SPEED if phase_name == "歩行" \
+			else CharacterScript.RUN_SPEED
+		if timeline_time <= delta and speed >= target * 0.5:
+			_delay50 = -2.0 # 開始時点で到達済み。応答として測らない
+		if _delay50 == -1.0 and speed >= target * 0.5:
+			_delay50 = timeline_time
+		if _delay90 < 0.0 and speed >= target * 0.9:
+			_delay90 = timeline_time
+		if _steady_start_time < 0.0 and timeline_time >= 1.0:
+			_steady_start_time = timeline_time
+			_steady_start_pos = character.global_position
+		if timeline_time > 1.0 and _h0 >= 0.0 and character.is_on_floor() \
+				and absf(speed - target) <= target * 0.05 \
+				and feet.size() == 2 and _prev_feet.size() == 2 and delta > 0.0:
+			for i in 2:
+				var v: Vector3 = (feet[i] - _prev_feet[i]) / delta
+				if feet[i].y <= _h0 + 0.03:
+					_slip_samples.append(Vector2(v.x, v.z).length())
+	if phase_name == "減速停止" and _stop_done_time < 0.0:
+		if speed < 0.05:
+			_stop_still_time += delta
+			if _stop_still_time >= 0.25:
+				_stop_done_time = timeline_time - 0.25
+				_stop_done_pos = character.global_position
+		else:
+			_stop_still_time = 0.0
+	if _turn_target != Vector3.ZERO and _turn_done_time < 0.0:
+		var forward: Vector3 = character.get_node("Visual").global_transform.basis.z
+		forward.y = 0.0
+		if forward.normalized().angle_to(_turn_target) < deg_to_rad(10.0):
+			_turn_done_time = timeline_time
 	_prev_feet = feet
 
 
 func _record_phase() -> void:
-	var slip_median := 0.0
-	if not _slip_samples.is_empty():
-		var sorted := _slip_samples.duplicate()
-		sorted.sort()
-		slip_median = sorted[sorted.size() / 2]
 	if phase_name.ends_with("へ移動"):
 		return
 	metrics[phase_name] = {
@@ -323,16 +378,59 @@ func _record_phase() -> void:
 		"end_position": [snappedf(character.global_position.x, 0.01),
 			snappedf(character.global_position.y, 0.01),
 			snappedf(character.global_position.z, 0.01)],
-		"foot_slip_median_mps": snappedf(slip_median, 0.001),
-		"slip_samples": _slip_samples.size(),
-		"slip_max_mps": snappedf(_slip_samples.max() if not _slip_samples.is_empty() else 0.0, 0.001),
 	}
+	if mode != "replay":
+		return
+	if phase_name == "待機" and _h0 < 0.0 and not _h0_samples.is_empty():
+		_h0 = _median(_h0_samples)
+		_eval["h0_m"] = snappedf(_h0, 0.001)
+	elif phase_name in ["歩行", "走行"]:
+		var key := "walk" if phase_name == "歩行" else "run"
+		var target: float = CharacterScript.WALK_SPEED if key == "walk" \
+			else CharacterScript.RUN_SPEED
+		var steady_time := timeline_time - _steady_start_time
+		var actual := Vector2(
+			character.global_position.x - _steady_start_pos.x,
+			character.global_position.z - _steady_start_pos.z).length() / steady_time
+		var entry := {
+			"target_speed_mps": target,
+			"actual_speed_mps": snappedf(actual, 0.001),
+			"speed_error_pct": snappedf((actual - target) / target * 100.0, 0.1),
+			"response_t50_s": snappedf(_delay50, 0.001) if _delay50 >= 0.0 else null,
+			"response_t90_s": snappedf(_delay90, 0.001) if _delay90 >= 0.0 else null,
+			"slip_samples": _slip_samples.size(),
+		}
+		if _slip_samples.size() >= 100:
+			var sorted := _slip_samples.duplicate()
+			sorted.sort()
+			entry["slip_median_mps"] = snappedf(sorted[sorted.size() / 2], 0.001)
+			entry["slip_p90_mps"] = snappedf(sorted[int(sorted.size() * 0.9)], 0.001)
+			entry["slip_ratio"] = snappedf(sorted[sorted.size() / 2] / actual, 0.001)
+		_eval[key] = entry
+	elif phase_name == "減速停止":
+		if _stop_done_time >= 0.0:
+			_eval["stop_from_run"] = {
+				"time_s": snappedf(_stop_done_time, 0.001),
+				"distance_m": snappedf(Vector2(
+					_stop_done_pos.x - _stop_start_pos.x,
+					_stop_done_pos.z - _stop_start_pos.z).length(), 0.001),
+			}
+		else:
+			_eval["stop_from_run"] = null
+	elif phase_name == "方向転換90度":
+		_eval["turn90_s"] = snappedf(_turn_done_time, 0.001) \
+			if _turn_done_time >= 0.0 else null
+	elif phase_name == "方向転換180度":
+		_eval["turn180_s"] = snappedf(_turn_done_time, 0.001) \
+			if _turn_done_time >= 0.0 else null
 
 
 func _finish() -> void:
 	if mode == "replay":
 		print(JSON.stringify({"implementation": "godot-mesh2motion",
 				"phases": metrics}, "  "))
+		_eval["implementation"] = "godot-mesh2motion"
+		print("EVAL_SUMMARY ", JSON.stringify(_eval))
 	get_tree().quit()
 
 
@@ -348,20 +446,21 @@ func _process(_delta: float) -> void:
 	var target: Vector3 = character.global_position + Vector3(0, 1.1, 0)
 	var offset := Vector3.ZERO
 	if mode == "preview":
+		# docs/evaluation.mdの共通カメラ
 		match preview_camera:
 			"front":
-				offset = Vector3(0, 1.2, -5)
+				offset = Vector3(0, 0.5, -5.5)
 			"diag":
-				offset = Vector3(3.5, 1.8, 3.5)
+				offset = Vector3(3.9, 1.3, 3.9)
 			_:
-				offset = Vector3(5, 1.2, 0)
+				offset = Vector3(5.5, 0.5, 0)
 		camera.global_position = target + offset
 	else:
 		offset = Vector3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch),
 				cos(cam_yaw) * cos(cam_pitch)) * cam_distance
 		camera.global_position = target + offset
 	camera.look_at(target)
-	if capture_dir != "" and physics_ticks / 2 > capture_count and not capturing:
+	if capture_dir != "" and physics_ticks > capture_count and not capturing:
 		capturing = true
 		capture_camera.global_transform = camera.global_transform
 		RenderingServer.force_draw(false)
