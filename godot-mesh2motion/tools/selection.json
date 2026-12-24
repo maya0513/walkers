@@ -1,0 +1,434 @@
+{
+ "upstream_commit": "342da14956893dab0d2a4687588c2ce09f423e01",
+ "excluded": {
+  "quaternius": "原典ライセンス表示が矛盾するため同梱しない",
+  "motion-capture": "出自未確認のため同梱しない",
+  "variations": "出自未確認のため使わない"
+ },
+ "clips": [
+  {
+   "file": "idle-subtle.glb",
+   "role": "待機",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "walk-female.glb",
+   "role": "歩行",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "主歩行"
+  },
+  {
+   "file": "walk-relaxed.glb",
+   "role": "歩行（比較）",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "run-female.glb",
+   "role": "走行",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": "主走行"
+  },
+  {
+   "file": "run-stealth.glb",
+   "role": "速走行（比較）",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": "忍び姿勢のため主走行には使わない"
+  },
+  {
+   "file": "walk-backwards.glb",
+   "role": "後退",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "strafe-left.glb",
+   "role": "横移動（左）",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "strafe-right.glb",
+   "role": "横移動（右）",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "jump-2.glb",
+   "role": "ジャンプ",
+   "layer": 1,
+   "use": "評価",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "freefall.glb",
+   "role": "落下",
+   "layer": 1,
+   "use": "評価",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "kneel.glb",
+   "role": "膝つき",
+   "layer": 1,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "しゃがみ移動の代替ではない"
+  },
+  {
+   "file": "crawl.glb",
+   "role": "這う",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "sit-ground-idle.glb",
+   "role": "床に座る",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "座る遷移クリップは無い"
+  },
+  {
+   "file": "sleeping.glb",
+   "role": "横になる",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": "起きる遷移クリップは無い"
+  },
+  {
+   "file": "pick-up.glb",
+   "role": "拾う",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "open-door.glb",
+   "role": "ドアを開ける",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "knock.glb",
+   "role": "ノック",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "rope-pull.glb",
+   "role": "引く",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "throw-ball.glb",
+   "role": "投げる",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "greeting.glb",
+   "role": "挨拶",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "clapping.glb",
+   "role": "拍手",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "head-nod.glb",
+   "role": "うなずく",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "idle-listening.glb",
+   "role": "話を聞く待機",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "sitting-writing.glb",
+   "role": "座って書く",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "chop-wood.glb",
+   "role": "薪割り",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "hammering.glb",
+   "role": "打つ",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "shovel-dig.glb",
+   "role": "掘る",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "guitar-playing.glb",
+   "role": "演奏",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "swim-2.glb",
+   "role": "泳ぐ",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "climb-ladder.glb",
+   "role": "はしご登り",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "climb-wall.glb",
+   "role": "壁登り",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "kick-front.glb",
+   "role": "蹴る",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "dance-charleston.glb",
+   "role": "踊る",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "dance-arm-pump.glb",
+   "role": "踊る",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "death-a.glb",
+   "role": "転倒",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "zombie-rise.glb",
+   "role": "起き上がり",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": "転倒と対ではない"
+  },
+  {
+   "file": "backflip.glb",
+   "role": "後方宙返り",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "ledge-hang.glb",
+   "role": "ぶら下がり",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "rope-swing.glb",
+   "role": "ロープで揺れる",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "idle-hurt.glb",
+   "role": "負傷待機",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "meditate.glb",
+   "role": "瞑想",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "pray.glb",
+   "role": "祈る",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "singing.glb",
+   "role": "歌う",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "moonwalk.glb",
+   "role": "ムーンウォーク",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "burpee.glb",
+   "role": "バーピー",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "pushup.glb",
+   "role": "腕立て伏せ",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "jumping-jacks.glb",
+   "role": "跳躍運動",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "victory.glb",
+   "role": "勝利",
+   "layer": 2,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  },
+  {
+   "file": "drunk-walk.glb",
+   "role": "千鳥足",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "walk-injured.glb",
+   "role": "負傷歩行",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "texting-walk.glb",
+   "role": "スマホ歩行",
+   "layer": 1,
+   "use": "比較",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "fighting-idle.glb",
+   "role": "構え待機",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": true,
+   "note": ""
+  },
+  {
+   "file": "dodge-back.glb",
+   "role": "後方回避",
+   "layer": 3,
+   "use": "ギャラリー",
+   "loop": false,
+   "note": ""
+  }
+ ]
+}
