@@ -153,3 +153,9 @@ record-godot-mesh2motion:
 
 # リンク確認と一括検査をまとめて実行する
 check: check-links check-godot-100style check-godot-kaykit check-godot-mesh2motion
+
+# 3実装すべての共通定義による計測をまとめて実行する
+measure-all: measure-godot-100style measure-godot-kaykit measure-godot-mesh2motion
+
+# 3実装すべての代表カット録画をまとめて実行する
+record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion
