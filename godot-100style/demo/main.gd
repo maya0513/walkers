@@ -1,11 +1,13 @@
 extends Node3D
 ## 評価コース兼デモ。地形生成、プレイヤー入力、カメラ、
 ## 入力再生（--replay）、代表カット用シナリオ（--preview、
-## --camera=front|side|diag）と、docs/evaluation.mdの共通定義による
+## --camera=front|side|diag）、動作ギャラリー録画（--gallery）と、
+## docs/evaluation.mdの共通定義による
 ## 計測を持つ。キャラクター本体は input_direction と
 ## target_speed だけを受け取る。
 
 const CharacterScene := preload("res://character/character.tscn")
+const GalleryScript := preload("res://demo/gallery.gd")
 const WALK := 0.912
 const JOG := 1.779
 
@@ -19,6 +21,7 @@ var _foot_right := -1
 var _replay := false
 var _preview := false
 var _record := false
+var _gallery := false
 var _preview_camera := "side"
 var _segments: Array[Dictionary] = []
 var _segment_index := -1
@@ -55,6 +58,12 @@ func _ready() -> void:
 	_replay = "--replay" in args or "--preview" in args
 	_preview = "--preview" in args
 	_record = "--record" in args
+	_gallery = "--gallery" in args
+	if _gallery:
+		var gallery := Node3D.new()
+		gallery.set_script(GalleryScript)
+		add_child(gallery)
+		return
 	for arg in args:
 		if arg.begins_with("--camera="):
 			_preview_camera = arg.trim_prefix("--camera=")
@@ -88,6 +97,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if _gallery:
+		return
 	_frame += 1
 	if _replay:
 		_replay_step()

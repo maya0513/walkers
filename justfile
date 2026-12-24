@@ -40,7 +40,7 @@ measure-godot-100style:
     grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-100style/reports/replay.json
     cat godot-100style/reports/replay.json
 
-# godot-100styleの代表カットを3カメラ・通常速度と0.5倍速で録画する
+# godot-100styleの代表カット（3カメラ・通常速度と0.5倍速）と動作ギャラリーを録画する
 record-godot-100style:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -64,6 +64,16 @@ record-godot-100style:
         fi
         rm -rf "$frames"
     done
+    # ギャラリーはSubViewport強制描画。画面ロック中のWayland提示間引きを
+    # 避けるためx11で撮る。
+    frames=$(mktemp -d)
+    timeout 300 {{godot}} --display-driver x11 --rendering-driver vulkan \
+        --fixed-fps 60 --path godot-100style \
+        -- --gallery --camera=diag --capture="$frames" --capture-stride=2
+    ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+        -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+        -movflags +faststart "godot-100style/previews/godot-100style-gallery-diag-1x.mp4"
+    rm -rf "$frames"
 
 # godot-kaykitの入力再生スモーク（計測要約を表示する）
 check-godot-kaykit:
