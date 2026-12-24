@@ -38,6 +38,7 @@ const CARRY_ANCHOR := Vector3(-4, 0, -5.9)
 const PUSH_ANCHOR := Vector3(-8, 0, -6.9)
 var carry_ground_box: MeshInstance3D
 var push_crate: MeshInstance3D
+var gallery_label: Label3D
 var capture_dir := ""
 var capture_count := 0
 var physics_ticks := 0
@@ -153,6 +154,16 @@ func _ready() -> void:
 	if mode != "play":
 		_build_timeline()
 	hud.visible = mode != "preview"
+	if gallery_seq:
+		# ギャラリー録画には動作名ラベルを表示する（docs/evaluation.md）。
+		gallery_label = Label3D.new()
+		gallery_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		gallery_label.font_size = 64
+		gallery_label.pixel_size = 0.005
+		gallery_label.modulate = Color(1, 1, 1)
+		gallery_label.outline_size = 12
+		gallery_label.outline_modulate = Color(0, 0, 0, 0.8)
+		add_child(gallery_label)
 	_update_hud()
 
 
@@ -246,6 +257,8 @@ func _build_course() -> void:
 func _update_hud() -> void:
 	if mode != "play":
 		hud.text = phase_name
+		if gallery_label:
+			gallery_label.text = phase_name
 		return
 	hud.text = "WASD 移動 / Shift 走行 / Space ジャンプ / F 向き固定 / C しゃがみ / E 操作 / Tab 日常・拡張動作 / I 足IK / T 転換方式 / R 初期位置"
 	hud.text += "\n足IK: " + ["off", "position", "full"][character.foot_ik_mode]
@@ -429,18 +442,21 @@ func _build_timeline() -> void:
 		_move(Vector3(0, 0, -1), walk)
 		character.jump())
 	_phase(2.0, "着地と停止", func() -> void: _move(Vector3.ZERO, 0))
-	_phase(0.5, "平地へ移動", func() -> void: _teleport(Vector3(0, 0, 0)))
-	_phase(3.0, "しゃがみ移動", func() -> void:
-		character.set_crouch(true)
-		_move(Vector3(0, 0, -1), CharacterScript.CROUCH_SPEED))
-	_phase(1.0, "しゃがみ解除と停止", func() -> void:
-		character.set_crouch(false)
-		_move(Vector3.ZERO, 0))
 	_build_daily_timeline()
 
 
 # 日常動作の状態シーケンス。入力再生とギャラリー録画で共用する。
 func _build_daily_timeline() -> void:
+	_phase(0.5, "平地へ移動", func() -> void:
+		_teleport(Vector3(0, 0, 0))
+		character.set_facing(Vector3(0, 0, -1))
+		_move(Vector3.ZERO, 0))
+	_phase(3.0, "しゃがみ移動", func() -> void:
+		character.set_crouch(true)
+		_move(Vector3(0, 0, -1), CharacterScript.CROUCH_SPEED))
+	_phase(1.0, "しゃがみ解除", func() -> void:
+		character.set_crouch(false)
+		_move(Vector3.ZERO, 0))
 	_phase(0.5, "台へ移動", func() -> void:
 		_teleport(CARRY_ANCHOR)
 		character.set_facing(Vector3(0, 0, -1))
@@ -476,6 +492,8 @@ func _build_daily_timeline() -> void:
 	_phase(1.0, "押す解除", func() -> void:
 		character.stop_push()
 		_move(Vector3.ZERO, 0))
+	_phase(3.0, "話す待機", func() -> void:
+		character.play_single("idle_talking"))
 
 
 func _run_timeline(delta: float) -> void:
@@ -779,6 +797,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
+	if gallery_label:
+		gallery_label.global_position = character.global_position \
+				+ Vector3(0, 2.2, 0)
 	var target: Vector3 = character.global_position + Vector3(0, 1.1, 0)
 	var offset := Vector3.ZERO
 	if mode == "preview":

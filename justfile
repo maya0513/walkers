@@ -150,6 +150,14 @@ record-godot-mesh2motion:
         fi
         rm -rf "$frames"
     done
+    frames=$(mktemp -d)
+    timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
+        --fixed-fps 60 --path godot-mesh2motion \
+        -- --gallery --camera=diag --capture="$frames"
+    ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
+        -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+        -movflags +faststart "godot-mesh2motion/previews/godot-mesh2motion-gallery-diag-1x.mp4"
+    rm -rf "$frames"
 
 # godot-rocketboxの入力再生スモーク（計測要約を表示する）
 check-godot-rocketbox:
