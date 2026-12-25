@@ -7,6 +7,9 @@ const CharacterScript := preload("res://character/character.gd")
 const WALK_SPEED := 1.05
 const RUN_SPEED := 4.2
 const DT := 1.0 / 60.0
+# 録画カメラは評価規約のオフセット全体にこの係数を掛けて寄せる局所逸脱。
+# FOV 50・対象点（体+1.1m）・方向と仰角は規約どおりで、距離だけが0.65倍になる。
+const PREVIEW_CAMERA_SCALE := 0.65
 
 var _viewport: SubViewport
 var _world: Node3D
@@ -535,5 +538,5 @@ func _update_preview_camera(camera_name: String) -> void:
 	elif camera_name == "diag":
 		offset = Vector3(3.9, 1.3, 3.9)
 	_camera.current = true
-	_camera.position = target + offset
+	_camera.position = target + offset * PREVIEW_CAMERA_SCALE
 	_camera.look_at(target, Vector3.UP)
