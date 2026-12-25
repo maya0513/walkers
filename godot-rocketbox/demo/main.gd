@@ -106,9 +106,21 @@ func _ready() -> void:
 		if mode == "gallery":
 			camera_kind = "diag"
 			gallery_label = Label.new()
-			gallery_label.position = Vector2(16, 12)
-			gallery_label.add_theme_font_size_override("font_size", 28)
-			gallery_label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+			# 左上で切れないよう余白を取り、半透明パネルに白文字で出す。
+			gallery_label.position = Vector2(24, 18)
+			gallery_label.add_theme_font_size_override("font_size", 30)
+			gallery_label.add_theme_color_override("font_color", Color(1, 1, 1))
+			var panel := StyleBoxFlat.new()
+			panel.bg_color = Color(0, 0, 0, 0.55)
+			panel.corner_radius_top_left = 6
+			panel.corner_radius_top_right = 6
+			panel.corner_radius_bottom_left = 6
+			panel.corner_radius_bottom_right = 6
+			panel.content_margin_left = 12
+			panel.content_margin_right = 12
+			panel.content_margin_top = 6
+			panel.content_margin_bottom = 6
+			gallery_label.add_theme_stylebox_override("normal", panel)
 			viewport.add_child(gallery_label)
 			segments = _gallery_segments()
 		else:
