@@ -9,7 +9,8 @@ const GALLERY := [
 	"Idle_Listening", "Pick_Up", "Open_Door", "Rope_Pull", "Greeting", "Clapping",
 	"Head_Nod", "Kneel", "Sit_Ground_Idle", "Sitting_Writing", "Sleeping", "Knock",
 	"Throw_Object", "Crawl", "Swim_2", "Climb_Ladder", "Kick_Front",
-	"Dance_Arm_Pump", "Death_B", "Zombie_Rise",
+	"Dance_Arm_Pump", "Death_B",
+	# Zombie_Riseは開始時点で体が地面に埋まるためギャラリーから外す。
 ]
 const NA_ACTIONS := [
 	"椅子への着座・起立", "しゃがみ歩行", "運搬歩行", "押す", "専用ターン",
@@ -38,6 +39,7 @@ var capture_enabled := false
 var capture_stride := 1
 var next_capture_frame := 0
 var gallery_label: Label
+var gallery_props := {}
 var shot_queue: Array = []
 var shot_frame := 0
 
@@ -165,6 +167,53 @@ func _build_course() -> void:
 	_box(Vector3(3.2, 0.55, 14.24), Vector3(0.45, 0.6, 0.06), Color(0.45, 0.35, 0.25), false)
 	_box(Vector3(-3.2, 0.2, 14), Vector3(0.4, 0.4, 0.4), Color(0.7, 0.55, 0.35), true)
 	_box(Vector3(3.2, 0.37, 12.5), Vector3(1.2, 0.06, 0.7), Color(0.5, 0.4, 0.3), true)
+	_build_gallery_props()
+
+
+# ギャラリー動作の文脈を示す小道具。該当クリップの間だけ表示し、
+# キャラクター位置へ追従させる（当たり判定なし、見た目だけ）。
+func _build_gallery_props() -> void:
+	var wood := Color(0.45, 0.35, 0.25)
+	# 椅子と机（Sitting_Writing）。体は-Z向きのため背もたれは+Z側、机は-Z側。
+	var chair := Node3D.new()
+	world_root.add_child(chair)
+	_box(Vector3(0, 0.43, 0.05), Vector3(0.48, 0.06, 0.45), wood, false, chair)
+	_box(Vector3(0, 0.78, 0.30), Vector3(0.48, 0.66, 0.06), wood, false, chair)
+	for lx in [-0.20, 0.20]:
+		for lz in [-0.14, 0.24]:
+			_box(Vector3(lx, 0.21, lz), Vector3(0.05, 0.42, 0.05), wood, false, chair)
+	_box(Vector3(0, 0.68, -0.58), Vector3(0.95, 0.05, 0.50), Color(0.5, 0.4, 0.3), false, chair)
+	for lx in [-0.42, 0.42]:
+		for lz in [-0.78, -0.38]:
+			_box(Vector3(lx, 0.34, lz), Vector3(0.05, 0.68, 0.05), wood, false, chair)
+	gallery_props["Sitting_Writing"] = chair
+	# はしご（Climb_Ladder）。正面（-Z側）に立てる。
+	var ladder := Node3D.new()
+	world_root.add_child(ladder)
+	for lx in [-0.25, 0.25]:
+		_box(Vector3(lx, 1.5, -0.38), Vector3(0.06, 3.0, 0.06), Color(0.55, 0.45, 0.32), false, ladder)
+	for i in range(1, 10):
+		_box(Vector3(0, i * 0.3, -0.38), Vector3(0.5, 0.05, 0.05), Color(0.6, 0.5, 0.36), false, ladder)
+	gallery_props["Climb_Ladder"] = ladder
+	# 水面（Swim_2）。胸〜腰の高さの半透明平面。
+	var water := Node3D.new()
+	world_root.add_child(water)
+	var surface := _box(Vector3(0, 0.72, 0), Vector3(24, 0.04, 24),
+			Color(0.18, 0.44, 0.62, 0.78), false, water)
+	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	gallery_props["Swim_2"] = water
+	for prop in gallery_props.values():
+		prop.visible = false
+
+
+func _update_gallery_props() -> void:
+	var clip := character.gallery_clip() if character else ""
+	for name in gallery_props:
+		var prop: Node3D = gallery_props[name]
+		prop.visible = name == clip
+		if prop.visible:
+			prop.global_position = Vector3(character.global_position.x, 0,
+					character.global_position.z)
 
 
 # 坂・台・階段は90度転換後の進行方向（+X）に置く。勾配0.2、高さ0.64mの
@@ -209,14 +258,18 @@ func _build_terrain() -> void:
 				Vector3(0.52, top - 0.06, 2.36), Color(0.42, 0.40, 0.36), false)
 
 
-func _box(pos: Vector3, size: Vector3, color: Color, collide: bool) -> Node3D:
+func _box(pos: Vector3, size: Vector3, color: Color, collide: bool,
+		parent: Node3D = null) -> Node3D:
 	var mesh_instance := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	mesh_instance.mesh = mesh
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
+	if color.a < 1.0:
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mesh_instance.material_override = mat
+	var host: Node3D = parent if parent else world_root
 	if collide:
 		var body := StaticBody3D.new()
 		var shape := CollisionShape3D.new()
@@ -226,10 +279,10 @@ func _box(pos: Vector3, size: Vector3, color: Color, collide: bool) -> Node3D:
 		body.add_child(shape)
 		body.add_child(mesh_instance)
 		body.position = pos
-		world_root.add_child(body)
+		host.add_child(body)
 		return body
 	mesh_instance.position = pos
-	world_root.add_child(mesh_instance)
+	host.add_child(mesh_instance)
 	return mesh_instance
 
 
@@ -466,6 +519,7 @@ func _write_summary() -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_gallery_props()
 	if mode in ["preview", "gallery"]:
 		_update_preview_camera()
 		if capture_enabled and frame >= next_capture_frame:
