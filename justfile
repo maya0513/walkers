@@ -718,3 +718,51 @@ record-godot-body-swap-reaction:
     record godot-body-swap-rocketbox-reaction-ragdoll --reaction-mode=ragdoll
 
 record-all: record-godot-100style record-godot-kaykit record-godot-mesh2motion record-godot-rocketbox record-godot-mpfb record-godot-accad record-godot-body-swap record-godot-motion-matching record-godot-mm-hybrid record-web-threejs
+
+# godot-cmu-stairsの素材を取得する（固定コミットのミラーから対象9ファイルのみ）
+setup-godot-cmu-stairs:
+    python3 godot-cmu-stairs/tools/fetch_assets.py
+
+# godot-cmu-stairsの入力再生スモーク（計測要約を表示する。要setup）
+check-godot-cmu-stairs:
+    {{godot}} --headless --fixed-fps 60 --path godot-cmu-stairs -- --replay
+
+# godot-cmu-stairsのデモを起動する（要setup）
+demo-godot-cmu-stairs:
+    {{godot}} --path godot-cmu-stairs
+
+# godot-cmu-stairsの計測を行いreports/replay.jsonへ保存する（要setup）
+measure-godot-cmu-stairs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p godot-cmu-stairs/reports
+    out=$(mktemp)
+    trap 'rm -f "$out"' EXIT
+    timeout 180 {{godot}} --headless --fixed-fps 60 --path godot-cmu-stairs -- --replay > "$out"
+    grep '^EVAL_SUMMARY ' "$out" | sed 's/^EVAL_SUMMARY //' > godot-cmu-stairs/reports/replay.json
+    cat godot-cmu-stairs/reports/replay.json
+
+# godot-cmu-stairsの代表カット（3カメラ・通常速度と0.5倍速）を録画する（要setup）
+record-godot-cmu-stairs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
+    mkdir -p godot-cmu-stairs/previews
+    for cam in front side diag; do
+        frames=$(mktemp -d)
+        timeout 300 {{godot}} --display-driver wayland --rendering-driver opengl3 \
+            --fixed-fps 60 --path godot-cmu-stairs \
+            -- --preview --camera="$cam" --capture="$frames" --capture-stride=2
+        ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-cmu-stairs/previews/godot-cmu-stairs-$cam-1x.mp4"
+        ffmpeg -nostdin -y -loglevel error -framerate 15 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-cmu-stairs/previews/godot-cmu-stairs-$cam-0.5x.mp4"
+        if [ "$cam" = side ]; then
+            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.png" \
+                -vf "scale=960:540" -frames:v 1 godot-cmu-stairs/previews/godot-cmu-stairs-side.png
+        fi
+        rm -rf "$frames"
+    done

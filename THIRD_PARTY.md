@@ -18,6 +18,7 @@
 | [godot-mm-hybrid](godot-mm-hybrid/README.md) | MIT | MIT（Rocketbox） | CC BY 3.0（ACCAD、クレジット必須）とCC0 1.0（日常動作） | [godot-mm-hybrid/THIRD_PARTY.md](godot-mm-hybrid/THIRD_PARTY.md) |
 | [web-threejs](web-threejs/README.md) | MIT | CC0 1.0（Mesh2Motion） | CC0 1.0（Mesh2Motion、Quaternius由来2件を含む） | [web-threejs/THIRD_PARTY.md](web-threejs/THIRD_PARTY.md) |
 | [unity-humanoid](unity-humanoid/README.md) | MIT | CC0 1.0（Quaternius Universal Base Characters） | CC0 1.0（Quaternius UAL1、再取得スクリプトで取得） | [unity-humanoid/THIRD_PARTY.md](unity-humanoid/THIRD_PARTY.md) |
+| [godot-cmu-stairs](godot-cmu-stairs/README.md) | MIT | 自作（カプセル型マネキン） | CMU条件（公式文面は直接取得できずクロールコピーと二次引用で確認、データ自体は同梱しない） | [godot-cmu-stairs/THIRD_PARTY.md](godot-cmu-stairs/THIRD_PARTY.md) |
 
 ## 参考元
 
@@ -43,6 +44,7 @@
 | [three.js](https://threejs.org/) | web-threejs | 実行エンジン。npmで版を固定し、同梱しない | MIT |
 | [Quaternius](https://quaternius.com/) | unity-humanoid | UAL1とUniversal Base CharactersのStandard版FBX。体は同梱、クリップFBXは再取得スクリプトで取得 | CC0 1.0 |
 | Unity Editor 6000.6.4f1 | unity-humanoid | 実行エンジン。同梱・再配布しない | Unity Personal |
+| [CMU Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/)（Carnegie Mellon University、BVH変換はBruce Hahne） | godot-cmu-stairs | Subject 83の階段候補8件と対照1件を測定し、trial 32を再生。データ自体は同梱せず再取得方式 | CMU条件（データ自体の直接販売は変換形式でも不可、謝辞文あり） |
 | 歩容の研究論文・運動指導資料・映像 | docs | 観察と説明のための参考。同梱せず、[歩容の読み物](docs/gait_reference.md) からリンク | 各権利者 |
 | [Godot Engine](https://godotengine.org/) 4.8 / [Blender](https://www.blender.org/) 5.3.1 | godot-100style | 実行エンジンと制作ツール。配布物へバイナリは含めない | MIT / GPL（ツールのみ） |
 

@@ -24,6 +24,7 @@
 | [godot-mm-hybrid](godot-mm-hybrid/README.md) | Rocketbox成人女性（服・髪込み、80骨） | ACCAD移動系40クリップと左右反転版＋日常動作クリップ12件 | 移動はモーションマッチング、日常動作は状態機械＋専用クリップ＋IK | 試作 |
 | [web-threejs](web-threejs/README.md) | Mesh2Motionのマネキン（66骨、指あり） | Mesh2Motionのクリップ9件を選別（Quaternius由来2件は原典確認済み） | 速度駆動in-place、位相同期した速度ブレンド、足IKなし（対照実験） | 試作 |
 | [unity-humanoid](unity-humanoid/README.md) | QuaterniusのSuperhero Female / Male（+女性0.75倍変種） | Quaternius UAL1のUnity向けFBX 43クリップ（in-place版とroot motion版） | Animator状態機械＋Blend Tree、駆動3条件、Foot IK 3条件（横比較） | 試作 |
+| [godot-cmu-stairs](godot-cmu-stairs/README.md) | 自作カプセル型マネキン | CMU Subject 83の階段上り3段クリップ1件を選別 | root motion再生のみ（階段クリップの成立判定、ループ不可で終了） | 終了 |
 
 使い方は各実装のREADMEにあります。
 
@@ -67,6 +68,9 @@ just demo-web-threejs        # web-threejsのデモ起動（静的サーバ）
 just setup-unity-humanoid    # unity-humanoidの素材取得とプレイヤービルド
 just check-unity-humanoid    # unity-humanoidの入力再生スモーク
 just demo-unity-humanoid     # unity-humanoidのデモ起動（Unity Editor）
+just setup-godot-cmu-stairs  # godot-cmu-stairsの素材取得
+just check-godot-cmu-stairs  # godot-cmu-stairsの入力再生スモーク
+just demo-godot-cmu-stairs   # godot-cmu-stairsのデモ起動
 ```
 
 ## ライセンス
@@ -80,6 +84,8 @@ CC BY 4.0です。`godot-kaykit` と `godot-mesh2motion` の素材はCC0です�
 `godot-body-swap` は上記の体の組み合わせで、体はCC0とMIT（Rocketbox）、
 モーションはCC0です。`godot-motion-matching` のモーションはCC BY 3.0（ACCAD）、体は自作です。
 `godot-mm-hybrid` は体がMIT（Rocketbox）、移動モーションがCC BY 3.0（ACCAD）、日常動作クリップがCC0です。`web-threejs` の素材はCC0、three.jsはMITです。
-`unity-humanoid` の素材はCC0、Unity Editorは再配布しません。詳細は
+`unity-humanoid` の素材はCC0、Unity Editorは再配布しません。
+`godot-cmu-stairs` のモーションはCMU由来で、データ自体は同梱せず、
+条件は公式文面の直接取得ではなくクロールコピーと二次引用で確認しています。詳細は
 [THIRD_PARTY.md](THIRD_PARTY.md) と各実装の `THIRD_PARTY.md` を
 参照してください。
