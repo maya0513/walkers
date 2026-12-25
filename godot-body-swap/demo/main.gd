@@ -1291,14 +1291,17 @@ func _process(_delta: float) -> void:
 		target = character.global_position + Vector3(0, 1.1, 0)
 		camera.global_position = target + Vector3(3.0, 1.0, 0.8)
 	elif mode == "preview":
-		# docs/evaluation.mdの共通カメラ
+		# docs/evaluation.mdの共通カメラの方向・FOV・注視点を保ち、
+		# 距離だけ0.7倍に寄せる。体同士の比較が目的の実装では、
+		# 腕などの破綻が見える大きさ（画面高さの4〜6割）で撮る。
+		# 絶対距離は規約から外れる局所的な逸脱で、READMEに記録する。
 		match preview_camera:
 			"front":
-				offset = Vector3(0, 0.5, -5.5)
+				offset = Vector3(0, 0.35, -3.85)
 			"diag":
-				offset = Vector3(3.9, 1.3, 3.9)
+				offset = Vector3(2.73, 0.91, 2.73)
 			_:
-				offset = Vector3(5.5, 0.5, 0)
+				offset = Vector3(3.85, 0.35, 0)
 		camera.global_position = target + offset
 	else:
 		offset = Vector3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch),
