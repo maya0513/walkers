@@ -134,9 +134,11 @@ func _show_character() -> void:
 
 
 func _update_camera(focus: Vector3) -> void:
-	# docs/evaluation.mdの斜めカメラ。対象点は体から高さ1.1m。
+	# docs/evaluation.mdの斜めカメラ方向・FOV・注視点を保ち、
+	# 視認性のためオフセットだけ規約値の0.7倍にする（局所逸脱）。
+	# 対象点は体から高さ1.1m。代表カットと同一設定。
 	var target := focus + Vector3(0, 1.1, 0)
-	_camera.global_position = target + Vector3(3.9, 1.3, 3.9)
+	_camera.global_position = target + Vector3(2.73, 0.91, 2.73)
 	_camera.look_at(target)
 
 
@@ -158,7 +160,7 @@ func _build_scene() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0.55, 0.65, 0.75)
+	e.background_color = Color(0.10, 0.16, 0.25)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color(0.7, 0.72, 0.75)
 	e.ambient_light_energy = 0.8
@@ -177,6 +179,9 @@ func _build_scene() -> void:
 	bm.size = Vector3(40, 1, 40)
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://demo/checker.gdshader")
+	# 灰色マネキンとのコントラスト確保のため録画時だけ暗色にする。
+	mat.set_shader_parameter("light_cell", Color(0.13, 0.15, 0.17))
+	mat.set_shader_parameter("dark_cell", Color(0.07, 0.08, 0.10))
 	bm.material = mat
 	mesh.mesh = bm
 	ground.add_child(mesh)

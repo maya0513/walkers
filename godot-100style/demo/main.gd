@@ -250,12 +250,14 @@ func _unhandled_input(event: InputEvent) -> void:
 func _update_camera() -> void:
 	var target := _character.global_position + Vector3(0, 1.1, 0)
 	if _preview:
-		# docs/evaluation.mdの共通カメラ。平滑化なしの剛体追従。
-		var offset := Vector3(5.5, 0.5, 0)
+		# docs/evaluation.mdの共通カメラ方向・FOV・注視点を保ち、
+		# 視認性のためオフセットだけ規約値の0.7倍にする（局所逸脱）。
+		# 平滑化なしの剛体追従。
+		var offset := Vector3(3.85, 0.35, 0)
 		if _preview_camera == "front":
-			offset = Vector3(0, 0.5, -5.5)
+			offset = Vector3(0, 0.35, -3.85)
 		elif _preview_camera == "diag":
-			offset = Vector3(3.9, 1.3, 3.9)
+			offset = Vector3(2.73, 0.91, 2.73)
 		_camera.global_position = target + offset
 		_camera.look_at(target)
 	elif _replay:
@@ -400,7 +402,7 @@ func _build_course() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0.55, 0.65, 0.75)
+	e.background_color = Color(0.10, 0.16, 0.25) if _preview else Color(0.55, 0.65, 0.75)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color(0.7, 0.72, 0.75)
 	e.ambient_light_energy = 0.8
@@ -414,20 +416,20 @@ func _build_course() -> void:
 	_label3d("直線", Vector3(2.2, 0.1, 6))
 	_label3d("旋回", Vector3(12.2, 0.1, 4))
 	# 坂（20度、上りは-Z方向）
-	var slope := _box(Vector3(-10, 0.72, 1.9), Vector3(3, 0.2, 4.8), Color(0.55, 0.6, 0.65))
+	var slope := _box(Vector3(-10, 0.72, 1.9), Vector3(3, 0.2, 4.8), _terrain_color(Color(0.55, 0.6, 0.65), Color(0.15, 0.17, 0.20)))
 	slope.rotation_degrees.x = 20.0
-	_box(Vector3(-10, 0.72, -1.6), Vector3(3, 1.44, 2.4), Color(0.55, 0.6, 0.65))
+	_box(Vector3(-10, 0.72, -1.6), Vector3(3, 1.44, 2.4), _terrain_color(Color(0.55, 0.6, 0.65), Color(0.15, 0.17, 0.20)))
 	_label3d("坂", Vector3(-7.8, 0.1, 6))
 	# 階段（8段、蹴上げ0.17、踏面0.28）と見えないランプ衝突判定
 	for i in 8:
 		var h := 0.17 * (i + 1)
-		_box(Vector3(-18, h / 2.0, 2.6 - 0.28 * i), Vector3(3, h, 0.28), Color(0.6, 0.58, 0.52), false, false)
-	_box(Vector3(-18, 0.68, -0.4), Vector3(3, 1.36, 2.4), Color(0.6, 0.58, 0.52))
+		_box(Vector3(-18, h / 2.0, 2.6 - 0.28 * i), Vector3(3, h, 0.28), _terrain_color(Color(0.6, 0.58, 0.52), Color(0.18, 0.16, 0.13)), false, false)
+	_box(Vector3(-18, 0.68, -0.4), Vector3(3, 1.36, 2.4), _terrain_color(Color(0.6, 0.58, 0.52), Color(0.18, 0.16, 0.13)))
 	var ramp := _box(Vector3(-18, 0.68, 1.85), Vector3(3, 0.1, 2.67), Color.WHITE, false, true, true)
 	ramp.rotation_degrees.x = rad_to_deg(atan2(1.36, 2.3))
 	_label3d("階段", Vector3(-15.8, 0.1, 3.5))
 	# 落下台
-	_box(Vector3(18, 0.5, 4.5), Vector3(3, 1.0, 3.0), Color(0.58, 0.62, 0.58))
+	_box(Vector3(18, 0.5, 4.5), Vector3(3, 1.0, 3.0), _terrain_color(Color(0.58, 0.62, 0.58), Color(0.14, 0.18, 0.15)))
 	_label3d("落下", Vector3(20.2, 0.1, 5))
 
 
@@ -448,6 +450,10 @@ func _box(pos: Vector3, size: Vector3, color: Color, checker := false,
 		if checker:
 			var mat := ShaderMaterial.new()
 			mat.shader = preload("res://demo/checker.gdshader")
+			if _preview:
+				# 灰色マネキンとのコントラスト確保のため録画時だけ暗色にする。
+				mat.set_shader_parameter("light_cell", Color(0.13, 0.15, 0.17))
+				mat.set_shader_parameter("dark_cell", Color(0.07, 0.08, 0.10))
 			bm.material = mat
 		else:
 			var mat := StandardMaterial3D.new()
@@ -460,6 +466,10 @@ func _box(pos: Vector3, size: Vector3, color: Color, checker := false,
 	return body
 
 
+func _terrain_color(normal: Color, recording: Color) -> Color:
+	return recording if _preview else normal
+
+
 func _label3d(text: String, pos: Vector3) -> void:
 	var label := Label3D.new()
 	label.text = text
@@ -467,5 +477,5 @@ func _label3d(text: String, pos: Vector3) -> void:
 	label.rotation_degrees.x = -90
 	label.font_size = 96
 	label.pixel_size = 0.005
-	label.modulate = Color(0.15, 0.15, 0.18)
+	label.modulate = Color(0.85, 0.87, 0.90) if _preview else Color(0.15, 0.15, 0.18)
 	add_child(label)
