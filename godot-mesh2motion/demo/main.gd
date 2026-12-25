@@ -849,14 +849,15 @@ func _process(_delta: float) -> void:
 	var target: Vector3 = character.global_position + Vector3(0, 1.1, 0)
 	var offset := Vector3.ZERO
 	if mode == "preview":
-		# docs/evaluation.mdの共通カメラ
+		# docs/evaluation.mdの共通カメラのオフセットに0.7を掛けた局所逸脱。
+		# 規約距離では体が画面高さの約35%と小さかったため寄せている（README参照）
 		match preview_camera:
 			"front":
-				offset = Vector3(0, 0.5, -5.5)
+				offset = Vector3(0, 0.5, -5.5) * 0.7
 			"diag":
-				offset = Vector3(3.9, 1.3, 3.9)
+				offset = Vector3(3.9, 1.3, 3.9) * 0.7
 			_:
-				offset = Vector3(5.5, 0.5, 0)
+				offset = Vector3(5.5, 0.5, 0) * 0.7
 		camera.global_position = target + offset
 	else:
 		offset = Vector3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch),
