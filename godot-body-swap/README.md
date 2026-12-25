@@ -12,7 +12,7 @@
 | `rocketbox-facial` | Rocketbox成人女性facial版（シェイプキー26件） | 約1.72m | 80骨、指・顔骨あり | GodotのBoneMapによるリターゲット |
 | `mpfb` | MPFB生成の成人女性（服・髪込み） | 約1.62m | 53骨、指あり | 骨名一致で直接適用 |
 
-制御とクリップはgodot-mesh2motion（コミット `68bfd23` 時点）から
+制御とクリップはgodot-mesh2motion（コミット `37ff03f` 時点）から
 移植しました。速度駆動in-place、足IK、方向転換のcombined方式、
 しゃがみ・運搬・押す・着座の姿勢状態を含みます。クリップは選別69件
 （Quaternius由来16件を含む）です。制御定数は体によらず同じ絶対値で、

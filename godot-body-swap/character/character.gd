@@ -2,7 +2,7 @@ class_name BodySwapCharacter
 extends CharacterBody3D
 ## 体だけを差し替えて同じ制御・同じクリップで動かすキャラクター。
 ##
-## 制御とクリップはgodot-mesh2motion（コミット68bfd23時点）から
+## 制御とクリップはgodot-mesh2motion（コミット37ff03f時点）から
 ## 移植し、体差し替え層だけを追加した。体はMesh2Motionマネキン、
 ## Rocketbox成人女性、MPFB生成の成人女性の3種で、set_body()で
 ## 切り替える。制御定数は体によらず同じ値を基準にし、体専用調整

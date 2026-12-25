@@ -63,6 +63,6 @@ GodotのBoneMapリターゲットをインポート設定で付けたもので�
 
 ## 制御コード
 
-`character/` と `demo/` はgodot-mesh2motion（コミット `68bfd23`
+`character/` と `demo/` はgodot-mesh2motion（コミット `37ff03f`
 時点）からの移植で、体差し替え層と体ごとの原点校正を追加しています。
 コードのライセンスはリポジトリ全体と同じMITです。
