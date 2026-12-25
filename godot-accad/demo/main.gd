@@ -85,7 +85,11 @@ func _ready() -> void:
 	camera.fov = 50.0
 	world_root.add_child(camera)
 	label = Label.new()
-	label.position = Vector2(16, 12)
+	# 空テキストで作るため、位置と矩形を明示しないと後から入れた
+	# テキストが矩形で切れる。固定矩形＋切り取り無効で全モード共通にする。
+	label.position = Vector2(24, 18)
+	label.size = Vector2(880, 96)
+	label.clip_text = false
 	label.add_theme_font_size_override("font_size", 28)
 	label.add_theme_color_override("font_shadow_color", Color.BLACK)
 	if capture_dir != "":
