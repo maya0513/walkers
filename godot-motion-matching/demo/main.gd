@@ -24,6 +24,7 @@ var _preview_step := 0
 var _preview_frame := 1
 var _preview_camera := "side"
 var _preview_capture := ""
+var _preview_logged_gates := {}
 
 
 func _ready() -> void:
@@ -488,13 +489,22 @@ func _preview_segments() -> Array:
 	var north := Vector3(0, 0, -1)
 	var east := Vector3(1, 0, 0)
 	return [
-		{"duration": 2.0, "vel": Vector3.ZERO},
-		{"duration": 4.0, "vel": north * WALK_SPEED},
-		{"duration": 3.0, "vel": north * RUN_SPEED},
-		{"duration": 3.0, "vel": Vector3.ZERO},
-		{"duration": 16.0, "vel": east * WALK_SPEED},
-		{"duration": 2.0, "vel": Vector3.ZERO},
+		{"name": "待機", "duration": 2.0, "vel": Vector3.ZERO},
+		{"name": "歩行（北）", "duration": 4.0, "vel": north * WALK_SPEED},
+		{"name": "走行（北）", "duration": 3.0, "vel": north * RUN_SPEED},
+		{"name": "停止", "duration": 3.0, "vel": Vector3.ZERO},
+		{"name": "東への歩行（坂→台→階段）", "duration": 16.0,
+			"vel": east * WALK_SPEED},
+		{"name": "停止", "duration": 2.0, "vel": Vector3.ZERO},
 	]
+
+
+# 区間開始時刻を標準出力へ1行出す。録画内HUDには出さない。
+func _log_preview_event(event_name: String) -> void:
+	var pos: Vector3 = _character.position
+	print("PREVIEW_SEGMENT name=%s frame=%d t=%.2f pos=(%.2f, %.2f, %.2f)" % [
+		event_name, _preview_frame, (_preview_frame - 1) * DT,
+		pos.x, pos.y, pos.z])
 
 
 func _run_preview() -> void:
@@ -505,6 +515,19 @@ func _run_preview() -> void:
 	_preview_frame = 1
 	_character.reset_character(Vector3(0, 0, 10), 0.0)
 	_character.set_input(_preview_segments()[0]["vel"], 0.0, false)
+	_log_preview_event(_preview_segments()[0]["name"])
+
+
+# 東への歩行区間内の坂・台・階段の開始を、地形判定の閾値を跨いだ
+# 最初のフレームで記録する。
+func _log_preview_gates() -> void:
+	var pos: Vector3 = _character.position
+	if pos.z < -9.0 or pos.z > -3.0:
+		return
+	for gate in [["坂", 8.0], ["台", 12.0], ["階段", 14.0], ["階段終わり", 17.2]]:
+		if pos.x >= gate[1] and not _preview_logged_gates.has(gate[0]):
+			_preview_logged_gates[gate[0]] = true
+			_log_preview_event(gate[0])
 
 
 func _preview_physics() -> void:
@@ -513,6 +536,7 @@ func _preview_physics() -> void:
 		get_tree().quit()
 		return
 	_step_character()
+	_log_preview_gates()
 	_update_preview_camera(_preview_camera)
 	if _preview_capture != "":
 		RenderingServer.force_draw(false)
@@ -526,7 +550,9 @@ func _preview_physics() -> void:
 		_preview_step = 0
 		if _preview_segment < segments.size():
 			_character.set_input(segments[_preview_segment]["vel"], 0.0, false)
+			_log_preview_event(segments[_preview_segment]["name"])
 		else:
+			_log_preview_event("終了")
 			get_tree().quit()
 
 
