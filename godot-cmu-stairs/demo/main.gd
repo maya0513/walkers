@@ -157,10 +157,11 @@ func _fk(frame: Array) -> Dictionary:
 	return out
 
 
-func _material(color: Color) -> StandardMaterial3D:
+func _material(color: Color, roughness := 0.85) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
-	mat.roughness = 0.85
+	mat.roughness = roughness
+	mat.metallic_specular = 0.2
 	return mat
 
 
@@ -168,7 +169,7 @@ func _box(center: Vector3, size: Vector3, color: Color) -> void:
 	var mi := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	mesh.material = _material(color)
+	mesh.material = _material(color, 1.0)
 	mi.mesh = mesh
 	mi.position = center
 	world.add_child(mi)
@@ -178,36 +179,38 @@ func _build_scene() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0.85, 0.88, 0.92)
+	e.background_color = Color(0.13, 0.15, 0.18)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color(0.7, 0.72, 0.75)
+	e.ambient_light_color = Color(0.55, 0.58, 0.62)
+	e.ambient_light_energy = 0.35
 	env.environment = e
 	world.add_child(env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-50, -30, 0)
+	sun.light_energy = 0.85
 	sun.shadow_enabled = true
 	world.add_child(sun)
 	# 床と一様な階段（蹴上げ0.166m、踏面0.30m、3段＋踊り場）
-	_box(Vector3(0, -0.05, -0.65), Vector3(3.0, 0.1, 7.7), Color(0.72, 0.74, 0.76))
+	_box(Vector3(0, -0.05, -0.65), Vector3(3.0, 0.1, 7.7), Color(0.38, 0.40, 0.42))
 	for s in 3:
 		var top := RISER * float(s + 1)
 		var z_front := -1.81 - TREAD * float(s)
 		var depth := TREAD if s < 2 else 1.8
 		_box(Vector3(0, top / 2.0, z_front - depth / 2.0),
-			Vector3(1.6, top, depth), Color(0.55, 0.58, 0.62))
+			Vector3(1.6, top, depth), Color(0.62, 0.60, 0.55))
 	# カプセル型マネキン（骨ごとの円柱と関節球）
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 1.0
 	cyl.bottom_radius = 1.0
 	cyl.height = 1.0
 	cyl.radial_segments = 12
-	cyl.material = _material(Color(0.25, 0.45, 0.75))
+	cyl.material = _material(Color(0.35, 0.55, 0.85))
 	var sph := SphereMesh.new()
 	sph.radius = 1.0
 	sph.height = 2.0
 	sph.radial_segments = 16
 	sph.rings = 8
-	sph.material = _material(Color(0.2, 0.35, 0.6))
+	sph.material = _material(Color(0.28, 0.45, 0.72))
 	for j in joints:
 		if j["parent"] < 0:
 			continue
@@ -257,11 +260,11 @@ func _update_pose(frame_idx: int) -> void:
 		var r := 0.12 if sp["name"] == "Head" else 0.06
 		node.scale = Vector3.ONE * r
 	var target: Vector3 = pos["Hips"] + Vector3(0, 0.25, 0)
-	var offset := Vector3(3.9, 1.3, 3.9)
+	var offset := Vector3(2.2, 0.73, 2.2)
 	if camera_mode == "front":
-		offset = Vector3(0, 0.5, -5.5)
+		offset = Vector3(0, 0.3, -3.1)
 	elif camera_mode == "side":
-		offset = Vector3(5.5, 0.5, 0)
+		offset = Vector3(3.1, 0.3, 0)
 	camera.position = target + offset
 	camera.look_at(target, Vector3.UP)
 
