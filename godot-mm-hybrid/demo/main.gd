@@ -9,6 +9,8 @@ const RUN_SPEED := 4.2
 const DT := 1.0 / 60.0
 # 録画カメラは評価規約のオフセットにこの倍率を掛けて寄せる（距離のみ規約から逸脱）
 const PREVIEW_CAMERA_SCALE := 0.65
+# 椅子の座面中心は着座アンカーから向きと反対へこの距離に置く
+const SEAT_ANCHOR_OFFSET := 0.28
 
 var _viewport: SubViewport
 var _world: Node3D
@@ -167,9 +169,8 @@ func terrain_height(x: float, z: float) -> float:
 
 
 func _place_chair(anchor_pos: Vector3, anchor_yaw: float) -> void:
-	# 座面はアンカーから向きと反対へ約0.33m
 	var forward := Vector3(-sin(anchor_yaw), 0, -cos(anchor_yaw))
-	_chair.position = anchor_pos - forward * 0.33
+	_chair.position = anchor_pos - forward * SEAT_ANCHOR_OFFSET
 	_chair.rotation.y = anchor_yaw
 
 
@@ -216,7 +217,7 @@ func _physics_process(_delta: float) -> void:
 			_character.drop_carry()
 		elif _character.position.distance_to(_chair.position) < 1.5:
 			var anchor := _chair.position + Vector3(-sin(_chair.rotation.y), 0,
-					-cos(_chair.rotation.y)) * 0.33
+					-cos(_chair.rotation.y)) * SEAT_ANCHOR_OFFSET
 			_character.request_sit(anchor, _chair.rotation.y)
 		elif _character.position.distance_to(_crate_pos) < 1.2:
 			_character.request_push(_crate_pos, _crate_yaw)

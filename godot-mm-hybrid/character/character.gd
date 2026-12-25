@@ -418,12 +418,12 @@ func _build_body() -> void:
 	# 運搬中の箱
 	_carry_box = MeshInstance3D.new()
 	var box := BoxMesh.new()
-	box.size = Vector3(0.42, 0.32, 0.28)
+	box.size = Vector3(0.38, 0.32, 0.28)
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.65, 0.5, 0.35)
 	box.material = mat
 	_carry_box.mesh = box
-	_carry_box.position = Vector3(0, 1.02, -0.30)
+	_carry_box.position = Vector3(0, 0.99, -0.31)
 	_carry_box.visible = false
 	add_child(_carry_box)
 	_build_ik()
