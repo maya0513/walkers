@@ -157,7 +157,12 @@ Godot 4.8の制約として記録します。
 0.5倍速）、側面静止画 `godot-mpfb-side.png`、日常・拡張動作26件の
 ギャラリー録画 `godot-mpfb-gallery-diag-1x.mp4`、6体のラインアップ
 `godot-mpfb-lineup.png` があります。代表カットとギャラリー録画は
-`just record-godot-mpfb` で録画します。髪の揺れ物のON/OFF録画
+`just record-godot-mpfb` で録画します。録画カメラは体が画面高さの
+4〜6割になる距離（正面・側面3.4m、斜め約3.4m）に寄せており、
+[評価](../docs/evaluation.md) の共通カメラ（5.5m）からの逸脱です。
+撮影時はコースの小道具としゃがみ通路のバーを写しません。
+ギャラリーの Sitting Writing には椅子を置き、Zombie_Rise は
+体が地面に埋まる開始約1.5秒を切って再生します。髪の揺れ物のON/OFF録画
 `godot-mpfb-spring-female_adult-on.mp4`、
 `godot-mpfb-spring-female_adult-off.mp4`、
 `godot-mpfb-spring-female_heavy-on.mp4` は
