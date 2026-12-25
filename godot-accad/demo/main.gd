@@ -228,7 +228,7 @@ func _set_intent(dir: Vector3, speed: float, lock := false) -> void:
 
 
 func _next_phase() -> void:
-	if mode == "replay":
+	if mode in ["replay", "preview"]:
 		print("phase ", phase, " -> ", phase + 1, " t=", snappedf(time, 0.01), " pos=", character.global_position, " clip=", character.current_clip)
 	phase += 1
 	phase_time = 0.0
@@ -539,6 +539,12 @@ func _preview_step(_delta: float) -> void:
 		6:
 			_set_intent(Vector3.ZERO, 0)
 			if phase_time >= 1.5:
+				# 区間開始時刻をsummaryへ転記できるよう1行で出す
+				var names := ["待機", "歩行", "走行", "停止", "90度転換と坂入口への歩行", "坂・台・階段", "終了待機"]
+				var starts := [0.0]
+				for i in range(1, 7):
+					starts.append(snappedf(marks.get("phase_%d_time" % i, -1.0), 0.01))
+				print("PREVIEW_SEGMENTS ", JSON.stringify({"names": names, "starts": starts, "duration": snappedf(time, 0.01)}))
 				get_tree().quit()
 
 
