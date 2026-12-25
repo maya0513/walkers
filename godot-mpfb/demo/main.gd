@@ -38,6 +38,7 @@ var capture_stride := 1
 var viewport: SubViewport
 var world_root: Node3D
 var gallery_label: Label
+var gallery_chair: Node3D
 
 
 func _ready() -> void:
@@ -109,7 +110,7 @@ func _reset_character() -> void:
 # --- コース構築 -------------------------------------------------------------
 
 func _box(parent: Node3D, pos: Vector3, size: Vector3, color: Color,
-		rot_z := 0.0, collide := true) -> void:
+		rot_z := 0.0, collide := true) -> MeshInstance3D:
 	var mesh := MeshInstance3D.new()
 	var box := BoxMesh.new()
 	box.size = size
@@ -121,7 +122,7 @@ func _box(parent: Node3D, pos: Vector3, size: Vector3, color: Color,
 		mesh.position = pos
 		mesh.rotation.z = rot_z
 		parent.add_child(mesh)
-		return
+		return mesh
 	var body := StaticBody3D.new()
 	body.position = pos
 	body.rotation.z = rot_z
@@ -132,9 +133,12 @@ func _box(parent: Node3D, pos: Vector3, size: Vector3, color: Color,
 	col.shape = shape
 	body.add_child(col)
 	parent.add_child(body)
+	return mesh
 
 
-func _build_course(parent: Node3D) -> void:
+# 撮影時は小道具としゃがみ通路のバーを写さない（支柱のないバーが
+# 遠景で浮遊する線状マーカーに見えるため）。衝突形状は残す。
+func _build_course(parent: Node3D, hide_props := false) -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
@@ -157,10 +161,14 @@ func _build_course(parent: Node3D) -> void:
 				Color(0.9, 0.9, 0.9), 0.0, false)
 	_build_terrain(parent)
 	# 小道具（椅子と箱）
-	_box(parent, Vector3(-3, 0.225, -3), Vector3(0.5, 0.45, 0.5), Color(0.45, 0.35, 0.25))
-	_box(parent, Vector3(-3.5, 0.25, -7), Vector3(0.5, 0.5, 0.5), Color(0.6, 0.5, 0.35))
+	var prop1 := _box(parent, Vector3(-3, 0.225, -3), Vector3(0.5, 0.45, 0.5), Color(0.45, 0.35, 0.25))
+	var prop2 := _box(parent, Vector3(-3.5, 0.25, -7), Vector3(0.5, 0.5, 0.5), Color(0.6, 0.5, 0.35))
 	# しゃがみ通路のバー
-	_box(parent, Vector3(-4, 1.35, -16), Vector3(0.3, 0.1, 3), Color(0.7, 0.4, 0.3))
+	var bar := _box(parent, Vector3(-4, 1.35, -16), Vector3(0.3, 0.1, 3), Color(0.7, 0.4, 0.3))
+	if hide_props:
+		prop1.visible = false
+		prop2.visible = false
+		bar.visible = false
 
 
 # 坂・台・階段は90度転換後の進行方向（+X）に置く。勾配0.2、高さ0.64mの
@@ -431,6 +439,33 @@ var capture_index := 0
 var next_capture_frame := 0
 
 
+func _make_gallery_label() -> Label:
+	var label := Label.new()
+	# 左上で切れないよう余白を取り、背景に依らず読めるよう縁取りを付ける
+	label.position = Vector2(24, 16)
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+	label.add_theme_color_override("font_outline_color", Color(0.95, 0.95, 0.95))
+	label.add_theme_constant_override("outline_size", 6)
+	return label
+
+
+# ギャラリーの着座クリップ用椅子（見た目のみ、衝突なし）。
+# 座面高さ0.45mはクリップの骨盤高さに合わせた。
+func _build_gallery_chair(parent: Node3D) -> Node3D:
+	var chair := Node3D.new()
+	chair.position = Vector3(0, 0, 2)
+	parent.add_child(chair)
+	var wood := Color(0.45, 0.35, 0.25)
+	_box(chair, Vector3(0, 0.42, 0.05), Vector3(0.5, 0.06, 0.45), wood, 0.0, false)
+	_box(chair, Vector3(0, 0.72, 0.28), Vector3(0.5, 0.66, 0.06), wood, 0.0, false)
+	for lx in [-0.21, 0.21]:
+		for lz in [-0.14, 0.24]:
+			_box(chair, Vector3(lx, 0.21, lz), Vector3(0.05, 0.42, 0.05), wood, 0.0, false)
+	chair.visible = false
+	return chair
+
+
 func _setup_capture() -> void:
 	viewport = SubViewport.new()
 	viewport.size = Vector2i(960, 540)
@@ -438,7 +473,7 @@ func _setup_capture() -> void:
 	add_child(viewport)
 	world_root = Node3D.new()
 	viewport.add_child(world_root)
-	_build_course(world_root)
+	_build_course(world_root, true)
 	character = CharacterScene.instantiate()
 	character.body_id = body_id
 	character.rest_fix_mode = rest_fix_mode
@@ -456,22 +491,19 @@ func _setup_capture() -> void:
 			else ProjectSettings.globalize_path(capture_dir))
 	if mode == "spring":
 		preview_cam = "diag"
-		gallery_label = Label.new()
-		gallery_label.position = Vector2(16, 12)
-		gallery_label.add_theme_font_size_override("font_size", 28)
-		gallery_label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+		gallery_label = _make_gallery_label()
 		viewport.add_child(gallery_label)
 		_start_spring_scenario()
 	elif mode == "gallery":
+		gallery_chair = _build_gallery_chair(world_root)
 		preview_cam = "diag"
-		gallery_label = Label.new()
-		gallery_label.position = Vector2(16, 12)
-		gallery_label.add_theme_font_size_override("font_size", 28)
-		gallery_label.add_theme_color_override("font_color", Color(0.1, 0.1, 0.1))
+		gallery_label = _make_gallery_label()
 		viewport.add_child(gallery_label)
 		preview_segments = []
 		for clip_name in GALLERY:
-			preview_segments.append({"name": "gallery:" + clip_name, "frames": 180,
+			# Zombie_Riseは開始1.5秒を切る（下記）ため区間もその分短くする
+			var frames := 135 if clip_name == "Zombie_Rise" else 180
+			preview_segments.append({"name": "gallery:" + clip_name, "frames": frames,
 					"dir": Vector3.ZERO, "speed": 0.0, "gallery": clip_name})
 	else:
 		# 規約シナリオ: 待機→歩行→走行→停止→90度転換→坂→階段。
@@ -511,6 +543,12 @@ func _apply_preview_segment() -> void:
 		# 区間の途中で待機へ戻ってしまう。撮影中は期限を無効化し、
 		# 区間いっぱいクリップを再生する。
 		character._gallery_until = INF
+		if gallery_chair:
+			gallery_chair.visible = seg["gallery"] == "Sitting Writing"
+		if seg["gallery"] == "Zombie_Rise":
+			# 開始約1.5秒は体が地面に埋まって手だけ出るため、
+			# 体が出てきた時点から再生する
+			character._player.seek(1.5, true)
 		gallery_label.text = seg["gallery"]
 	character.input_direction = seg["dir"]
 	character.target_speed = seg["speed"]
@@ -536,11 +574,13 @@ func _process(_delta: float) -> void:
 	if capture_dir == "":
 		return
 	var target := character.global_position + Vector3(0, 1.1, 0)
-	var offset := Vector3(0, 0.5, -5.5)
+	# 体が画面高さの4〜6割になる距離（評価の共通カメラ5.5mからの逸脱。
+	# READMEに明記）。対象点1.1mとFOV 50は規約どおり。
+	var offset := Vector3(0, 0.31, -3.4)
 	if preview_cam == "side":
-		offset = Vector3(5.5, 0.5, 0)
+		offset = Vector3(3.4, 0.31, 0)
 	elif preview_cam == "diag":
-		offset = Vector3(3.9, 1.3, 3.9)
+		offset = Vector3(2.4, 0.8, 2.4)
 	if mode == "spring":
 		# 髪が見える距離まで寄せる（背面斜め）
 		target = character.global_position + Vector3(0, 1.25, 0)
