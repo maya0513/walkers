@@ -64,7 +64,11 @@ python3 godot-motion-matching/tools/convert.py
 ## 判定
 
 判定基準と結果は [reports/summary.md](reports/summary.md) にあります。
-代表カットは `previews/` にあります。
+代表カットは `previews/` にあります。録画カメラは評価規約のオフセット全体に
+0.65を掛けて寄せた局所逸脱です（FOV 50・対象点・方向と仰角は規約どおりで、
+距離だけが0.65倍。体が画面高さの約5割になります）。他実装と画面占有率が
+揃わないため、ピクセル上の動きの大きさは実装間で直接比べられません。
+区間開始時刻は [reports/summary.md](reports/summary.md) に記録しています。
 
 ## ライセンス
 
