@@ -38,6 +38,7 @@ const FootIKModifierScript := preload("res://character/foot_ik_modifier.gd")
 const LegOffsetModifierScript := preload("res://character/leg_offset_modifier.gd")
 const SecondaryMotionScript := preload("res://character/secondary_motion.gd")
 const ReactionLayerScript := preload("res://character/reaction_layer.gd")
+const RestCorrectionScript := preload("res://character/rest_correction.gd")
 
 # 体ごとの設定。ankle_heightは待機時の足首高さh0の実測値で、
 # 足IKの目標高さと踏み替え目標に使う。yawとvisual_yは体の
@@ -47,11 +48,14 @@ const ReactionLayerScript := preload("res://character/reaction_layer.gd")
 # ブレンド点を一緒に動かす。head_pitch_degは頭骨のピッチ補正で、
 # 正の値で顎を下げる。push_forward_offsetは押す開始位置を前方へ
 # 寄せる量（m）で、手IK目標の定義は変えない。
+# clip_rest_correctionは、骨名一致で直接適用する体向けの
+# 静止姿勢差補正（rest_correction.gd）を有効にするかどうか。
 const BODIES := {
 	"mesh2motion": {
 		"label": "Mesh2Motionマネキン",
 		"scene": "res://assets/bodies/mesh2motion.glb",
 		"animations": "res://assets/animations/",
+		"clip_rest_correction": false,
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.098, "sole_axis": Vector3.BACK,
 		"height": 1.83,
 		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
@@ -68,6 +72,7 @@ const BODIES := {
 		"label": "Rocketbox成人女性",
 		"scene": "res://assets/bodies/rocketbox-female.glb",
 		"animations": "res://assets/animations_retarget/",
+		"clip_rest_correction": false,
 		"yaw": 0.0, "visual_y": -0.07, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
 		"loco_scale": 1.0, "head_pitch_deg": 5.0, "push_forward_offset": 0.13,
@@ -84,6 +89,7 @@ const BODIES := {
 		"label": "Rocketbox成人女性（facial版）",
 		"scene": "res://assets/bodies/rocketbox-female-facial.glb",
 		"animations": "res://assets/animations_retarget/",
+		"clip_rest_correction": false,
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.119, "sole_axis": Vector3.FORWARD,
 		"height": 1.72,
 		"loco_scale": 1.0, "head_pitch_deg": 5.0, "push_forward_offset": 0.13,
@@ -100,6 +106,7 @@ const BODIES := {
 		"label": "MPFB成人女性",
 		"scene": "res://assets/bodies/mpfb-female.glb",
 		"animations": "res://assets/animations/",
+		"clip_rest_correction": true,
 		"yaw": 0.0, "visual_y": 0.0, "ankle_height": 0.096, "sole_axis": Vector3.BACK,
 		"height": 1.62,
 		"loco_scale": 1.0, "head_pitch_deg": 0.0, "push_forward_offset": 0.0,
@@ -187,6 +194,8 @@ var _ik_poles: Array = []
 # 足裏法線の近似に使う、つま先骨ローカル空間の軸。アニメーション
 # 適用後に真上を向く軸は骨の軸規約で体ごとに違うため、設定で持つ。
 var _sole_axis_local: Array[Vector3] = [Vector3.BACK, Vector3.BACK]
+# 静止姿勢差補正のねじれ補正量。足裏法線の軸の再定義に使う。
+var _rest_corrections := {}
 # IK適用後の最終姿勢。foot_ik_modifier.gdが毎フレーム記録する。
 var _final_feet: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _final_balls: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
@@ -303,6 +312,14 @@ func set_body(id: String) -> void:
 	$AnimationPlayer.root_node = NodePath("../Visual/Body")
 	$AnimationTree.root_node = NodePath("../Visual/Body")
 	_load_library(config)
+	if config.get("clip_rest_correction", false):
+		# つま先骨のねじれ補正で足裏法線の軸の意味が変わるため、
+		# 補正後の骨ローカル座標で同じ向きを指す軸へ置き換える。
+		for i in 2:
+			var ball_name: String = config["bones"][i][3]
+			var c: Quaternion = _rest_corrections.get(
+					ball_name, Quaternion.IDENTITY)
+			_sole_axis_local[i] = (c.inverse() * config["sole_axis"]).normalized()
 	_build_foot_ik(config)
 	secondary.setup(self, _skeleton, _body_instance, id, head_pitch_deg)
 	reaction.setup(self, _skeleton, id)
@@ -389,6 +406,13 @@ func _load_library(config: Dictionary) -> void:
 				anim.remove_track(track)
 			else:
 				anim.track_set_path(track, NodePath(skel_path + ":" + bone))
+		if config.get("clip_rest_correction", false):
+			var clip_skel: Skeleton3D = inst.find_child(
+					"Skeleton3D", true, false)
+			if clip_skel == null:
+				clip_skel = inst.find_child("GeneralSkeleton", true, false)
+			_rest_corrections = RestCorrectionScript.apply(
+				anim, clip_skel, _skeleton, skel_path)
 		library.add_animation(_clip_key(clip["file"]), anim)
 		inst.free()
 	if $AnimationPlayer.has_animation_library(""):

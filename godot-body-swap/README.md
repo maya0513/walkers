@@ -10,7 +10,7 @@
 | `mesh2motion` | Mesh2Motionのマネキン | 約1.83m | 66骨、指あり | ネイティブ（骨名一致） |
 | `rocketbox` | Rocketbox成人女性（服・髪込み） | 約1.72m | 80骨、指・顔骨あり | GodotのBoneMapによるリターゲット |
 | `rocketbox-facial` | Rocketbox成人女性facial版（シェイプキー26件） | 約1.72m | 80骨、指・顔骨あり | GodotのBoneMapによるリターゲット |
-| `mpfb` | MPFB生成の成人女性（服・髪込み） | 約1.62m | 53骨、指あり | 骨名一致で直接適用 |
+| `mpfb` | MPFB生成の成人女性（服・髪込み） | 約1.62m | 53骨、指あり | 骨名一致で直接適用＋静止姿勢差補正 |
 
 制御とクリップはgodot-mesh2motion（コミット `37ff03f` 時点）から
 移植しました。速度駆動in-place、足IK、方向転換のcombined方式、
