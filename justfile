@@ -104,8 +104,8 @@ record-godot-kaykit: record-gallery-godot-kaykit
     for cam in front side diag; do
         frames=$(mktemp -d)
         timeout 300 {{godot}} --display-driver wayland --rendering-driver opengl3 \
-            --write-movie "$frames/frame.png" --fixed-fps 60 --resolution 1280x720 \
-            --path godot-kaykit -- --preview --camera="$cam"
+            --fixed-fps 60 --resolution 1280x720 \
+            --path godot-kaykit -- --preview --camera="$cam" --capture="$frames"
         ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
             -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
             -movflags +faststart "godot-kaykit/previews/godot-kaykit-$cam-1x.mp4"

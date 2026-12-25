@@ -213,13 +213,17 @@ func _build_course() -> void:
 		Color(0.6, 0.45, 0.4))
 	_box(course, Vector3(7.1, 0.55, -4), Vector3(0.2, 1.1, 6), prop)
 	_box(course, Vector3(9.9, 0.55, -4), Vector3(0.2, 1.1, 6), prop)
-	# 椅子（ギャラリーの椅子座り用）。座面高さ0.45m。
-	_box(course, Vector3(3.0, 0.45, 6.35), Vector3(0.55, 0.08, 0.55), prop)
-	_box(course, Vector3(3.0, 0.85, 6.65), Vector3(0.55, 0.9, 0.08), prop)
-	for dx in [-0.22, 0.22]:
-		for dz in [-0.22, 0.22]:
-			_box(course, Vector3(3.0 + dx, 0.22, 6.35 + dz),
-				Vector3(0.06, 0.45, 0.06), prop, false)
+	# 椅子（ギャラリーの椅子座り用）。座り姿勢の実測（腰の高さ約0.68m、
+	# 足裏の高さ約0.53m、腰の前後位置z約6.52m）に合わせ、座面を広く高くし、
+	# 短い脚が届く足置きを付ける。デフォルメ体向けの寸法で、実寸の椅子ではない。
+	_box(course, Vector3(3.0, 0.51, 6.45), Vector3(0.85, 0.08, 0.8), prop, false)
+	_box(course, Vector3(3.0, 0.95, 6.87), Vector3(0.85, 0.95, 0.08), prop, false)
+	for dx in [-0.36, 0.36]:
+		for dz in [-0.33, 0.33]:
+			_box(course, Vector3(3.0 + dx, 0.24, 6.45 + dz),
+				Vector3(0.08, 0.48, 0.08), prop, false)
+	# 足置き。座り姿勢で浮く足裏（高さ約0.53m）の下に置く。
+	_box(course, Vector3(3.0, 0.47, 6.02), Vector3(0.8, 0.06, 0.18), prop, false)
 	# 拾う対象の小物。
 	_box(course, Vector3(3.0, 0.15, -3.7), Vector3(0.3, 0.3, 0.3),
 		Color(0.8, 0.5, 0.2), false)
@@ -377,16 +381,18 @@ func _update_input() -> void:
 func _update_camera() -> void:
 	var target: Vector3 = _character.global_position + Vector3(0, 1.1, 0)
 	if _eval_camera != "":
-		# docs/evaluation.mdの共通カメラ。方向は固定し、位置だけ追従する。
-		var offset := Vector3(5.5, 0.5, 0)
+		# docs/evaluation.mdの共通カメラが基準。方向は固定し、位置だけ追従する。
+		# ただしデフォルメ体は頭が大きく画面占有率が他実装より大きいため、
+		# 距離だけを1.25倍に引く局所逸脱とする（FOV・注視点・追従は共通）。
+		var offset := Vector3(6.9, 0.6, 0)
 		if _eval_camera == "front":
-			offset = Vector3(0, 0.5, -5.5)
+			offset = Vector3(0, 0.6, -6.9)
 		elif _eval_camera == "diag":
-			offset = Vector3(3.9, 1.3, 3.9)
+			offset = Vector3(4.9, 1.6, 4.9)
 			if _gallery:
 				# 静止した日常動作は正面寄り斜めから見る。
 				# 距離・高さ・注視点は代表カットと同じ。
-				offset = Vector3(3.9, 1.3, -3.9)
+				offset = Vector3(4.9, 1.6, -4.9)
 		_camera.global_position = target + offset
 		_camera.look_at(target)
 		return
