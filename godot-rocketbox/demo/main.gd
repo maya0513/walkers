@@ -127,17 +127,21 @@ func _build_course() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0.82, 0.85, 0.88)
+	# 背景と地面を中間色にして、白く霞んだ見え方と体の埋没を避ける。
+	e.background_color = Color(0.68, 0.71, 0.73)
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color(1, 1, 1)
-	e.ambient_light_energy = 0.65
+	e.ambient_light_energy = 0.55
+	e.fog_enabled = false
+	e.glow_enabled = false
 	env.environment = e
 	world_root.add_child(env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-50, -30, 0)
+	sun.light_energy = 1.0
 	sun.shadow_enabled = true
 	world_root.add_child(sun)
-	_box(Vector3(2, -0.05, 2), Vector3(30, 0.1, 60), Color(0.58, 0.60, 0.62), true)
+	_box(Vector3(2, -0.05, 2), Vector3(30, 0.1, 60), Color(0.46, 0.49, 0.52), true)
 	# 進行レーンの目印（2m間隔。接地が読めるようにする）
 	for i in range(-6, 9):
 		_box(Vector3(0, 0.005, i * 2.0), Vector3(2.4, 0.01, 0.12), Color(0.9, 0.9, 0.9), false)
@@ -161,26 +165,36 @@ const TERRAIN_HEIGHT := 0.64
 func _build_terrain() -> void:
 	var slope_len := sqrt(3.2 * 3.2 + TERRAIN_HEIGHT * TERRAIN_HEIGHT)
 	var angle := rad_to_deg(atan2(TERRAIN_HEIGHT, 3.2))
-	# 坂: x=1.9..5.1 で高さ0..0.64
+	# 坂: x=1.9..5.1 で高さ0..0.64。側面を地面まで下ろして浮いた板に見せない
+	# （側面は見た目だけ。当たり判定は従来の板のまま）。
 	var slope := _box(Vector3(3.5, TERRAIN_HEIGHT / 2.0 - 0.04, SLOPE_LANE_Z),
-			Vector3(slope_len, 0.08, 2.4), Color(0.62, 0.58, 0.52), true)
+			Vector3(slope_len, 0.08, 2.4), Color(0.59, 0.55, 0.49), true)
 	slope.rotation_degrees.z = angle
-	# 台: x=5.1..6.1、上面0.64
+	for side in [-1.18, 1.18]:
+		var skirt := _box(Vector3(3.5, TERRAIN_HEIGHT / 2.0 - 0.30, SLOPE_LANE_Z + side),
+				Vector3(slope_len, 0.72, 0.04), Color(0.35, 0.33, 0.30), false)
+		skirt.rotation_degrees.z = angle
+	# 台: x=5.1..6.1、上面0.64。下部を塞いで立体に見せる。
 	_box(Vector3(5.6, TERRAIN_HEIGHT - 0.04, SLOPE_LANE_Z),
-			Vector3(1.0, 0.08, 2.4), Color(0.62, 0.58, 0.52), true)
-	for px in [5.2, 6.0]:
-		for pz in [SLOPE_LANE_Z - 1.1, SLOPE_LANE_Z + 1.1]:
-			_box(Vector3(px, TERRAIN_HEIGHT / 2.0, pz),
-					Vector3(0.08, TERRAIN_HEIGHT, 0.08), Color(0.52, 0.48, 0.42), false)
-	# 階段: x=6.1..9.3 で高さ0.64..0。坂状の板の上に踏み面の板を並べる
+			Vector3(1.0, 0.08, 2.4), Color(0.59, 0.55, 0.49), true)
+	_box(Vector3(5.6, TERRAIN_HEIGHT / 2.0 - 0.04, SLOPE_LANE_Z),
+			Vector3(0.96, TERRAIN_HEIGHT, 2.36), Color(0.40, 0.38, 0.34), false)
+	# 階段: x=6.1..9.3 で高さ0.64..0。坂状の板の上に踏み面の板を並べ、
+	# 各段の下部を地面まで塞ぐ。
 	var ramp := _box(Vector3(7.7, TERRAIN_HEIGHT / 2.0 - 0.04, SLOPE_LANE_Z),
-			Vector3(slope_len, 0.08, 2.4), Color(0.58, 0.54, 0.48), true)
+			Vector3(slope_len, 0.08, 2.4), Color(0.55, 0.51, 0.45), true)
 	ramp.rotation_degrees.z = -angle
+	for side in [-1.18, 1.18]:
+		var skirt := _box(Vector3(7.7, TERRAIN_HEIGHT / 2.0 - 0.30, SLOPE_LANE_Z + side),
+				Vector3(slope_len, 0.72, 0.04), Color(0.35, 0.33, 0.30), false)
+		skirt.rotation_degrees.z = -angle
 	for i in 6:
 		var cx := 6.1 + (i + 0.5) * (3.2 / 6.0)
 		var top := TERRAIN_HEIGHT - 0.2 * (cx - 6.1) + 0.03
 		_box(Vector3(cx, top - 0.03, SLOPE_LANE_Z),
-				Vector3(0.56, 0.06, 2.4), Color(0.66, 0.62, 0.56), false)
+				Vector3(0.56, 0.06, 2.4), Color(0.63, 0.59, 0.53), false)
+		_box(Vector3(cx, (top - 0.06) / 2.0, SLOPE_LANE_Z),
+				Vector3(0.52, top - 0.06, 2.36), Color(0.42, 0.40, 0.36), false)
 
 
 func _box(pos: Vector3, size: Vector3, color: Color, collide: bool) -> Node3D:
@@ -460,12 +474,13 @@ func _process(_delta: float) -> void:
 
 
 func _update_preview_camera() -> void:
+	# 体が画面高さの4〜6割になる距離（身長1.72m、FOV50で約5割）。
 	var target := character.global_position + Vector3(0, 1.1, 0)
-	var offset := Vector3(5.5, 0.5, 0)
+	var offset := Vector3(3.8, 0.5, 0)
 	if camera_kind == "front":
-		offset = Vector3(0, 0.5, -5.5)
+		offset = Vector3(0, 0.5, -3.8)
 	elif camera_kind == "diag":
-		offset = Vector3(3.9, 1.3, 3.9)
+		offset = Vector3(2.7, 0.9, 2.7)
 	camera.global_position = target + offset
 	camera.look_at(target)
 
