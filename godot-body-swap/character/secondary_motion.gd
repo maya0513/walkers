@@ -83,28 +83,34 @@ const PROFILE_ALIASES := {"rocketbox-facial": "rocketbox"}
 # 表情プリセット。シェイプキー名への重み辞書。
 const EXPRESSIONS := {
 	"neutral": {},
+	# 眉と口角を主手がかり、頬と目を補助として強める。個別キーは
+	# 1.00以下、主手がかりは0.90以下に収める（READMEの判定基準）。
 	"smile": {
-		"AK_44_MouthSmileLeft": 0.8, "AK_45_MouthSmileRight": 0.8,
-		"AK_07_CheekSquintLeft": 0.5, "AK_08_CheekSquintRight": 0.5,
-		"AK_19_EyeSquintLeft": 0.3, "AK_20_EyeSquintRight": 0.3,
-		"AK_03_BrowInnerUp": 0.2,
+		"AK_44_MouthSmileLeft": 0.9, "AK_45_MouthSmileRight": 0.9,
+		"AK_07_CheekSquintLeft": 0.85, "AK_08_CheekSquintRight": 0.85,
+		"AK_19_EyeSquintLeft": 0.45, "AK_20_EyeSquintRight": 0.45,
+		"AA_VI_12_I": 0.35,
 	},
 	"surprise": {
-		"AK_03_BrowInnerUp": 0.8,
-		"AK_04_BrowOuterUpLeft": 0.7, "AK_05_BrowOuterUpRight": 0.7,
-		"AK_21_EyeWideLeft": 0.8, "AK_22_EyeWideRight": 0.8,
-		"AK_25_JawOpen": 0.45,
+		"AK_03_BrowInnerUp": 0.9,
+		"AK_04_BrowOuterUpLeft": 0.85, "AK_05_BrowOuterUpRight": 0.85,
+		"AK_21_EyeWideLeft": 0.85, "AK_22_EyeWideRight": 0.85,
+		"AK_25_JawOpen": 0.5,
+		"AK_32_MouthFunnel": 0.35,
 	},
 	"angry": {
 		"AK_01_BrowDownLeft": 0.9, "AK_02_BrowDownRight": 0.9,
-		"AK_19_EyeSquintLeft": 0.6, "AK_20_EyeSquintRight": 0.6,
-		"AK_30_MouthFrownLeft": 0.4, "AK_31_MouthFrownRight": 0.4,
-		"AK_27_MouthClose": 0.6,
+		"AK_19_EyeSquintLeft": 0.75, "AK_20_EyeSquintRight": 0.75,
+		"AK_07_CheekSquintLeft": 0.4, "AK_08_CheekSquintRight": 0.4,
+		"AK_30_MouthFrownLeft": 0.75, "AK_31_MouthFrownRight": 0.75,
+		"AK_27_MouthClose": 0.85,
+		"AK_38_MouthPucker": 0.3,
 	},
 	"sad": {
-		"AK_03_BrowInnerUp": 0.7,
-		"AK_30_MouthFrownLeft": 0.8, "AK_31_MouthFrownRight": 0.8,
-		"AK_19_EyeSquintLeft": 0.2, "AK_20_EyeSquintRight": 0.2,
+		"AK_03_BrowInnerUp": 0.9,
+		"AK_30_MouthFrownLeft": 0.9, "AK_31_MouthFrownRight": 0.9,
+		"AK_19_EyeSquintLeft": 0.35, "AK_20_EyeSquintRight": 0.35,
+		"AK_27_MouthClose": 0.35,
 	},
 }
 const BLINK_KEYS := ["AK_09_EyeBlinkLeft", "AK_10_EyeBlinkRight"]
