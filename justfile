@@ -47,19 +47,22 @@ record-godot-100style:
     export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"
     mkdir -p godot-100style/previews
+    # 代表カットもSubViewport強制描画で撮る。画面ロック中は
+    # --write-movieのフレームが凍結するため。stride2で30fps分を撮る。
     for cam in front side diag; do
         frames=$(mktemp -d)
-        timeout 300 {{godot}} --display-driver wayland --rendering-driver vulkan \
-            --write-movie "$frames/frame.png" --fixed-fps 60 --resolution 1280x720 \
-            --path godot-100style -- --preview --camera="$cam"
-        ffmpeg -nostdin -y -loglevel error -framerate 60 -i "$frames/frame%08d.png" \
-            -vf "scale=960:540,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p \
-            -movflags +faststart "godot-100style/previews/godot-100style-$cam-1x.mp4"
+        timeout 1800 {{godot}} --display-driver wayland --rendering-driver opengl3 \
+            --fixed-fps 60 --resolution 960x540 \
+            --path godot-100style -- --preview --camera="$cam" \
+            --capture="$frames" --capture-stride=2
         ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \
+            -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
+            -movflags +faststart "godot-100style/previews/godot-100style-$cam-1x.mp4"
+        ffmpeg -nostdin -y -loglevel error -framerate 15 -i "$frames/frame%08d.png" \
             -vf "scale=960:540" -c:v libx264 -crf 26 -pix_fmt yuv420p \
             -movflags +faststart "godot-100style/previews/godot-100style-$cam-0.5x.mp4"
         if [ "$cam" = side ]; then
-            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000180.png" \
+            ffmpeg -nostdin -y -loglevel error -i "$frames/frame00000090.png" \
                 -vf "scale=960:540" godot-100style/previews/godot-100style-side.png
         fi
         rm -rf "$frames"
@@ -67,7 +70,7 @@ record-godot-100style:
     # ギャラリーはSubViewport強制描画。画面ロック中のWayland提示間引きを
     # 避けるためx11で撮る。
     frames=$(mktemp -d)
-    timeout 300 {{godot}} --display-driver x11 --rendering-driver vulkan \
+    timeout 1800 {{godot}} --display-driver x11 --rendering-driver vulkan \
         --fixed-fps 60 --path godot-100style \
         -- --gallery --camera=diag --capture="$frames" --capture-stride=2
     ffmpeg -nostdin -y -loglevel error -framerate 30 -i "$frames/frame%08d.png" \

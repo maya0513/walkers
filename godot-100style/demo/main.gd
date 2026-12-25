@@ -23,6 +23,13 @@ var _preview := false
 var _record := false
 var _gallery := false
 var _preview_camera := "side"
+var _capture_dir := ""
+var _capture_index := 0
+var _capture_stride := 1
+var _capture_frame := 0
+var _capture_started := false
+var _world: Node
+var _viewport: SubViewport
 var _segments: Array[Dictionary] = []
 var _segment_index := -1
 var _segment_frame := 0
@@ -55,6 +62,11 @@ var _csv: FileAccess
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
+	for arg in args:
+		if arg == "--gallery" or arg.begins_with("--capture="):
+			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+			Engine.max_fps = 0
+			break
 	_replay = "--replay" in args or "--preview" in args
 	_preview = "--preview" in args
 	_record = "--record" in args
@@ -67,18 +79,38 @@ func _ready() -> void:
 	for arg in args:
 		if arg.begins_with("--camera="):
 			_preview_camera = arg.trim_prefix("--camera=")
+		elif arg.begins_with("--capture="):
+			_capture_dir = arg.trim_prefix("--capture=")
+		elif arg.begins_with("--capture-stride="):
+			_capture_stride = maxi(1, int(arg.trim_prefix("--capture-stride=")))
+	_world = self
+	if _capture_dir != "":
+		# 画面ロック中の提示間引きを避けるため、撮影はSubViewportの
+		# 強制描画で行う（ギャラリーと同じ方式）。
+		_viewport = SubViewport.new()
+		_viewport.size = Vector2i(960, 540)
+		_viewport.own_world_3d = true
+		_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var container := SubViewportContainer.new()
+		container.set_anchors_preset(Control.PRESET_FULL_RECT)
+		container.stretch = true
+		add_child(container)
+		container.add_child(_viewport)
+		_world = _viewport
 	_build_course()
 	_character = CharacterScene.instantiate()
-	add_child(_character)
+	_world.add_child(_character)
 	_character.global_position = Vector3(0, 0.1, 6)
 	_skeleton = _character.get_node("Visual/gray_humanoid/Humanoid/Skeleton3D")
 	_foot_left = _skeleton.find_bone("LeftFoot")
 	_foot_right = _skeleton.find_bone("RightFoot")
 	_camera = Camera3D.new()
 	_camera.fov = 50.0
-	add_child(_camera)
+	_world.add_child(_camera)
+	if _viewport:
+		_camera.current = true
 	var layer := CanvasLayer.new()
-	add_child(layer)
+	_world.add_child(layer)
 	_label = Label.new()
 	_label.position = Vector2(16, 12)
 	_label.add_theme_font_size_override("font_size", 20)
@@ -96,8 +128,47 @@ func _ready() -> void:
 		_next_segment()
 
 
+func _process(_delta: float) -> void:
+	if _capture_dir != "" and not _capture_started:
+		_capture_started = true
+		_run_capture()
+
+
+func _run_capture() -> void:
+	# 画面ロック中の提示間引きで--write-movieが凍結するため、
+	# 物理とアニメーションを固定60fpsで手動で進め、強制描画で撮る。
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 0
+	set_physics_process(false)
+	_character.set_physics_process(false)
+	var tree: AnimationTree = null
+	for child in _character.get_children():
+		if child is AnimationTree:
+			tree = child
+	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	DirAccess.make_dir_recursive_absolute(_capture_dir)
+	while _segment_index < _segments.size():
+		_frame += 1
+		_replay_step()
+		if _segment_index >= _segments.size():
+			break
+		_character._physics_process(1.0 / 60.0)
+		tree.advance(1.0 / 60.0)
+		_update_camera()
+		if _capture_frame % _capture_stride == 0:
+			_skeleton.force_update_all_bone_transforms()
+			RenderingServer.force_draw(false)
+			await RenderingServer.frame_post_draw
+			var image := _viewport.get_texture().get_image()
+			image.save_png(_capture_dir.path_join("frame%08d.png" % _capture_index))
+			_capture_index += 1
+		_capture_frame += 1
+	print("CAPTURE_DONE frames=", _capture_index)
+	get_tree().quit()
+
+
 func _physics_process(_delta: float) -> void:
-	if _gallery:
+	if _gallery or _capture_dir != "":
 		return
 	_frame += 1
 	if _replay:
@@ -398,7 +469,7 @@ func _build_course() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-50, -30, 0)
 	sun.shadow_enabled = true
-	add_child(sun)
+	_world.add_child(sun)
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
@@ -407,7 +478,7 @@ func _build_course() -> void:
 	e.ambient_light_color = Color(0.7, 0.72, 0.75)
 	e.ambient_light_energy = 0.8
 	env.environment = e
-	add_child(env)
+	_world.add_child(env)
 
 	_box(Vector3(0, -0.5, 0), Vector3(70, 1, 70), Color.WHITE, true) # 地面（チェッカー）
 	# 直線レーンの目盛り
@@ -462,7 +533,7 @@ func _box(pos: Vector3, size: Vector3, color: Color, checker := false,
 			bm.material = mat
 		mesh.mesh = bm
 		body.add_child(mesh)
-	add_child(body)
+	_world.add_child(body)
 	return body
 
 
@@ -478,4 +549,4 @@ func _label3d(text: String, pos: Vector3) -> void:
 	label.font_size = 96
 	label.pixel_size = 0.005
 	label.modulate = Color(0.85, 0.87, 0.90) if _preview else Color(0.15, 0.15, 0.18)
-	add_child(label)
+	_world.add_child(label)
