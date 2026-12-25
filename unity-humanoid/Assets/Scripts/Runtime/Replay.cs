@@ -162,7 +162,7 @@ public class Replay : MonoBehaviour
             new Segment{name="run", duration=4f, targetSpeed=jogSpeed, headingDeg=180f},
             new Segment{name="stop", duration=2f, targetSpeed=0f, headingDeg=180f},
             new Segment{name="turn90", duration=4f, targetSpeed=walkSpeed, headingDeg=-90f},
-            new Segment{name="slope", duration=8f, targetSpeed=walkSpeed, headingDeg=-90f},
+            new Segment{name="slope", duration=11f, targetSpeed=walkSpeed, headingDeg=-90f},
         };
     }
 
@@ -412,9 +412,9 @@ public class Replay : MonoBehaviour
             tex = new Texture2D(960, 540, TextureFormat.RGB24, false);
         }
         Vector3 target = pos + Vector3.up * 1.1f;
-        Vector3 offset = cameraName == "front" ? new Vector3(0, 0.5f, -5.5f)
-            : cameraName == "side" ? new Vector3(5.5f, 0.5f, 0)
-            : new Vector3(3.9f, 1.3f, 3.9f);
+        Vector3 offset = cameraName == "front" ? new Vector3(0, 0.35f, -3.85f)
+            : cameraName == "side" ? new Vector3(3.85f, 0.35f, 0)
+            : new Vector3(2.73f, 0.91f, 2.73f);
         cam.transform.position = target + offset;
         cam.transform.LookAt(target);
         cam.targetTexture = rt;
@@ -433,6 +433,7 @@ public class Replay : MonoBehaviour
         var li = lightGo.AddComponent<Light>();
         li.type = LightType.Directional;
         li.intensity = 0.9f;
+        li.shadows = LightShadows.Soft;
         lightGo.transform.rotation = Quaternion.Euler(50, -30, 0);
         RenderSettings.ambientLight = new Color(0.35f, 0.35f, 0.4f);
 
@@ -449,21 +450,30 @@ public class Replay : MonoBehaviour
         gm.mainTexture = gridTex;
         gm.mainTextureScale = new Vector2(120, 120);
         ground.GetComponent<Renderer>().sharedMaterial = gm;
+        Destroy(ground.GetComponent<Collider>());
 
         var rampMat = new Material(Shader.Find("Standard"));
-        rampMat.color = new Color(0.6f, 0.62f, 0.66f);
+        rampMat.color = new Color(0.42f, 0.45f, 0.5f);
+        var edgeMat = new Material(Shader.Find("Standard"));
+        edgeMat.color = new Color(0.15f, 0.16f, 0.18f);
         if (mode == "preview")
         {
             // 坂: x -5..-9 で高さ0→1、台 -9..-11、階段 -11..-13
-            AddBox(new Vector3(-7, 0.25f, -25), new Vector3(4.12f, 0.1f, 8), rampMat, new Vector3(0, 0, -14.04f));
-            AddBox(new Vector3(-10, 0.5f, -25), new Vector3(2, 1, 8), rampMat, Vector3.zero);
+            AddBox(new Vector3(-7, 0.45f, -25), new Vector3(4.12f, 0.1f, 4), rampMat, new Vector3(0, 0, -14.04f));
+            AddBox(new Vector3(-10, 0.5f, -25), new Vector3(2, 1, 4), rampMat, Vector3.zero);
             for (int i = 0; i < 5; i++)
-                AddBox(new Vector3(-11.2f - 0.4f * i, (1f - 0.2f * (i + 1)) / 2f, -25),
-                    new Vector3(0.4f, 1f - 0.2f * (i + 1), 8), rampMat, Vector3.zero);
+            {
+                float top = 1f - 0.2f * (i + 1);
+                AddBox(new Vector3(-11.2f - 0.4f * i, top / 2f, -25),
+                    new Vector3(0.4f, top, 4), rampMat, Vector3.zero);
+                // 段鼻の濃色ストリップ（踏面と蹴上げの境目を見せる）
+                AddBox(new Vector3(-11.03f - 0.4f * i, top - 0.025f, -25),
+                    new Vector3(0.06f, 0.05f, 4), edgeMat, Vector3.zero);
+            }
         }
         else
         {
-            AddBox(new Vector3(0, 0.25f, -12), new Vector3(5, 0.1f, 4.12f), rampMat, new Vector3(14.04f, 0, 0));
+            AddBox(new Vector3(0, 0.45f, -12), new Vector3(5, 0.1f, 4.12f), rampMat, new Vector3(14.04f, 0, 0));
             AddBox(new Vector3(0, 0.5f, -15), new Vector3(5, 1, 2), rampMat, Vector3.zero);
             for (int i = 0; i < 5; i++)
                 AddBox(new Vector3(0, (1f - 0.2f * (i + 1)) / 2f, -16.2f - 0.4f * i),
@@ -478,6 +488,7 @@ public class Replay : MonoBehaviour
         box.transform.localScale = scale;
         box.transform.rotation = Quaternion.Euler(euler);
         box.GetComponent<Renderer>().sharedMaterial = mat;
+        Destroy(box.GetComponent<Collider>()); // 見た目のみ。当たり判定は地面高さ関数
     }
 }
 
