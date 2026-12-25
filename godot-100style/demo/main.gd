@@ -27,7 +27,6 @@ var _capture_dir := ""
 var _capture_index := 0
 var _capture_stride := 1
 var _capture_frame := 0
-var _capture_started := false
 var _world: Node
 var _viewport: SubViewport
 var _segments: Array[Dictionary] = []
@@ -128,47 +127,8 @@ func _ready() -> void:
 		_next_segment()
 
 
-func _process(_delta: float) -> void:
-	if _capture_dir != "" and not _capture_started:
-		_capture_started = true
-		_run_capture()
-
-
-func _run_capture() -> void:
-	# 画面ロック中の提示間引きで--write-movieが凍結するため、
-	# 物理とアニメーションを固定60fpsで手動で進め、強制描画で撮る。
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	Engine.max_fps = 0
-	set_physics_process(false)
-	_character.set_physics_process(false)
-	var tree: AnimationTree = null
-	for child in _character.get_children():
-		if child is AnimationTree:
-			tree = child
-	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	DirAccess.make_dir_recursive_absolute(_capture_dir)
-	while _segment_index < _segments.size():
-		_frame += 1
-		_replay_step()
-		if _segment_index >= _segments.size():
-			break
-		_character._physics_process(1.0 / 60.0)
-		tree.advance(1.0 / 60.0)
-		_update_camera()
-		if _capture_frame % _capture_stride == 0:
-			_skeleton.force_update_all_bone_transforms()
-			RenderingServer.force_draw(false)
-			await RenderingServer.frame_post_draw
-			var image := _viewport.get_texture().get_image()
-			image.save_png(_capture_dir.path_join("frame%08d.png" % _capture_index))
-			_capture_index += 1
-		_capture_frame += 1
-	print("CAPTURE_DONE frames=", _capture_index)
-	get_tree().quit()
-
-
 func _physics_process(_delta: float) -> void:
-	if _gallery or _capture_dir != "":
+	if _gallery:
 		return
 	_frame += 1
 	if _replay:
@@ -179,6 +139,18 @@ func _physics_process(_delta: float) -> void:
 	_update_label()
 	if _replay:
 		_sample_metrics()
+	# 画面ロック中の提示間引きで--write-movieが凍結するため、
+	# SubViewportの強制描画で撮る。
+	if _capture_dir != "" and _segment_index < _segments.size():
+		if _capture_frame % _capture_stride == 0:
+			DirAccess.make_dir_recursive_absolute(_capture_dir)
+			_skeleton.force_update_all_bone_transforms()
+			RenderingServer.force_draw(false)
+			await RenderingServer.frame_post_draw
+			var image := _viewport.get_texture().get_image()
+			image.save_png(_capture_dir.path_join("frame%08d.png" % _capture_index))
+			_capture_index += 1
+		_capture_frame += 1
 
 
 # --- 入力再生 ---
