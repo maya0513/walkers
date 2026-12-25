@@ -177,11 +177,14 @@ func _update_camera() -> void:
 		camera.global_position = target + offset
 		camera.look_at(target)
 		return
-	var offset := Vector3(3.9, 1.3, 3.9)
+	# 局所逸脱: 規約の距離約5.5mでは体が画面高さの約3割しかなく
+	# 歩容が読めないため、方位・仰角とFOV・注視点は規約どおりのまま
+	# 距離だけ約0.65倍（約3.6m、占有率約5割）に寄せる。
+	var offset := Vector3(2.5, 0.85, 2.5)
 	if camera_kind == "front":
-		offset = Vector3(0, 0.5, -5.5)
+		offset = Vector3(0, 0.3, -3.6)
 	elif camera_kind == "side":
-		offset = Vector3(5.5, 0.5, 0)
+		offset = Vector3(3.6, 0.3, 0)
 	camera.global_position = target + offset
 	camera.look_at(target)
 
