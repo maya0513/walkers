@@ -20,7 +20,7 @@ ZIP_SHA256 = "84543297a24fe9900449675837b5b7758c5208d0f56b699d10a3eb362a46530a"
 
 
 def fetch(url, dest):
-    req = urllib.request.Request(url, headers={"User-Agent": "walkers-fetch"})
+    req = urllib.request.Request(url, headers={"User-Agent": "humanoid-playground-fetch"})
     with urllib.request.urlopen(req) as res:
         data = res.read()
     dest.write_bytes(data)

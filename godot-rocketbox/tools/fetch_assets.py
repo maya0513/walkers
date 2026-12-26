@@ -25,7 +25,7 @@ def fetch(url, dest):
         print("fetch", url)
         for attempt in range(8):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "walkers-godot-rocketbox"})
+                req = urllib.request.Request(url, headers={"User-Agent": "humanoid-playground-godot-rocketbox"})
                 with urllib.request.urlopen(req, timeout=30) as res, open(dest + ".part", "wb") as f:
                     while True:
                         chunk = res.read(1 << 20)
@@ -46,7 +46,7 @@ def fetch(url, dest):
 def github_list(repo, commit, path):
     url = f"https://api.github.com/repos/{repo}/contents/{path}?ref={commit}"
     req = urllib.request.Request(url, headers={
-        "Accept": "application/vnd.github+json", "User-Agent": "walkers-godot-rocketbox"})
+        "Accept": "application/vnd.github+json", "User-Agent": "humanoid-playground-godot-rocketbox"})
     with urllib.request.urlopen(req) as res:
         return json.load(res)
 

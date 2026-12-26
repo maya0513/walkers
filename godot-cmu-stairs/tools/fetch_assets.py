@@ -42,7 +42,7 @@ def main() -> int:
             continue
         url = f"{BASE}/{subject_dir}/{name}"
         print(f"fetch {url}")
-        req = urllib.request.Request(url, headers={"User-Agent": "walkers-godot-cmu-stairs"})
+        req = urllib.request.Request(url, headers={"User-Agent": "humanoid-playground-godot-cmu-stairs"})
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = resp.read()
         digest = hashlib.sha256(data).hexdigest()

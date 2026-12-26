@@ -30,7 +30,7 @@ def sha256(path: Path) -> str:
 def download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     print(f"download {url} -> {dest}")
-    req = urllib.request.Request(url, headers={"User-Agent": "walkers-godot-mpfb"})
+    req = urllib.request.Request(url, headers={"User-Agent": "humanoid-playground-godot-mpfb"})
     with urllib.request.urlopen(req) as res, open(dest, "wb") as f:
         while True:
             chunk = res.read(1 << 20)

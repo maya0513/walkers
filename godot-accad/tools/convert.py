@@ -647,7 +647,7 @@ def main():
             "yaw", meta["root_yaw_deg"],
         )
     gltf = {
-        "asset": {"version": "2.0", "generator": "walkers godot-accad convert.py"},
+        "asset": {"version": "2.0", "generator": "humanoid-playground godot-accad convert.py"},
         "scene": 0,
         "scenes": [{"nodes": [0]}],
         "nodes": nodes,
