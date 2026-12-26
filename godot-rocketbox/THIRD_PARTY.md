@@ -21,7 +21,7 @@
 
 - 出所: Scott Petrovic、[Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app)
 - 取得日: 2026-12-24。固定コミット `342da14956893dab0d2a4687588c2ce09f423e01` のraw URLから、選別した30クリップとmanifestを取得しました。
-- ライセンス: アート素材はCC0 1.0。リポジトリへの同梱、商用利用、改変と改変物の配布ができ、クレジットは必須ではありません。コードのMIT部分は同梱も実行もしていません。
+- ライセンス: Mesh2Motionのアート素材はCC0 1.0（同梱・商用・改変・配布可、クレジット必須ではありません）。コードのMIT部分は同梱も実行もしていません。
 - 選別: manifestでQuaternius由来とモーションキャプチャ由来のタグが付いたクリップは除外しました。
 - 加工: `EXT_meshopt_compression` を解凍してGodotで読めるGLBにしました。変換は `tools/convert_clips.mjs`（glTF-Transform 4.5.1、meshoptimizer 1.3.0、Node 24）です。ループ指定は実行時に `character/character.gd` の表で与えます。
 
