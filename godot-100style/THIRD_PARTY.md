@@ -1,9 +1,7 @@
 # 素材とライセンス
 
-godot-100styleの素材の出所、版、加工内容、ライセンスです。
 全体の索引は[リポジトリのTHIRD_PARTY.md](../THIRD_PARTY.md)、
 実装一覧は[README.md](../README.md)にあります。
-対象バージョンはGodot 4.8、Blender 5.3.1です。
 
 コードは[MIT](LICENSE)、モデルの形状とウェイトはCC0、
 100STYLE由来の15動作はCC BY 4.0です。完成GLBを使う場合も、
