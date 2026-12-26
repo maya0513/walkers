@@ -2,6 +2,8 @@
 
 歩行や走行の「きれいさ」は、一つの関節の角度だけでは決まりません。身体を無理なく支える姿勢、足へ体重を渡す順番、左右の脚と腕のつながりが、ひと続きになっていることが大切です。ここでは平地で前へ進む成人の、落ち着いた歩行と軽いジョギングを見ます。短距離走の全力疾走や競歩とは分けて考えます。
 
+数値は集団の観察で、個人差があります。全員に同じ角度や数値を求める基準としてではなく、動きの流れを見る手掛かりとして読みます。研究ごとの目的と条件は参考文献に、角度の定義など個別の注意は本文の各所に書きます。
+
 ## 速度、歩幅、歩調を一緒に見る
 
 歩調は、一分間に左右合わせて何歩踏むかというテンポです。一歩の長さは左右の接地位置の間隔、一周期の長さは同じ足の接地から次の接地までに進む距離です。左右が対称なら一周期には二歩が入り、次の関係になります。
@@ -11,9 +13,9 @@
 
 同じ速度で進んでいても、細かい歩幅で速く足を出す姿と、もう少し長い歩幅で落ち着いて足を出す姿では、印象が変わります。足だけの速さを見るのでなく、身体がどれだけ前へ進んだ間に、左右の足を何回置いたかを見ます。
 
-CADENCE-adultsの21〜40歳を対象にした研究では、3.0mph（約1.34m/s）の条件で歩調は平均113.6歩/分、標準偏差6.1、観測範囲101〜127でした。[11] 同じ速度でも個人差があります。この研究の主目的は歩調と運動強度の関係であり、「美しい歩行は何歩/分」と決めるものではありません。100・130歩/分という強度判定用の目安も、姿勢や動作品質の合格線とは別です。
+CADENCE-adultsの21〜40歳を対象にした研究では、3.0mph（約1.34m/s）の条件で歩調は平均113.6歩/分、標準偏差6.1、観測範囲101〜127でした。[11] 同じ速度でも個人差があります。
 
-下の比較は、歩調と歩幅の関係だけを切り出した計算例です。どちらも1.4m/sですが、後者は少しゆったりしたテンポで、一歩が長くなります。長い周期なら自然になる、という意味ではありません。歩幅を長くすることと、膝を突っ張って遠くへ踵を投げ出すことは同じではありません。支持脚の上を身体が通り、後ろの足から次の支持へ荷重を渡す流れを保ちます。
+下の比較は、歩調と歩幅の関係だけを切り出した計算例です。どちらも1.4m/sですが、後者は少しゆったりしたテンポで、一歩が長くなります。歩幅を長くすることと、膝を突っ張って遠くへ踵を投げ出すことは同じではありません。支持脚の上を身体が通り、後ろの足から次の支持へ荷重を渡す流れを保ちます。
 
 | 同じ1.4m/sでの比較 | 一周期 | 歩調 | 一歩の長さ | 一周期の進行距離 |
 |---|---:|---:|---:|---:|
@@ -28,9 +30,9 @@ Fukuchiらの歩行データには、若年成人と高齢者を合わせた42�
 
 歩くときは目線を前へ向け、頭を起こします。首や肩をすくめず、背中を丸めて胸だけを前へ突き出す姿勢にも、腰を反らせる姿勢にもしません。Mayo Clinicの歩行ガイドは、首・肩・背中を緩め、肘を軽く曲げて自由に腕を振り、背中を前後へ反らさずに保つことを挙げています。[1]
 
-腕は、反対側の脚と組み合わさって前後へ動きます。左脚が前へ出るときは右腕が前へ出る、というつながりです。脇を張って腕を左右へ振り回す必要はありません。胸郭や骨盤には歩みに伴う小さな動きがありますが、肩を意識的に大きく回し続けることが目的ではありません。普通の腕振りは小さな肩のトルクで行われ、腕を意図的に止めるよりエネルギー消費が小さかった、という歩行実験もあります。[2]
+腕は、反対側の脚と組み合わさって前後へ動きます。左脚が前へ出るときは右腕が前へ出る、というつながりです。脇を張って腕を左右へ振り回す必要はありません。胸郭や骨盤には歩みに伴う小さな動きがあります。普通の腕振りは小さな肩のトルクで行われ、腕を意図的に止めるよりエネルギー消費が小さかった、という歩行実験もあります。[2]
 
-ジョギングでも、頭を水平に保ち、肩と腕を楽にします。Special Olympicsの長距離走指導は、腕を肩から無理なく前後へ振ることを勧めています。[3] 進む勢いに伴う前傾と、腰から折れてうつむく姿勢は、見た目にも違います。軽いジョギングでは、上体を長く保ち、前のめりを強調しない姿が一つの基準になります。これは表現の選択であり、すべての速度・競技の走りへ同じ角度を当てはめるものではありません。
+ジョギングでも、頭を水平に保ち、肩と腕を楽にします。Special Olympicsの長距離走指導は、腕を肩から無理なく前後へ振ることを勧めています。[3] 進む勢いに伴う前傾と、腰から折れてうつむく姿勢は、見た目にも違います。軽いジョギングでは、上体を長く保ち、前のめりを強調しない姿が一つの基準になります。
 
 ## ジョギングの腕は、胸郭と一緒に前後へ通す
 
@@ -42,13 +44,13 @@ Fukuchiらの歩行データには、若年成人と高齢者を合わせた42�
 
 ![胸郭に対する腕の前後の流れと、肘の屈曲角・内角の違い](images/jogging_arms.svg)
 
-腕と上半身を別々の振り子として眺めるだけでも不十分です。Pontzerらは10名の歩行・走行を調べ、脚から骨盤、体幹、肩、腕へ動きが伝わり、腕が体幹や頭の回旋を和らげるという見方を支持しています。[14] 自然な腕振りを観察する手掛かりは、肩を大きく回すことより、反対脚の運びと胸郭・腕の流れが無理なくつながっているかです。全員に同じ角度や同じ位相を指定する結論ではありません。
+腕と上半身を別々の振り子として眺めるだけでも不十分です。Pontzerらは10名の歩行・走行を調べ、脚から骨盤、体幹、肩、腕へ動きが伝わり、腕が体幹や頭の回旋を和らげるという見方を支持しています。[14] 自然な腕振りを観察する手掛かりは、肩を大きく回すことより、反対脚の運びと胸郭・腕の流れが無理なくつながっているかです。
 
 ## 胴体は、脚から肩へ小さく動きを受け渡す
 
 胴体を一つの硬い箱として見ると、足だけが交互に動く姿になりがちです。骨盤には、横から見た前後の傾き、正面から見た左右の傾き、上から見た水平の回旋という異なる動きがあります。Fukuchiらの歩行データの図2・3では、それぞれをA・B・Cの波形として分けて確認できます。[12] 水平回旋だけを足すことと、支持する脚が替わる間の身体の運びを表すことは同じではありません。
 
-正面からは、片脚で支える間に骨盤と胸がどう並び、次の脚へどう移るかを見ます。骨盤を完全な水平に凍らせる必要はありませんが、遊脚側を大きく落としたり、胸ごと左右へ振り回したりすることが目標でもありません。横からは、腰を折ったり反らしたりせず、脚が身体を受け止める動きに小さな前後の傾きがつながるかを見ます。これは上記データを読むための観察の手掛かりであり、特定の傾きが全員に正しいという指示ではありません。
+正面からは、片脚で支える間に骨盤と胸がどう並び、次の脚へどう移るかを見ます。骨盤を完全な水平に凍らせる必要はありませんが、遊脚側を大きく落としたり、胸ごと左右へ振り回したりすることが目標でもありません。横からは、腰を折ったり反らしたりせず、脚が身体を受け止める動きに小さな前後の傾きがつながるかを見ます。
 
 上から見ると、脚に伴う骨盤の回旋と、胸・肩・腕の回旋には相対的な動きがあります。Pontzerらの実験は、骨盤、体幹、肩、腕がつながり、腕が体幹と頭の回旋を和らげるという見方を支持しています。[14] 骨盤と肩を常に同じ角度で逆向きに回す規則でも、上半身を自分で強くねじる指導でもありません。背骨に沿って少しずつ向きが変わり、肩と反対脚が協調する流れを見ると、腰だけをねじる姿と区別できます。頭も胴体へ無理なくつながり、空間に留まった頭を首が引っ張るような姿にはしません。
 
@@ -58,7 +60,7 @@ Fukuchiらの歩行データには、若年成人と高齢者を合わせた42�
 
 正面から見ると、自然な歩行の足は、左右へ広げたまま平行移動しているわけではありません。支持する脚の上へ身体が移り、反対の足は前へ抜けて次の接地へ向かいます。膝とつま先が大きく外へ向き続ける姿や、左右へ大きく踏み出す姿とは区別できます。
 
-走るときの足の通り道は、歩くときより身体の中心に近づきます。3m/sで10人を調べたArellanoとKramの研究では、走行時には狭い足幅が自然に選ばれ、腕振りと合わせて左右のバランスやエネルギー消費に関係していました。[4] ただし、「狭い」を「左右の足を完全に重ねる」と読む必要はありません。足幅の測り方、身体の大きさ、速度にも違いがあり、全員に同じ数値を押し付ける研究ではありません。
+走るときの足の通り道は、歩くときより身体の中心に近づきます。3m/sで10人を調べたArellanoとKramの研究では、走行時には狭い足幅が自然に選ばれ、腕振りと合わせて左右のバランスやエネルギー消費に関係していました。[4] ただし、「狭い」を「左右の足を完全に重ねる」と読む必要はありません。足幅の測り方、身体の大きさ、速度にも違いがあります。
 
 左右の足は進行方向に沿った近い通り道を通りますが、反対側へ踏み越えません。Special Olympicsの指導でも、正面から足の交差やつま先の外向きを確認するよう述べています。[3] つま先を一切外へ向けてはいけない、という意味でもありません。大きく開いた脚や、綱渡りのような交差を、普通のジョギングの標準にしないという見方です。
 
@@ -78,7 +80,7 @@ Fukuchiらの歩行データには、若年成人と高齢者を合わせた42�
 
 **踵が上がること、足が地面に対して傾くこと、足首が伸びることは、別の観察です。** 足とすねが一緒に傾けば、足首の角度はあまり変わりません。横から見るときは、足の傾きだけでなく、すねに対して足がどちらへ動くかを追います。荷重を受けてすねが足の上を前へ進む動きから、後半の足首の伸びと前足部での支持へ、身体全体がつながるかを見ます。踵の高さを増やすことだけを「強く蹴る」とは考えません。[7, 15]
 
-Fukuchiらの公開データを独立に集計すると、最後の支持サンプルでの足首の底屈角の中央値は、1.4m/sに近い歩行で約8度、2.5m/sの走行で約14度でした。その前後ではさらに伸び、中央値の最大値はそれぞれ約14度、約20度です。[7, 12] これは異なる接地方法を含む集団の観察で、全員へ同じ角度を求める推奨値ではありません。足首の解剖学的な角度、見た目の足の傾き、キャラクターの骨から求める角度も同一ではありません。参照した版、支持の定義、分布と限界は[足首と離地の独立集計](data/ankle_departure_reference.json)に記録しています。
+Fukuchiらの公開データを独立に集計すると、最後の支持サンプルでの足首の底屈角の中央値は、1.4m/sに近い歩行で約8度、2.5m/sの走行で約14度でした。その前後ではさらに伸び、中央値の最大値はそれぞれ約14度、約20度です。[7, 12] 足首の解剖学的な角度、見た目の足の傾き、キャラクターの骨から求める角度も同一ではありません。参照した版、支持の定義、分布と限界は[足首と離地の独立集計](data/ankle_departure_reference.json)に記録しています。
 
 ![踵接地から前足部支持、離地へ。ジョギングでは異なる初期接触を選ぶ例](images/foot_contact_roll.svg)
 
@@ -111,17 +113,17 @@ Fukuchiらの公開データを独立に集計すると、最後の支持サン�
 
 身体が下がることと、地面から受ける力が弱いことも同じではありません。下降する身体を受け止めて減速する間には、上向きの加速度があっても身体はまだ下がっています。低い位置から上がり始める時期と、地面を強く押す時期を、一枚の姿で同一視しないようにします。接地から押し返しまでの流れは、姿勢と床反力の図を並べて読むと分かりやすくなります。[5, 7]
 
-Fukuchiらの2.5m/s・原著28名を集計すると、支持時間の25〜70%における垂直荷重の最小値は、左右を平均した一人ごとの値の中央値で約1.19体重単位でした。最大荷重が現れる時期の中央値は、支持時間の約41%です。[7] この区間や数値は、全員の走法を採点する基準ではありません。支持中の身体の圧縮と押し返しを観察する際の参考であり、元の正規化された平均信号の限界と分布は[支持中央の荷重の独立集計](data/support_loading_reference.json)に記録しています。
+Fukuchiらの2.5m/s・原著28名を集計すると、支持時間の25〜70%における垂直荷重の最小値は、左右を平均した一人ごとの値の中央値で約1.19体重単位でした。最大荷重が現れる時期の中央値は、支持時間の約41%です。[7] 支持中の身体の圧縮と押し返しを観察する際の参考であり、元の正規化された平均信号の限界と分布は[支持中央の荷重の独立集計](data/support_loading_reference.json)に記録しています。
 
 脚の回収では、膝の曲がりを増やして踵を身体へ寄せながら脚を前へ運び、着地が近づくにつれて再び伸ばす流れを追います。回収、前への送り、伸ばしは重なって進み、同じ姿で待ってから順番に切り替わるものではありません。踵が低いまま早く脚を伸ばす姿と、脚を折り畳んでから着地へつなぐ姿を、横からの一周期で見比べます。
 
-Fukuchiらの公開データのうち2.5m/s・28名を集計すると、膝の最大屈曲が現れる時刻の中央値は一周期の約70%、股関節の最大屈曲は約83%でした。[7] 同じ足へ戻るまでを追うと、二つの山の順序と間隔が分かります。これは全員へ同じ時刻・角度を求める目標ではなく、回収と振り出しを区別して観察する例です。速度や個人差に加え、計測用の関節角度と、映像上の骨を結んだ角度の違いもあります。元データの版・集計方法と分布は[独立集計](data/gait_reference_metrics.json)、キャラクターとの観察上の比較は[回収のタイミング](data/recovery_timing_comparison.json)に記録しています。
+Fukuchiらの公開データのうち2.5m/s・28名を集計すると、膝の最大屈曲が現れる時刻の中央値は一周期の約70%、股関節の最大屈曲は約83%でした。[7] 同じ足へ戻るまでを追うと、二つの山の順序と間隔が分かります。回収と振り出しを区別して観察する例です。速度や個人差に加え、計測用の関節角度と、映像上の骨を結んだ角度の違いもあります。元データの版・集計方法と分布は[独立集計](data/gait_reference_metrics.json)、キャラクターとの観察上の比較は[回収のタイミング](data/recovery_timing_comparison.json)に記録しています。
 
 離地の瞬間にも目を向けます。足が床を離れた後まで膝を強く伸ばし続け、直後に急いで折り畳むと、後ろへ蹴る動きと脚を戻す動きが分断して見えます。一方で、離地と同時に全員の膝が曲がり始める、と決める必要もありません。Fukuchiらの2.5m/s・28名の公開データを集計すると、20Nを超える最後の支持サンプルから次の周期3%の間に、膝屈曲は被験者ごとの左右平均で中央値約3.2度増えました。小さく伸び続けた例もあり、その変化の範囲は約−2.1〜5.3度でした。[7] 101分割のデータなので連続した正確な離地時刻とは区別します。観察の手掛かりは、離地後に大きく突っ張ってから反動で回収する姿と、支持の終わりから回収へ無理なくつながる姿の違いです。集計方法・分布・素材ハッシュは[離地付近の独立集計](data/departure_reference_summary.json)に記録しています。
 
 脚を折り畳む「山」が一周期の適切な時期にあっても、そこまでの動きが自然とは限りません。離地直後の数コマで急に踵が跳ね上がり、その後は同じ曲がり方で待つ姿と、脚が後ろから戻りながら徐々に折り畳まれる姿を見分けます。関節が滑らかにつながって見えることに加え、速くなる、折り返す、緩めるという変化が、一部の短い時間へ集中していないかを追います。歩行・ジョギングとも、角度の最大値だけでなく、その途中の運びを見るための手掛かりです。[7, 12]
 
-公開計測は、一歩ごとのばらつきを平均した波形で、計測時のフィルターも使われています。[7] そのため、映像の一瞬の角度変化と平均波形の変化を、同じ数値として決め付けません。独立した[速度・加速度の集計](data/gait_rate_reference.json)にも、時刻の求め方、フィルター、角度の定義の違いを記録しています。これらの数値は、人へ一定の速さで膝を曲げるよう指導する基準ではありません。
+公開計測は、一歩ごとのばらつきを平均した波形で、計測時のフィルターも使われています。[7] そのため、映像の一瞬の角度変化と平均波形の変化を、同じ数値として決め付けません。独立した[速度・加速度の集計](data/gait_rate_reference.json)にも、時刻の求め方、フィルター、角度の定義の違いを記録しています。
 
 ## 膝の曲がりは、身体を支える時期と一緒に読む
 
@@ -153,13 +155,13 @@ Fukuchiらの公開計測データから、同じ条件の人同士をまとめ�
 
 頭を安定させる働きは、首だけで担うものでもありません。Limらの走行実験では、視線と頭の向きをより安定させる課題に対し、走る人は足を出すリズムや股関節・膝・足首の使い方を変えていました。頭部の加速度の変化と全身重心の上下動についての解釈は分けて報告されています。[9] 別の解析でも、頭と体幹の協調に加え、下肢関節の協調が変わり、体幹の上下動を減らすことに寄与すると考察されています。[10] 頭を空間に固定して首だけを伸び縮みさせるより、脚の受け止め、蹴り出し、骨盤と体幹の流れを一緒に見るのが、この資料から得られる観察の手掛かりです。
 
-モデルでも、頭だけを抑えるために骨盤を低く固定したり、支持膝を曲げ続けたりしないようにします。頭部上下幅に一律の上限を置くことは、人体研究が示す万人向けの正解ではありません。接地と全身の支持の整合を優先し、頭の姿勢、骨盤の運動、全身重心の変化を分けて記録します。上下動をゼロにせず、接地から次の一歩までの変化を滑らかにつなぎます。
+モデルでも、頭だけを抑えるために骨盤を低く固定したり、支持膝を曲げ続けたりしないようにします。接地と全身の支持の整合を優先し、頭の姿勢、骨盤の運動、全身重心の変化を分けて記録します。上下動をゼロにせず、接地から次の一歩までの変化を滑らかにつなぎます。
 
 ## 一歩と、一周期を区別する
 
 左足が接地してから、右足が接地するまでが一歩です。左足が接地し、右足が接地し、左足が再び接地するまでが一周期です。同じ足に戻るまでを見ると、その脚が体重を受け、後ろへ抜け、空中を前へ戻り、次の荷重へつながる流れを観察できます。研究でも、同じ足の連続する接地の間を一周期として整理しています。[5]
 
-歩行とジョギングのどちらも左右二歩を含みますが、接地している時間の割合が違います。歩行には両脚支持、ジョギングには浮遊が含まれます。下の図は、その違いを説明する模式図です。接地の割合は個人や速度によって変わるため、固定の正解値を示すものではありません。
+歩行とジョギングのどちらも左右二歩を含みますが、接地している時間の割合が違います。歩行には両脚支持、ジョギングには浮遊が含まれます。下の図は、その違いを説明する模式図です。接地の割合は個人や速度によって変わります。
 
 ![同じ足の接地から次の同じ足の接地までが一周期](images/gait_cycle.svg)
 
@@ -179,24 +181,24 @@ Fukuchiらの公開計測データから、同じ条件の人同士をまとめ�
 以下は本文の根拠と、実際の動きを観察するための資料です。ウェブ資料は2026年10月18〜20日に確認しました。本文の図7枚はHumanoid Playgroundで新規制作した模式図で、参考文献の画像・写真・映像の転載ではありません。
 
 1. **Mayo Clinic Staff.（2026）** “Walking: Trim your waistline, improve your health.” Mayo Clinic. [本文と歩行姿勢図](https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/walking/art-20046261)。参照箇所は“Consider your technique”と“Proper walking technique”。頭・肩・背中・腕振り・踵からつま先への運びを説明しています。
-2. **Collins, S. H., Adamczyk, P. G., & Kuo, A. D.（2009）** “Dynamic arm swinging in human walking.” *Proceedings of the Royal Society B*, 276, 3679–3688. DOI: [10.1098/rspb.2009.0664](https://doi.org/10.1098/rspb.2009.0664)。[著者・本文・図](https://pmc.ncbi.nlm.nih.gov/articles/PMC2817299)。図3は普通の腕振り、腕の拘束、意図的な静止、逆位相の比較。10名の実験であり、腕の動きを一つの角度へ固定する指導ではありません。
+2. **Collins, S. H., Adamczyk, P. G., & Kuo, A. D.（2009）** “Dynamic arm swinging in human walking.” *Proceedings of the Royal Society B*, 276, 3679–3688. DOI: [10.1098/rspb.2009.0664](https://doi.org/10.1098/rspb.2009.0664)。[著者・本文・図](https://pmc.ncbi.nlm.nih.gov/articles/PMC2817299)。図3は普通の腕振り、腕の拘束、意図的な静止、逆位相の比較。10名の実験です。
 3. **Special Olympics International.（2017）** *Athletics Coaching Guide*. [公式PDF、通算53ページ](https://media.specialolympics.org/resources/sports-essentials/coaching-guides/Sports-Essentials-Athletics-Coaching-Guide-2017-Version.pdf#page=53)。参照箇所は“Coaching Points — Long Distance Running Technique”と同ページの指導上の注意。歩幅、荷重移動、楽な腕振り、足の交差・つま先の外向きの観察を説明しています。短距離走の指導とは分けて読みました。
 4. **Arellano, C. J., & Kram, R.（2011）** “The effects of step width and arm swing on energetic cost and lateral balance during running.” *Journal of Biomechanics*, 44(7), 1291–1295. DOI: [10.1016/j.jbiomech.2011.01.002](https://doi.org/10.1016/j.jbiomech.2011.01.002)。[論文情報と要旨](https://pubmed.ncbi.nlm.nih.gov/21316058/)。3m/s、10名、足幅と腕振りを変えた実験。自然に選ぶ狭い足幅と、左右のバランス・エネルギー消費の関係を調べています。
 5. **Cappellini, G., Ivanenko, Y. P., Poppele, R. E., & Lacquaniti, F.（2006）** “Motor Patterns in Human Walking and Running.” *Journal of Neurophysiology*, 95(6), 3426–3437. DOI: [10.1152/jn.00081.2006](https://doi.org/10.1152/jn.00081.2006)。[本文と図](https://journals.physiology.org/doi/10.1152/jn.00081.2006)。図1は歩行・走行の支持と身体運動、図3上部は周期に沿った姿勢。Methodsの“Biomechanical analysis”に同じ足の接地から次の接地までという周期の定義があります。
-6. **Lieberman, D. E., Venkadesan, M., Werbel, W. A., Daoud, A. I., D’Andrea, S., Davis, I. S., Mang’Eni, R. O., & Pitsiladis, Y.（2010）** “Foot strike patterns and collision forces in habitually barefoot versus shod runners.” *Nature*, 463, 531–535. DOI: [10.1038/nature08723](https://doi.org/10.1038/nature08723)。[論文とSupplementary information](https://www.nature.com/articles/nature08723)。Supplementary Movie 1–6は裸足・靴ありの側面接地映像、Movie 7–9は前足部・踵・中足部接地の足圧映像。着地の違いを観察する資料として参照し、特定の接地が万人に優れるという結論にはしていません。
+6. **Lieberman, D. E., Venkadesan, M., Werbel, W. A., Daoud, A. I., D’Andrea, S., Davis, I. S., Mang’Eni, R. O., & Pitsiladis, Y.（2010）** “Foot strike patterns and collision forces in habitually barefoot versus shod runners.” *Nature*, 463, 531–535. DOI: [10.1038/nature08723](https://doi.org/10.1038/nature08723)。[論文とSupplementary information](https://www.nature.com/articles/nature08723)。Supplementary Movie 1–6は裸足・靴ありの側面接地映像、Movie 7–9は前足部・踵・中足部接地の足圧映像。
 
 7. **Fukuchi, R. K., Fukuchi, C. A., & Duarte, M.（2017）** “A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics.” *PeerJ*, 5, e3298. DOI: [10.7717/peerj.3298](https://doi.org/10.7717/peerj.3298)。[論文情報](https://pubmed.ncbi.nlm.nih.gov/28503379/)、[公式論文PDF](https://peerj.com/articles/3298.pdf)、[公開データ](https://doi.org/10.6084/m9.figshare.4543435)。図3は2.5・3.5・4.5m/sでの股・膝・足首の周期に沿った関節角度。28名を対象に速度による違いを調べています。論文とデータはCC BY 4.0です。集計ではFigshare v5のうち原著対象IDs001〜028について、2.5・3.5m/sの関節角度と床反力を独立集計しました。追加IDs029〜039は混ぜていません。図表や原波形は配布せず、波形のアニメーションへのコピー・リターゲットも行いません。
 
-8. **Thorstensson, A., Nilsson, J., Carlson, H., & Zomlefer, M. R.（1984）** “Trunk movements in human locomotion.” *Acta Physiologica Scandinavica*, 121(1), 9–22. DOI: [10.1111/j.1748-1716.1984.tb10452.x](https://doi.org/10.1111/j.1748-1716.1984.tb10452.x)。[書誌情報と要旨](https://pubmed.ncbi.nlm.nih.gov/6741583/)。参照箇所は要旨の体幹の上下動・周期・速度依存性。10名の男性、歩行1.0〜2.5m/s・走行2.0〜6.0m/sを扱います。2.5〜9.5cmという値を頭部の測定値や理想範囲としては扱っていません。全文の図は参照・転載していません。
-9. **Lim, J., Busa, M. A., van Emmerik, R. E. A., & Hamill, J.（2017）** “Adaptive changes in running kinematics as a function of head stability demands and their effect on shock transmission.” *Journal of Biomechanics*, 52, 122–129. DOI: [10.1016/j.jbiomech.2016.12.020](https://doi.org/10.1016/j.jbiomech.2016.12.020)。[要旨](https://pubmed.ncbi.nlm.nih.gov/28065472/)、[出版社の要旨・本文抜粋](https://www.sciencedirect.com/science/article/abs/pii/S0021929016313136)。参照箇所はAbstract、Participants、Head stability measures。12名のレクリエーションランナーによる、視覚課題を変えたトレッドミル走行の実験です。通常走行の頭部上下動の理想値を定めた研究ではありません。加速度・頭の向き・重心変位は別の指標として読みました。
+8. **Thorstensson, A., Nilsson, J., Carlson, H., & Zomlefer, M. R.（1984）** “Trunk movements in human locomotion.” *Acta Physiologica Scandinavica*, 121(1), 9–22. DOI: [10.1111/j.1748-1716.1984.tb10452.x](https://doi.org/10.1111/j.1748-1716.1984.tb10452.x)。[書誌情報と要旨](https://pubmed.ncbi.nlm.nih.gov/6741583/)。参照箇所は要旨の体幹の上下動・周期・速度依存性。10名の男性、歩行1.0〜2.5m/s・走行2.0〜6.0m/sを扱います。
+9. **Lim, J., Busa, M. A., van Emmerik, R. E. A., & Hamill, J.（2017）** “Adaptive changes in running kinematics as a function of head stability demands and their effect on shock transmission.” *Journal of Biomechanics*, 52, 122–129. DOI: [10.1016/j.jbiomech.2016.12.020](https://doi.org/10.1016/j.jbiomech.2016.12.020)。[要旨](https://pubmed.ncbi.nlm.nih.gov/28065472/)、[出版社の要旨・本文抜粋](https://www.sciencedirect.com/science/article/abs/pii/S0021929016313136)。参照箇所はAbstract、Participants、Head stability measures。12名のレクリエーションランナーによる、視覚課題を変えたトレッドミル走行の実験です。加速度・頭の向き・重心変位は別の指標として読みました。
 10. **Lim, J., Hamill, J., Busa, M. A., & van Emmerik, R. E. A.（2020）** “Changes in coordination and variability during running as a function of head stability demands.” *Human Movement Science*, 73, 102673. DOI: [10.1016/j.humov.2020.102673](https://doi.org/10.1016/j.humov.2020.102673)。[要旨](https://pubmed.ncbi.nlm.nih.gov/32777666/)、[出版社の要旨・本文抜粋](https://www.sciencedirect.com/science/article/abs/pii/S0167945720305376)。参照箇所はAbstract、Results、Conclusions。12名の走行中の視覚課題に伴う頭・体幹・下肢の協調を調べています。頭の向きの安定、頭と体幹の協調、体幹の垂直方向の可動範囲を区別して参照しました。
 
-11. **Tudor-Locke, C., Aguiar, E. J., Han, H., Ducharme, S. W., Schuna, J. M. Jr, Barreira, T. V., Moore, C. C., Busa, M. A., Lim, J., Sirard, J. R., Chipkin, S. R., & Staudenmayer, J.（2019）** “Walking cadence (steps/min) and intensity in 21–40 year olds: CADENCE-adults.” *International Journal of Behavioral Nutrition and Physical Activity*, 16, 8. DOI: [10.1186/s12966-019-0769-6](https://doi.org/10.1186/s12966-019-0769-6)。[原著本文・Table 2](https://link.springer.com/article/10.1186/s12966-019-0769-6)、[著者原著のPMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC6337834/)。速度別の歩調の平均・分布はTable 2、歩調と運動強度の関係は図1。76名の21〜40歳成人を解析した歩行実験です。本文に示した3.0mphの値は、その速度を完了した74名の値です。100・130歩/分という運動強度の目安を、動作品質や姿勢の基準にしていません。
+11. **Tudor-Locke, C., Aguiar, E. J., Han, H., Ducharme, S. W., Schuna, J. M. Jr, Barreira, T. V., Moore, C. C., Busa, M. A., Lim, J., Sirard, J. R., Chipkin, S. R., & Staudenmayer, J.（2019）** “Walking cadence (steps/min) and intensity in 21–40 year olds: CADENCE-adults.” *International Journal of Behavioral Nutrition and Physical Activity*, 16, 8. DOI: [10.1186/s12966-019-0769-6](https://doi.org/10.1186/s12966-019-0769-6)。[原著本文・Table 2](https://link.springer.com/article/10.1186/s12966-019-0769-6)、[著者原著のPMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC6337834/)。速度別の歩調の平均・分布はTable 2、歩調と運動強度の関係は図1。76名の21〜40歳成人を解析した歩行実験です。本文に示した3.0mphの値は、その速度を完了した74名の値です。
 12. **Fukuchi, C. A., Fukuchi, R. K., & Duarte, M.（2018）** “A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals.” *PeerJ*, 6, e4640. DOI: [10.7717/peerj.4640](https://doi.org/10.7717/peerj.4640)。[原著本文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5922232/)、[図2：トレッドミル歩行の関節角度](https://pmc.ncbi.nlm.nih.gov/articles/PMC5922232/figure/fig-2/)、[図3：地上歩行の関節角度](https://pmc.ncbi.nlm.nih.gov/articles/PMC5922232/figure/fig-3/)、[公開データ](https://doi.org/10.6084/m9.figshare.5722711)。若年成人24名と高齢者18名。図2・3は若年群の骨盤、股・膝・足首と足部の角度を一周期に沿って示します。骨盤の前後傾斜A・側方傾斜B・水平回旋Cを別々に参照しています。速度、年齢、地上とトレッドミルの条件を揃えて読みます。集計ではFigshare v6の原著若年群IDs01〜24から、手すりを持たず1.4m/sに最も近いトレッドミル試技を一人一つ選び、関節角と床反力を独立集計しました。追加参加者を原著群へ混ぜず、元の図・波形の転載やアニメーションへのコピーは行いません。
 13. **Yegian, A. K., Tucker, Y., Gillinov, S., & Lieberman, D. E.（2019）** “Straight arm walking, bent arm running: gait-specific elbow angles.” *Journal of Experimental Biology*, 222(13), jeb197228. DOI: [10.1242/jeb.197228](https://doi.org/10.1242/jeb.197228)。[原著本文と図](https://journals.biologists.com/jeb/article/222/13/jeb197228/2704/Straight-arm-walking-bent-arm-running-gait)、[要旨](https://pubmed.ncbi.nlm.nih.gov/31289110/)。図1は肘を曲げた場合の力学、図3A/Bは肩、図4A/Bは肘の周期内角度、図5は酸素消費の比較。8名を調べ、酸素消費はうち6名。Methodsの肘屈曲角は伸展位を0、肩角は鉛直方向を基準にしています。曲げた腕の走行における酸素消費上の優位は、この実験では確認されませんでした。
-14. **Pontzer, H., Holloway, J. H. IV, Raichlen, D. A., & Lieberman, D. E.（2009）** “Control and function of arm swing in human walking and running.” *Journal of Experimental Biology*, 212(4), 523–534. DOI: [10.1242/jeb.024927](https://doi.org/10.1242/jeb.024927)。[原著要旨](https://pubmed.ncbi.nlm.nih.gov/19181900/)、[著者大学の公開ページと原著PDF](https://dash.harvard.edu/entities/publication/73120378-8793-6bd4-e053-0100007fdf3b)。10名の歩行・走行で、通常、腕の固定、肘への重りの条件を比較。体幹・肩・腕の連携と頭部回旋への関係について要旨を参照しました。全ての腕振りが受動的という断定にはしていません。第2著者の表記は原著の訂正に合わせています。
+14. **Pontzer, H., Holloway, J. H. IV, Raichlen, D. A., & Lieberman, D. E.（2009）** “Control and function of arm swing in human walking and running.” *Journal of Experimental Biology*, 212(4), 523–534. DOI: [10.1242/jeb.024927](https://doi.org/10.1242/jeb.024927)。[原著要旨](https://pubmed.ncbi.nlm.nih.gov/19181900/)、[著者大学の公開ページと原著PDF](https://dash.harvard.edu/entities/publication/73120378-8793-6bd4-e053-0100007fdf3b)。10名の歩行・走行で、通常、腕の固定、肘への重りの条件を比較。体幹・肩・腕の連携と頭部回旋への関係について要旨を参照しました。第2著者の表記は原著の訂正に合わせています。
 
-15. **Zelik, K. E., & Adamczyk, P. G.（2016）** “A unified perspective on ankle push-off in human walking.” *Journal of Experimental Biology*, 219(23), 3676–3683. DOI: [10.1242/jeb.140376](https://doi.org/10.1242/jeb.140376)。[原著本文と図](https://journals.biologists.com/jeb/article/219/23/3676/16619/A-unified-perspective-on-ankle-push-off-in-human)、[PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC5201006/)。参照箇所は“Unified understanding of ankle push-off”、図1の足首パワーと蹴り出しの模式図、図2の後脚と身体重心のエネルギーの整理。人の平地歩行について既往の力学解析を統合する総説で、ジョギングの接地法を指定する文献ではありません。この説明図へ数値・図形を転載せず、キャラクター映像から床反力やパワーを測ったとも扱っていません。
+15. **Zelik, K. E., & Adamczyk, P. G.（2016）** “A unified perspective on ankle push-off in human walking.” *Journal of Experimental Biology*, 219(23), 3676–3683. DOI: [10.1242/jeb.140376](https://doi.org/10.1242/jeb.140376)。[原著本文と図](https://journals.biologists.com/jeb/article/219/23/3676/16619/A-unified-perspective-on-ankle-push-off-in-human)、[PMC公開版](https://pmc.ncbi.nlm.nih.gov/articles/PMC5201006/)。参照箇所は“Unified understanding of ankle push-off”、図1の足首パワーと蹴り出しの模式図、図2の後脚と身体重心のエネルギーの整理。人の平地歩行について既往の力学解析を統合する総説で、ジョギングの接地法を指定する文献ではありません。
 
 16. **Carter, J., Chen, X., Cazzola, D., Trewartha, G., & Preatoni, E.（2024）** *Full Body Kinematics and Ground Reaction Forces of Fifty Heterogeneous Runners Completing Treadmill Running at Various Speeds and Gradients.* University of Bath Research Data Archive, v1. DOI: [10.15125/BATH-01341](https://doi.org/10.15125/BATH-01341)。[公式データ・説明書](https://researchdata.bath.ac.uk/1341/)。50名、全身マーカー250Hzと床反力を含むCC BY 4.0の資料です。参照したのはParticipant_Info、FileNaming_Convention、MarkerSet_InfoとC3Dヘッダーで、本文の統計表には使っていません。表記上のflatと歩行は+1%勾配で、実際の0%平地とは区別します。頭部マーカーがなく、足裏の支点や個別背骨の運動をそのまま観測できる資料でもありません。計測系の設定・校正を確認せず、原アナログ信号をNとして扱わないことも確認しています。
 
