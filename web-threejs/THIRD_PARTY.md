@@ -1,6 +1,5 @@
 # web-threejs 素材台帳
 
-素材の来歴の正本です。取得日は2026-12-25です。
 選別表とハッシュは [assets/metadata.json](assets/metadata.json) にあります。
 
 ## Mesh2Motion マネキンとクリップ
@@ -11,9 +10,7 @@
 | 取得日・版 | 2026-12-25、コミット `342da14956893dab0d2a4687588c2ce09f423e01` に固定 |
 | URL | https://raw.githubusercontent.com/Mesh2Motion/mesh2motion-app/342da14956893dab0d2a4687588c2ce09f423e01/static/assets/human/model.glb ほか、ファイルごとのURLは metadata.json の source_path から組み立てます |
 | ライセンス | アート素材はCC0 1.0。全文は [assets/LICENSE-CC0.md](assets/LICENSE-CC0.md) に同梱 |
-| 同梱可否 | 可。原本GLBを加工せず同梱しています |
-| 商用可否 | 可 |
-| 改変・派生配布の可否 | 可 |
+| 同梱・商用・改変・派生配布 | 可。原本GLBを加工せず同梱しています |
 | ツールと出力の別 | Mesh2Motionのコード（MIT）は使っていません。素材だけを使います |
 | 帰属表示の要否 | 不要。来歴として「3D models and animations by Mesh2Motion, CC0 1.0」と記します |
 | 改変内容 | なし。クリップの選別と実行時の再生だけです。アニメーションGLBは `EXT_meshopt_compression` 必須の原本のままです |
@@ -31,9 +28,7 @@ Walk_Backwards、Strafe_left、Strafe_right、Jump_2、Crouch_Idle、Crouch_Walk
 | 取得日・版 | Mesh2Motionの上記コミット経由。原典は無料Standard版 |
 | URL | https://quaternius.com/packs/universalanimationlibrary.html |
 | ライセンス | CC0 1.0（公式パックページとitch.ioの表示。Standard版収録を対応表で確認済みの範囲） |
-| 同梱可否 | 可（確認できたものだけ） |
-| 商用可否 | 可 |
-| 改変・派生配布の可否 | 可 |
+| 同梱・商用・改変・派生配布 | 可（同梱は確認できたものだけ） |
 | ツールと出力の別 | 該当なし |
 | 帰属表示の要否 | 不要。来歴として「Animations by Quaternius (Universal Animation Library), CC0 1.0」と記します |
 | 改変内容 | なし |
