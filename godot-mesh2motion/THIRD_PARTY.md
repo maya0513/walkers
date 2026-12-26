@@ -11,9 +11,7 @@
 | 取得日・版 | 2026-12-24、commit `342da14956893dab0d2a4687588c2ce09f423e01` で固定 |
 | URL | https://github.com/Mesh2Motion/mesh2motion-app |
 | ライセンス | アート素材（モデル、リグ、アニメーション）はCC0 1.0 Universal。全文は [assets/LICENSE-CC0.md](assets/LICENSE-CC0.md)。コードはMITだが同梱していない |
-| 同梱可否 | 可。モデル1件と選別クリップ53件を同梱 |
-| 商用可否 | 可 |
-| 改変・派生配布の可否 | 可 |
+| 同梱・商用・改変・派生配布 | 可。Mesh2Motionのモデル1件と選別クリップ53件を同梱 |
 | ツールと出力の別 | 上流のコードは実行していない。取得物からはGLB素材、manifest、ライセンス文面だけを取り出した |
 | 帰属表示の要否 | 不要 |
 | 改変内容 | アニメーションGLBのEXT_meshopt_compressionをglTF-Transformで解凍し、拡張を外して書き戻した。クリップの内容自体は変更していない |
@@ -41,9 +39,7 @@ Mesh2MotionのクリップのうちQuaternius由来とタグ付けされた87件
 | 取得日・版 | 2026-12-25、itch.io公式配布のStandard版zipで確認。UAL1はv3.0（2026-06-16更新）、UAL2はv2.2（2026-09-28更新） |
 | URL | https://quaternius.itch.io/universal-animation-library 、 https://quaternius.itch.io/universal-animation-library-2 、パックページ https://quaternius.com/packs/universalanimationlibrary.html 、 https://quaternius.com/packs/universalanimationlibrary2.html |
 | ライセンス | CC0 1.0 Universal。Standard版同梱のLicense.txtとパックページの両方にCC0表示がある。素材そのものの再配布を禁じるQAL v1.0は、QALの下で公開された素材に限られ、UAL1・UAL2には適用されないと読める |
-| 同梱可否 | 可。ただしStandard版収録を確認できたクリップだけ。87件中86件を確認し、Idle_ShakeOffはStandard版に同名がなく同一性を確認できないため同梱しない |
-| 商用可否 | 可 |
-| 改変・派生配布の可否 | 可 |
+| 同梱・商用・改変・派生配布 | 可。ただしQuaternius由来クリップはStandard版収録を確認できたものだけ。87件中86件を確認し、Idle_ShakeOffはStandard版に同名がなく同一性を確認できないため同梱しない |
 | ツールと出力の別 | クリップ自体はMesh2Motionのリグへリターゲットされた形で取得している。原典確認はStandard版GLBのアニメーション名一覧との突き合わせによる |
 | 帰属表示の要否 | 不要。来歴として上記の文を明記する |
 | 改変内容 | Mesh2Motion側のリターゲット済みGLBを、他のクリップと同じくglTF-Transformで解凍して同梱する |
