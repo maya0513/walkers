@@ -176,7 +176,7 @@ Fukuchiらの公開計測データから、同じ条件の人同士をまとめ�
 
 ## 参考文献と映像
 
-以下は本文の根拠と、実際の動きを観察するための資料です。ウェブ資料は2026年10月18〜20日に確認しました。本文の図7枚はWalkersで新規制作した模式図で、参考文献の画像・写真・映像の転載ではありません。
+以下は本文の根拠と、実際の動きを観察するための資料です。ウェブ資料は2026年10月18〜20日に確認しました。本文の図7枚はHumanoid Playgroundで新規制作した模式図で、参考文献の画像・写真・映像の転載ではありません。
 
 1. **Mayo Clinic Staff.（2026）** “Walking: Trim your waistline, improve your health.” Mayo Clinic. [本文と歩行姿勢図](https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/walking/art-20046261)。参照箇所は“Consider your technique”と“Proper walking technique”。頭・肩・背中・腕振り・踵からつま先への運びを説明しています。
 2. **Collins, S. H., Adamczyk, P. G., & Kuo, A. D.（2009）** “Dynamic arm swinging in human walking.” *Proceedings of the Royal Society B*, 276, 3679–3688. DOI: [10.1098/rspb.2009.0664](https://doi.org/10.1098/rspb.2009.0664)。[著者・本文・図](https://pmc.ncbi.nlm.nih.gov/articles/PMC2817299)。図3は普通の腕振り、腕の拘束、意図的な静止、逆位相の比較。10名の実験であり、腕の動きを一つの角度へ固定する指導ではありません。
