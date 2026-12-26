@@ -10,6 +10,70 @@ Mesh2Motionのクリップで動かす実装です。体型バリエーション
 | モーション | Mesh2Motionの手付けクリップ36件を選別（Quaternius由来とモーションキャプチャ由来は除外） |
 | 制御 | 速度駆動in-place、Idle/Walk/Runの速度選択とクロスフェード、向き固定モード、日常・拡張動作のギャラリー再生 |
 
+## プレビューと動作
+
+![godot-mpfb 歩行](previews/godot-mpfb-walk-side.gif)
+
+MPFBで生成した6体（成人男性・成人女性・筋肉質男性・体重のある女性・
+高齢女性・細身男性）をMesh2Motionの手付けクリップで動かす実装です。
+代表体は成人女性で、歩行GIF・コンタクトシート・ギャラリー録画は
+代表体です。体はキー1〜6で切り替えられます。
+
+![godot-mpfb 6体ラインアップ](previews/godot-mpfb-lineup.png)
+
+![godot-mpfb コンタクトシート](previews/godot-mpfb-contact.png)
+
+### 動作一覧
+
+| 層 | 動作 | 状態 | 映像 |
+|---|---|---|---|
+| 第1層 | 待機 | 対応 | 代表カット |
+| 第1層 | 歩行 | 対応 | 代表カット |
+| 第1層 | 走行 | 対応 | 代表カット |
+| 第1層 | 方向転換 | 対応（向き補間、専用クリップなし） | 代表カット |
+| 第1層 | 発進・停止 | 対応 | 代表カット |
+| 第1層 | 後退 | 対応（向き固定モード） | —（デモ操作） |
+| 第1層 | 横移動 | 対応（向き固定モード） | —（デモ操作） |
+| 第1層 | 坂 | 対応（専用クリップなし、足IKなし） | 代表カット |
+| 第1層 | 階段 | 対応（専用クリップなし、足IKなし） | 代表カット |
+| 第1層 | ジャンプ・落下・着地 | 対応 | —（デモ操作） |
+| 第1層 | しゃがみ | 対応（待機のみ。しゃがみ歩行は該当なし） | —（デモ操作） |
+| 第2層 | 座る・立つ | 対応（ギャラリー再生、地面に座る・椅子に座って書く。椅子への着座・起立の遷移は該当なし） | ギャラリー |
+| 第2層 | 横になる・起きる | 対応（ギャラリー再生） | ギャラリー |
+| 第2層 | 拾う | クリップはあるが未実装（手の位置合わせと小道具着脱を含まない） | ギャラリー |
+| 第2層 | 運ぶ | 該当なし（運搬歩行なし） | — |
+| 第2層 | 押す・引く | クリップはあるが未実装（ドア開け・綱引きの再生のみ。手の位置合わせと小道具着脱を含まない） | ギャラリー |
+| 第2層 | ジェスチャ | 対応（ギャラリー再生） | ギャラリー |
+| 第2層 | 話す待機 | 対応（ギャラリー再生） | ギャラリー |
+| 第3層 | 這う | 対応（ギャラリー再生） | ギャラリー |
+| 第3層 | 泳ぐ | 対応（ギャラリー再生） | ギャラリー |
+| 第3層 | はしご・壁登り | 対応（ギャラリー再生） | ギャラリー |
+| 第3層 | 投げる | 対応（ギャラリー再生） | ギャラリー |
+| 第3層 | 蹴る | 対応（ギャラリー再生） | ギャラリー |
+| 第3層 | 踊る | 対応（ギャラリー再生） | ギャラリー |
+| 第3層 | 転倒・起き上がり | 対応（ギャラリー再生） | ギャラリー |
+
+### 映像
+
+| 種類 | リンク |
+|---|---|
+| 代表カット | [正面・通常速度](previews/godot-mpfb-front-1x.mp4) [正面・0.5倍速](previews/godot-mpfb-front-0.5x.mp4) [側面・通常速度](previews/godot-mpfb-side-1x.mp4) [側面・0.5倍速](previews/godot-mpfb-side-0.5x.mp4) [斜め・通常速度](previews/godot-mpfb-diag-1x.mp4) [斜め・0.5倍速](previews/godot-mpfb-diag-0.5x.mp4) |
+| ギャラリー | [77.3秒・26動作](previews/godot-mpfb-gallery-diag-1x.mp4) |
+| 側面静止画 | [godot-mpfb-side.png](previews/godot-mpfb-side.png) |
+| 6体ラインアップ | [godot-mpfb-lineup.png](previews/godot-mpfb-lineup.png) |
+| 髪の揺れ物 | [成人女性ON](previews/godot-mpfb-spring-female_adult-on.mp4) [成人女性OFF](previews/godot-mpfb-spring-female_adult-off.mp4) [体重のある女性ON](previews/godot-mpfb-spring-female_heavy-on.mp4) |
+
+代表カットとギャラリー録画は `just record-godot-mpfb`、髪の揺れ物の
+ON/OFF録画は `just record-godot-mpfb-spring` で録画します。録画カメラは
+体が画面高さの4〜6割になる距離（正面・側面3.4m、斜め約3.4m）に
+寄せており、[評価](../docs/evaluation.md) の共通カメラ（5.5m）からの
+逸脱です。撮影時はコースの小道具としゃがみ通路のバーを写しません。
+ギャラリーの Sitting Writing には椅子を置き、Zombie_Rise は体が地面に
+埋まる開始約1.5秒を切って再生します。
+
+評価の進め方は [docs/evaluation.md](../docs/evaluation.md) にあります。
+計測要約は [reports/summary.md](reports/summary.md) です。
+
 ## 起動
 
 Godot 4.8で `project.godot` を開いて実行します。リポジトリ直下では
@@ -142,28 +206,3 @@ stiffness倍率0.5〜2、drag 0.2〜0.6の範囲では差分の大小が入れ�
 測れないこと（モディファイア結果が描画側にしか現れない）は
 Godot 4.8の制約として記録します。
 
-## 動作の範囲
-
-| 層 | 対応 | 該当なし |
-|---|---|---|
-| 第1層 | 待機、歩行、走行、方向転換（向き補間）、発進・停止、後退、横移動、坂、階段、ジャンプ・落下・着地、しゃがみ（待機のみ） | しゃがみ歩行、方向転換専用クリップ、坂・階段専用クリップ |
-| 第2層 | 座る（地面）、横になる、拾う、押す・引く（ドア開け・綱引きの再生のみ）、ジェスチャ、話す待機 | 椅子への着座・起立、運搬歩行。拾う・ドアは手の位置合わせと小道具着脱を含まない |
-| 第3層 | 這う、泳ぐ、はしご・壁登り、投げる、蹴る、踊る、転倒・起き上がり | — |
-
-評価の進め方は [docs/evaluation.md](../docs/evaluation.md) にあります。
-計測要約は [reports/summary.md](reports/summary.md) です。
-
-`previews/` には代表カット（front・side・diag、各通常速度と
-0.5倍速）、側面静止画 `godot-mpfb-side.png`、日常・拡張動作26件の
-ギャラリー録画 `godot-mpfb-gallery-diag-1x.mp4`、6体のラインアップ
-`godot-mpfb-lineup.png` があります。代表カットとギャラリー録画は
-`just record-godot-mpfb` で録画します。録画カメラは体が画面高さの
-4〜6割になる距離（正面・側面3.4m、斜め約3.4m）に寄せており、
-[評価](../docs/evaluation.md) の共通カメラ（5.5m）からの逸脱です。
-撮影時はコースの小道具としゃがみ通路のバーを写しません。
-ギャラリーの Sitting Writing には椅子を置き、Zombie_Rise は
-体が地面に埋まる開始約1.5秒を切って再生します。髪の揺れ物のON/OFF録画
-`godot-mpfb-spring-female_adult-on.mp4`、
-`godot-mpfb-spring-female_adult-off.mp4`、
-`godot-mpfb-spring-female_heavy-on.mp4` は
-`just record-godot-mpfb-spring` で録画します。
