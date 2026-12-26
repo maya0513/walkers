@@ -8,24 +8,17 @@
 | 取得日・版 | 2026-12-24取得、Free 1.1 |
 | URL | https://kaylousberg.itch.io/kaykit-character-animations |
 | ライセンス | CC0 1.0（Creative Commons Zero）。同梱の `assets/License.txt` が全文 |
-| 同梱可否 | 可。Rig_Mediumの4セット（MovementBasic、MovementAdvanced、General、Simulation）を同梱 |
-| 商用可否 | 可 |
-| 改変・派生配布の可否 | 可 |
+| 許諾 | KayKit Character Animationsは同梱・商用・改変・派生配布が可。Rig_Mediumの4セット（MovementBasic、MovementAdvanced、General、Simulation）を同梱 |
 | ツールと出力の別 | 素材そのものがCC0。GodotはMIT、制作ツールとしてのみ使用 |
 | 帰属表示の要否 | 不要。任意で「Kay Lousberg, www.kaylousberg.com」 |
 | 改変内容 | なし。GLBは原本のまま同梱し、表示スケールとループ指定は実行時に付けている |
 | ハッシュ | 下表 |
 
-取得手順: 公式ページで「Download Now」から無料ダウンロードへ進み、
-Free 1.1のzipを取得します。ダウンロードURLは署名付きで安定した
-直リンクが書けないため、取得したファイル名、サイズ、SHA-256を
-ここに記録します。
+取得手順: 公式ページで「Download Now」から無料ダウンロードへ進み、Free 1.1のzipを取得します。ダウンロードURLは署名付きのため、取得したファイル名、サイズ、SHA-256をここに記録します。
 
 - ファイル名: `KayKit_Character_Animations_1.1.zip`
 - サイズ: 14,858,957バイト
 - SHA-256: `65882f31f905ad2e953819648a59287cdeab8f623908d5ef701971d3758be20f`
-
-同梱ファイルのSHA-256は次のとおりです。
 
 | ファイル | SHA-256 |
 |---|---|
