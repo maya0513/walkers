@@ -1,11 +1,6 @@
 # godot-motion-matching
 
-ACCAD Female1の移動クリップ群をデータベースとする、古典的モーションマッチング
-（データベース検索方式）の最小試行です。同じ骨格・同じクリップ・同じ入力で
-状態機械版も用意し、選択器だけを差し替えて比べます。
-
-日常動作は対象外で、移動に限定します。拾う・座る・運ぶ等は状態機械と
-専用クリップとIKで賄う前提で、この実装では扱いません。
+ACCAD Female1の移動クリップ群をデータベースとする古典的モーションマッチング（データベース検索方式）の最小試行で、同じ骨格・同じクリップ・同じ入力の状態機械版と選択器だけを差し替えて比べます。
 
 ## 軸の内訳
 
@@ -19,48 +14,34 @@ ACCAD Female1の移動クリップ群をデータベースとする、古典的�
 
 ![godot-motion-matching 歩行](previews/godot-motion-matching-walk-side.gif)
 
-カプセル型マネキン（指なし）に、ACCAD Female1の移動クリップ群を
-データベース検索で選んで再生します。日常動作は対象外で、移動専用です。
-
 ![godot-motion-matching コンタクトシート](previews/godot-motion-matching-contact.png)
 
 ### 動作一覧
 
-| 層 | 動作 | 状態 | 映像 |
-|---|---|---|---|
-| 第1層 | 待機・歩行・走行・方向転換・発進停止・後退・横移動・坂・階段 | 対応 | 代表カット |
-| 第1層 | ジャンプ落下着地・しゃがみ | 該当なし | 該当なし |
-| 第2層 | 座る立つ・横になる起きる・拾う・運ぶ・押す引く・ジェスチャ・話す待機 | 該当なし | 該当なし |
-| 第3層 | 這う・泳ぐ・登り・投げる・蹴る・踊る・転倒起き上がり | 該当なし | 該当なし |
+移動のみ対応します。日常動作は状態機械と専用クリップとIKで賄う前提です。
 
-坂と階段は地形の高さに合わせてキャラクターを持ち上げるだけで、
-足IKはありません。足裏角度は地形に追従しません。
+- 該当なし（第1層）: ジャンプ落下着地・しゃがみ
+- 該当なし（第2層）: 座る立つ・横になる起きる・拾う・運ぶ・押す引く・ジェスチャ・話す待機
+- 該当なし（第3層）: 這う・泳ぐ・登り・投げる・蹴る・踊る・転倒起き上がり
+
+坂と階段は地形の高さに合わせてキャラクターを持ち上げるだけで、足IKはなく、足裏角度は地形に追従しません。
 
 ### 映像
 
-| 種類 | リンク |
-|---|---|
-| 代表カット | [正面](previews/godot-motion-matching-front-1x.mp4) [正面0.5倍速](previews/godot-motion-matching-front-0.5x.mp4) [側面](previews/godot-motion-matching-side-1x.mp4) [側面0.5倍速](previews/godot-motion-matching-side-0.5x.mp4) [斜め](previews/godot-motion-matching-diag-1x.mp4) [斜め0.5倍速](previews/godot-motion-matching-diag-0.5x.mp4) |
-| ギャラリー | 該当なし（移動専用のため日常動作ギャラリーなし） |
+代表カット: [正面](previews/godot-motion-matching-front-1x.mp4) [正面0.5倍速](previews/godot-motion-matching-front-0.5x.mp4) [側面](previews/godot-motion-matching-side-1x.mp4) [側面0.5倍速](previews/godot-motion-matching-side-0.5x.mp4) [斜め](previews/godot-motion-matching-diag-1x.mp4) [斜め0.5倍速](previews/godot-motion-matching-diag-0.5x.mp4)。ギャラリーはありません（移動専用のためです）。
+
+撮影距離は規約の0.65倍です。
 
 ## 方式
 
-- データベース: BVHを座標変換し、仮想root（HipsのXZと向きを平滑化した
-  地面上の点）を正規化した姿勢列。左右反転版を含め16,214フレーム
-  （30fps、約9分）。候補は2フレーム間引きで7,530件
-- 特徴量: root速度と角速度、左右足のroot相対位置と速度、
-  未来軌跡（0.17/0.33/0.5秒先の位置と向き）
+- データベース: BVHを座標変換し、仮想root（HipsのXZと向きを平滑化した地面上の点）を正規化した姿勢列。左右反転版を含め16,214フレーム（30fps、約9分）。候補は2フレーム間引きで7,530件
+- 特徴量: root速度と角速度、左右足のroot相対位置と速度、未来軌跡（0.17/0.33/0.5秒先の位置と向き）
 - 検索: 総当たりを8スレッドに分割。継続ボーナスで切替の暴れを抑える
 - 慣性化: 切替時に姿勢とroot速度の差を指数減衰で消す
 - カプセル同期: クリップのroot変位でキャラクターを駆動する
-- 状態機械: 待機・発進・歩行・走行・停止・転換・後退・横移動の状態と
-  専用クリップ。姿勢サンプラ、慣性化、カプセル同期は共通
+- 状態機械: 待機・発進・歩行・走行・停止・転換・後退・横移動の状態と専用クリップ。姿勢サンプラ、慣性化、カプセル同期は共通
 
-既製のGodot向けモーションマッチング実装
-（GuilhermeGSousa/godot-motion-matching、MIT）は土台候補として調査しましたが、
-採用していません。評価に必要な内部ログ（選択クリップ、切替、検索時間）の
-取得と特徴量の調整を自分で持てる自前実装の方が、判定基準に対する
-検証を進めやすいためです。コードとデモ資産は取り込んでいません。
+既製のGodot向けモーションマッチング実装（GuilhermeGSousa/godot-motion-matching、MIT）は土台候補として調査しましたが、採用していません。評価に必要な内部ログ（選択クリップ、切替、検索時間）の取得と特徴量の調整を自分で持てる自前実装の方が、判定基準に対する検証を進めやすいためです。コードとデモ資産は取り込んでいません。
 
 ## 起動
 
@@ -80,15 +61,8 @@ python3 godot-motion-matching/tools/convert.py
 
 ## 判定
 
-判定基準と結果は [reports/summary.md](reports/summary.md) にあります。
-代表カットは `previews/` にあります。録画カメラは評価規約のオフセット全体に
-0.65を掛けて寄せた局所逸脱です（FOV 50・対象点・方向と仰角は規約どおりで、
-距離だけが0.65倍。体が画面高さの約5割になります）。他実装と画面占有率が
-揃わないため、ピクセル上の動きの大きさは実装間で直接比べられません。
-区間開始時刻は [reports/summary.md](reports/summary.md) に記録しています。
+判定基準と結果は [reports/summary.md](reports/summary.md) にあります。移動制御としては状態機械より優位で、日常動作は状態機械と専用クリップとIKで補う前提のまま使える。
 
 ## ライセンス
 
-コードはMITです。モーションはACCAD Open Motion Project
-（Ohio State University）のCC BY 3.0で、帰属表示が必要です。
-詳細は [THIRD_PARTY.md](THIRD_PARTY.md) を参照してください。
+コードはMITです。モーションはACCAD Open Motion Project（Ohio State University）のCC BY 3.0で、帰属表示が必要です。詳細は [THIRD_PARTY.md](THIRD_PARTY.md) を参照してください。
