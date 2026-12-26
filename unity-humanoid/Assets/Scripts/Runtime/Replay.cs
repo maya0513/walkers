@@ -253,7 +253,7 @@ public class Replay : MonoBehaviour
         data.target = target;
         data.hint = hintGo.transform;
         data.targetPositionWeight = 1f;
-        data.targetRotationWeight = 0.8f;
+        data.targetRotationWeight = 0f; // 回転目標は足骨の座標系で、ルート回転を渡すとつま先が横を向くため位置のみ
         data.hintWeight = 1f;
         c.data = data;
         c.weight = 0f;
@@ -514,7 +514,8 @@ public class IkDriver : MonoBehaviour
         float w = Mathf.Clamp01(1f - (foot.y - ground - ankleHeight) / 0.12f);
         an.SetIKPositionWeight(goal, w);
         an.SetIKPosition(goal, new Vector3(foot.x, ground + ankleHeight, foot.z));
-        an.SetIKRotationWeight(goal, w * 0.8f);
-        an.SetIKRotation(goal, transform.rotation);
+        // 回転はアニメーションのままにする。IK goalの回転は足側の座標系の量で、
+        // ルート回転（進行方向+180度）を渡すと接地足のつま先が後方斜めを向く（実測137〜156度）
+        an.SetIKRotationWeight(goal, 0f);
     }
 }
