@@ -28,6 +28,78 @@ rocketbox体の歩行足滑り中央値は補正後0.207 m/sで、マネキン�
 （歩行足滑り中央値0.190 m/s、転換90度0.367秒など）。これを実験条件が
 揃っていることの確認としています。
 
+## プレビューと動作
+
+![godot-body-swap mesh2motion 歩行](previews/godot-body-swap-mesh2motion-walk-side.gif)
+![godot-body-swap rocketbox 歩行](previews/godot-body-swap-rocketbox-walk-side.gif)
+![godot-body-swap mpfb 歩行](previews/godot-body-swap-mpfb-walk-side.gif)
+
+左からmesh2motionマネキン、rocketbox成人女性、mpfb生成成人女性です。
+同じ制御・同じクリップ69件を3体で切り替えます。facial版は表情試行用で、
+計測と録画の3体比較には含めません。代表カット・ギャラリー・歩行GIF・
+コンタクトシートでは二次モーションと反応レイヤーは無効です
+（ベースライン）。Tabキーでは日常・拡張動作のクリップ56件を単発再生
+できます。
+
+![godot-body-swap mesh2motion コンタクトシート](previews/godot-body-swap-mesh2motion-contact.png)
+
+![godot-body-swap rocketbox コンタクトシート](previews/godot-body-swap-rocketbox-contact.png)
+
+![godot-body-swap mpfb コンタクトシート](previews/godot-body-swap-mpfb-contact.png)
+
+### 動作一覧
+
+| 層 | 動作 | 状態 | 映像 |
+|---|---|---|---|
+| 第1層 | 待機 | 対応 | 代表カット |
+| 第1層 | 歩行 | 対応 | 代表カット |
+| 第1層 | 走行 | 対応 | 代表カット |
+| 第1層 | 方向転換 | 対応 | 代表カット |
+| 第1層 | 発進停止 | 対応 | 代表カット |
+| 第1層 | 後退 | 対応 | 入力再生（映像なし） |
+| 第1層 | 横移動 | 対応 | 入力再生（映像なし） |
+| 第1層 | 坂 | 対応 | 代表カット |
+| 第1層 | 階段 | 対応 | 代表カット |
+| 第1層 | ジャンプ落下着地 | 対応 | 入力再生（映像なし） |
+| 第1層 | しゃがみ | 対応 | ギャラリー |
+| 第2層 | 座る立つ | 対応 | ギャラリー |
+| 第2層 | 横になる起きる | クリップはあるが未実装 | Tab再生 |
+| 第2層 | 拾う | 対応 | ギャラリー |
+| 第2層 | 運ぶ | 対応 | ギャラリー |
+| 第2層 | 押す | 対応 | ギャラリー |
+| 第2層 | 引く | クリップはあるが未実装 | Tab再生 |
+| 第2層 | ジェスチャ | 対応 | Tab再生 |
+| 第2層 | 話す待機 | 対応 | ギャラリー |
+| 第3層 | 這う | 対応 | Tab再生 |
+| 第3層 | 泳ぐ | 対応 | Tab再生 |
+| 第3層 | 登り | 対応 | Tab再生 |
+| 第3層 | 投げる | 対応 | Tab再生 |
+| 第3層 | 蹴る | 対応 | Tab再生 |
+| 第3層 | 踊る | 対応 | Tab再生 |
+| 第3層 | 転倒起き上がり | 対応 | 反応レイヤー録画 |
+
+「対応」はデモで再生できることを指し、状態機械への統合とは限りません。
+Tab再生はその場再生で、小道具や移動とは統合されていません。横になる・
+起きるは遷移クリップが無く、引くは手の位置合わせと小道具の着脱が
+ありません。状態は3体共通ですが品質は同じではなく、体ごとの差は
+[reports/summary.md](reports/summary.md) にあります。
+
+### 映像
+
+| 種類 | リンク |
+|---|---|
+| 代表カット（mesh2motion） | [正面](previews/godot-body-swap-mesh2motion-front-1x.mp4) [正面0.5倍速](previews/godot-body-swap-mesh2motion-front-0.5x.mp4) [側面](previews/godot-body-swap-mesh2motion-side-1x.mp4) [側面0.5倍速](previews/godot-body-swap-mesh2motion-side-0.5x.mp4) [斜め](previews/godot-body-swap-mesh2motion-diag-1x.mp4) [斜め0.5倍速](previews/godot-body-swap-mesh2motion-diag-0.5x.mp4) |
+| 代表カット（rocketbox） | [正面](previews/godot-body-swap-rocketbox-front-1x.mp4) [正面0.5倍速](previews/godot-body-swap-rocketbox-front-0.5x.mp4) [側面](previews/godot-body-swap-rocketbox-side-1x.mp4) [側面0.5倍速](previews/godot-body-swap-rocketbox-side-0.5x.mp4) [斜め](previews/godot-body-swap-rocketbox-diag-1x.mp4) [斜め0.5倍速](previews/godot-body-swap-rocketbox-diag-0.5x.mp4) |
+| 代表カット（mpfb） | [正面](previews/godot-body-swap-mpfb-front-1x.mp4) [正面0.5倍速](previews/godot-body-swap-mpfb-front-0.5x.mp4) [側面](previews/godot-body-swap-mpfb-side-1x.mp4) [側面0.5倍速](previews/godot-body-swap-mpfb-side-0.5x.mp4) [斜め](previews/godot-body-swap-mpfb-diag-1x.mp4) [斜め0.5倍速](previews/godot-body-swap-mpfb-diag-0.5x.mp4) |
+| ギャラリー（mesh2motion） | [33.5秒・9動作](previews/godot-body-swap-mesh2motion-gallery-diag-1x.mp4) |
+| ギャラリー（rocketbox） | [33.5秒・9動作](previews/godot-body-swap-rocketbox-gallery-diag-1x.mp4) |
+| ギャラリー（mpfb） | [33.5秒・9動作](previews/godot-body-swap-mpfb-gallery-diag-1x.mp4) |
+
+ギャラリーの動作数は、動作そのものを指すラベルの数です。移動・
+位置合わせ・構え・解除・停止の補助区間は除きます（しゃがみ移動、
+拾う、運搬歩行、置く、座る、座って話す、立つ、押す、話す待機の
+9動作）。
+
 ## 起動
 
 ```sh
@@ -68,7 +140,7 @@ I足IK方式、T転換方式、G視線、H手IK、J表情のON/OFF、R初期位�
 - `reports/` — 体ごとの計測結果と要約。
 - `previews/` — 体ごとの代表カット録画、ギャラリー録画、側面静止画と、
   二次モーションのON/OFF録画、表情の近距離録画。3体分あるため
-  crf 32〜34で圧縮し、合計約15MBです。共通規約の12MB目安を
+  crf 32〜34で圧縮し、合計約17MBです。共通規約の12MB目安を
   超えますが、ON/OFF比較の録画を落とすより圧縮を強める判断です。
   代表カットとギャラリーのカメラは、評価規約の方向・FOV 50・
   注視点（体+1.1m）・剛体追従を保ち、距離だけ規約の0.7倍に

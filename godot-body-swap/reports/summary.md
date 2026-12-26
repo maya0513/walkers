@@ -109,7 +109,7 @@ mpfb体は静止姿勢差補正により腕の後方への伸びが解消し、
 `godot-body-swap-<体>-gallery-diag-1x.mp4` です。二次モーションの
 録画は `godot-body-swap-<体>-secondary-<on|off>.mp4` と
 `godot-body-swap-rocketbox-facial-face-<on|off>.mp4` です。3体分と
-ON/OFF比較があるためcrf 32〜34で圧縮し、合計約15MBです。
+ON/OFF比較があるためcrf 32〜34で圧縮し、合計約17MBです。
 共通規約の12MB目安を超えますが、比較録画を落とすより圧縮を
 強める判断です。
 代表カットとギャラリーのカメラ距離は評価規約の0.7倍に寄せ、
