@@ -28,7 +28,7 @@ const DECELERATION := 10.0
 const TURN_RATE := deg_to_rad(360.0)
 const ANKLE_HEIGHT := 0.119
 const VISUAL_Y := -0.07
-var head_pitch_deg := 20.0
+var head_pitch_deg := 0.0
 const PUSH_FORWARD_OFFSET := 0.13
 const REQUEST_MAX_SPEED := 0.3
 const REQUEST_TIMEOUT := 3.0
@@ -546,9 +546,13 @@ func _sample_mm_pose(clip_index: int, frame_f: float) -> Array:
 	order.sort_custom(func(a, b): return _bone_depth(_acc_to_target[a]) < _bone_depth(_acc_to_target[b]))
 	for b in order:
 		var target: int = _acc_to_target[b]
-		# BVH変換で左右のx符号がRocketboxと逆のため、YZ平面で鏡映する。
+		# ACCADは-Z向き・左-X、Rocketbox骨格は+Z向き・左+Xで、
+		# 両者はY軸180度回転の関係にある。回転を骨格空間へ移すには
+		# Y軸180度回転で共役する（x・z成分の符号反転）。鏡映
+		# （y・z成分の符号反転）にすると回転の向きが反転し、
+		# 肘・膝が逆向きに曲がる。
 		var g: Quaternion = acc_global[b]
-		var mirrored: Quaternion = Quaternion(g.x, -g.y, -g.z, g.w).normalized()
+		var mirrored: Quaternion = Quaternion(-g.x, g.y, -g.z, g.w).normalized()
 		target_global[target] = (mirrored * _rest_global_quats[target]).normalized()
 	for b in order:
 		var target: int = _acc_to_target[b]
@@ -559,7 +563,7 @@ func _sample_mm_pose(clip_index: int, frame_f: float) -> Array:
 			# 親が未対応骨（顔・指の親など）の場合は静止全体回転を使う
 			var parent_global: Quaternion = target_global[parent]
 			quats[target] = (parent_global.inverse() * target_global[target]).normalized()
-	# 頭ピッチ補正（顎上がり対策、体専用調整）
+	# 頭ピッチ補正（任意の体専用調整、既定0）
 	var head := _skeleton.find_bone("Head")
 	if head >= 0:
 		quats[head] = (quats[head] * Quaternion(Vector3.RIGHT,
@@ -570,7 +574,7 @@ func _sample_mm_pose(clip_index: int, frame_f: float) -> Array:
 	var hips := Vector3(
 		-hips_rel.x * 0.5,
 		1.01 + (hips_rel.y - 0.993) * 1.25,
-		hips_rel.z * 0.5)
+		-hips_rel.z * 0.5)
 	return [quats, hips]
 
 
