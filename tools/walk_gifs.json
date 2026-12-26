@@ -1,0 +1,126 @@
+{
+  "gifs": [
+    {
+      "duration": 2.0,
+      "implementation": "godot-100style",
+      "input": "godot-100style/previews/godot-100style-side-1x.mp4",
+      "note": "歩行区間が短くジョグ遷移を避けるため2.0秒",
+      "output": "godot-100style/previews/godot-100style-walk-side.gif",
+      "start": 1.5,
+      "input_sha256": "31d6bc2985e473a17760cd03fdb4203e9500d0e6151f2d365eb3187985f6731a"
+    },
+    {
+      "duration": 2.4,
+      "implementation": "godot-kaykit",
+      "input": "godot-kaykit/previews/godot-kaykit-side-1x.mp4",
+      "note": "冒頭の歩行区間が短いため転換後の歩行区間から切り出し",
+      "output": "godot-kaykit/previews/godot-kaykit-walk-side.gif",
+      "start": 9.2,
+      "input_sha256": "ebb711c74fc83470e0137e76a70981cb37a5bbd36a8bb61efe7bbca4124c957a"
+    },
+    {
+      "duration": 2.0,
+      "implementation": "godot-mesh2motion",
+      "input": "godot-mesh2motion/previews/godot-mesh2motion-side-1x.mp4",
+      "note": "歩行区間が短く走行遷移を避けるため2.0秒",
+      "output": "godot-mesh2motion/previews/godot-mesh2motion-walk-side.gif",
+      "start": 1.8,
+      "input_sha256": "3bf12b6a132e18fd2e379dff76e992a47d82400b6629388009dd9e7e575e8937"
+    },
+    {
+      "duration": 2.6,
+      "implementation": "godot-rocketbox",
+      "input": "godot-rocketbox/previews/godot-rocketbox-side-1x.mp4",
+      "output": "godot-rocketbox/previews/godot-rocketbox-walk-side.gif",
+      "start": 1.7,
+      "input_sha256": "b9b2d04d64303490e47d5b0bcec1bd1b9afd5fc0db8639fb30be4daffe36f87a"
+    },
+    {
+      "duration": 2.6,
+      "implementation": "godot-mpfb",
+      "input": "godot-mpfb/previews/godot-mpfb-side-1x.mp4",
+      "output": "godot-mpfb/previews/godot-mpfb-walk-side.gif",
+      "start": 1.5,
+      "input_sha256": "32a7fb7514303561d20f9bbe3fb6ec34dcb9829a245bec19b2c5760433f99b97"
+    },
+    {
+      "duration": 3.0,
+      "implementation": "godot-accad",
+      "input": "godot-accad/previews/godot-accad-side-1x.mp4",
+      "note": "歩行区間1.5〜5.5秒",
+      "output": "godot-accad/previews/godot-accad-walk-side.gif",
+      "start": 2.5,
+      "input_sha256": "ac49d4240f87429c9fb4f5d0efba6392835872de6d1a6fb8db9b5ffd8856b84a"
+    },
+    {
+      "duration": 2.0,
+      "implementation": "godot-body-swap",
+      "input": "godot-body-swap/previews/godot-body-swap-mesh2motion-side-1x.mp4",
+      "note": "マネキン体。歩行区間が短く走行遷移を避けるため2.0秒",
+      "output": "godot-body-swap/previews/godot-body-swap-mesh2motion-walk-side.gif",
+      "start": 1.8,
+      "input_sha256": "1e3a3c2419ccb06e876467f59ce09957772fc675414547e8b650b55bc7aecd2e"
+    },
+    {
+      "duration": 2.0,
+      "implementation": "godot-body-swap",
+      "input": "godot-body-swap/previews/godot-body-swap-rocketbox-side-1x.mp4",
+      "note": "rocketbox体。歩行区間が短く走行遷移を避けるため2.0秒",
+      "output": "godot-body-swap/previews/godot-body-swap-rocketbox-walk-side.gif",
+      "start": 1.8,
+      "input_sha256": "8b42ee6f621f8082215764e14761b1a9e67cd0dcb4e9107ead8d64410b949338"
+    },
+    {
+      "duration": 2.0,
+      "implementation": "godot-body-swap",
+      "input": "godot-body-swap/previews/godot-body-swap-mpfb-side-1x.mp4",
+      "note": "mpfb体。歩行区間が短く走行遷移を避けるため2.0秒",
+      "output": "godot-body-swap/previews/godot-body-swap-mpfb-walk-side.gif",
+      "start": 1.8,
+      "input_sha256": "47f82ef05073425a9dd06559c83c3c616b95759c73f6385efbf62eca11dba2e8"
+    },
+    {
+      "duration": 2.6,
+      "implementation": "godot-motion-matching",
+      "input": "godot-motion-matching/previews/godot-motion-matching-side-1x.mp4",
+      "note": "歩行区間2.0〜6.0秒",
+      "output": "godot-motion-matching/previews/godot-motion-matching-walk-side.gif",
+      "start": 3.0,
+      "input_sha256": "5fb4431d175a123f4aedf10151436cfec9507f0badb949ea2fbc9628503fa19b"
+    },
+    {
+      "duration": 2.6,
+      "implementation": "godot-mm-hybrid",
+      "input": "godot-mm-hybrid/previews/godot-mm-hybrid-side-1x.mp4",
+      "output": "godot-mm-hybrid/previews/godot-mm-hybrid-walk-side.gif",
+      "start": 3.0,
+      "input_sha256": "226faae24da4f61a67ff50fd9e669e21d2161d2447805f3c73bbcdbe9427a251"
+    },
+    {
+      "duration": 2.2,
+      "implementation": "web-threejs",
+      "input": "web-threejs/previews/web-threejs-side-1x.mp4",
+      "note": "歩行区間が短く走行遷移を避けるため2.2秒",
+      "output": "web-threejs/previews/web-threejs-walk-side.gif",
+      "start": 1.6,
+      "input_sha256": "483ee91ebc13fe29f1974cca76e7f150bf33b1ce89d7c44175af0ee045cb1d8c"
+    },
+    {
+      "duration": 3.0,
+      "implementation": "unity-humanoid",
+      "input": "unity-humanoid/previews/unity-humanoid-side-1x.mp4",
+      "output": "unity-humanoid/previews/unity-humanoid-walk-side.gif",
+      "start": 1.5,
+      "input_sha256": "dc3732e1147ac6c5b583087e1f960a4631a30628fd9d9105a4662b2e3edb62f1"
+    },
+    {
+      "duration": 3.0,
+      "implementation": "godot-cmu-stairs",
+      "input": "godot-cmu-stairs/previews/godot-cmu-stairs-side-1x.mp4",
+      "note": "平地歩行が無いため階段上り区間",
+      "output": "godot-cmu-stairs/previews/godot-cmu-stairs-walk-side.gif",
+      "start": 3.2,
+      "input_sha256": "c132e4b1b20abb45a9b911cec34604493f35e00061f13a7667781a88ab3fe052"
+    }
+  ]
+}

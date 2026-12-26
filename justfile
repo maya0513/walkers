@@ -14,12 +14,17 @@ implementations:
 versions:
     {{godot}} --version
     {{blender}} --version | head -1
+    ffmpeg -version | head -1
     python3 --version
     just --version
 
 # MarkdownとHTMLの相対リンク切れを確認する
 check-links:
     python3 tools/check_links.py
+
+# 代表カットから歩行GIFを生成する（引数で実装名を絞れる）
+make-gifs *args:
+    python3 tools/make_walk_gifs.py {{args}}
 
 # godot-100styleの入力再生スモーク（計測要約を表示する）
 check-godot-100style:
