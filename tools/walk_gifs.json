@@ -10,12 +10,12 @@
       "input_sha256": "31d6bc2985e473a17760cd03fdb4203e9500d0e6151f2d365eb3187985f6731a"
     },
     {
-      "duration": 2.4,
+      "duration": 1.2,
       "implementation": "godot-kaykit",
       "input": "godot-kaykit/previews/godot-kaykit-side-1x.mp4",
-      "note": "冒頭の歩行区間が短いため転換後の歩行区間から切り出し",
+      "note": "平地歩行区間が約1秒しかないため1.2秒",
       "output": "godot-kaykit/previews/godot-kaykit-walk-side.gif",
-      "start": 9.2,
+      "start": 4.2,
       "input_sha256": "ebb711c74fc83470e0137e76a70981cb37a5bbd36a8bb61efe7bbca4124c957a"
     },
     {
