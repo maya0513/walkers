@@ -1,17 +1,17 @@
 # 素材台帳（godot-body-swap）
 
-体3種と表情試行用のfacial版1体、クリップ69件の出自とライセンスです。体は各実装で使っている
-完成GLBをそのまま同梱しています。取得・生成の手順は各実装の台帳に
-あります。
+体3種と表情試行用のfacial版1体、クリップ69件の出自とライセンスです。
+体は各実装で使っている完成GLBをそのまま同梱しています。取得・生成の
+手順は各実装の台帳にあります。
 
 ## 体
 
+CC0素材は `assets/bodies/mesh2motion.glb` ほか外部テクスチャ1件（Mesh2Motion（`Mesh2Motion/mesh2motion-app`、固定コミット `342da14956893dab0d2a4687588c2ce09f423e01`）の人間マネキン、CC0 1.0（アート素材））と `assets/bodies/mpfb-female.glb`（MPFB（MakeHuman系）でCC0パックのみを使って生成した成人女性、テクスチャ縮小済み、CC0 1.0（生成物））で、同梱・商用・改変・派生配布は可、帰属表示は不要です。
+
 | ファイル | 出自 | ライセンス | 同梱 | 商用 | 改変・派生配布 | 帰属表示 |
 |---|---|---|---|---|---|---|
-| `assets/bodies/mesh2motion.glb` ほか外部テクスチャ1件 | Mesh2Motion（`Mesh2Motion/mesh2motion-app`、固定コミット `342da14956893dab0d2a4687588c2ce09f423e01`）の人間マネキン | CC0 1.0（アート素材） | 可 | 可 | 可 | 不要 |
 | `assets/bodies/rocketbox-female.glb` | Microsoft Rocketboxの成人女性（Female_Adult_07）。Blenderで変換し、テクスチャを埋め込み・縮小した完成GLB | MIT | 可 | 可 | 可 | 必須（著作権表示とライセンス文の同梱） |
 | `assets/bodies/rocketbox-female-facial.glb` | Microsoft Rocketboxの成人女性facial版（Female_Adult_07_facial）。Blenderで変換し、シェイプキーは表情試行で使う26件に絞った完成GLB | MIT | 可 | 可 | 可 | 必須（著作権表示とライセンス文の同梱） |
-| `assets/bodies/mpfb-female.glb` | MPFB（MakeHuman系）でCC0パックのみを使って生成した成人女性。テクスチャ縮小済み | CC0 1.0（生成物） | 可 | 可 | 可 | 不要 |
 
 - マネキンのSHA-256は
   `bce15f56f0ca4daf4e085337b2412116ab18d3165cb51ea672d1cb9f1194b37f`
@@ -51,14 +51,11 @@ Standard版収録を確認済みです。来歴は
 台帳（用途、ループ、元ファイルと同梱ファイルのSHA-256）は
 `assets/metadata.json` にあります。
 
-| 対象 | ライセンス | 同梱 | 商用 | 改変・派生配布 | 帰属表示 |
-|---|---|---|---|---|---|
-| クリップ69件（Quaternius由来16件を含む） | CC0 1.0 | 可 | 可 | 可 | 不要（来歴は上記のとおり記録） |
+クリップ69件（Quaternius由来16件を含む）はCC0 1.0で、同梱・商用・改変・派生配布は可、帰属表示は不要です（来歴は上記のとおり記録）。
 
 `assets/animations_retarget/` は同じ69件の複製で、Rocketbox体向けに
-GodotのBoneMapリターゲットをインポート設定で付けたものです。
-ファイル自体は同一で、適用方式だけが違います。BoneMapは
-`assets/rocketbox_body_bone_map.tres`（体側）と
+GodotのBoneMapリターゲットをインポート設定で付けたものです。ファイル
+自体は同一です。BoneMapは `assets/rocketbox_body_bone_map.tres`（体側）と
 `assets/clip_bone_map.tres`（クリップ側）です。
 
 ## 制御コード
