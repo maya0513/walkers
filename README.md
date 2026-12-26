@@ -5,6 +5,33 @@
 ゲーム作りに問題なく使える品質を目標に、日常的な動作を優先します。
 有料の素材とツールは使いません。
 
+## 歩行プレビュー
+
+各実装の基本的な歩行モーションです。GIFは代表カット側面・通常速度からの切り出しで、godot-cmu-stairsだけ平地歩行が無いため階段上りです。可能なモーション全体は各実装のREADMEにあります。
+
+<table>
+<tr>
+<td><a href="godot-100style/README.md">godot-100style</a><br><img src="godot-100style/previews/godot-100style-walk-side.gif" alt="godot-100style 歩行" width="320"><br>MPFB灰色マネキン／100STYLE収録モーション<br><a href="godot-100style/previews/godot-100style-diag-1x.mp4">代表カット</a></td>
+<td><a href="godot-kaykit/README.md">godot-kaykit</a><br><img src="godot-kaykit/previews/godot-kaykit-walk-side.gif" alt="godot-kaykit 歩行" width="320"><br>KayKitデフォルメ体／手付けクリップ<br><a href="godot-kaykit/previews/godot-kaykit-diag-1x.mp4">代表カット</a></td>
+<td><a href="godot-mesh2motion/README.md">godot-mesh2motion</a><br><img src="godot-mesh2motion/previews/godot-mesh2motion-walk-side.gif" alt="godot-mesh2motion 歩行" width="320"><br>Mesh2Motionマネキン（66骨、指あり）／手付けクリップ69件<br><a href="godot-mesh2motion/previews/godot-mesh2motion-diag-1x.mp4">代表カット</a></td>
+</tr>
+<tr>
+<td><a href="godot-rocketbox/README.md">godot-rocketbox</a><br><img src="godot-rocketbox/previews/godot-rocketbox-walk-side.gif" alt="godot-rocketbox 歩行" width="320"><br>Rocketbox完成体（服・髪込み）／Mesh2Motionクリップをリターゲット<br><a href="godot-rocketbox/previews/godot-rocketbox-diag-1x.mp4">代表カット</a></td>
+<td><a href="godot-mpfb/README.md">godot-mpfb</a><br><img src="godot-mpfb/previews/godot-mpfb-walk-side.gif" alt="godot-mpfb 歩行" width="320"><br>MPFB生成体6体（服・髪込み）／手付けクリップ36件<br><a href="godot-mpfb/previews/godot-mpfb-diag-1x.mp4">代表カット</a></td>
+<td><a href="godot-accad/README.md">godot-accad</a><br><img src="godot-accad/previews/godot-accad-walk-side.gif" alt="godot-accad 歩行" width="320"><br>カプセル型マネキン／ACCAD収録モーション42クリップ<br><a href="godot-accad/previews/godot-accad-diag-1x.mp4">代表カット</a></td>
+</tr>
+<tr>
+<td><a href="godot-body-swap/README.md">godot-body-swap</a><br><img src="godot-body-swap/previews/godot-body-swap-rocketbox-walk-side.gif" alt="godot-body-swap 歩行" width="320"><br>3体切替（GIFはrocketbox体）／手付けクリップ69件を共通制御<br><a href="godot-body-swap/previews/godot-body-swap-rocketbox-diag-1x.mp4">代表カット</a></td>
+<td><a href="godot-motion-matching/README.md">godot-motion-matching</a><br><img src="godot-motion-matching/previews/godot-motion-matching-walk-side.gif" alt="godot-motion-matching 歩行" width="320"><br>カプセル型マネキン／ACCAD移動系をモーションマッチング<br><a href="godot-motion-matching/previews/godot-motion-matching-diag-1x.mp4">代表カット</a></td>
+<td><a href="godot-mm-hybrid/README.md">godot-mm-hybrid</a><br><img src="godot-mm-hybrid/previews/godot-mm-hybrid-walk-side.gif" alt="godot-mm-hybrid 歩行" width="320"><br>Rocketbox成人女性／移動はモーションマッチング、日常動作は状態機械<br><a href="godot-mm-hybrid/previews/godot-mm-hybrid-diag-1x.mp4">代表カット</a></td>
+</tr>
+<tr>
+<td><a href="web-threejs/README.md">web-threejs</a><br><img src="web-threejs/previews/web-threejs-walk-side.gif" alt="web-threejs 歩行" width="320"><br>Mesh2Motionマネキン／three.js対照実験<br><a href="web-threejs/previews/web-threejs-diag-1x.mp4">代表カット</a></td>
+<td><a href="unity-humanoid/README.md">unity-humanoid</a><br><img src="unity-humanoid/previews/unity-humanoid-walk-side.gif" alt="unity-humanoid 歩行" width="320"><br>Quaterniusの体／UAL1をUnity Humanoidで再生<br><a href="unity-humanoid/previews/unity-humanoid-diag-1x.mp4">代表カット</a></td>
+<td><a href="godot-cmu-stairs/README.md">godot-cmu-stairs</a><br><img src="godot-cmu-stairs/previews/godot-cmu-stairs-walk-side.gif" alt="godot-cmu-stairs 階段上り" width="320"><br>階段上り（平地歩行なし・終了）／CMU収録クリップ1件<br><a href="godot-cmu-stairs/previews/godot-cmu-stairs-diag-1x.mp4">代表カット</a></td>
+</tr>
+</table>
+
 ## 実装
 
 実装はリポジトリ直下に置き、名前は `<engine>-<主素材または方式>` の
